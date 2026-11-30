@@ -576,8 +576,8 @@
     "category": "Databases & engines",
     "license": "Elastic-2.0",
     "licenseClean": "caution",
-    "priority": "exploring",
-    "note": "Graph database on object storage (SlateDB on S3-compatible storage) with OpenCypher queries, aimed at AI workloads. v0.4.0 (2026-11-14), Rust; builds need libcypher-parser and SuiteSparse GraphBLAS. Checked 2026-11-16: Elastic License 2.0, source-available and not OSI (no hosted or managed service offering), like Kibana and Logstash here. Young project (first release 2026-09); size the Cargo.lock and the native libraries before it moves up."
+    "priority": "next",
+    "note": "Graph database on object storage (SlateDB on S3-compatible storage) with OpenCypher queries, aimed at AI workloads. Elastic License 2.0: source-available, not OSI (no hosted or managed service offering); carried 2026-11-30 and flagged like the other non-OSI entries (tier low, clean alternatives Neo4j Community and Apache AGE). Sized 2026-11-30 at v0.5.0 (no release binaries, Rust 1.99 pinned; builds on Wolfi rust-1.100): the Cargo.lock (851 crates) has 5 fixable findings, rustls 0.23.42 (same-line 0.23.46) at runtime, plus shlex 0.1.1 and atty only in the build-time bindgen 0.55 chain of libcypher-parser-sys. Wolfi has none of the native libraries, so SuiteSparse GraphBLAS 10.5.3, LAGraph 1.0.2 and libcypher-parser 0.6.2 (2019, Apache-2.0) build from source in the recipe. Usage reports to telemetry.hydradb.com are on by default upstream; the image turns them off. Plan: graph-node, graph-indexer and the import tool in one image, then a chart gated on a Cypher write and read against local or S3 storage."
   },
   {
     "name": "Kavita",
@@ -682,20 +682,12 @@
     "note": "Recipe manager and meal planner (Django). Checked 2026-11-25 at 2.7.6: AGPL-3.0 with the Commons Clause, which forbids selling the software, so it is not OSI open source. Will not ship unless relicensed."
   },
   {
-    "name": "KubeArmor",
-    "category": "Security & supply chain",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "Runtime enforcement for workloads: restricts process, file and network behaviour per pod with LSMs (AppArmor, BPF-LSM, SELinux). v1.7.7 (2026-11-24). Go plus eBPF; operator, relay and per-node daemon images. Added 2026-11-24 from a security-tooling review; pairs with the shipped runtime-security-stack (Falco, Tetragon, Trivy Operator, Kubescape, ClamAV). Sized 2026-11-25 at v1.7.7: five images (daemon, init with clang for per-node BPF builds, controller, operator, relay); building in phases (images#177)."
-  },
-  {
     "name": "NeuVector",
     "category": "Security & supply chain",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "priority": "planned",
-    "note": "All-in-one container security: runtime protection, network segmentation and DLP, vulnerability scanning and admission control. v5.7.0 (2026-11-20). Many components (controller, enforcer, manager, scanner); size the build first. Added 2026-11-24 from a security-tooling review; pairs with the shipped runtime-security-stack (Falco, Tetragon, Trivy Operator, Kubescape, ClamAV)."
+    "priority": "next",
+    "note": "All-in-one container security: runtime protection, network segmentation and DLP, vulnerability scanning and admission control. v5.7.0 (2026-11-20). Many components (controller, enforcer, manager, scanner); size the build first. Added 2026-11-24 from a security-tooling review; pairs with the shipped runtime-security-stack (Falco, Tetragon, Trivy Operator, Kubescape, ClamAV). Made next 2026-11-30 after KubeArmor shipped."
   },
   {
     "name": "Tracee",
