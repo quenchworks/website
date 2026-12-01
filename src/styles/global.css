@@ -92,6 +92,37 @@
   }
 }
 
+/* The theme switch. color-scheme decides light or dark, so the header toggle can pin
+   one by rewriting <meta name="color-scheme"> (see Base.astro); the base value stays
+   "light dark" so a visitor without the toggle follows the system. light-dark() is
+   generated from the two blocks above; a browser without it keeps those blocks and
+   simply follows the system. */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+@supports (color: light-dark(white, black)) {
+  :root {
+    --qw-ink: light-dark(#eae6db, #2b2233);
+    --qw-graphite: light-dark(#f3f0e8, #33293d);
+    --qw-line: light-dark(#cbc3b1, #4b3f58);
+    --qw-ash: light-dark(#333333, #d9c9b0);
+    --qw-paper: light-dark(#2b2233, #eae6db);
+    --qw-route: light-dark(#8b1e2d, #d9a36a);
+    --qw-on-route: light-dark(#eae6db, #2b2233);
+    --qw-keyline: light-dark(#2b2233, #d9a36a);
+    --qw-link: light-dark(#2f5d6b, #c9a07a);
+    --qw-rule: light-dark(rgb(43 34 51 / 0.06), rgb(234 230 219 / 0.04));
+    --qw-rule-heavy: light-dark(rgb(43 34 51 / 0.11), rgb(234 230 219 / 0.08));
+    --qw-sev-ok: light-dark(#6b7a4f, #8c9c6a);
+    --qw-sev-ok-text: light-dark(#4b5a32, #b9c891);
+    --qw-sev-unknown: light-dark(#2f5d6b, #5e8e9c);
+    --qw-sev-unknown-text: light-dark(#2f5d6b, #9fc4ce);
+    --qw-sev-warn: light-dark(#b9875e, #c9a24a);
+    --qw-sev-warn-text: light-dark(#7a4c12, #e8c77e);
+    --qw-sev-bad: light-dark(#a3262f, #c76b6b);
+    --qw-sev-bad-text: light-dark(#8f1d27, #eba3a3);
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -125,7 +156,8 @@
   }
 }
 
-/* Honor OS "increase contrast": push copy and hairlines toward the heading ink. */
+/* Honor OS "increase contrast": push copy and hairlines toward the heading ink.
+   Same fallback-then-light-dark() shape as the theme tokens, so a pinned theme holds. */
 @media (prefers-contrast: more) {
   :root {
     --qw-ash: #262626;
@@ -136,6 +168,14 @@
   :root {
     --qw-ash: #ece2d0;
     --qw-line: #6a5c78;
+  }
+}
+@media (prefers-contrast: more) {
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --qw-ash: light-dark(#262626, #ece2d0);
+      --qw-line: light-dark(#9e9585, #6a5c78);
+    }
   }
 }
 
@@ -258,3 +298,13 @@ h3, h4 { font-weight: 800; letter-spacing: -0.015em; }
   background-size: 96px 96px, 96px 96px, 16px 16px, 16px 16px;
   mask-image: linear-gradient(#000 55%, transparent);
 }
+
+/* Theme toggle: show the option that switches away from what is on screen. Rendered
+   dark = pinned dark, or following the system while the system is dark. */
+[data-theme-to="light"] { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) [data-theme-to="light"] { display: inline-flex; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) [data-theme-to="dark"] { display: none; }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) [data-theme-to="light"] { display: inline-flex; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) [data-theme-to="dark"] { display: none; }

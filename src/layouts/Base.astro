@@ -110,6 +110,9 @@ const jsonLd = {
     <meta name="theme-color" content="#eae6db" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#2b2233" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
+    <!-- Apply a pinned theme before first paint. Only this line runs early; the toggle
+         itself lives in Header.astro. No stored value means "follow the system". -->
+    <script is:inline>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('qw-color-scheme')||'light dark'}catch(e){}</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
