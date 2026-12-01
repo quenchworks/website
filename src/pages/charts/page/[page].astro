@@ -10,7 +10,7 @@ import { fetchArtifactHub } from '../../../data/artifacthub';
 // emitted here. This two-segment route (page/[page]) does not collide with the
 // one-segment detail route ([slug].astro).
 export function getStaticPaths() {
-  const entries = [...charts].sort((a, b) => a.name.localeCompare(b.name));
+  const entries = charts.toSorted((a, b) => a.name.localeCompare(b.name));
   const total = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
   const paths = [];
   for (let page = 2; page <= total; page++) {
@@ -26,7 +26,7 @@ export function getStaticPaths() {
 const { slice, current, total } = Astro.props;
 const ah = await fetchArtifactHub();
 
-const entries = [...charts].sort((a, b) => a.name.localeCompare(b.name));
+const entries = charts.toSorted((a, b) => a.name.localeCompare(b.name));
 const categories = [...new Set(charts.map((e) => e.category))].sort();
 const tierFilters = chartTiers.map((t) => ({ key: t, label: t[0].toUpperCase() + t.slice(1) }));
 ---

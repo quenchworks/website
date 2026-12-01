@@ -9,7 +9,7 @@ import blockedApps from '../data/blocked-apps.json';
 
 const shipped = catalog.filter((e) => e.status === 'available');
 const total = shipped.length + roadmapTotal;
-const available = [...shipped].sort((a, b) => a.name.localeCompare(b.name));
+const available = shipped.toSorted((a, b) => a.name.localeCompare(b.name));
 
 // Blocked apps are held (built, not shipped) and get their own "Held" section, so
 // they are excluded from the "On the roadmap" count + listing. The progress bar
@@ -414,6 +414,7 @@ const blockedGrouped = catsOf(blockedList);
       centered layout, focus trap, and Escape-to-close for free; the ::backdrop is
       blurred. Populated from the clicked button's data-* by the script below. */}
   <dialog
+    closedby="any"
     id="blocked-dialog"
     aria-labelledby="bd-title"
     class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-line bg-graphite p-0 text-paper backdrop:bg-ink/70 backdrop:backdrop-blur-sm"
@@ -465,10 +466,12 @@ const blockedGrouped = catsOf(blockedList);
         });
       }
       document.getElementById('bd-close')?.addEventListener('click', () => dlg.close());
-      // Click on the backdrop (the dialog element itself, outside the panel) closes.
-      dlg.addEventListener('click', (e) => {
-        if (e.target === dlg) dlg.close();
-      });
+      // closedby="any" handles a backdrop click natively; this covers browsers without it
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dlg.addEventListener('click', (e) => {
+          if (e.target === dlg) dlg.close();
+        });
+      }
     }
   </script>
   <Footer />

@@ -10,13 +10,13 @@ import { fetchArtifactHub } from '../../../data/artifacthub';
 // emitted here. This two-segment route (page/[page]) does not collide with the
 // one-segment detail route ([slug].astro).
 const sortImages = (list: typeof images) =>
-  [...list].sort((a, b) => {
+  list.toSorted((a, b) => {
     if (a.status !== b.status) return a.status === 'available' ? -1 : 1;
     return a.name.localeCompare(b.name);
   });
 
 export function getStaticPaths() {
-  const entries = [...images].sort((a, b) => {
+  const entries = images.toSorted((a, b) => {
     if (a.status !== b.status) return a.status === 'available' ? -1 : 1;
     return a.name.localeCompare(b.name);
   });

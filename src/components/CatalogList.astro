@@ -286,7 +286,7 @@ const dataset = all.map((e) => {
       const size = cv[0]?.size;
       const count = cv.length;
       return (
-        <li class="card" data-reveal style={`--i:${i}`} data-status={e.status} data-tier={e.tier} data-category={e.category}>
+        <li class="card" data-reveal data-status={e.status} data-tier={e.tier} data-category={e.category}>
           <Tag
             {...(e.status === 'available' ? { href: `${itemBase}/${e.slug}` } : {})}
             class:list={[
@@ -331,7 +331,7 @@ const dataset = all.map((e) => {
     const chartVer = live?.version ?? e.chartVersion;
     const appVer = live?.appVersion ?? e.appVersion;
     return (
-      <li class="card" data-reveal style={`--i:${i}`} data-tier={e.tier} data-category={e.category}>
+      <li class="card" data-reveal data-tier={e.tier} data-category={e.category}>
         <a
           href={`${itemBase}/${e.slug}`}
           class="group flex h-full flex-col gap-4 rounded-xl border border-line bg-graphite p-5 transition-colors duration-200 hover:border-paper/40"
@@ -667,9 +667,6 @@ const dataset = all.map((e) => {
       filterPager?.classList.add('hidden');
       if (filterPager) filterPager.innerHTML = '';
       serverGrid?.classList.remove('hidden');
-      // Force-reveal any server card that never got its entrance (was display:none
-      // while filtering, so the IntersectionObserver couldn't fire): no blank cells.
-      serverGrid?.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
       realPager?.classList.remove('hidden');
       noResults?.classList.add('hidden');
       if (count) count.textContent = '';

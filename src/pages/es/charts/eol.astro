@@ -9,7 +9,7 @@ import { fetchArtifactHub } from '../../../data/artifacthub';
 // live chart + app versions at build time; falls back gracefully if AH is unreachable.
 const ah = await fetchArtifactHub();
 
-const entries = [...eolCharts].sort((a, b) => a.name.localeCompare(b.name));
+const entries = eolCharts.toSorted((a, b) => a.name.localeCompare(b.name));
 const categories = [...new Set(eolCharts.map((e) => e.category))].sort();
 const tierFilters = chartTiers.map((t) => ({ key: t, label: t[0].toUpperCase() + t.slice(1) }));
 

@@ -34,6 +34,13 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+  /* Code is left to right in every locale: in Arabic pages an inherited RTL
+     direction moved trailing "\" and leading "--" to the wrong ends of commands. */
+  pre {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+  }
   ::selection {
     background-color: var(--color-paper);
     color: var(--color-ink);
@@ -65,10 +72,9 @@
 
 /* ───────────────────────────────────────────────────────────────────────────
    Motion, terminal-native and restrained. Deliberately NOT a fade-on-every-
-   section reveal (that's the brand-register AI tell). Two moves only:
-   the hero terminal "boots in" once, and real grids stagger their siblings on
-   first view. All motion is opt-in (html.js + no-preference), so no-JS and
-   reduced-motion users always get fully-rendered, visible content.
+   section reveal (that's the brand-register AI tell). Two moves only: the hero
+   terminal "boots in" once, and real grids and lists rise in on scroll. All
+   motion sits behind no-preference, and nothing starts hidden without it.
    ─────────────────────────────────────────────────────────────────────────── */
 @keyframes qw-rise {
   from { opacity: 0; transform: translateY(10px); }
@@ -104,21 +110,15 @@
   dialog[open] { animation: qw-rise 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
   dialog[open]::backdrop { animation: qw-fade 0.22s ease; }
 
-  /* Sibling stagger for genuine grids/lists. The hidden pre-state exists only
-     once JS has run (html.js), so a failed/absent script leaves content visible.
-     .is-visible sets the final state definitively (not via transitionend), so a
-     paused transition in a background tab still ends up shown, never blank. */
-  html.js [data-reveal] {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  html.js [data-reveal].is-visible {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    /* capped: on a long list the 30th card would otherwise wait 1.5s before it starts */
-    transition-delay: min(calc(var(--i, 0) * 50ms), 300ms);
+  /* Grids and lists rise in as they scroll into view, driven by the scroll
+     position itself (no script, no hidden state to recover from). Where the
+     browser lacks scroll-driven animations the rule never applies, so content
+     simply shows: it is decoration, so there is no JS fallback. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    [data-reveal] {
+      animation: qw-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
   }
 }

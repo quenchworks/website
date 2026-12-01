@@ -24,7 +24,7 @@ export const updates = (updatesData.items as UpdateItem[]).filter(
   (u) => u.status !== 'shipped' || (u.shipped !== undefined && builtAt - Date.parse(u.shipped) < 2 * DAY_MS),
 );
 const order: UpdateStatus[] = ['building', 'queued', 'shipped', 'held', 'skipped'];
-export const updatesSorted = [...updates].sort(
+export const updatesSorted = updates.toSorted(
   (a, b) => order.indexOf(a.status) - order.indexOf(b.status) || a.app.localeCompare(b.app),
 );
 export const updatesOpen = updates.filter((u) => u.status === 'queued' || u.status === 'building').length;

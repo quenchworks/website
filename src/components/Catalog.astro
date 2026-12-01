@@ -42,7 +42,7 @@ const overflowCount = categories.length - shownCategories.length;
   <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
     {
       shownCategories.map((c, i) => (
-        <li data-reveal style={`--i:${i}`} class="flex items-center justify-between gap-3 rounded-xl border border-line bg-graphite px-4 py-3">
+        <li data-reveal class="flex items-center justify-between gap-3 rounded-xl border border-line bg-graphite px-4 py-3">
           <span class="text-sm font-medium text-paper">{categoryName(lang, c.label)}</span>
           <span class="font-mono text-xs tabular-nums text-ash">{c.count}</span>
         </li>
@@ -50,7 +50,7 @@ const overflowCount = categories.length - shownCategories.length;
     }
     {
       hasOverflow && (
-        <li data-reveal style={`--i:${shownCategories.length}`}>
+        <li data-reveal>
           <a
             href={l('/images')}
             class="flex h-full items-center justify-between gap-3 rounded-xl border border-line bg-graphite px-4 py-3 transition-colors duration-200 hover:border-paper/40"
