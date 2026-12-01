@@ -235,20 +235,20 @@ const dataset = all.map((e) => {
   <button
     data-filter="all"
     data-kind="all"
-    class="filter-btn rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-paper aria-pressed:text-ink"
+    class="filter-btn rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
     aria-pressed="true">{t('catalog.list.filterAll')}</button>
   {isImages && (
     <button
       data-filter="available"
       data-kind="status"
-      class="filter-btn rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-paper aria-pressed:text-ink"
+      class="filter-btn rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
       aria-pressed="false">{t('catalog.list.filterAvailable')}</button>
   )}
   {tierFilters.map((f) => (
     <button
       data-filter={f.key}
       data-kind="tier"
-      class="filter-btn rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-paper aria-pressed:text-ink"
+      class="filter-btn rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
       aria-pressed="false">{f.label}</button>
   ))}
   {/* 28-35 categories is a button wall; a native select stays scannable and gets
@@ -297,7 +297,7 @@ const dataset = all.map((e) => {
             <div class="flex items-start justify-between gap-3">
               <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink">
                 {e.status === 'available' ? (
-                  <img src="/brand/icon-dark.svg" alt="" class="size-6" width="24" height="24" />
+                  <img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" />
                 ) : (
                   <span class="size-2 rounded-full border border-ash" aria-hidden="true" />
                 )}
@@ -338,7 +338,7 @@ const dataset = all.map((e) => {
         >
           <div class="flex items-start justify-between gap-3">
             <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink">
-              <img src="/brand/icon-dark.svg" alt="" class="size-6" width="24" height="24" />
+              <img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" />
             </span>
             <CveStatus total={live?.securityTotal} sec={live?.security} cleanLabel={t('catalog.list.badgeCve')} slug={e.slug} />
           </div>
@@ -545,7 +545,7 @@ const dataset = all.map((e) => {
   // / open-in-new-tab), intercepted by the click handler below for pushState nav.
   const PAGER_BTN_BASE = 'inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border px-3 py-1.5 font-mono text-xs uppercase tracking-widest transition-colors duration-200 focus-visible:outline-2';
   const PAGER_BTN_IDLE = 'border-line bg-graphite text-ash hover:border-paper/40 hover:text-paper';
-  const PAGER_BTN_ACTIVE = 'border-paper bg-paper text-ink';
+  const PAGER_BTN_ACTIVE = 'border-paper bg-route text-on-route';
   const PAGER_BTN_DISABLED = 'border-line/60 bg-graphite/50 text-ash/40 cursor-not-allowed';
   const PAGER_PREV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>';
   const PAGER_NEXT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>';
@@ -599,7 +599,7 @@ const dataset = all.map((e) => {
         ? 'group flex h-full flex-col gap-4 rounded-xl border bg-graphite p-5 transition-colors duration-200 border-line hover:border-paper/40'
         : 'group flex h-full flex-col gap-4 rounded-xl border bg-graphite p-5 transition-colors duration-200 border-line/70 bg-graphite/50';
       const icon = available
-        ? '<img src="/brand/icon-dark.svg" alt="" class="size-6" width="24" height="24" />'
+        ? '<img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" />'
         : '<span class="size-2 rounded-full border border-ash" aria-hidden="true"></span>';
       const badge = available
         ? cveBadge(e)
@@ -636,7 +636,7 @@ const dataset = all.map((e) => {
     const ver = e.version ? `${esc(tChartV)}${esc(e.version)}` : `${esc(tChartV)}?`;
     return `<li class="card"><a href="${itemBase}/${e.slug}" class="group flex h-full flex-col gap-4 rounded-xl border border-line bg-graphite p-5 transition-colors duration-200 hover:border-paper/40">
       <div class="flex items-start justify-between gap-3">
-        <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink"><img src="/brand/icon-dark.svg" alt="" class="size-6" width="24" height="24" /></span>
+        <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink"><img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" /></span>
         ${cveBadge(e)}
       </div>
       <div class="flex-1">

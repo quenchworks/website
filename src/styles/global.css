@@ -1,31 +1,101 @@
 @import "tailwindcss";
-/* Self-hosted brand fonts (variable), no third-party CDN request.
-   wght-only: we style no italics and no optical-size axis, so the bare import's
-   italic + opsz faces ship as dead weight. ponytail: drops the unused woff2. */
-@import "@fontsource-variable/inter/wght.css";
+/* Self-hosted brand fonts (variable, wght axis only), no third-party CDN request. */
+@import "@fontsource-variable/archivo/wght.css";
+@import "@fontsource-variable/public-sans/wght.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 
 /* ───────────────────────────────────────────────────────────────────────────
-   QuenchWorks theme: authoritative tokens (see _plan-artifacts/design-system/MASTER.md)
-   Monochrome only: ink + paper + neutral ramp. No color accent.
+   QuenchWorks theme: the Hejaz Survey Plate (see DESIGN.md).
+   Jordanian Identity Colors. Day is plate stock with route ink in Keffiyeh Red;
+   night is Black Iris with route ink in Wadi Rum Sand, because each red/sand
+   disappears on the other ground. The utility names stay (ink = ground,
+   graphite = surface, line = hairline, ash = running copy, paper = headings).
    ─────────────────────────────────────────────────────────────────────────── */
 @theme {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans Variable", "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-ink: #0b0b0c;       /* background            */
-  --color-graphite: #141417;  /* surface / cards       */
-  --color-line: #26262b;      /* borders / dividers    */
-  --color-ash: #b0b0ba;       /* muted / secondary text, WCAG AA: 9.15:1 on ink, 8.55:1 on graphite; keeps text-ash/70 >= 4.5:1 */
-  --color-paper: #fafafa;     /* primary text / CTA    */
+  --color-ink: var(--qw-ink);
+  --color-graphite: var(--qw-graphite);
+  --color-line: var(--qw-line);
+  --color-ash: var(--qw-ash);
+  --color-paper: var(--qw-paper);
+  --color-route: var(--qw-route);
+  --color-on-route: var(--qw-on-route);
+  --color-keyline: var(--qw-keyline);
+  --color-link: var(--qw-link);
 
-  --radius-xl: 16px;
+  /* Severity keeps its own scale, drawn from the same palette and never the
+     route ink: olive = no findings, Dead Sea blue = unknown only, ochre = low or
+     medium, red = high or critical. The letter grade always carries it too. */
+  --color-emerald-300: var(--qw-sev-ok-text);
+  --color-emerald-500: var(--qw-sev-ok);
+  --color-sky-300: var(--qw-sev-unknown-text);
+  --color-sky-500: var(--qw-sev-unknown);
+  --color-amber-200: var(--qw-sev-warn-text);
+  --color-amber-300: var(--qw-sev-warn-text);
+  --color-amber-400: var(--qw-sev-warn-text);
+  --color-amber-500: var(--qw-sev-warn);
+  --color-red-300: var(--qw-sev-bad-text);
+  --color-red-500: var(--qw-sev-bad);
+
+  /* Zero at every step: a rounded control is a private copy that needs deleting. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+}
+
+/* Day: plate stock. Contrast (WCAG 2.1) is measured in scripts/check-contrast.mjs. */
+:root {
+  color-scheme: light dark;
+  --qw-ink: #eae6db;       /* Salt White, the plate stock          */
+  --qw-graphite: #f3f0e8;  /* a sheet laid on the stock            */
+  --qw-line: #cbc3b1;      /* hairline                             */
+  --qw-ash: #333333;       /* Basalt Black, deepened from #3c3c3c so text-ash/70 holds 4.5:1 */
+  --qw-paper: #2b2233;     /* Black Iris, headings and keylines    */
+  --qw-route: #8b1e2d;     /* Keffiyeh Red, route ink              */
+  --qw-on-route: #eae6db;
+  --qw-keyline: #2b2233;
+  --qw-link: #2f5d6b;      /* Dead Sea Blue                        */
+  --qw-rule: rgb(43 34 51 / 0.06);
+  --qw-rule-heavy: rgb(43 34 51 / 0.11);
+  --qw-sev-ok: #6b7a4f;          --qw-sev-ok-text: #4b5a32;
+  --qw-sev-unknown: #2f5d6b;     --qw-sev-unknown-text: #2f5d6b;
+  --qw-sev-warn: #b9875e;        --qw-sev-warn-text: #7a4c12;
+  --qw-sev-bad: #a3262f;         --qw-sev-bad-text: #8f1d27;
+}
+
+/* Night: Black Iris ground, sand route ink. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --qw-ink: #2b2233;
+    --qw-graphite: #33293d;
+    --qw-line: #4b3f58;
+    --qw-ash: #d9c9b0;     /* Amman Stone */
+    --qw-paper: #eae6db;   /* Salt White */
+    --qw-route: #d9a36a;   /* Wadi Rum Sand */
+    --qw-on-route: #2b2233;
+    --qw-keyline: #d9a36a;
+    --qw-link: #c9a07a;    /* Desert Camel, lifted for 4.5:1 on the surface */
+    --qw-rule: rgb(234 230 219 / 0.04);
+    --qw-rule-heavy: rgb(234 230 219 / 0.08);
+    --qw-sev-ok: #8c9c6a;          --qw-sev-ok-text: #b9c891;
+    --qw-sev-unknown: #5e8e9c;     --qw-sev-unknown-text: #9fc4ce;
+    --qw-sev-warn: #c9a24a;        --qw-sev-warn-text: #e8c77e;
+    --qw-sev-bad: #c76b6b;         --qw-sev-bad-text: #eba3a3;
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    accent-color: var(--color-route);
   }
   body {
     background-color: var(--color-ink);
@@ -41,22 +111,31 @@
     unicode-bidi: isolate;
     text-align: left;
   }
+  /* Station headings: Archivo set heavy and tight so a long heading stays one block. */
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
   ::selection {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-route);
+    color: var(--color-on-route);
   }
   :focus-visible {
-    outline: 2px solid var(--color-paper);
+    outline: 2px solid var(--color-route);
     outline-offset: 2px;
-    border-radius: 4px;
   }
 }
 
-/* Honor OS "increase contrast": push muted text further toward paper. */
+/* Honor OS "increase contrast": push copy and hairlines toward the heading ink. */
 @media (prefers-contrast: more) {
   :root {
-    --color-ash: #c8c8d0;
-    --color-line: #3a3a42;
+    --qw-ash: #262626;
+    --qw-line: #9e9585;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --qw-ash: #ece2d0;
+    --qw-line: #6a5c78;
   }
 }
 
@@ -121,4 +200,61 @@
       animation-range: entry 0% entry 70%;
     }
   }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   The plate's parts. Unlayered: these are the system's rules, so they beat a
+   stray utility (a rounded-full dot, a font-bold heading) by design.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Headings: H1/H2 at 900, H3/H4 at 800, negative tracking (DESIGN.md scale). */
+h1, h2 { font-weight: 900; letter-spacing: -0.03em; }
+h3, h4 { font-weight: 800; letter-spacing: -0.015em; }
+
+/* Arabic letters join, so any tracking pulls the word apart: no letter-spacing there. */
+:lang(ar) :is(h1, h2, h3, h4, .btn-cta, .uppercase, [class*="tracking-"]) { letter-spacing: 0; }
+
+/* No radius anywhere, dots and pills included: ticks on a plate are square. */
+.rounded-full { border-radius: 0; }
+
+/* The stamp: the one primary action per view. Filled route ink, a mono tracked
+   label and a hard 3px offset that collapses as the block travels to meet it. */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-route);
+  color: var(--color-on-route);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--color-keyline);
+  transition: translate 120ms ease-out, box-shadow 120ms ease-out;
+}
+.btn-cta:active {
+  translate: 3px 3px;
+  box-shadow: 0 0 0 var(--color-keyline);
+}
+
+/* The plate: a 16px fine rule and a 96px heavy division under the hero,
+   masked away below so the surveyed area is ruled and the margin stays paper. */
+.plate-grid {
+  position: relative;
+  isolation: isolate;
+}
+.plate-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--qw-rule-heavy) 1px, transparent 1px),
+    linear-gradient(90deg, var(--qw-rule-heavy) 1px, transparent 1px),
+    linear-gradient(var(--qw-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--qw-rule) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 16px 16px, 16px 16px;
+  mask-image: linear-gradient(#000 55%, transparent);
 }

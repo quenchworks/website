@@ -3,27 +3,20 @@ import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
 import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-sections';
 import { pluginFileIcons } from '@xt0rted/expressive-code-file-icons';
 
-// QuenchWorks is dark-only and strictly monochrome. We use a single, near
-// monochrome dark theme (vesper) and override the chrome so code blocks sit on
-// the ink page exactly like the existing graphite cards.
-//
-// Brand tokens (mirror src/styles/global.css):
-//   ink      #0b0b0c  background
-//   graphite #141417  surface / cards / code blocks
-//   line     #26262b  borders / dividers
-//   ash      #b0b0ba  muted text
-//   paper    #fafafa  primary text
-const INK = '#0b0b0c';
-const GRAPHITE = '#141417';
-const LINE = '#26262b';
+// Code blocks stay dark in both page themes (a terminal surface), set on the
+// Hejaz Survey Plate's Black Iris so they sit inside the plate system.
+// Mirrors the night tokens in src/styles/global.css.
+const INK = '#241c2b';
+const GRAPHITE = '#2b2233';
+const LINE = '#4b3f58';
 const MONO = '"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace';
 
 export default defineEcConfig({
   themes: ['vesper'],
-  // Keep the brand chrome regardless of OS theme; the site is dark-only.
+  // Keep the dark code chrome regardless of the page theme.
   useDarkModeMediaQuery: false,
   styleOverrides: {
-    borderRadius: '16px',
+    borderRadius: '0',
     borderColor: LINE,
     codeBackground: GRAPHITE,
     uiFontFamily: MONO,

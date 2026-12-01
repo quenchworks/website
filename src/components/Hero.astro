@@ -36,19 +36,12 @@ const t = useTranslations(lang);
 const chartsHref = getRelativeLocaleUrl(lang, '/charts');
 ---
 
-<section class="relative overflow-hidden">
-  <!-- subtle layered-cube backdrop motif -->
-  <div
-    class="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
-    style="background-image:radial-gradient(var(--color-paper) 1px,transparent 1px);background-size:28px 28px;"
-    aria-hidden="true"
-  >
-  </div>
-
-  <div class="mx-auto max-w-5xl px-5 pb-20 pt-20 text-center sm:pt-28">
+<!-- The plate: ruled survey grid behind the hero, read from the left margin. -->
+<section class="plate-grid overflow-hidden">
+  <div class="mx-auto max-w-5xl px-5 pb-20 pt-20 text-start sm:pt-28">
     <!-- Live scan facts. Each fact is one unbreakable unit, so a narrow screen wraps
          between facts, never inside one. Sentence case, no separators: the gap is the separator. -->
-    <ul class="mx-auto mb-6 flex max-w-4xl flex-wrap justify-center gap-x-5 gap-y-1.5 font-mono text-xs text-ash">
+    <ul class="mb-6 flex max-w-4xl flex-wrap justify-start gap-x-5 gap-y-1.5 font-mono text-xs text-ash">
       <li class="whitespace-nowrap"><span class="font-bold tabular-nums text-paper">{availableCount}</span> {t('hero.statImages')}</li>
       <li class="whitespace-nowrap"><span class="font-bold tabular-nums text-paper">{chartCount}</span> {t('hero.statCharts')}</li>
       {
@@ -74,24 +67,24 @@ const chartsHref = getRelativeLocaleUrl(lang, '/charts');
       }
     </ul>
 
-    <h1 class="mx-auto max-w-4xl text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+    <h1 class="max-w-4xl text-balance text-4xl leading-[1.02] sm:text-6xl">
       {t('hero.title')}
     </h1>
 
-    <p class="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-ash sm:text-lg">
+    <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ash sm:text-lg">
       <span class="font-bold tabular-nums text-paper">{shipped}</span> {t('hero.subtitle')}
     </p>
 
-    <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <div class="mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
       <a
         href={chartsHref}
-        class="inline-flex w-full items-center justify-center rounded-lg bg-paper px-5 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:scale-[1.02] sm:w-auto"
+        class="btn-cta px-5 py-3.5"
       >
         {t('hero.cta.primary')}
       </a>
       <a
         href="https://github.com/quenchworks"
-        class="inline-flex w-full items-center justify-center rounded-lg border border-line px-5 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-graphite sm:w-auto"
+        class="inline-flex items-center justify-center border border-keyline px-5 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-route hover:text-on-route"
       >
         {t('hero.cta.secondary')}
       </a>
@@ -99,7 +92,7 @@ const chartsHref = getRelativeLocaleUrl(lang, '/charts');
 
     <!-- terminal card -->
     <!-- shell commands read left to right in every locale, including Arabic -->
-    <div dir="ltr" class="qw-boot mx-auto mt-14 max-w-2xl overflow-hidden rounded-xl border border-line bg-graphite text-start">
+    <div dir="ltr" class="qw-boot mt-14 max-w-2xl overflow-hidden rounded-xl border border-line bg-graphite text-start">
       <div class="flex items-center gap-2 border-b border-line px-4 py-3">
         <span class="size-3 rounded-full border border-line"></span>
         <span class="size-3 rounded-full border border-line"></span>
