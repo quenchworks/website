@@ -7,6 +7,8 @@ import astroExpressiveCode from "astro-expressive-code";
 // https://astro.build/config
 export default defineConfig({
   site: "https://quench-works.com",
+  // the compressor drops the line break between text and the next inline tag ("and506")
+  compressHTML: false,
   // i18n scaffold: `en` is the default and stays at the root (no prefix), so
   // every existing route keeps working unchanged. `ar` (RTL) and `es` live
   // under /ar and /es.
