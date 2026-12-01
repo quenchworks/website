@@ -1,36 +1,46 @@
 ---
 name: QuenchWorks
-description: Monochrome, terminal-native dark system for a verifiable 0-CVE image & chart catalog.
+description: The Hejaz Survey Plate, a ruled day/night engineering-document system in Jordanian Identity Colors for a verifiable image and chart catalog.
 colors:
-  ink: "#0b0b0c"
-  graphite: "#141417"
-  line: "#26262b"
-  ash: "#b0b0ba"
-  paper: "#fafafa"
-  status-ok: "#10b981"
-  status-warn: "#f59e0b"
-  status-bad: "#ef4444"
+  ink: "#eae6db"
+  graphite: "#f3f0e8"
+  line: "#cbc3b1"
+  ash: "#333333"
+  paper: "#2b2233"
+  route: "#8b1e2d"
+  link: "#2f5d6b"
+  ink-night: "#2b2233"
+  graphite-night: "#33293d"
+  line-night: "#4b3f58"
+  ash-night: "#d9c9b0"
+  paper-night: "#eae6db"
+  route-night: "#d9a36a"
+  link-night: "#c9a07a"
+  status-ok: "#6b7a4f"
+  status-unknown: "#2f5d6b"
+  status-warn: "#b9875e"
+  status-bad: "#a3262f"
 typography:
   display:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Archivo Variable, Archivo, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(2.25rem, 5vw, 3.75rem)"
-    fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
+    fontWeight: 900
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Archivo Variable, Archivo, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.5rem"
-    fontWeight: 600
+    fontWeight: 900
     lineHeight: 1.2
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Archivo Variable, Archivo, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
-    fontWeight: 600
+    fontWeight: 800
     lineHeight: 1.3
-    letterSpacing: "normal"
+    letterSpacing: "-0.015em"
   body:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Public Sans Variable, Public Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
@@ -42,10 +52,10 @@ typography:
     lineHeight: 1.4
     letterSpacing: "0.1em"
 rounded:
-  sm: "4px"
-  md: "8px"
-  lg: "12px"
-  xl: "16px"
+  sm: "0"
+  md: "0"
+  lg: "0"
+  xl: "0"
 spacing:
   sm: "8px"
   md: "16px"
@@ -55,19 +65,21 @@ spacing:
   "3xl": "64px"
 components:
   button-primary:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.route}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "8px 14px"
+    rounded: "{rounded.sm}"
+    padding: "14px 20px"
+    typography: "{typography.label}"
+    shadow: "3px 3px 0 {colors.paper}"
   button-ghost:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.lg}"
-    padding: "8px 14px"
+    rounded: "{rounded.sm}"
+    padding: "12px 20px"
   card:
     backgroundColor: "{colors.graphite}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.sm}"
     padding: "20px"
   chip:
     backgroundColor: "{colors.ink}"
@@ -85,125 +97,132 @@ components:
 
 ## 1. Overview
 
-**Creative North Star: "The Ledger of Receipts"**
+**Creative North Star: "The Hejaz Survey Plate"**
 
-QuenchWorks is a verifiable catalog, not a sales page, and the system reads like an
-audit trail: every claim sits next to the artifact that proves it, a sha256 digest,
-a Trivy grade, a cosign signature, a live CVE count. The surface is a dark, matte,
-terminal-native monochrome; energy comes from high contrast, decisive typography, and
-tabular precision, never from hue. Numbers line up. Metadata is set in monospace like
-a log line. Nothing decorative competes with the evidence.
+QuenchWorks is a verifiable catalog, and the site is drawn as a working engineering
+document: a survey plate. The plates that recorded the Hejaz Railway through Amman,
+Qatrana and Ma'an were bilingual, ruled and stamped, drawn to be used rather than
+admired. A station table is a service inventory, a gradient profile is a metrics
+chart, a milepost is a version marker. Every claim sits next to the artifact that
+proves it (a sha256 digest, a Trivy grade, a cosign signature, a live CVE count), and
+the numbers are the argument.
 
-It is built for a skeptical platform engineer with a terminal open in the next tab, so
-it commits to restraint as a credibility signal: the absence of hype IS the positioning.
-This system explicitly rejects the **generic-SaaS** playbook (gradient hero, cream/sand
-background, the hero-metric template, identical icon-card grids, an uppercase eyebrow
-above every section); the **corporate/enterprise-vendor** look it replaces (heavy chrome,
-stock imagery, "contact sales"); anything **playful/consumer** (mascots, bright multi-color);
-and the **crypto/AI-hype-dark** cliché (neon-on-black, decorative glassmorphism, gradient
-text). Dark here is quiet command, not spectacle.
+The system is shared with mkabumattar.com (Volume 01, Brand Identity Guidelines) and
+uses its palette, Jordanian Identity Colors, unchanged: ten tones, each with a role.
 
-**Key Characteristics:**
-- Monochrome ink + paper + neutral ramp; color appears only to encode security severity.
-- Inter for structure, JetBrains Mono for every piece of metadata, code, and label.
-- Flat by default: depth comes from tonal surfaces and 1px borders, never shadow.
-- Tabular figures everywhere numbers appear (versions, CVE counts, sizes).
-- WCAG-AA verified; keyboard, reduced-motion, increased-contrast, and RTL all first-class.
+It refuses the category's default: a near-black page with one neon accent, monospace
+everywhere and a fake terminal prompt. It also refuses the generic-SaaS playbook
+(gradient hero, the hero-metric template, identical icon-card grids, glass panels).
+
+**Four principles**
+- **Measurements before adjectives.** A number a reader can check beats a sentence
+  claiming competence. Every figure is derived from data, never typed by hand.
+- **Ruled, never decorated.** Structure is drawn with rules and blocks. No gradient,
+  no glass, no blurred shadow.
+- **Read from the start margin.** A plate is read from its start edge down (the right
+  edge in Arabic). Centred arrangements are reserved, not the default.
+- **Mono means machine.** If a person wrote it, it is set in the reading face. If the
+  system generated it, it is mono.
 
 ## 2. Colors
 
-A single monochrome ramp from near-black to near-white, plus one functional traffic-light trio reserved strictly for security state.
+Tokens live in `src/styles/global.css`. The utility names predate the plate and are
+kept: `ink` is the ground, `graphite` a surface, `line` a hairline, `ash` running copy,
+`paper` headings and keylines, `route` the accent, `keyline` the heavy rule, `link` links.
+Day follows `prefers-color-scheme: light`, night follows dark. There is no toggle.
 
-### Primary
-- **Paper** (`#fafafa`): primary text and the inverted-fill CTA. The brightest ink on the page; used for anything that must be read first.
+| Token | Day | Night |
+|---|---|---|
+| ink (ground) | Salt White `#eae6db` | Black Iris `#2b2233` |
+| graphite (surface) | `#f3f0e8` | `#33293d` |
+| line (hairline) | `#cbc3b1` | `#4b3f58` |
+| ash (running copy) | Basalt, deepened to `#333333` so `ash/70` holds 4.5:1 | Amman Stone `#d9c9b0` |
+| paper (headings) | Black Iris `#2b2233` | Salt White `#eae6db` |
+| route (accent) | Keffiyeh Red `#8b1e2d` | Wadi Rum Sand `#d9a36a` |
+| keyline (heavy rule) | Black Iris | Wadi Rum Sand |
+| link | Dead Sea Blue `#2f5d6b` | Desert Camel, lifted to `#c9a07a` |
 
-### Neutral
-- **Ink** (`#0b0b0c`): the page background. Near-black, chroma-free: the matte base the whole system sits on.
-- **Graphite** (`#141417`): surfaces and cards. One step up from ink; the only way a container separates from the page (no shadow does it).
-- **Line** (`#26262b`): borders and dividers. Every card, chip, and section edge is a 1px line, not a shadow.
-- **Ash** (`#b0b0ba`): muted / secondary text, labels, and metadata. Tuned to 9.15:1 on ink and 8.55:1 on graphite so even `ash/70` clears 4.5:1.
+**The route-ink swap.** Keffiyeh Red measures 1.68:1 on Black Iris and Wadi Rum Sand
+1.79:1 on Salt White. Neither survives the other ground, so the accent changes colour
+between themes instead of changing brightness.
 
-### Tertiary (functional status only)
-- **Status OK** (`#10b981`, emerald): rendered as a `/10` fill + `/40` border + `-300` text on the CVE grade chip when an image has NO findings at all (grade A+).
-- **Status Unknown** (`#0ea5e9`, sky): the same chip treatment for grade A: findings exist, but every one is UNKNOWN severity, so nothing is known to be exploitable. Blue reads informational rather than safe or alarming, which is exactly the claim: not yet triaged. A distinct hue rather than a second green so "proven clean" and "severity unknown" are never mistaken for each other, and so the difference survives greyscale and colour-vision deficiency.
-- **Status Warn** (`#f59e0b`, amber): the same chip treatment for low/medium severity (grade B/C).
-- **Status Bad** (`#ef4444`, red): the same treatment for high/critical (grade D/F).
+**Proportion.** Most of any page is plate stock. Route ink is the smallest field on the
+sheet: the one primary action, the current position (active nav, selected version,
+pressed filter, current page) and the route line. Never data, never numbers.
 
-### Named Rules
-**The Monochrome Rule.** The brand is ink + paper + the neutral ramp. No decorative hue, no brand accent color. Energy is contrast and type, never color. If a swatch isn't in the neutral ramp, it must be justified as security state.
+**Severity keeps its own scale**, drawn from the same palette and never the route ink.
+The Tailwind `emerald`, `sky`, `amber` and `red` names are remapped in `@theme`, so
+components keep their classes and `src/data/grade.ts` stays the single source of
+grade to colour:
 
-**The Functional-Color-Only Rule.** The emerald/sky/amber/red set appears ONLY to encode CVE severity state, and it is never the sole signal, the letter grade (A+ → F) and an aria-label always carry the same meaning as text. Color that isn't encoding severity is prohibited. The single source of truth for grade → colour is `src/data/grade.ts`; no component may hand-roll its own mapping.
+| Grade | Meaning | Day text | Night text |
+|---|---|---|---|
+| A+ | no findings | Olive `#4b5a32` | `#b9c891` |
+| A | UNKNOWN severity only | Dead Sea Blue `#2f5d6b` | `#9fc4ce` |
+| B, C | low or medium | Ochre `#7a4c12` | `#e8c77e` |
+| D, F | high or critical | Red `#8f1d27` | Petra Rose, lifted to `#eba3a3` |
+
+The letter grade and an `aria-label` always carry the same meaning as text; colour is
+never the only signal.
+
+**Contrast is measured, not typed.** `node scripts/check-contrast.mjs` reads the tokens
+from `global.css` and checks every text pair in both themes against WCAG 2.1 (4.5:1 for
+text, 3:1 for graphics). It exits 1 on any miss. Run it after any token edit.
 
 ## 3. Typography
 
-**Display Font:** Inter Variable (with Inter, system-ui fallback)
-**Body Font:** Inter Variable
-**Label/Mono Font:** JetBrains Mono Variable (with ui-monospace fallback)
+| Role | Face | Use |
+|---|---|---|
+| Display | Archivo Variable, 800 and 900 | Station headings: H1/H2 at 900, H3/H4 at 800, tracking -0.03em to -0.015em |
+| Reading | Public Sans Variable, 400 to 700 | Every paragraph, description and label a person wrote |
+| Machine | JetBrains Mono Variable, 400 to 700 | Versions, digests, counts, categories, code, every stamped measurement |
 
-**Character:** One humanist-sans workhorse across the whole hierarchy, paired on a contrast axis with a mechanical monospace that carries every piece of machine metadata. Inter states things; JetBrains Mono timestamps and versions them. The split is semantic, not decorative, prose is Inter, anything a machine emitted is mono.
+All three are self-hosted through `@fontsource-variable` (wght axis only). Arabic has
+no Archivo or Public Sans glyphs and falls back to the system Arabic face. Arabic text
+gets no letter-spacing, because tracking pulls joined letters apart.
 
-### Hierarchy
-- **Display** (Inter 700, `clamp(2.25rem, 5vw, 3.75rem)`, 1.05, -0.02em): page/hero headlines only. Tight tracking; never exceeds ~3.75rem.
-- **Headline** (Inter 600, 1.5rem, 1.2): section headings.
-- **Title** (Inter 600, 1.125rem, 1.3): card names, sub-section titles.
-- **Body** (Inter 400, 1rem, 1.6): prose; capped at 65-75ch measure.
-- **Label** (JetBrains Mono 500, 0.6875rem, +0.1em, UPPERCASE): eyebrows, nav links, chips, versions, code, stats.
-
-### Named Rules
-**The Mono-for-Metadata Rule.** JetBrains Mono is reserved for machine-adjacent text: versions, digests, CVE counts, labels, nav, code. It is not a decorative display face. Prose is always Inter.
-
-**The Tabular Rule.** Any digit that could shift between renders, versions, CVE counts, sizes, scores, uses tabular figures so columns never jitter.
+Any digit that can change between renders uses tabular figures.
 
 ## 4. Elevation
 
-Flat by default. There are no drop shadows anywhere in the system. Depth is expressed tonally: `ink` is the page, `graphite` is a surface one step lighter, and a 1px `line` border draws every edge. A card is "raised" because it is a lighter tone inside a border, not because it floats.
+Flat. Depth is a block standing off the paper, never a soft glow under it. The only
+shadow in the system is the stamp's hard 3px offset (`box-shadow: 3px 3px 0`), which
+collapses on press as the block travels to meet it. No blur, ever.
 
-### Named Rules
-**The Border-Not-Shadow Rule.** Separation is a 1px `line` border and a tonal step (ink → graphite), never a `box-shadow`. If a surface needs to feel distinct, lighten its tone or draw its border, do not add a shadow.
-
-**The State-Reveals-Depth Rule.** At rest, surfaces are flat. The only "lift" is a state change: on hover a card's border shifts from `line` to `paper/40`. Motion and border, not elevation, signal interactivity.
+Corner radius is zero at every step. The `--radius-*` tokens are all `0` and
+`.rounded-full` is overridden, so dots and pills are square ticks. A rounded control
+anywhere on the site is a private copy that needs deleting.
 
 ## 5. Components
 
-Precise and restrained, sharp edges of information on quiet surfaces, nothing decorative, density only where it earns its place.
-
-### Buttons
-- **Shape:** gently rounded (`rounded-lg`, 12px).
-- **Primary:** inverted fill: `paper` background, `ink` text (≥7:1). Padding ~8px 14px. This is the one loud element; used once per view.
-- **Ghost / Secondary:** transparent on `ink`, `paper` text, 1px `line` border. Hover shifts the border to `paper/40`.
-- **Hover / Focus:** 150-300ms ease-out, hover scale ≤1.02; `:focus-visible` is a 2px `paper` outline with 2px offset, never removed.
-
-### Chips / Badges
-- **Style:** JetBrains Mono, uppercase, `text-[10px]`, 1px border, `rounded` (4px), `px-2 py-0.5`. Default is `ash` text on `ink` inside a `line` border (category / tier / license tags).
-- **CVE status chip (signature):** leads with the letter grade (A+ → F), count alongside; colored by the functional set (`/10` fill, `/40` border, `-300` text), green no findings, sky-blue findings of UNKNOWN severity only, amber low/medium, red high/critical. Grade is always text; color never stands alone.
-
-### Cards / Containers
-- **Corner Style:** `rounded-xl` (16px).
-- **Background:** `graphite` on the `ink` page.
-- **Shadow Strategy:** none: see Elevation. Tonal step + border only.
-- **Border:** 1px `line`; hover → `paper/40`.
-- **Internal Padding:** 20px (`p-5`). Never nest a card inside a card.
-
-### Inputs / Fields
-- **Style:** `graphite` fill, 1px `line` border, `rounded-lg`; monospace for query/code inputs where it fits.
-- **Focus:** the global 2px `paper` `:focus-visible` ring, offset 2px.
-
-### Navigation
-- **Style:** JetBrains Mono, uppercase, `text-xs`, `+0.1em` tracking. Links are `ash`, hover/active → `paper`. Header is a thin bar on `ink` with a bottom `line` border; the layered-cube mark sits left.
+- **The stamp (`.btn-cta`)**: the one primary action per view. Filled route ink, a mono
+  uppercase label, the hard offset. Never two in a row.
+- **Ghost action**: a keyline at rest, a full swap to route ink on hover. No lift, no glow.
+- **Position states**: the active nav underline, the selected version, a pressed filter
+  and the current page take route ink, because they mark where you are.
+- **The plate (`.plate-grid`)**: a 16px fine rule and a 96px heavy division behind the
+  hero, masked away below so the surveyed area is ruled and the margin stays paper.
+- **The route**: the build pipeline is a 3px line of route ink with a square milepost
+  per stage.
+- **The header**: a 3px keyline rule along its bottom edge. No blur.
+- **Cards**: graphite surface, 1px hairline, square. Never a card inside a card.
+- **Code blocks**: stay dark in both themes (a terminal surface), on Black Iris.
+- **Marks**: `public/brand/logo-auto.svg` and `icon-auto.svg` carry both themes inside
+  the SVG (`prefers-color-scheme`), so one file works everywhere.
 
 ## 6. Do's and Don'ts
 
-### Do:
-- **Do** keep the surface monochrome (ink `#0b0b0c` / graphite `#141417` / line `#26262b` / ash `#b0b0ba` / paper `#fafafa`); carry energy with contrast and type.
-- **Do** make the CTA an inverted `paper`-on-`ink` fill, used once per view; everything else is ghost or text.
-- **Do** draw separation with full 1px `line` borders and tonal steps; keep surfaces flat.
-- **Do** set all metadata (versions, digests, CVE counts, labels) in JetBrains Mono with tabular figures.
-- **Do** back every status color with a text grade + aria-label; honor `prefers-reduced-motion` and `prefers-contrast`.
+### Do
+- Spend route ink only on the primary action, the current position and the route.
+- Keep the page mostly plate stock; draw separation with rules and tonal steps.
+- Set machine output in JetBrains Mono with tabular figures.
+- Run `node scripts/check-contrast.mjs` after touching any colour.
+- Keep the severity scale separate from route ink, with the letter grade as text.
 
-### Don't:
-- **Don't** introduce a decorative brand accent or any hue that isn't encoding security severity (**The Monochrome Rule**).
-- **Don't** use gradient text (`background-clip: text`), decorative glassmorphism, or neon-on-black, the **crypto/AI-hype-dark** cliché is forbidden.
-- **Don't** ship a **generic-SaaS** hero: no gradient hero, no cream/sand background, no hero-metric template, no identical icon-card grids, no uppercase eyebrow above every section.
-- **Don't** adopt the **corporate/enterprise-vendor** look QuenchWorks replaces: no heavy chrome, stock imagery, or "contact sales" framing.
-- **Don't** go **playful/consumer**: no mascots, bright multi-color, or illustration-heavy warmth.
-- **Don't** use a `border-left`/`border-right` colored side-stripe as an accent, add drop shadows for depth, or nest cards inside cards.
+### Don't
+- Don't round a corner, blur a shadow, add a gradient or a glass panel.
+- Don't use route ink for numbers or data; a colour used everywhere marks nothing.
+- Don't centre a page by default; read from the start margin.
+- Don't track Arabic text.
+- Don't add a hue outside the ten Jordanian Identity Colors (plus the derived surfaces
+  and lifted night tones above).

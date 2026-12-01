@@ -43,7 +43,7 @@ Mono · Pagefind search · i18n **en / ar / es** (Arabic is RTL). Package manage
 
 ## Conventions
 
-- **Design system is normative.** Monochrome dark (ink/graphite/line/ash/paper). No new colors or fonts. Color appears **only** to encode CVE severity (emerald/amber/red) and is **always** backed by a text grade + `aria-label`. Flat, separation is a 1px `line` border + tonal step, never a shadow. See `DESIGN.md` for the bans (no gradient text, no decorative glass, no cream bg, no per-section uppercase eyebrow, no side-stripe borders).
+- **Design system is normative.** The Hejaz Survey Plate (see `DESIGN.md`): Jordanian Identity Colors in a day theme (Salt White, Keffiyeh Red route ink) and a night theme (Black Iris, Wadi Rum Sand), following `prefers-color-scheme`. Archivo for headings, Public Sans for reading, JetBrains Mono for machine output. Zero radius, no blurred shadow, no gradient. Route ink only on the primary action, the current position and the route. CVE severity has its own scale (olive / blue / ochre / red, remapped in `@theme`) and is **always** backed by a text grade + `aria-label`. Run `node scripts/check-contrast.mjs` after any colour change.
 - **i18n.** Every user-facing string goes through `t()` in `src/i18n/ui.ts` and must be translated in **all three** locales (en/ar/es). Never ship an untranslated string; Arabic must read correctly RTL.
 - **Accessibility.** WCAG 2.1 AA. Keyboard nav + visible `:focus-visible` rings; honor `prefers-reduced-motion` and `prefers-contrast`; tabular figures for any numeric data.
 

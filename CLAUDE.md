@@ -9,7 +9,7 @@ accessibility, and the hard rules (validate before commit, the `Co-Authored-By: 
 
 - **@PRODUCT.md**: who/what/why (register: `brand`; skeptical platform-engineer users;
   "Technical, precise, trustworthy"; anti-references; strategic principles).
-- **@DESIGN.md**: the visual system: monochrome dark tokens, Inter + JetBrains Mono,
-  flat/border-not-shadow, functional-color-only, and the absolute bans.
+- **@DESIGN.md**: the visual system: the Hejaz Survey Plate, day and night Jordanian Identity
+  Colors, Archivo + Public Sans + JetBrains Mono, zero radius, and the bans.
 
 Keep this file thin: put durable instructions in `AGENTS.md`, not here.

@@ -52,15 +52,16 @@ calm and declarative; the reader's time and skepticism are respected.
   digests, provenance, instead of asking to be trusted.
 - **Engineer-to-engineer.** Copy and UI assume a technical, skeptical reader:
   precise, dense where density helps, no filler. Respect their time.
-- **Restraint is the credibility signal.** Monochrome, quiet, typographic. The
-  absence of hype IS the positioning against both the vendors and the hype-dark crowd.
+- **Restraint is the credibility signal.** Ruled, measured, typographic: a survey
+  plate, not a pitch deck. One accent spent sparingly; the absence of hype IS the
+  positioning against both the vendors and the hype-dark crowd.
 - **The catalog is the pitch.** The browsable catalog, live security data, and honest
   roadmap do the selling; marketing pages support that evidence, never replace it.
 
 ## Accessibility & Inclusion
 
-Target WCAG 2.1 AA. Body/muted text contrast is verified against the dark ramp
-(ash is 9.15:1 on ink, 8.55:1 on graphite; `text-ash/70` stays ≥4.5:1). Full
+Target WCAG 2.1 AA. Text contrast is measured in both themes by
+`scripts/check-contrast.mjs` (every text pair, `text-ash/70` included, holds 4.5:1). Full
 keyboard navigation with visible `:focus-visible` rings; semantic HTML with
 aria-labels + titles on non-text indicators (e.g. the CVE status chips convey
 grade by text, never color alone). `prefers-reduced-motion` is honored (animations
