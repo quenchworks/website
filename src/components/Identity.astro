@@ -1,0 +1,400 @@
+---
+// /identity: the Hejaz Survey Plate as a page. Every colour sample is the live token
+// (the panels pin color-scheme, so light-dark() shows each theme side by side), and
+// every contrast figure is computed at build time from src/styles/global.css.
+import path from 'node:path';
+import { plateTokens, ratio } from '../lib/plate.mjs';
+import { GRADE_CHIP } from '../data/grade';
+
+interface Props {
+  lang: 'en' | 'ar' | 'es';
+}
+const { lang } = Astro.props;
+
+const { day, night } = plateTokens(path.join(process.cwd(), 'src/styles/global.css'));
+const r = (a: string, b: string) => ratio(a, b).toFixed(2);
+
+const copy = {
+  en: {
+    sheet: 'Sheet 01 · Identity · Surveyed 2026',
+    title: 'The Hejaz Survey Plate',
+    lede: 'The visual system for quench-works.com: where it comes from, what each colour does, how the mark sits, which typefaces carry it, and the rules that keep it consistent. It is shared with mkabumattar.com.',
+    sharedLink: 'Volume 01 on mkabumattar.com',
+    s1: 'The plate',
+    s1a: 'The Hejaz Railway was surveyed through Amman, Qatrana and Ma’an at the start of the twentieth century. The plates that recorded it are bilingual engineering documents: station tables, gradient profiles, mileposts, everything ruled and stamped and nothing decorated. They were drawn to be used, and they are still legible a century later.',
+    s1b: 'A hardened-image catalog is the same kind of document. A chart list is a station table, a CVE history is a gradient profile, a version is a milepost. So the site is drawn as a plate, and the numbers on it are the argument.',
+    s2: 'Four principles',
+    principles: [
+      ['Measurements before adjectives', 'A digest, a grade or a live CVE count beats a sentence claiming security. Every figure is derived from data, never typed.'],
+      ['Ruled, never decorated', 'Structure is drawn with rules and blocks. No gradient, no glass, no blurred shadow.'],
+      ['Read from the start margin', 'A plate is read from its start edge down: the left in English and Spanish, the right in Arabic.'],
+      ['Mono means machine', 'What a person wrote is set in the reading face. What a system produced (versions, digests, counts) is mono.'],
+    ],
+    s3: 'The mark',
+    s3a: 'A layered cube: the image stack a container is built from. One file carries both themes, so the mark never needs a second asset.',
+    markDay: 'On plate stock',
+    markNight: 'On Black Iris',
+    clear: 'Clear space: one mark-height on every side.',
+    min: 'Minimum size: 20 px on screen.',
+    s4: 'Colour',
+    s4a: 'Jordanian Identity Colors. Day is plate stock with route ink in Keffiyeh Red; night is Black Iris with route ink in Wadi Rum Sand. Each accent disappears on the other ground, so the accent changes colour between themes instead of changing brightness. The toggle in the header pins either one.',
+    day: 'Day',
+    night: 'Night',
+    roles: { ink: 'Ground', graphite: 'Surface', line: 'Hairline', ash: 'Running copy', paper: 'Headings and keylines', route: 'Route ink', link: 'Links' },
+    measured: 'Measured',
+    ratioNote: 'WCAG 2.1 ratios, computed from the stylesheet when the site is built.',
+    pairs: ['Headings on the ground', 'Running copy on the ground', 'Stamp label on route ink', 'Links on the ground'],
+    proportion: 'Most of any page is plate stock. Route ink is the smallest field: the one primary action, where you are, and the route. Never numbers, never data.',
+    s5: 'Severity',
+    s5a: 'CVE grades keep their own scale, drawn from the same palette and never the route ink. The letter carries the meaning; colour only repeats it.',
+    sev: [['A+', 'perfect', 'No findings'], ['A', 'info', 'Unknown severity only'], ['B', 'warn', 'Low or medium'], ['D', 'bad', 'High or critical']],
+    s6: 'Typography',
+    faces: [
+      ['Archivo', 'display', 'Station headings, set at 800 and 900 with tight tracking so a long heading stays one block.', 'Hardened images and charts'],
+      ['Public Sans', 'sans', 'Every paragraph and label a person wrote. A public-works documentation face, the register a survey plate belongs to.', 'Each chart pins its image by a signed sha256 digest.'],
+      ['JetBrains Mono', 'mono', 'Versions, digests, counts and code: anything a machine emitted, in tabular figures.', 'sha256:5757f14e6b23 · v0.0.42 · 0 FIXABLE'],
+    ],
+    s7: 'Parts of the plate',
+    parts: [
+      ['The plate', 'A 16 px fine rule and a 96 px heavy division behind the hero, masked away below so the margin stays paper.'],
+      ['The route', 'A 3 px line of route ink with a square milepost per stage. The build pipeline is drawn this way.'],
+      ['The stamp', 'The one primary action per view: filled route ink, a mono label, a hard 3 px offset that collapses on press.'],
+      ['The keyline', 'A 3 px rule under the header, in heading ink by day and sand by night.'],
+    ],
+    stamp: 'Browse the charts',
+    ghost: 'View on GitHub',
+    corner: 'Corner radius is zero at every step. The only shadow is the stamp’s hard offset.',
+    s8: 'Voice',
+    voice: [
+      'State the measurement: "0 fixable CVEs at build", not "secure by default".',
+      'Name the actor: "a Trivy gate fails the build", not "builds are checked".',
+      'No adjective doing a number’s job. If it cannot be checked, it is not a claim.',
+      'Sentence case in headings. The plate labels things; it does not advertise them.',
+      'Admit the open items. A security report that lists open CVEs is more credible than one that hides them.',
+    ],
+  },
+  es: {
+    sheet: 'Hoja 01 · Identidad · Levantada en 2026',
+    title: 'La lámina de levantamiento del Hiyaz',
+    lede: 'El sistema visual de quench-works.com: de dónde viene, qué hace cada color, cómo se coloca la marca, qué tipografías lo sostienen y las reglas que lo mantienen coherente. Lo comparte con mkabumattar.com.',
+    sharedLink: 'Volumen 01 en mkabumattar.com',
+    s1: 'La lámina',
+    s1a: 'El ferrocarril del Hiyaz se levantó a través de Amán, Qatrana y Ma’an a comienzos del siglo XX. Las láminas que lo registraron son documentos de ingeniería bilingües: tablas de estaciones, perfiles de pendiente, postes kilométricos, todo rayado y sellado y nada decorado. Se dibujaron para usarse, y un siglo después siguen siendo legibles.',
+    s1b: 'Un catálogo de imágenes reforzadas es el mismo tipo de documento. Una lista de charts es una tabla de estaciones, un historial de CVE es un perfil de pendiente, una versión es un poste kilométrico. Por eso el sitio se dibuja como una lámina, y sus cifras son el argumento.',
+    s2: 'Cuatro principios',
+    principles: [
+      ['Medidas antes que adjetivos', 'Un digest, una nota o un recuento de CVE en vivo vale más que una frase que promete seguridad. Cada cifra sale de los datos, nunca se escribe a mano.'],
+      ['Rayado, nunca decorado', 'La estructura se dibuja con reglas y bloques. Sin degradados, sin vidrio, sin sombras difuminadas.'],
+      ['Se lee desde el margen inicial', 'Una lámina se lee desde su borde inicial hacia abajo: la izquierda en español e inglés, la derecha en árabe.'],
+      ['Mono significa máquina', 'Lo que escribió una persona va en la tipografía de lectura. Lo que produjo un sistema (versiones, digests, recuentos) va en mono.'],
+    ],
+    s3: 'La marca',
+    s3a: 'Un cubo en capas: la pila de capas de la que se construye un contenedor. Un solo archivo lleva los dos temas, así que la marca nunca necesita un segundo recurso.',
+    markDay: 'Sobre papel de lámina',
+    markNight: 'Sobre Black Iris',
+    clear: 'Espacio libre: una altura de la marca por cada lado.',
+    min: 'Tamaño mínimo: 20 px en pantalla.',
+    s4: 'Color',
+    s4a: 'Colores de la identidad jordana. De día, papel de lámina con tinta de ruta en rojo keffiyeh; de noche, Black Iris con tinta de ruta en arena de Wadi Rum. Cada acento desaparece sobre el otro fondo, así que el acento cambia de color entre temas en lugar de cambiar de brillo. El selector de la cabecera fija cualquiera de los dos.',
+    day: 'Día',
+    night: 'Noche',
+    roles: { ink: 'Fondo', graphite: 'Superficie', line: 'Línea fina', ash: 'Texto corrido', paper: 'Títulos y reglas', route: 'Tinta de ruta', link: 'Enlaces' },
+    measured: 'Medido',
+    ratioNote: 'Ratios WCAG 2.1, calculados a partir de la hoja de estilos al construir el sitio.',
+    pairs: ['Títulos sobre el fondo', 'Texto corrido sobre el fondo', 'Etiqueta del sello sobre tinta de ruta', 'Enlaces sobre el fondo'],
+    proportion: 'La mayor parte de cada página es papel de lámina. La tinta de ruta es el campo más pequeño: la acción principal, dónde estás y la ruta. Nunca cifras, nunca datos.',
+    s5: 'Severidad',
+    s5a: 'Las notas de CVE tienen su propia escala, tomada de la misma paleta y nunca de la tinta de ruta. La letra lleva el significado; el color solo lo repite.',
+    sev: [['A+', 'perfect', 'Sin hallazgos'], ['A', 'info', 'Solo severidad desconocida'], ['B', 'warn', 'Baja o media'], ['D', 'bad', 'Alta o crítica']],
+    s6: 'Tipografía',
+    faces: [
+      ['Archivo', 'display', 'Títulos de estación, en 800 y 900 con espaciado ajustado para que un título largo siga siendo un bloque.', 'Imágenes y charts reforzados'],
+      ['Public Sans', 'sans', 'Cada párrafo y etiqueta que escribió una persona. Una tipografía de documentación de obras públicas, el registro al que pertenece una lámina.', 'Cada chart fija su imagen por un digest sha256 firmado.'],
+      ['JetBrains Mono', 'mono', 'Versiones, digests, recuentos y código: todo lo que emitió una máquina, con cifras tabulares.', 'sha256:5757f14e6b23 · v0.0.42 · 0 FIXABLE'],
+    ],
+    s7: 'Las piezas de la lámina',
+    parts: [
+      ['La lámina', 'Una regla fina de 16 px y una división gruesa de 96 px tras la portada, desvanecidas hacia abajo para que el margen siga siendo papel.'],
+      ['La ruta', 'Una línea de 3 px de tinta de ruta con un poste cuadrado por etapa. Así se dibuja el pipeline de construcción.'],
+      ['El sello', 'La única acción principal de cada vista: tinta de ruta sólida, etiqueta mono y un desplazamiento duro de 3 px que se cierra al pulsar.'],
+      ['La regla de cabecera', 'Una regla de 3 px bajo la cabecera, en tinta de títulos de día y en arena de noche.'],
+    ],
+    stamp: 'Explorar los charts',
+    ghost: 'Ver en GitHub',
+    corner: 'El radio de las esquinas es cero en todos los casos. La única sombra es el desplazamiento duro del sello.',
+    s8: 'Voz',
+    voice: [
+      'Da la medida: "0 CVE corregibles al construir", no "seguro por defecto".',
+      'Nombra al actor: "una puerta de Trivy hace fallar la compilación", no "las compilaciones se revisan".',
+      'Ningún adjetivo hace el trabajo de una cifra. Si no se puede comprobar, no es una afirmación.',
+      'Mayúscula solo inicial en los títulos. La lámina rotula; no anuncia.',
+      'Reconoce lo pendiente. Un informe de seguridad que lista los CVE abiertos es más creíble que uno que los oculta.',
+    ],
+  },
+  ar: {
+    sheet: 'اللوحة 01 · الهوية · مسح 2026',
+    title: 'لوحة مسح الحجاز',
+    lede: 'النظام البصري لموقع quench-works.com: من أين جاء، وما وظيفة كل لون، وكيف توضع العلامة، وأي خطوط تحمله، والقواعد التي تُبقيه متّسقًا. وهو مشترك مع موقع mkabumattar.com.',
+    sharedLink: 'المجلد 01 على mkabumattar.com',
+    s1: 'اللوحة',
+    s1a: 'مُسح خط سكة حديد الحجاز عبر عمّان والقطرانة ومعان في مطلع القرن العشرين. واللوحات التي وثّقته وثائق هندسية ثنائية اللغة: جداول محطات، ومقاطع انحدار، وأعمدة أميال، كلها مسطّرة ومختومة ولا شيء فيها للزينة. رُسمت لتُستعمل، وما زالت مقروءة بعد قرن.',
+    s1b: 'وفهرس الصور المحصّنة وثيقة من النوع نفسه. قائمة المخططات جدول محطات، وتاريخ الثغرات مقطع انحدار، والإصدار عمود ميل. لذلك يُرسم الموقع لوحةً، والأرقام عليها هي الحجّة.',
+    s2: 'أربعة مبادئ',
+    principles: [
+      ['القياس قبل الصفة', 'بصمة أو درجة أو عدد ثغرات حيّ أصدق من جملة تدّعي الأمان. كل رقم مستخرج من البيانات، ولا يُكتب باليد.'],
+      ['مسطّرة لا مزخرفة', 'تُرسم البنية بالخطوط والكتل. لا تدرّج، ولا زجاج، ولا ظل ضبابي.'],
+      ['تُقرأ من هامش البداية', 'تُقرأ اللوحة من حافة بدايتها نزولًا: اليمين في العربية، واليسار في الإنجليزية والإسبانية.'],
+      ['الخط الثابت للآلة', 'ما كتبه إنسان يُكتب بخط القراءة. وما أنتجه نظام (الإصدارات والبصمات والأعداد) يُكتب بالخط الثابت العرض.'],
+    ],
+    s3: 'العلامة',
+    s3a: 'مكعب من طبقات: كومة الطبقات التي تُبنى منها الحاوية. ملف واحد يحمل المظهرين، فلا تحتاج العلامة إلى ملف ثانٍ أبدًا.',
+    markDay: 'على ورق اللوحة',
+    markNight: 'على السوسنة السوداء',
+    clear: 'المساحة الخالية: ارتفاع العلامة من كل جانب.',
+    min: 'الحد الأدنى للحجم: 20 بكسل على الشاشة.',
+    s4: 'اللون',
+    s4a: 'ألوان الهوية الأردنية. في النهار ورق اللوحة وحبر المسار بأحمر الشماغ، وفي الليل السوسنة السوداء وحبر المسار برمال وادي رم. كل لون مميِّز يختفي على الأرضية الأخرى، لذلك يتغيّر لونه بين المظهرين بدل أن تتغيّر شدّته. ومفتاح المظهر في الترويسة يثبّت أيهما.',
+    day: 'نهار',
+    night: 'ليل',
+    roles: { ink: 'الأرضية', graphite: 'السطح', line: 'الخط الرفيع', ash: 'النص الجاري', paper: 'العناوين والخطوط', route: 'حبر المسار', link: 'الروابط' },
+    measured: 'مُقاس',
+    ratioNote: 'نسب WCAG 2.1، محسوبة من ملف الأنماط عند بناء الموقع.',
+    pairs: ['العناوين على الأرضية', 'النص الجاري على الأرضية', 'نص الختم على حبر المسار', 'الروابط على الأرضية'],
+    proportion: 'معظم أي صفحة ورق لوحة. وحبر المسار أصغر مساحة فيها: الإجراء الرئيسي الوحيد، وموضعك، والمسار. لا يُستعمل للأرقام ولا للبيانات أبدًا.',
+    s5: 'الخطورة',
+    s5a: 'لدرجات الثغرات سلّمها الخاص، مأخوذ من اللوحة نفسها ولا يستعير حبر المسار أبدًا. الحرف يحمل المعنى، واللون يكرّره فقط.',
+    sev: [['A+', 'perfect', 'لا نتائج'], ['A', 'info', 'خطورة مجهولة فقط'], ['B', 'warn', 'منخفضة أو متوسطة'], ['D', 'bad', 'عالية أو حرجة']],
+    s6: 'الخطوط',
+    faces: [
+      ['Archivo', 'display', 'عناوين المحطات، بوزن 800 و900 وتباعد ضيّق حتى يبقى العنوان الطويل كتلة واحدة. للعربية خط النظام البديل.', 'Hardened images and charts'],
+      ['Public Sans', 'sans', 'كل فقرة وتسمية كتبها إنسان. خط مستندات الأشغال العامة، وهو السجلّ الذي تنتمي إليه لوحة المسح.', 'Each chart pins its image by a signed sha256 digest.'],
+      ['JetBrains Mono', 'mono', 'الإصدارات والبصمات والأعداد والشيفرة: كل ما أخرجته آلة، بأرقام جدولية.', 'sha256:5757f14e6b23 · v0.0.42 · 0 FIXABLE'],
+    ],
+    s7: 'أجزاء اللوحة',
+    parts: [
+      ['اللوحة', 'شبكة خطوط رفيعة كل 16 بكسل وقسمة غليظة كل 96 بكسل خلف الواجهة، تتلاشى نزولًا ليبقى الهامش ورقًا.'],
+      ['المسار', 'خط من حبر المسار بسماكة 3 بكسل، وعمود ميل مربّع لكل مرحلة. هكذا يُرسم خط البناء.'],
+      ['الختم', 'الإجراء الرئيسي الوحيد في كل عرض: حبر مسار مصمت، ونص بالخط الثابت، وإزاحة صلبة بمقدار 3 بكسل تنطوي عند الضغط.'],
+      ['خط الترويسة', 'خط بسماكة 3 بكسل تحت الترويسة، بحبر العناوين نهارًا وبالرمل ليلًا.'],
+    ],
+    stamp: 'تصفّح المخططات',
+    ghost: 'اعرض على GitHub',
+    corner: 'نصف قطر الزوايا صفر في كل حال. والظل الوحيد هو إزاحة الختم الصلبة.',
+    s8: 'الصوت',
+    voice: [
+      'اذكر القياس: "0 ثغرات قابلة للإصلاح عند البناء"، لا "آمن افتراضيًا".',
+      'سمِّ الفاعل: "بوابة Trivy تُفشل البناء"، لا "يتم فحص البناء".',
+      'لا صفة تقوم بعمل الرقم. ما لا يمكن التحقق منه ليس ادّعاءً.',
+      'العناوين بصيغة الجملة. اللوحة تسمّي الأشياء ولا تعلن عنها.',
+      'اعترف بما لم يُنجز. تقرير أمان يذكر الثغرات المفتوحة أصدق من تقرير يخفيها.',
+    ],
+  },
+}[lang];
+
+const swatchKeys = ['ink', 'graphite', 'line', 'ash', 'paper', 'route', 'link'] as const;
+const contrastRows = (t: Record<string, string>) => [
+  [copy.pairs[0], r(t.paper, t.ink)],
+  [copy.pairs[1], r(t.ash, t.ink)],
+  [copy.pairs[2], r(t['on-route'], t.route)],
+  [copy.pairs[3], r(t.link, t.ink)],
+];
+const themes = [
+  { scheme: 'light', label: copy.day, t: day },
+  { scheme: 'dark', label: copy.night, t: night },
+];
+const sectionNo = (n: number) => String(n).padStart(2, '0');
+---
+
+<main id="main">
+  <header class="plate-grid border-b border-line">
+    <div class="mx-auto max-w-5xl px-5 pb-16 pt-16 sm:pt-24">
+      <p class="font-mono text-xs uppercase tracking-widest text-ash">{copy.sheet}</p>
+      <h1 class="mt-4 max-w-3xl text-balance text-4xl leading-[1.02] sm:text-6xl">{copy.title}</h1>
+      <p class="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ash">{copy.lede}</p>
+      <a href="https://mkabumattar.com/identity" class="mt-6 inline-block text-link underline underline-offset-4">{copy.sharedLink}</a>
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-5xl px-5 py-16">
+    <!-- 01: the story -->
+    <section class="id-section" aria-labelledby="s1">
+      <p class="id-no">{sectionNo(1)}</p>
+      <h2 id="s1">{copy.s1}</h2>
+      <div class="mt-5 max-w-3xl space-y-4 text-pretty leading-relaxed text-ash">
+        <p>{copy.s1a}</p>
+        <p>{copy.s1b}</p>
+      </div>
+    </section>
+
+    <!-- 02: principles -->
+    <section class="id-section" aria-labelledby="s2">
+      <p class="id-no">{sectionNo(2)}</p>
+      <h2 id="s2">{copy.s2}</h2>
+      <ol class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        {copy.principles.map(([h, b]) => (
+          <li class="border-t-[3px] border-keyline pt-4">
+            <h3 class="text-lg">{h}</h3>
+            <p class="mt-2 text-pretty leading-relaxed text-ash">{b}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 03: the mark -->
+    <section class="id-section" aria-labelledby="s3">
+      <p class="id-no">{sectionNo(3)}</p>
+      <h2 id="s3">{copy.s3}</h2>
+      <p class="mt-4 max-w-3xl text-pretty leading-relaxed text-ash">{copy.s3a}</p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        {themes.map((th) => (
+          <figure class="border border-line bg-ink p-8 text-paper" style={`color-scheme: ${th.scheme}`}>
+            <div class="flex min-h-32 items-center justify-center border border-dashed border-line p-6">
+              <img src="/brand/logo-auto.svg" alt="QuenchWorks" class="h-10 w-auto" width="200" height="51" />
+            </div>
+            <figcaption class="mt-3 font-mono text-xs uppercase tracking-widest text-ash">{th.scheme === 'light' ? copy.markDay : copy.markNight}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <ul class="mt-4 grid gap-1 font-mono text-xs text-ash sm:grid-cols-2">
+        <li>{copy.clear}</li>
+        <li>{copy.min}</li>
+      </ul>
+    </section>
+
+    <!-- 04: colour, both themes live -->
+    <section class="id-section" aria-labelledby="s4">
+      <p class="id-no">{sectionNo(4)}</p>
+      <h2 id="s4">{copy.s4}</h2>
+      <p class="mt-4 max-w-3xl text-pretty leading-relaxed text-ash">{copy.s4a}</p>
+      <div class="mt-6 grid gap-4 lg:grid-cols-2">
+        {themes.map((th) => (
+          <div class="border border-line bg-ink p-5 text-paper" style={`color-scheme: ${th.scheme}`}>
+            <h3 class="text-xl">{th.label}</h3>
+            <ul class="mt-4 grid gap-2">
+              {swatchKeys.map((k) => (
+                <li class="flex items-center gap-3">
+                  <span class="size-9 shrink-0 border border-line" style={`background: var(--qw-${k})`} aria-hidden="true" />
+                  <span class="flex-1 text-sm">{copy.roles[k]}</span>
+                  <code class="font-mono text-xs tabular-nums text-ash" dir="ltr">{th.t[k]}</code>
+                </li>
+              ))}
+            </ul>
+            <h4 class="mt-6 font-mono text-xs uppercase tracking-widest text-ash">{copy.measured}</h4>
+            <dl class="mt-2 grid gap-1">
+              {contrastRows(th.t).map(([what, val]) => (
+                <div class="flex justify-between gap-3 border-b border-line py-1.5 text-sm">
+                  <dt>{what}</dt>
+                  <dd class="font-mono tabular-nums" dir="ltr">{val}:1</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <p class="mt-3 font-mono text-xs text-ash">{copy.ratioNote}</p>
+      <p class="mt-6 max-w-3xl text-pretty leading-relaxed text-ash">{copy.proportion}</p>
+    </section>
+
+    <!-- 05: severity, rendered with the real chip classes -->
+    <section class="id-section" aria-labelledby="s5">
+      <p class="id-no">{sectionNo(5)}</p>
+      <h2 id="s5">{copy.s5}</h2>
+      <p class="mt-4 max-w-3xl text-pretty leading-relaxed text-ash">{copy.s5a}</p>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {copy.sev.map(([g, tone, label]) => (
+          <li class="flex items-center gap-3 border border-line bg-graphite p-4">
+            <span class={`inline-flex items-center border px-2 py-0.5 font-mono text-xs font-semibold ${GRADE_CHIP[tone as keyof typeof GRADE_CHIP]}`}>{g}</span>
+            <span class="text-sm">{label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 06: typography -->
+    <section class="id-section" aria-labelledby="s6">
+      <p class="id-no">{sectionNo(6)}</p>
+      <h2 id="s6">{copy.s6}</h2>
+      <div class="mt-6 grid gap-4">
+        {copy.faces.map(([name, role, use, sample]) => (
+          <article class="grid gap-4 border border-line bg-graphite p-5 sm:grid-cols-[12rem_1fr]">
+            <div>
+              <h3 class="text-xl">{name}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ash">{use}</p>
+            </div>
+            <p
+              dir="ltr"
+              class:list={[
+                'min-w-0 self-center break-words',
+                role === 'display' && 'font-display text-3xl font-black tracking-tight sm:text-4xl',
+                role === 'sans' && 'font-sans text-lg',
+                role === 'mono' && 'font-mono text-sm uppercase tracking-widest tabular-nums',
+              ]}
+            >
+              {sample}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 07: parts of the plate, live -->
+    <section class="id-section" aria-labelledby="s7">
+      <p class="id-no">{sectionNo(7)}</p>
+      <h2 id="s7">{copy.s7}</h2>
+      <dl class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        {copy.parts.map(([h, b]) => (
+          <div>
+            <dt class="text-lg font-semibold">{h}</dt>
+            <dd class="mt-1 text-pretty leading-relaxed text-ash">{b}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="plate-grid mt-8 border border-line p-8">
+        <div class="relative border-t-[3px] border-route" aria-hidden="true">
+          {[0, 1, 2, 3].map((i) => (
+            <span class="absolute -top-[6px] size-[9px] bg-route" style={`inset-inline-start: calc(${i} * 33.333% - ${i === 3 ? 9 : 0}px)`} />
+          ))}
+        </div>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <span class="btn-cta px-5 py-3.5">{copy.stamp}</span>
+          <span class="inline-flex items-center justify-center border border-keyline px-5 py-3 text-sm font-semibold text-paper">{copy.ghost}</span>
+        </div>
+      </div>
+      <p class="mt-4 font-mono text-xs text-ash">{copy.corner}</p>
+    </section>
+
+    <!-- 08: voice -->
+    <section class="id-section" aria-labelledby="s8">
+      <p class="id-no">{sectionNo(8)}</p>
+      <h2 id="s8">{copy.s8}</h2>
+      <ul class="mt-6 grid max-w-3xl gap-3">
+        {copy.voice.map((v) => (
+          <li class="border-t border-line pt-3 leading-relaxed">{v}</li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</main>
+
+<style>
+  .id-section {
+    display: grid;
+    padding-block: 3.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .id-section:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .id-section h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+  /* the plate's section numerals: a real sequence, the volume's table order */
+  .id-no {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    color: var(--color-route);
+    margin-bottom: 0.5rem;
+  }
+</style>
