@@ -1,5 +1,5 @@
 ---
-// Home: a real ~20s terminal capture rendered from genuine command output:
+// Home: a real ~20s terminal capture (H.264, poster = final frame) from genuine command output:
 // run a CVE-gated image, verify its signature, deploy the chart, watch it come up.
 import { getLangFromUrl, useTranslations } from '../i18n/ui';
 
@@ -14,14 +14,36 @@ const t = useTranslations(getLangFromUrl(Astro.url));
     </p>
   </div>
   <figure class="mx-auto mt-8 max-w-3xl overflow-hidden rounded-2xl border border-line bg-ink">
-    <img
-      src="/demo.gif"
-      alt={t('demo.alt')}
+    <!-- The poster is the last frame, the whole run through PONG, so the evidence is
+         on screen before (or without) playback. It only plays on its own when the
+         visitor has not asked for reduced motion; controls let anyone pause it. -->
+    <video
+      data-demo
+      src="/demo.mp4"
+      poster="/demo-poster.webp"
       width="1200"
-      height="868"
-      class="w-full"
-      loading="lazy"
-      decoding="async"
-    />
+      height="828"
+      class="block h-auto w-full"
+      aria-label={t('demo.alt')}
+      muted
+      loop
+      playsinline
+      controls
+      preload="none"
+    ></video>
   </figure>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const v = document.querySelector<HTMLVideoElement>('video[data-demo]');
+      if (v) {
+        // start when it scrolls into view, so it is never half over before anyone sees it
+        new IntersectionObserver((entries, io) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            v.play().catch(() => {});
+            io.disconnect();
+          }
+        }, { threshold: 0.4 }).observe(v);
+      }
+    }
+  </script>
 </section>

@@ -64,7 +64,7 @@ export const ui = {
     'footer.tagline':
       'MIT licensed. Built independently, not affiliated with any upstream vendor.',
     'hero.title':
-      'QuenchWorks: hardened images and charts for the infrastructure you run, with every open CVE published.',
+      'Hardened images and charts for the infrastructure you run, with every open CVE published.',
     'hero.subtitle':
       'apps shipped end-to-end as small nonroot container images and signed Helm charts. Built from source on Wolfi, gated on fixable CVEs at build, rescanned nightly, cosign-signed, digest-pinned, and multi-arch. Free and independent.',
     'hero.cta.primary': 'Browse the charts',
@@ -88,6 +88,7 @@ export const ui = {
     'catalog.tabs.heldEmpty': 'Nothing held right now: every supported entry builds on schedule.',
     'support.reason': 'Reason, as last measured',
     'hero.statRebuild': 'images awaiting rebuild',
+    'hero.statRebuildOne': 'image awaiting rebuild',
     'hero.statScanned': 'scanned',
     'footer.builtBy': 'Built by',
     // --- Homepage sections (Demo, Features, Catalog, Cta) ---
@@ -416,7 +417,7 @@ export const ui = {
     'footer.project': 'المشروع',
     'footer.tagline':
       'مرخّص بموجب MIT. مبني بشكل مستقل وغير تابع لأي مورّد خارجي.',
-    'hero.title': 'QuenchWorks: صور ومخططات مُحصّنة للبنية التحتية التي تُشغّلها، وكل ثغرة مفتوحة منشورة.',
+    'hero.title': 'صور ومخططات مُحصّنة للبنية التحتية التي تُشغّلها، وكل ثغرة مفتوحة منشورة.',
     'hero.subtitle':
       'تطبيقًا تُسلّم بالكامل كصور حاويات صغيرة تعمل بدون صلاحيات الجذر ومخططات Helm موقّعة. مبنية من المصدر على Wolfi، ولا يمرّ بناء فيه ثغرة قابلة للإصلاح، وتُفحص كل ليلة، وموقّعة بـ cosign، ومثبّتة بالبصمة الرقمية، ومتعددة المعماريات. مجانية ومستقلة.',
     'hero.cta.primary': 'تصفّح المخططات',
@@ -440,6 +441,7 @@ export const ui = {
     'catalog.tabs.heldEmpty': 'لا شيء معلّق الآن: كل العناصر المدعومة تُبنى في موعدها.',
     'support.reason': 'السبب، كما قيس آخر مرة',
     'hero.statRebuild': 'صورة بانتظار إعادة البناء',
+    'hero.statRebuildOne': 'صورة بانتظار إعادة البناء',
     'hero.statScanned': 'آخر فحص',
     'footer.builtBy': 'بناه',
     // --- أقسام الصفحة الرئيسية (عرض، مزايا، كتالوج، دعوة لاتخاذ إجراء) ---
@@ -769,7 +771,7 @@ export const ui = {
     'footer.tagline':
       'Con licencia MIT. Desarrollado de forma independiente, sin afiliación con ningún proveedor.',
     'hero.title':
-      'QuenchWorks: imágenes y charts reforzados para la infraestructura que ejecutas, con cada CVE abierto publicado.',
+      'Imágenes y charts reforzados para la infraestructura que ejecutas, con cada CVE abierto publicado.',
     'hero.subtitle':
       'apps entregadas de extremo a extremo como pequeñas imágenes de contenedor sin root y charts de Helm firmados. Compiladas desde el código fuente en Wolfi, ninguna compilación pasa con un CVE corregible, reanalizadas cada noche, firmadas con cosign, fijadas por digest y multiarquitectura. Libre e independiente.',
     'hero.cta.primary': 'Explorar los charts',
@@ -793,6 +795,7 @@ export const ui = {
     'catalog.tabs.heldEmpty': 'Nada en espera ahora: todo lo que tiene soporte se compila a tiempo.',
     'support.reason': 'Motivo, según la última medición',
     'hero.statRebuild': 'imágenes pendientes de reconstrucción',
+    'hero.statRebuildOne': 'imagen pendiente de reconstrucción',
     'hero.statScanned': 'escaneo del',
     'footer.builtBy': 'Hecho por',
     // --- Secciones de la página de inicio (Demo, Features, Catalog, Cta) ---
