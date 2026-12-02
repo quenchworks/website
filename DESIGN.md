@@ -204,7 +204,7 @@ anywhere on the site is a private copy that needs deleting.
   hero, masked away below so the surveyed area is ruled and the margin stays paper.
 - **The route**: the build pipeline is a 3px line of route ink with a square milepost
   per stage.
-- **The header**: a 3px keyline rule along its bottom edge. No blur.
+- **The header**: a 1px keyline rule along its bottom edge; the current section sits on it as a 3px route bar. No blur.
 - **Cards**: graphite surface, 1px hairline, square. Never a card inside a card.
 - **Code blocks**: stay dark in both themes (a terminal surface), on Black Iris.
 - **Marks**: `public/brand/logo-auto.svg` and `icon-auto.svg` carry both themes inside
