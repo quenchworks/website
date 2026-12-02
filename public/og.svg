@@ -1,25 +1,46 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#fafafa" fill-opacity="0.06"/>
+    <pattern id="fine" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#cbc3b1" stroke-width="1" stroke-opacity="0.55"/>
     </pattern>
+    <pattern id="heavy" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M96 0H0V96" fill="none" stroke="#cbc3b1" stroke-width="1.5"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.62" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="survey"><rect width="1200" height="630" fill="url(#fade)"/></mask>
   </defs>
-  <rect width="1200" height="630" fill="#0b0b0c"/>
-  <rect width="1200" height="630" fill="url(#dots)"/>
-  <rect x="0.5" y="0.5" width="1199" height="629" fill="none" stroke="#26262b" stroke-width="1"/>
-
-  <!-- layered-cube mark -->
-  <g transform="translate(80,76) scale(2.1)" fill="none" stroke="#fafafa" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-    <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+  <rect width="1200" height="630" fill="#eae6db"/>
+  <g mask="url(#survey)">
+    <rect x="25" y="25" width="1150" height="580" fill="url(#fine)"/>
+    <rect x="25" y="25" width="1150" height="580" fill="url(#heavy)"/>
   </g>
-  <text x="138" y="108" font-family="'JetBrains Mono', monospace" font-size="26" font-weight="600" letter-spacing="6" fill="#fafafa">QUENCHWORKS</text>
-
-  <text x="80" y="290" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="74" font-weight="700" fill="#fafafa">The hardened catalog</text>
-  <text x="80" y="378" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="74" font-weight="700" fill="#fafafa">Bitnami left behind.</text>
-
-  <text x="82" y="446" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="400" fill="#9a9aa4">CVE-gated container images and signed Helm charts. Built from</text>
-  <text x="82" y="486" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="400" fill="#9a9aa4">source, cosign-signed, pinned by digest. Free and independent.</text>
-
-  <text x="80" y="566" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="500" letter-spacing="1" fill="#fafafa">hardened images  ·  signed charts  ·  every open CVE published</text>
+  <rect x="24.5" y="24.5" width="1151" height="581" fill="none" stroke="#2b2233" stroke-width="1"/>
+  <!-- the brand mark, public/brand/icon-auto.svg in its day colours -->
+  <g transform="translate(64,52) scale(0.6)">
+    <path d="M50 12 L86 33 L50 54 L14 33 Z" fill="#2b2233"/>
+    <path d="M14 33 L50 54 L50 92 L14 72 Z" fill="#2b2233" opacity="0.52"/>
+    <path d="M86 33 L50 54 L50 92 L86 72 Z" fill="#2b2233" opacity="0.80"/>
+    <path d="M14 46 L50 67 L86 46" fill="none" stroke="#eae6db" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M14 59 L50 80 L86 59" fill="none" stroke="#eae6db" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="134" y="98" font-family="'JetBrains Mono'" font-size="24" font-weight="600" letter-spacing="6" fill="#2b2233">QUENCHWORKS</text>
+  <text x="68" y="260" font-family="'Archivo SemiBold'" font-size="88" font-weight="900" letter-spacing="-2.6" fill="#2b2233">The hardened catalog</text>
+  <text x="68" y="356" font-family="'Archivo SemiBold'" font-size="88" font-weight="900" letter-spacing="-2.6" fill="#2b2233">Bitnami left behind.</text>
+  <text x="72" y="430" font-family="'Public Sans Thin'" font-size="30" font-weight="400" fill="#333333">CVE-gated container images and signed Helm charts, built from source.</text>
+  <text x="72" y="470" font-family="'Public Sans Thin'" font-size="30" font-weight="400" fill="#333333">Free and independent; every open CVE published.</text>
+  <!-- the route: built from source, CVE-gated, signed, pinned by digest -->
+  <rect x="72" y="533" width="1056" height="3" fill="#8b1e2d"/>
+  <rect x="68" y="528" width="13" height="13" fill="#8b1e2d"/>
+  <rect x="417" y="528" width="13" height="13" fill="#8b1e2d"/>
+  <rect x="769" y="528" width="13" height="13" fill="#8b1e2d"/>
+  <rect x="1119" y="528" width="13" height="13" fill="#8b1e2d"/>
+  <g font-family="'JetBrains Mono'" font-size="17" font-weight="500" letter-spacing="2" fill="#333333">
+    <text x="68" y="572">FROM SOURCE</text>
+    <text x="417" y="572">CVE-GATED</text>
+    <text x="769" y="572">SIGNED</text>
+    <text x="1132" y="572" text-anchor="end">PINNED</text>
+  </g>
 </svg>
