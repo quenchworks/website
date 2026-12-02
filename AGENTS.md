@@ -21,7 +21,7 @@ Mono · Pagefind search · i18n **en / ar / es** (Arabic is RTL). Package manage
 | `pnpm dev` | Local preview (runs `predev` → `sync` first). **Validate every UI change here before committing.** |
 | `pnpm build` | `astro build` + `seal-redirects` + Pagefind index. Must pass before commit. |
 | `pnpm check` (`npx astro check`) | Typecheck. **Must be 0 errors / 0 warnings / 0 hints** before commit. |
-| `pnpm sync` | Regenerate `src/data/{images,charts}.json` + runtime dockerfiles + OG cards from `../images/catalog.lock.yaml`. |
+| `pnpm sync` | Regenerate `src/data/{images,charts}.json` + runtime dockerfiles + OG cards from `../images/catalog.lock.yaml`. The OG step needs `rsvg-convert` (librsvg) and `woff2_decompress` (woff2) on the PATH: it renders the site's own fonts, decompressed to TTF. |
 | `pnpm scan` (`node scripts/scan-images.mjs`) | Trivy-scan every published image → `src/data/security.json` (also runs nightly in CI). |
 
 ## Layout
