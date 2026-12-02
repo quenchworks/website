@@ -10,7 +10,12 @@
 interface Props {
   trigger?: 'desktop' | 'mobile';
 }
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
 const { trigger = 'desktop' } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+// the dialog script runs in the browser, so it reads its strings from data-i18n
+const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none'), unavailable: t('search.unavailable'), page: t('search.page') });
 ---
 
 {
@@ -19,14 +24,14 @@ const { trigger = 'desktop' } = Astro.props;
       type="button"
       data-search-open
       class="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:bg-graphite hover:text-paper"
-      aria-label="Search the catalog and docs"
+      aria-label={t('search.open')}
       aria-haspopup="dialog"
     >
       <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7" />
         <line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
-      <span class="hidden 2xl:inline">Search</span>
+      <span class="hidden 2xl:inline">{t('search.button')}</span>
       <kbd class="ms-1 hidden rounded border border-line bg-ink px-1.5 py-0.5 text-[10px] leading-none text-ash md:inline-block">⌘K</kbd>
     </button>
   ) : (
@@ -34,14 +39,14 @@ const { trigger = 'desktop' } = Astro.props;
       type="button"
       data-search-open
       class="flex min-h-11 w-full items-center gap-2 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:text-paper"
-      aria-label="Search the catalog and docs"
+      aria-label={t('search.open')}
       aria-haspopup="dialog"
     >
       <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7" />
         <line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
-      Search
+      {t('search.button')}
     </button>
   )
 }
@@ -54,11 +59,12 @@ const { trigger = 'desktop' } = Astro.props;
       role="dialog"
       aria-modal="true"
       aria-labelledby="search-label"
+      data-i18n={i18n}
     >
       <div data-search-backdrop class="absolute inset-0 bg-ink/70 backdrop-blur-sm" />
       <div class="relative w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-graphite shadow-2xl">
         <label id="search-label" for="search-input" class="sr-only">
-          Search QuenchWorks
+          {t('search.dialog')}
         </label>
         <div class="flex items-center gap-3 border-b border-line px-4">
           <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-ash" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -72,7 +78,7 @@ const { trigger = 'desktop' } = Astro.props;
             autocorrect="off"
             autocapitalize="off"
             spellcheck={false}
-            placeholder="Search charts, images, and docs"
+            placeholder={t('search.placeholder')}
             class="h-14 w-full bg-transparent text-base text-paper outline-none placeholder:text-ash"
             role="combobox"
             aria-expanded="false"
@@ -86,11 +92,11 @@ const { trigger = 'desktop' } = Astro.props;
         <ul
           id="search-results"
           role="listbox"
-          aria-label="Search results"
+          aria-label={t('search.results')}
           class="max-h-[60vh] overflow-y-auto p-2"
         />
         <p data-search-status class="px-4 py-6 text-center font-mono text-xs uppercase tracking-widest text-ash">
-          Type to search.
+          {t('search.prompt')}
         </p>
       </div>
     </div>
@@ -107,6 +113,7 @@ const { trigger = 'desktop' } = Astro.props;
       const backdrop = document.querySelector<HTMLElement>('[data-search-backdrop]');
 
       if (modal && input && results && status) {
+        const s = JSON.parse(modal.dataset.i18n || '{}') as Record<string, string>;
         type PagefindResult = {
           id: string;
           data: () => Promise<{
@@ -172,7 +179,7 @@ const { trigger = 'desktop' } = Astro.props;
         function render(items: { url: string; title: string; excerpt: string; type: string }[]) {
           clearResults();
           if (items.length === 0) {
-            setStatus('No results.', true);
+            setStatus(s.none, true);
             return;
           }
           setStatus('', false);
@@ -211,7 +218,7 @@ const { trigger = 'desktop' } = Astro.props;
           const query = q.trim();
           if (!query) {
             clearResults();
-            setStatus('Type to search.', true);
+            setStatus(s.prompt, true);
             return;
           }
           await loadPagefind();
@@ -220,7 +227,7 @@ const { trigger = 'desktop' } = Astro.props;
             setStatus(
               loadFailed && import.meta.env.DEV
                 ? 'Search runs on the built site (pnpm build).'
-                : 'Search is unavailable.',
+                : s.unavailable,
               true,
             );
             return;
@@ -232,7 +239,7 @@ const { trigger = 'desktop' } = Astro.props;
               url: d.url,
               title: d.meta?.title || d.url,
               excerpt: d.excerpt,
-              type: d.meta?.type || 'Page',
+              type: d.meta?.type || s.page,
             })),
           );
         }
@@ -247,7 +254,7 @@ const { trigger = 'desktop' } = Astro.props;
           }
           input!.value = '';
           clearResults();
-          setStatus('Type to search.', true);
+          setStatus(s.prompt, true);
           input!.focus();
           // Warm up the index in the background.
           if (!loadAttempted) loadPagefind();
