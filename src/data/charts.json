@@ -38652,6 +38652,80 @@
     ]
   },
   {
+    "slug": "sonarqube",
+    "name": "sonarqube",
+    "category": "Security & supply chain",
+    "summary": "SonarQube Community Build, continuous code-quality and security inspection with its web UI, API, Compute Engine and embedded Elasticsearch. Official dist on Wolfi's OpenJDK 21 with its vulnerable library copies replaced or overlaid in place; scanners bring their own Java. Needs PostgreSQL.",
+    "tier": "standard",
+    "license": "LGPL-3.0",
+    "licenseClean": "clean",
+    "chartVersion": "0.0.1",
+    "appVersion": "26.11.0.134175",
+    "description": "SonarQube Community Build: continuous code-quality and security inspection, with its web UI, API, Compute Engine and embedded Elasticsearch, on a bundled PostgreSQL. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/sonarqube",
+    "imageDigest": "sha256:2657de78dd7fede63a16a536cc3c95930004deafe0df346aec16bed4f86cc37d",
+    "repositoryID": "850c7176-b296-4389-92f0-1813d76b0efe",
+    "port": 9000,
+    "upstream": "https://www.sonarsource.com/open-source-editions/sonarqube-community-edition/",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/sonarqube",
+    "ahCategory": "security",
+    "images": [
+      {
+        "name": "sonarqube",
+        "image": "ghcr.io/quenchworks/images/sonarqube@sha256:2657de78dd7fede63a16a536cc3c95930004deafe0df346aec16bed4f86cc37d"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:ed1112d83c0d9a14e1f23556e0c40626e310c1fe291d73065785d4a1952284e7"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.digest",
+      "image.pullPolicy",
+      "nameOverride",
+      "fullnameOverride",
+      "imagePullSecrets",
+      "adminPassword",
+      "extraEnv",
+      "esBootstrapChecks",
+      "initSysctl",
+      "initSysctl.enabled",
+      "initSysctl.vmMaxMapCount",
+      "resources",
+      "resources.requests",
+      "resources.limits",
+      "persistence",
+      "persistence.enabled",
+      "persistence.size",
+      "persistence.accessModes",
+      "service",
+      "service.type",
+      "service.port",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.hosts",
+      "ingress.tls",
+      "postgresql",
+      "postgresql.enabled",
+      "postgresql.auth",
+      "postgresql.primary",
+      "externalDatabase",
+      "externalDatabase.url",
+      "externalDatabase.username",
+      "externalDatabase.existingSecret",
+      "externalDatabase.existingSecretPasswordKey",
+      "nodeSelector",
+      "tolerations",
+      "affinity",
+      "podSecurityContext",
+      "containerSecurityContext"
+    ]
+  },
+  {
     "slug": "sozu",
     "name": "sozu",
     "category": "Networking",
@@ -39437,7 +39511,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "0.0.50",
+    "chartVersion": "0.0.51",
     "appVersion": "1.0.0",
     "description": "Admission-time supply-chain control: Kyverno admits only QuenchWorks images signed by the QuenchWorks build workflows (cosign keyless, checked against Sigstore) in the namespaces you label, and trivy-operator scans what runs. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "ab2d955a-bb77-4e26-bdda-c9c058646097",
@@ -39464,7 +39538,7 @@
       },
       {
         "name": "trivy-scanner",
-        "image": "ghcr.io/quenchworks/images/trivy-scanner:0.75.0@sha256:bcf9279ecc49ef92e187a6f23cf44fc28db9a2c610724f4f450c57cf706897ab"
+        "image": "ghcr.io/quenchworks/images/trivy-scanner:0.75.0@sha256:4ff9199b1ed948cbc2c3400b400ab85279957f9b45a649db01e6e5887e44f075"
       }
     ],
     "upstreams": [
@@ -42029,7 +42103,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "0.0.17",
+    "chartVersion": "0.0.18",
     "appVersion": "0.35.0",
     "description": "Trivy Operator: continuous in-cluster security scanning with Trivy, results stored as Kubernetes CRDs (vulnerabilities, config audits, RBAC assessments, exposed secrets, SBOMs). Scan Jobs run the QuenchWorks trivy-scanner image. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/trivy-operator",
@@ -42046,7 +42120,7 @@
       },
       {
         "name": "trivy-scanner",
-        "image": "ghcr.io/quenchworks/images/trivy-scanner:0.75.0@sha256:bcf9279ecc49ef92e187a6f23cf44fc28db9a2c610724f4f450c57cf706897ab"
+        "image": "ghcr.io/quenchworks/images/trivy-scanner:0.75.0@sha256:4ff9199b1ed948cbc2c3400b400ab85279957f9b45a649db01e6e5887e44f075"
       }
     ],
     "valuesKeys": [
