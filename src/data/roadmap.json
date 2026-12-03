@@ -88,8 +88,8 @@
     "category": "Storage & platform",
     "license": "LGPL-3.0",
     "licenseClean": "clean",
-    "priority": "planned",
-    "note": "Continuous code-quality and security inspection. Measured 2026-09-28: the 26.9 Community distribution carries 72 findings (4 critical), most inside its bundled Elasticsearch 9.4.3 (x-pack modules, transport-netty4) and in fat jars (sonar-application, the scanner engine). Needs the embedded Elasticsearch rebuilt or swapped before it can gate clean. Re-measured 2026-11-14 at 26.11 (Elasticsearch 9.4.7): 66 findings (3 critical). Every fix is now on its own line, and the Elasticsearch module jars (netty 4.1.137, lz4 1.11.4, jackson 2.18.11, guava) swap in place, but shaded copies sit inside three jars that need repacking: sonar-application (guava, jakarta.mail, ognl, org.json), the scanner engine (sshd 2.9.2) and elasticsearch-x-content (jackson-core 2.18.9)."
+    "priority": "next",
+    "note": "Continuous code-quality and security inspection. Measured 2026-09-28: the 26.9 Community distribution carries 72 findings (4 critical), most inside its bundled Elasticsearch 9.4.3 (x-pack modules, transport-netty4) and in fat jars (sonar-application, the scanner engine). Needs the embedded Elasticsearch rebuilt or swapped before it can gate clean. Re-measured 2026-11-14 at 26.11 (Elasticsearch 9.4.7): 66 findings (3 critical). Every fix is now on its own line, and the Elasticsearch module jars (netty 4.1.137, lz4 1.11.4, jackson 2.18.11, guava) swap in place, but shaded copies sit inside three jars that need repacking: sonar-application (guava, jakarta.mail, ognl, org.json), the scanner engine (sshd 2.9.2) and elasticsearch-x-content (jackson-core 2.18.9). Promoted to next 2026-12-03 after NeuVector shipped: the three repacks are the work."
   },
   {
     "name": "Dokploy",
@@ -672,14 +672,6 @@
     "licenseClean": "blocked",
     "priority": "exploring",
     "note": "Recipe manager and meal planner (Django). Checked 2026-11-25 at 2.7.6: AGPL-3.0 with the Commons Clause, which forbids selling the software, so it is not OSI open source. Will not ship unless relicensed."
-  },
-  {
-    "name": "NeuVector",
-    "category": "Security & supply chain",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "All-in-one container security: runtime protection, network segmentation and DLP, vulnerability scanning and admission control. v5.7.0 (2026-11-20). Sized 2026-11-30: four images. Scanner (Go, 0 fixable) carries the weekly vulnerability DB from the Apache-licensed scanner repo (Git LFS, 175 MB, tag v4.338). Controller and enforcer build from one Go tree (3 fixable: containerd, otel, x/crypto) plus C (monitor, dp datapath); Wolfi has every native library (vectorscan, liburcu, libnetfilter_queue, libpcap, jansson, jemalloc). Both embed Consul 1.16.4, the last MPL-2.0 line, built from source: 78 fixable findings across 14 Go modules to float. Manager is Scala 3 on sbt 1.10 with an Angular 20 UI on a Java 17 JRE. The enforcer runs privileged as a DaemonSet. Order: scanner, controller, enforcer, manager, then the chart. Pairs with the shipped runtime-security-stack (Falco, Tetragon, Trivy Operator, Kubescape, ClamAV). Status 2026-12-02: all four images are published (controller, enforcer, manager 5.7.0; scanner 4.338); the chart is written and waits for its kind gate (images#181)."
   },
   {
     "name": "Tracee",
