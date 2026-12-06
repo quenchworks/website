@@ -192,16 +192,6 @@
     "cleanAlternative": "OpenSearch Dashboards (Apache-2.0) over OpenSearch, both open."
   },
   {
-    "name": "OpenSearch Dashboards",
-    "category": "Observability",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "exploring",
-    "note": "Visualization UI for OpenSearch. Measured 2026-09-26 at 3.8.0: the full bundle has 12 vulnerable npm packages, among them maplibre-gl 5.2.0 (CRITICAL, fixed only in 6.x) compiled into the maps, observability and anomaly-detection plugin bundles. The min distribution drops those plugins, leaving 7 patch-level fixes, but dompurify 3.4.11 is compiled into the Discover and chat UI bundles, so swapping node_modules would clear the scan and still ship the vulnerable code. Needs a from-source UI build (yarn build of OSD) to ship honestly. Re-measured 2026-10-07: an image that swaps node_modules scans 0 but still carries dompurify 3.4.11/3.4.12 in 8 browser bundles and maplibre-gl 5.2.0 in 3, so it is held. Upstream main has dompurify ^3.4.13 and maplibre-gl 6.4.1; Dashboards 3.9.0 (unreleased) is the next build to measure.",
-    "blocked": true,
-    "blockedReason": "OpenSearch Dashboards bundles Node dependencies pinned below their CVE fixes, so the image cannot reach 0 fixable CVEs without diverging from the upstream bundle. Built and tested; held until upstream updates them."
-  },
-  {
     "name": "Logstash",
     "category": "Observability",
     "license": "Elastic-2.0",
@@ -240,7 +230,7 @@
     "license": "GPL-2.0-only",
     "licenseClean": "agpl",
     "priority": "planned",
-    "note": "SIEM and XDR platform with manager, indexer, and dashboard components. Measured 2026-11-02 on 4.14.9: the manager package scans 36 findings, all Python packages in its embedded framework (PyJWT, urllib3, pyasn1, setuptools; fixable by upgrading them), but that framework is Wazuh's own CPython 3.10 build (3.10 reached end of life in October 2026), so the manager needs a from-source build on a supported Python. The dashboard is an OpenSearch Dashboards fork (the same compiled-bundle hold as opensearch-dashboards) and the indexer an OpenSearch fork. 5.0.0 is at rc2 across all three; re-measure at 5.0 GA before starting."
+    "note": "SIEM and XDR platform with manager, indexer, and dashboard components. Measured 2026-11-02 on 4.14.9: the manager package scans 36 findings, all Python packages in its embedded framework (PyJWT, urllib3, pyasn1, setuptools; fixable by upgrading them), but that framework is Wazuh's own CPython 3.10 build (3.10 reached end of life in October 2026), so the manager needs a from-source build on a supported Python. The dashboard is an OpenSearch Dashboards fork and the indexer an OpenSearch fork. 5.0.0 is at rc2 across all three; re-measure at 5.0 GA before starting."
   },
   {
     "name": "Camunda",
@@ -249,14 +239,6 @@
     "licenseClean": "caution",
     "priority": "planned",
     "note": "Process automation and BPMN orchestration including the Zeebe engine. Checked 2026-09-27: the repository is under the Camunda License 1.0, not Apache-2.0."
-  },
-  {
-    "name": "search-stack",
-    "category": "Stacks",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "exploring",
-    "note": "Umbrella: OpenSearch + OpenSearch Dashboards, search with a UI. Held 2026-10-07: chart built and gated (OpenSearch document found through Dashboards), but it bundles the opensearch-dashboards image, which is held (see that entry)."
   },
   {
     "name": "Percona PMM",
