@@ -105,13 +105,13 @@
   },
   {
     "slug": "audiobookshelf",
-    "path": "vex/audiobookshelf/2026-12-02",
+    "path": "vex/audiobookshelf/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/audiobookshelf/2026-12-02",
+      "@id": "https://quench-works.com/vex/audiobookshelf/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-02T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -346,6 +346,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the audiobookshelf tree is not the npm release 7.5.24: apps/audiobookshelf/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits, including the linkpath depth limit), the fix OSV lists for this CVE (GHSA-xm6h-2993-3ch9) alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-03 with gh api repos/isaacs/node-tar/compare/73b352e0...2b84c67b (73b352e0 is an ancestor) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy in the audiobookshelf tree is not the npm release 7.5.24: apps/audiobookshelf/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
         }
       ]
     }
@@ -599,13 +612,13 @@
   },
   {
     "slug": "cdi-uploadserver",
-    "path": "vex/cdi-uploadserver/2026-11-14",
+    "path": "vex/cdi-uploadserver/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/cdi-uploadserver/2026-11-14",
+      "@id": "https://quench-works.com/vex/cdi-uploadserver/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-14T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -619,19 +632,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-33997 is a privilege-validation bypass in the Moby daemon's plugin installation. cdi-uploadserver (./cmd/cdi-uploadserver) links one package from the module, github.com/docker/docker/api/types/versions (API version string comparison, pulled in by the registry client). Checked with `go list -deps` at CDI v1.66.1 with docker v28.5.2: no daemon, plugin manager, client or API server package is in the build. The melange build fails if any other docker/docker package is linked. The fix (29.3.1) exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the cdi-uploadserver source links only docker/docker api/types/versions, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon or libnetwork package is ever linked. Verified 2026-12-06 from source."
         }
       ]
     }
   },
   {
     "slug": "chhoto-url",
-    "path": "vex/chhoto-url/2026-12-02",
+    "path": "vex/chhoto-url/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/chhoto-url/2026-12-02",
+      "@id": "https://quench-works.com/vex/chhoto-url/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-02T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -645,6 +671,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory: cookie's private jar draws AES-GCM nonces from a generator whose state a forked child inherits, so a parent and a child that both encrypt cookies can repeat nonces; the fix is 0.18.3 and actix-web 4 stays on cookie 0.16. chhoto-url 7.11.11 enables private cookies (backend/Cargo.toml:20 actix-web secure-cookies; backend/src/auth.rs:211 and :310 read and write the session through jar.private), so the code is present, but the repeat needs a fork after the generator is seeded and chhoto-url never forks: backend/src has no fork, daemon, process::Command or nix call, its Cargo.lock has no process-spawning crate (only libc and rustix as generic syscall layers), and the image runs /app/chhoto-url directly as its only process (apko.yaml entrypoint). actix-web serves requests on worker threads, which share one process. Verified 2026-12-02 with grep over the chhoto-url 7.11.11 source tarball."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations (decryption and signing) take non-constant time, so a network attacker who can time them may recover the private key. chhoto-url 7.11.12 links rsa only through openidconnect 4.1.0 for OIDC login. It authenticates to the provider with a client secret (backend/src/oidc.rs) and verifies ID tokens with the provider's public key; it holds no RSA private key, so no private-key operation runs. Fixed rsa 0.10.0 needs jsonwebtoken 12 or a new openidconnect release, which the app has not taken. Verified 2026-12-06 from source; re-check on each version bump."
         }
       ]
     }
@@ -790,13 +829,13 @@
   },
   {
     "slug": "code-server",
-    "path": "vex/code-server/2026-12-02",
+    "path": "vex/code-server/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/code-server/2026-12-02",
+      "@id": "https://quench-works.com/vex/code-server/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 3,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 4,
       "statements": [
         {
           "vulnerability": {
@@ -1044,6 +1083,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar's parser buffers inflated data without bound while extracting an untrusted compressed archive; fixed only in the tar 8 rewrite (da66090c). In code-server 4.145.2 the only code that loads tar is VS Code's AgentSdkDownloader (lib/vscode/out/vs/platform/agentHost/node/agentHostMain.js, _extractTarGz). It downloads an agent SDK only when product.json names one under agentSdks; code-server's product.json has no agentSdks entry, so isAvailable() is false and the download and extraction never run. The remaining override is an environment variable pointing at a local SDK directory, which is used as is, without tar. @vscode/sqlite3 uses tar only at native build time. Verified 2026-12-03 from the published 4.145.2 image (agentHostMain.js and lib/vscode/product.json)."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy in the code-server tree is not the npm release 7.5.24: apps/code-server/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
         }
       ]
     }
@@ -1167,13 +1219,13 @@
   },
   {
     "slug": "coolify-helper",
-    "path": "vex/coolify-helper/2026-10-13",
+    "path": "vex/coolify-helper/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/coolify-helper/2026-10-13",
+      "@id": "https://quench-works.com/vex/coolify-helper/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-02T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -1213,19 +1265,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The advisory: cookie's private (encrypted) cookie jar draws AES-GCM nonces that can repeat in processes that fork; the fix is 0.18.3 and no 0.16.x release has it. That code is behind cookie's private feature, which pulls aes-gcm. In nixpacks v1.41.0 (built from source in this image) the cookie 0.16.2 entry of Cargo.lock lists only percent-encoding, time and version_check, so no crate enables private and the encryption code is not compiled in. It is the only cookie copy in nixpacks; the other Rust binary, mise, does not ship cookie 0.16. Verified 2026-12-02 from the upstream Cargo.lock."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations take non-constant time, so an attacker who can submit many inputs and time them over the network may recover the key. Only the bundled mise 2026.9.15 (pinned to railpack's coupling) links rsa, through pgp 0.20.0 and age 0.12.1. pgp verifies tool release signatures, a public-key operation. age decrypts only when a project being built carries an age-encrypted value in its own mise config and an RSA SSH identity is present; that runs once per build inside the job, so no remote party gets a repeatable, timeable decryption oracle. mise 2026.12 moves age to rsa 0.10.0 but pgp stays on 0.9.10. Verified 2026-12-06 from the v2026.9.15 Cargo.lock and source; re-check when the mise pin moves."
         }
       ]
     }
   },
   {
     "slug": "coolify-realtime",
-    "path": "vex/coolify-realtime/2026-11-02",
+    "path": "vex/coolify-realtime/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/coolify-realtime/2026-11-02",
+      "@id": "https://quench-works.com/vex/coolify-realtime/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-02T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -1239,6 +1304,22 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The advisory: minimatch before 11.0.1 expands attacker-controlled **/.. segments in firstPhasePreProcess() and compares them pairwise in secondPhasePreProcess(), run at optimizationLevel 2 or higher. Those functions and the optimizationLevel option arrived with the minimatch 7+ rewrite. Verified 2026-11-02 on the npm tarball minimatch-5.1.8.tgz (sha256 3effb35e05b4291721c5a37775dfcf9350cf7a031def3f7b674ecc638219cd4a): grep -c 'firstPhasePreProcess\\|optimizationLevel' returned 0 for package/minimatch.js and package/lib/path.js, the only JavaScript files it ships. 5.1.8 is the glob-scoped copy under pm2's glob 8, which needs minimatch ^5."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144291"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/glob@8.0.3"
+            },
+            {
+              "@id": "pkg:npm/glob@7.2.3"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g) needs glob's ignore option with an absolute pattern built from a root or cwd containing braces. In soketi 1.6.1's production tree glob 8.0.3 is used only by bullmq 1.91.1 (dist/cjs/commands/script-loader.js, GlobOptions = { dot: true, silent: false }) and glob 7.2.3 only by the yaml2json/json2yaml CLI scripts of yamljs 0.3.0, which the image never runs; neither passes ignore. Verified 2026-12-06 from soketi 1.6.1's package-lock.json and the bullmq 1.91.1 and yamljs 0.3.0 npm tarballs."
         }
       ]
     }
@@ -1271,13 +1352,13 @@
   },
   {
     "slug": "cube",
-    "path": "vex/cube/2026-11-11",
+    "path": "vex/cube/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/cube/2026-11-11",
+      "@id": "https://quench-works.com/vex/cube/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 4,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 5,
       "statements": [
         {
           "vulnerability": {
@@ -1538,6 +1619,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
           "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar's parser buffers inflated data without bound while extracting an untrusted compressed archive; fixed only in the tar 8 rewrite (da66090c). In cube 1.8.21 tar is called from @cubejs-backend/shared (http-utils extractArchive, behind downloadAndExtractFile) and @cubejs-backend/templates (PackageFetcher). Their only callers fetch Cube's own release artifacts at fixed URLs: @cubejs-backend/cubestore downloads https://github.com/cube-js/cube.js/releases/download/v<version>/cubestored-<target>.tar.gz, @cubejs-infra/post-installer runs at install time, and the templates fetcher (GitHub archive of the templates repository) is used only by DevServer, the dev-mode Playground. No API request, query or schema content reaches tar. Verified 2026-12-03 from the published 1.8.21 image's JavaScript."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy in the cube tree is not the npm release 7.5.24: apps/cube/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
         }
       ]
     }
@@ -1707,6 +1801,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The advisory is the missing http.MaxBytesReader in the admission webhook handler, knative.dev/pkg/webhook/admission.go:109-117. Easegress reaches knative.dev/pkg only indirectly (go.mod line 382, via knative.dev/serving and knative.dev/client for the FaaS controller) and links API, logging, controller and injection packages of it. Verified with `go list -deps ./cmd/server ./cmd/client` at v2.9.4, v2.10.1 and v2.11.0: 30 knative.dev/pkg packages each, zero under knative.dev/pkg/webhook. The recipe runs the same go list after the build and fails if knative.dev/pkg/webhook is ever linked."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "elasticsearch",
+    "path": "vex/elasticsearch/2026-12-06",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/elasticsearch/2026-12-06",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2025-66021"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.googlecode.owasp-java-html-sanitizer/owasp-java-html-sanitizer@20211018.2"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-g9gq-3pfx-2gw2): a sanitizer policy that allows the noscript and style elements and calls allowTextIn for style can pass crafted markup. Elasticsearch 9.5.7 uses the sanitizer only in watcher's email HtmlSanitizer (x-pack/plugin/watcher/.../notification/email/HtmlSanitizer.java). Its default tag lists hold neither noscript nor style, _styles allows only the style attribute, and the class never calls allowTextIn, so no setting can build the vulnerable policy. The fixed 20260101.1 drops guava and adds two shim jars, and upstream Elasticsearch main still pins 20211018.2, so no jar swap. Verified 2026-12-06 from the v9.5.7 source."
         }
       ]
     }
@@ -2251,13 +2371,13 @@
   },
   {
     "slug": "ghost",
-    "path": "vex/ghost/2026-12-03b",
+    "path": "vex/ghost/2026-11-01",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/ghost/2026-12-03b",
+      "@id": "https://quench-works.com/vex/ghost/2026-11-01",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 4,
+      "timestamp": "2026-12-02T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -2518,19 +2638,6 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the ghost tree is not the npm release 7.5.24: apps/ghost/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits, including the linkpath depth limit), the fix OSV lists for this CVE (GHSA-xm6h-2993-3ch9) alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-03 with gh api repos/isaacs/node-tar/compare/73b352e0...2b84c67b (73b352e0 is an ancestor) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140231"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_in_execute_path",
-          "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar's parser buffers inflated data without bound while extracting or listing an untrusted compressed archive; fixed only in the tar 8 rewrite (da66090c). In Ghost 6.67.0 the only package that requires tar is node-gyp 13.0.1, pulled in by re2 1.26.1 for its install script (install-from-cache, falling back to node-gyp rebuild); node-gyp uses tar only to fetch Node headers while building the addon. At runtime re2.js loads only ./build/Release/re2.node, and no Ghost workspace package lists tar (pnpm-lock importers), so no archive reaches tar while Ghost serves requests. Ghost 6.78 and later carry no tar copy. Verified 2026-12-03 from the v6.67.0 pnpm-lock.yaml and the re2 1.26.1 package."
         }
       ]
     }
@@ -4122,13 +4229,13 @@
   },
   {
     "slug": "komga",
-    "path": "vex/komga/2026-11-16",
+    "path": "vex/komga/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/komga/2026-11-16",
+      "@id": "https://quench-works.com/vex/komga/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-16T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -4171,6 +4278,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "Measured 2026-11-16 on the Komga 1.30.1 source. The flaw is a header predicate bypass in WebFlux functional endpoints (RouterFunction). Komga runs on Spring MVC (komga/build.gradle.kts:65 spring-boot-starter-web); spring-boot-starter-webflux (:66) is only used for the reactive WebClient (komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ReleaseController.kt:15 and AnnouncementController.kt:20 import web.reactive.function.client.WebClient), and the source defines no RouterFunction, coRouter or RequestPredicates. No 6.2.x open-source fix exists (7.0.9 only). Revisit when Komga moves to Spring Boot 4."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59281"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-549f-4rpc-3rw9): Spring MVC apps that render field errors from an HTML-escaping Errors instance (EscapedErrors) through the no-argument getFieldErrors() or getFieldError() can reflect HTML. Komga 1.30.2 is a JSON REST API: no Kotlin source references org.springframework.validation Errors, BindingResult or EscapedErrors, and the only HTML Thymeleaf renders is the two SPA index.html files (base path), with no form or field-error templates. The fix is only in Spring 7.0.9; 6.2.19 is the last public 6.2 release. Verified 2026-12-06 from the 1.30.2 source; re-check on each version bump."
         }
       ]
     }
@@ -4914,13 +5034,13 @@
   },
   {
     "slug": "meilisearch",
-    "path": "vex/meilisearch/2026-11-01",
+    "path": "vex/meilisearch/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/meilisearch/2026-11-01",
+      "@id": "https://quench-works.com/vex/meilisearch/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-02T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -4999,6 +5119,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The advisory: cookie's private (encrypted) cookie jar draws AES-GCM nonces that can repeat in processes that fork; the fix is 0.18.3 and no 0.16.x release has it. That code is behind cookie's private feature, which pulls aes-gcm. In meilisearch v1.59.0 the cookie 0.16.2 entry of Cargo.lock lists only percent-encoding, time and version_check, so no crate enables private and the encryption code is not compiled in. It is pulled by actix-web 4 (feature percent-encode only); the separate 0.18.1 copy is raised to 0.18.3 in melange.yaml (cfloor cookie). Verified 2026-12-02 from the upstream Cargo.lock."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations (decryption and signing) take non-constant time, so a network attacker who can time them may recover the private key. meilisearch 1.53.3, 1.58.0 and 1.59.0 link rsa only through jsonwebtoken 10.4.0, used to check tenant tokens. The validator accepts only HS256, HS384 and HS512 with an API key as the secret (crates/meilisearch/src/extractors/authentication/mod.rs); it holds no RSA private key, so no private-key operation runs. Fixed rsa 0.10.0 needs jsonwebtoken 12, which the app has not taken. Verified 2026-12-06 from source; re-check on each version bump."
         }
       ]
     }
@@ -5096,13 +5229,13 @@
   },
   {
     "slug": "n8n",
-    "path": "vex/n8n/2026-11-01",
+    "path": "vex/n8n/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/n8n/2026-11-01",
+      "@id": "https://quench-works.com/vex/n8n/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 6,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 8,
       "statements": [
         {
           "vulnerability": {
@@ -5493,19 +5626,45 @@
           "status": "not_affected",
           "justification": "inline_mitigations_already_exist",
           "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar 7 inflates a gzip input without bound inside one write, and queues zero-size entries without limit; fixed only in the tar 8 rewrite (da66090c). n8n 2.48.8 passes untrusted input to tar in one place, dist/modules/n8n-packages/io/tar/tar-package-reader.js, which hands an uploaded package to tar.Parser as a single buffer. apps/n8n/melange.yaml patches that call: a gzip buffer is inflated first by node:zlib gunzipSync with maxOutputLength set to n8n's own maxUncompressedBytes limit (a hard cap that throws), so tar only ever parses plain tar and its inflate path never runs; memory is bounded by n8n's limit. The recipe asserts the patched line. The other caller, the skills GitHub source (dist/modules/skills/sources/github/github-archive.js), streams the download into the parser honouring write() backpressure, under n8n's maxDownloadBytes and maxUncompressedBytes limits. Verified 2026-12-03: a 200 MB gzip bomb through the patched path is rejected in 1 ms at 59 MB RSS, and a valid package still parses."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy in the n8n tree is not the npm release 7.5.24: apps/n8n/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144291"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/glob@7.2.3"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g) needs glob's ignore option with an absolute pattern built from a root or cwd containing braces. The five glob 7.2.3 copies sit under cacache 15.3.0, node-gyp 8.4.1, @npmcli/move-file, shelljs 0.8.5 and temp; no caller passes ignore. cacache lib/verify.js globs with { follow, nodir, nosort }; rimraf 2.6.3/3.0.2 globs with its defaultGlobOpts { nosort, silent } and no caller in the tree passes a glob option; node-gyp lib/build.js globs 'build/*.sln' with no options; nothing in the tree requires shelljs. n8n's own directory scans (n8n-core nodes-loader) use fast-glob. Verified 2026-12-06 on the published ghcr.io/quenchworks/images/n8n:2.48.8 (linux/amd64) filesystem."
         }
       ]
     }
   },
   {
     "slug": "n8n-runners",
-    "path": "vex/n8n-runners/2026-12-02",
+    "path": "vex/n8n-runners/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/n8n-runners/2026-12-02",
+      "@id": "https://quench-works.com/vex/n8n-runners/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-02T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -5740,6 +5899,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the n8n-runners tree is not the npm release 7.5.24: apps/n8n-runners/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits, including the linkpath depth limit), the fix OSV lists for this CVE (GHSA-xm6h-2993-3ch9) alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-03 with gh api repos/isaacs/node-tar/compare/73b352e0...2b84c67b (73b352e0 is an ancestor) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
         }
       ]
     }
@@ -5908,13 +6080,13 @@
   },
   {
     "slug": "nginx-proxy-manager",
-    "path": "vex/nginx-proxy-manager/2026-12-02",
+    "path": "vex/nginx-proxy-manager/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/nginx-proxy-manager/2026-12-02",
+      "@id": "https://quench-works.com/vex/nginx-proxy-manager/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 3,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 4,
       "statements": [
         {
           "vulnerability": {
@@ -6162,19 +6334,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar's parser buffers inflated data without bound while extracting or listing an untrusted compressed archive; fixed only in the tar 8 rewrite (da66090c). In the nginx-proxy-manager image the only packages that require tar are node-gyp 12.4.0 and sqlite3 6.0.1, and both use it only to build native addons: sqlite3 in deps/extract.js (unpacking its bundled SQLite source during node-gyp rebuild) and node-gyp in lib/install.js (fetching Node headers). Neither runs while the app serves requests; the app's own code never requires tar, so no archive reaches tar at runtime. Verified 2026-12-03 from the published image's package.json files and the sqlite3 6.0.1 and node-gyp 12.4.0 sources."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy in the nginx-proxy-manager tree is not the npm release 7.5.24: apps/nginx-proxy-manager/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
         }
       ]
     }
   },
   {
     "slug": "node",
-    "path": "vex/node/2026-12-02",
+    "path": "vex/node/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/node/2026-12-02",
+      "@id": "https://quench-works.com/vex/node/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -6409,6 +6594,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The tar copy in npm's tree is not the npm release 7.5.24: apps/node/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits, including the linkpath depth limit), the fix OSV lists for this CVE (GHSA-xm6h-2993-3ch9) alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the shipped dist/commonjs/index.min.js. Verified 2026-12-03 with gh api repos/isaacs/node-tar/compare/73b352e0...2b84c67b (73b352e0 is an ancestor) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The tar copy in npm's tree is not the npm release 7.5.24: apps/node/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the shipped dist/commonjs/index.min.js. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
         }
       ]
     }
@@ -6844,13 +7042,13 @@
   },
   {
     "slug": "qdrant",
-    "path": "vex/qdrant/2026-12-02",
+    "path": "vex/qdrant/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/qdrant/2026-12-02",
+      "@id": "https://quench-works.com/vex/qdrant/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-02T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -6864,6 +7062,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The advisory: cookie's private (encrypted) cookie jar draws AES-GCM nonces that can repeat in processes that fork; the fix is 0.18.3 and no 0.16.x release has it. That code is behind cookie's private feature, which pulls aes-gcm. In qdrant v1.20.2 the cookie 0.16.2 entry of Cargo.lock lists only percent-encoding, time and version_check, so no crate enables private and the encryption code is not compiled in. It is pulled by actix-web 4 (feature percent-encode only). Verified 2026-12-02 from the upstream Cargo.lock."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations (decryption and signing) take non-constant time, so a network attacker who can time them may recover the private key. qdrant 1.19.2 and 1.20.3 link rsa only through jsonwebtoken 11.1.0, used for JWT RBAC. The parser accepts only HS256 with the API key as the secret (src/common/auth/jwt_parser.rs); it holds no RSA private key, so no private-key operation runs. Fixed rsa 0.10.0 needs jsonwebtoken 12, which the app has not taken. Verified 2026-12-06 from source; re-check on each version bump."
         }
       ]
     }
@@ -7683,6 +7894,32 @@
           "status": "not_affected",
           "justification": "inline_mitigations_already_exist",
           "impact_statement": "Measured 2026-11-14. imaging 1.6.2 has no fixed release (upstream inactive since 2020); its scanner indexes the palette table with raw pixel values (scanner.go:242), so an image.Paletted whose pixel indexes exceed its palette panics it. Shiori decodes bookmark thumbnails with image.Decode (internal/core/processing.go:225) and resizes them with imaging (:243-248). The decoders this binary registers cannot produce such an image: the recipe floors golang.org/x/image at v0.47.0 (apps/shiori/melange.yaml FLOOR), whose bmp reader rejects out-of-range palette indexes (fixed in v0.41.0, 'bmp: reject input with invalid palette index') and whose tiff reader rejects them ('invalid color index'); Go's gif decoder rejects bad pixels and its png decoder grows the palette to fit. The recipe also patches imaging's scanner.go at build time to size the palette table for every uint8 index (apps/shiori/melange.yaml, go mod vendor + sed, asserted by grep). Proven by the smoke test (tools/qw/internal/smoke/servers84.go): a 62-byte BMP with a 2-entry palette and pixel index 70, served as a bookmark's og:image and processed on the async path, leaves the server running and the bookmark without a thumbnail, while a valid PNG gets one; the same test kills the upstream v1.8.0 image (x/image v0.24.0) with 'index out of range [70] with length 2'. Revisit if Shiori drops the floor or adds a decoder."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "silverbullet",
+    "path": "vex/silverbullet/2026-12-06",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/silverbullet/2026-12-06",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations (decryption and signing) take non-constant time, so a network attacker who can time them may recover the private key. silverbullet 2.12.1 and 3.0.1 link rsa only through jsonwebtoken 11.1.0 and openidconnect 4.0.1. Session tokens are HS256 from a server secret, OIDC login authenticates with a client secret (server/src/auth/oidc/client.rs), and 3.0.1's MCP private_key_jwt only verifies client assertions with the client's public JWKS; it holds no RSA private key, so no private-key operation runs. Fixed rsa 0.10.0 needs jsonwebtoken 12 or a new openidconnect release, which the app has not taken. Verified 2026-12-06 from source; re-check on each version bump."
         }
       ]
     }
@@ -8566,13 +8803,13 @@
   },
   {
     "slug": "vcluster",
-    "path": "vex/vcluster/2026-11-11c",
+    "path": "vex/vcluster/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/vcluster/2026-11-11c",
+      "@id": "https://quench-works.com/vex/vcluster/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-11T00:00:00Z",
-      "version": 4,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 5,
       "statements": [
         {
           "vulnerability": {
@@ -8663,6 +8900,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "GO-2026-5932 covers golang.org/x/crypto/openpgp, deprecated and unmaintained, with no fixed version (it now ships as its own module at v0.1.0-deprecated). In the vcluster syncer the only importer is github.com/google/go-github/v30/github (v30.1.0), used by pkg/upgrade to look up releases. go-github uses openpgp only in createSignature (github/git_commits.go:154-166), which Git.CreateCommit calls when a commit carries a SigningKey. vcluster calls only Repositories.GetReleaseByTag (pkg/upgrade/helpers.go:26) and never CreateCommit, so no openpgp code runs. The recipe fails the build if any other package imports openpgp (go list -deps over ./cmd/vcluster) or if vcluster's source calls CreateCommit. Checked 2026-11-11 against vcluster 0.37.7."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. In vcluster 0.37.8 the only binary that links github.com/docker/docker is usr/bin/vcluster, and it imports only docker/docker/pkg/homedir (go list -deps ./cmd/vcluster: 0 libnetwork packages); it runs no Docker daemon or Swarm node. Verified 2026-12-06 from the v0.37.8 source."
         }
       ]
     }
@@ -8845,6 +9095,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory: a client records the server-selected key-exchange group from an unauthenticated ServerHello. rustls 0.21.12 (vector 0.58.0 only) comes in only through hyper-rustls 0.24.2 <- aws-smithy-http-client 1.2.0, the default hyper-0.14 client of aws-smithy-runtime, measured 2026-11-01 with cargo tree --locked -e all --target all --no-default-features --features <this recipe's FEATURES> -i rustls@0.21.12 on v0.58.0 (with -e normal,build it prints nothing). Vector never sends traffic through that client: src/aws/mod.rs:109-125 (fn connector) wraps vector's hyper-openssl connector (src/http.rs:260 build_tls_connector) and every SDK config and credential provider gets that client (src/aws/mod.rs:143-144 and :224, src/aws/auth.rs:254, :334, :419-421); grep for aws_config::defaults|load_defaults|load_from_env|from_env over src and lib returned 0 matches. No rustls 0.21 connection is ever constructed, so no handshake or session store runs on this copy. The recipe fails the build if a default AWS loader appears or the OpenSSL connector changes. No fixed 0.21.x release exists (fix 0.23.46)."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "wstunnel",
+    "path": "vex/wstunnel/2026-12-06",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/wstunnel/2026-12-06",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations (decryption and signing) take non-constant time, so a network attacker who can time them may recover the private key. wstunnel 11.1.0 links rsa only through jsonwebtoken 11.1.0. It signs its tunnel JWTs with HS256 from a generated secret and reads incoming ones with insecure_decode (src/tunnel/transport/jwt.rs); it holds no RSA private key, so no private-key operation runs. Fixed rsa 0.10.0 needs jsonwebtoken 12 or a new openidconnect release, which the app has not taken. Verified 2026-12-06 from source; re-check on each version bump."
         }
       ]
     }
