@@ -121,7 +121,7 @@
     "category": "Apps & productivity",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "priority": "planned",
+    "priority": "next",
     "note": "Low-code internal-tools and admin-panel builder backed by PostgreSQL and Redis. Measured 2026-09-30 (v2.4.2, no release binaries, no Wolfi package): the upstream image is all-in-one under supervisor (Java server, React editor, Node RTS and MCP, Caddy, Redis, PostgreSQL and MongoDB). Appsmith has since removed PostgreSQL support (scripts/prepare_server_artifacts.sh builds only the MongoDB server), so the server needs MongoDB, which is SSPL. A clean image would run against an external MongoDB, or FerretDB/DocumentDB if Appsmith's use of transactions works there, which is unverified. Maven and yarn builds exceed the local gate, so it is gated in CI."
   },
   {
@@ -564,14 +564,6 @@
     "note": "Feedback and feature-voting portal (Go + React, PostgreSQL). Sized 2026-11-16 at v0.40.0: the Go module needs only the usual x/* floors, but server-side rendering runs on rogchap.com/v8go v0.9.0 (released 2023-03, upstream inactive since 2024-08), which links a 2023 V8 statically; scanners cannot see that V8 and a recipe cannot patch it. HELD until Fider moves to a maintained JS engine or v8go fork.",
     "blocked": true,
     "blockedReason": "Statically linked V8 from v8go 0.9.0 (2023), invisible to scanners and not patchable in a recipe."
-  },
-  {
-    "name": "GoatCounter",
-    "category": "Observability",
-    "license": "EUPL-1.2 (modified)",
-    "licenseClean": "caution",
-    "priority": "next",
-    "note": "Privacy-friendly web analytics (Go, SQLite or PostgreSQL). Sized 2026-11-16 at v2.7.0: buildable (house golang.org/x floors plus go-chi 5.4.0 clear every finding). The license is EUPL-1.2 with a trimmed Compatible Licenses appendix, so it is not an OSI-approved text; caution until that is reviewed."
   },
   {
     "name": "Shynet",
