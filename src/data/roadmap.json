@@ -80,8 +80,8 @@
     "category": "Storage & platform",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "priority": "planned",
-    "note": "Scalable distributed object store (S3 + HDFS). Measured 2026-09-28: the 2.2.1 distribution carries 143 fixable findings in 22 jars. Most swap on their own line (netty 4.1.137, jackson 2.21.5, log4j 2.26.1), but jetty-server 9.4 is fixed only in 12.1, spring-core 5.3.39 only in 7.0 and aircompressor 0.27 only in 2.x. Needs an upstream move off those lines. Re-checked 2026-11-14: 2.2.2 still pins jetty 9.4.58 and spring 5.3.39."
+    "priority": "next",
+    "note": "Scalable distributed object store (S3 + HDFS). Measured 2026-09-28: the 2.2.1 distribution carries 143 fixable findings in 22 jars. Most swap on their own line (netty 4.1.137, jackson 2.21.5, log4j 2.26.1), but jetty-server 9.4 is fixed only in 12.1, spring-core 5.3.39 only in 7.0 and aircompressor 0.27 only in 2.x. Needs an upstream move off those lines. Re-checked 2026-11-14: 2.2.2 still pins jetty 9.4.58 and spring 5.3.39. Re-measured 2026-12-07 (2.2.2): 118 findings in 39 package lines, mostly netty 4.1.130 (same-line 4.1.137 swap), plus jetty 9.4.58 (9.4.63 for most; jetty-server fixed only on 12.x), jline 3.30.15, guava, snappy-java 1.1.10.9, kerby-asn1 2.1.2, opentelemetry 1.62 (family swap), aircompressor 2.0.3 (major), derby and spring-core 5.3.39 (fixed only on 6.x: VEX with evidence or hold)."
   },
   {
     "name": "Dokploy",
@@ -630,14 +630,6 @@
     "licenseClean": "blocked",
     "priority": "exploring",
     "note": "Recipe manager and meal planner (Django). Checked 2026-11-25 at 2.7.6: AGPL-3.0 with the Commons Clause, which forbids selling the software, so it is not OSI open source. Will not ship unless relicensed."
-  },
-  {
-    "name": "Tracee",
-    "category": "Security & supply chain",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "eBPF runtime security and forensics: traces syscalls and events and flags suspicious behaviour. v0.24.1 (2025-11-19): no release in a year. Checked 2026-12-07: maintained (main has commits to 2026-09-29, not archived); build the newest release. Added 2026-11-24 from a security-tooling review; pairs with the shipped runtime-security-stack (Falco, Tetragon, Trivy Operator, Kubescape, ClamAV)."
   },
   {
     "name": "nmap",
