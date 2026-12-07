@@ -125,12 +125,12 @@
     "note": "Low-code internal-tools and admin-panel builder backed by PostgreSQL and Redis. Measured 2026-09-30 (v2.4.2, no release binaries, no Wolfi package): the upstream image is all-in-one under supervisor (Java server, React editor, Node RTS and MCP, Caddy, Redis, PostgreSQL and MongoDB). Appsmith has since removed PostgreSQL support (scripts/prepare_server_artifacts.sh builds only the MongoDB server), so the server needs MongoDB, which is SSPL. A clean image would run against an external MongoDB, or FerretDB/DocumentDB if Appsmith's use of transactions works there, which is unverified. Maven and yarn builds exceed the local gate, so it is gated in CI."
   },
   {
-    "name": "DokuWiki",
+    "name": "Davis",
     "category": "Apps & productivity",
-    "license": "GPL-2.0",
+    "license": "MIT",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Wiki that stores pages as plain text files, no database. Measured 2026-12-07 with trivy rootfs (comprehensive) on dokuwiki-2026-07-14c: 1 finding, phpseclib 3.0.55 in vendor/ (fixed 3.0.57, same line). PHP on Wolfi php-fpm + nginx; chart with the data, conf and plugin dirs on a volume and the admin account from a Secret."
+    "note": "CalDAV and CardDAV server with a web admin for users, calendars and address books (PHP / Symfony on sabre/dav), backed by SQLite, MySQL or PostgreSQL. v5.6.4. Added 2026-12-07 as next after DokuWiki shipped: 16 vendored packages with findings, all fixed by patch releases on their own lines (Symfony 7.4, twig 3)."
   },
   {
     "name": "Gotenberg",
@@ -662,5 +662,13 @@
     "licenseClean": "agpl",
     "priority": "planned",
     "note": "Logistics and supply-chain platform: fleet and order management, dispatch, driver app backend, storefront. v0.8.3 (2026-11-24). Laravel API on PHP 8.2-8.4 (one image runs the API, the queue worker and the scheduler), an Ember console, a SocketCluster realtime server and Caddy, on MySQL 8 and Redis. Its modules (core-api, fleetops-api, storefront-api, ...) are separate AGPL Composer packages. Size the PHP vendor tree's CVE findings and the Ember build first. Added 2026-11-24 on request."
+  },
+  {
+    "name": "Roundcube",
+    "category": "Apps & productivity",
+    "license": "GPL-3.0",
+    "licenseClean": "clean",
+    "priority": "planned",
+    "note": "Browser-based IMAP webmail with an HTML composer, address book and plugins (PHP). 1.7.7. Added 2026-12-07. HELD 2026-12-07: the PHP dependencies scan clean, but the release bundles TinyMCE 5.10.9 (end of life; CVE-2024-29203, CVE-2024-29881, CVE-2024-38356 and CVE-2024-38357 are fixed only in 6.8 and 7.x), which scanners miss because it ships without a package.json; master is still on 5.10.9. Re-check when Roundcube moves to TinyMCE 6 or 7."
   }
 ]
