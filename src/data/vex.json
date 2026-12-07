@@ -105,13 +105,13 @@
   },
   {
     "slug": "audiobookshelf",
-    "path": "vex/audiobookshelf/2026-12-06",
+    "path": "vex/audiobookshelf/2026-12-06b",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/audiobookshelf/2026-12-06",
+      "@id": "https://quench-works.com/vex/audiobookshelf/2026-12-06b",
       "author": "QuenchWorks <info@quench-works.com>",
       "timestamp": "2026-12-06T00:00:00Z",
-      "version": 3,
+      "version": 4,
       "statements": [
         {
           "vulnerability": {
@@ -359,6 +359,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the audiobookshelf tree is not the npm release 7.5.24: apps/audiobookshelf/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140231"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar's parser buffers inflated data without bound while extracting or listing an untrusted compressed archive; fixed only in the tar 8 rewrite (da66090c). In audiobookshelf 2.38.0 tar is required by sqlite3 5.1.7, which calls it only from deps/extract.js, the deps/sqlite3.gyp build action that unpacks its bundled SQLite source; sqlite3's runtime lib loads only bindings. The other users (node-gyp, cacache) are optional build-time dependencies, and no audiobookshelf server code requires tar, so no archive reaches tar while the server runs. Verified 2026-12-06 from the v2.38.0 package-lock.json, server source and the sqlite3 5.1.7 package."
         }
       ]
     }
@@ -586,13 +599,13 @@
   },
   {
     "slug": "cdi-importer",
-    "path": "vex/cdi-importer/2026-11-14",
+    "path": "vex/cdi-importer/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/cdi-importer/2026-11-14",
+      "@id": "https://quench-works.com/vex/cdi-importer/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-14T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -606,6 +619,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-33997 is a privilege-validation bypass in the Moby daemon's plugin installation. cdi-importer (./cmd/cdi-importer) links one package from the module, github.com/docker/docker/api/types/versions (API version string comparison, pulled in by the registry client). Checked with `go list -deps` at CDI v1.66.1 with docker v28.5.2: no daemon, plugin manager, client or API server package is in the build. The melange build fails if any other docker/docker package is linked. The fix (29.3.1) exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the cdi-importer source links only docker/docker api/types/versions, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon or libnetwork package is ever linked. Verified 2026-12-06 from source."
         }
       ]
     }
@@ -1154,13 +1180,13 @@
   },
   {
     "slug": "connaisseur",
-    "path": "vex/connaisseur/2026-11-11b",
+    "path": "vex/connaisseur/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/connaisseur/2026-11-11b",
+      "@id": "https://quench-works.com/vex/connaisseur/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-11T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -1213,6 +1239,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-41568 is in the Moby/Docker daemon: a race in docker cp mountpoint creation (createIfNotExists) that creates files at host paths. Both affected module paths have no fix (only moby/moby/v2 2.0.0-beta.14). The image links Docker client code only and runs no dockerd. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/docker/daemon and moby/moby/daemon (the function table keeps them in stripped binaries); every one returned 0 matches, while client-package symbols were found where the client is linked, so the search sees the module. The melange recipe repeats the daemon search on every build output and fails the build if one appears."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the connaisseur source links only docker/docker api/types, registry and pkg/homedir, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon or libnetwork package is ever linked. Verified 2026-12-06 from source."
         }
       ]
     }
@@ -1358,7 +1397,7 @@
       "@id": "https://quench-works.com/vex/cube/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
       "timestamp": "2026-12-06T00:00:00Z",
-      "version": 5,
+      "version": 6,
       "statements": [
         {
           "vulnerability": {
@@ -1632,19 +1671,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the cube tree is not the npm release 7.5.24: apps/cube/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144291"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/glob@7.2.3"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g) needs glob's ignore option with an absolute pattern built from a root or cwd containing braces. glob 7.2.3 is the only copy; no caller passes ignore. Its users are shelljs 0.8.5 (common.js expands command arguments with config.globOptions, which defaults to {} and nothing sets; ls.js passes only dot and follow; @cubejs-backend/shared calls only shelljs.exec) and rimraf, reached only through del in tempy with glob: false. Verified 2026-12-06 on an npm install of @cubejs-backend/server and the postgres, mysql and clickhouse drivers at 1.8.37."
         }
       ]
     }
   },
   {
     "slug": "dagger",
-    "path": "vex/dagger/2026-11-12",
+    "path": "vex/dagger/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/dagger/2026-11-12",
+      "@id": "https://quench-works.com/vex/dagger/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-12T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -1658,6 +1710,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-33997 is a privilege-validation bypass in the Moby daemon's plugin installation. dagger-engine links only github.com/docker/docker/pkg/idtools, libnetwork/resolvconf, libnetwork/internal/resolvconf and profiles/seccomp from the module; the dagger CLI and dagger-init link only pkg/idtools. Checked with `go list -deps -tags dfexcludepatterns,dfparents ./cmd/engine ./cmd/dagger ./cmd/init` at v0.21.11 with docker v28.5.2: no daemon, plugin or API server package is in the build. The build fails if one is ever linked. The fix (29.3.1) exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the dagger 0.21.12 source (engine, CLI, init, dnsname, dial-stdio) links only docker/docker pkg/idtools, profiles/seccomp and libnetwork/resolvconf (a resolv.conf parser), with no overlay driver or daemon package, and dagger runs no Docker daemon or Swarm node. The recipe fails the build if any other libnetwork, daemon, plugin or api/server package is linked. Verified 2026-12-06 from source."
         }
       ]
     }
@@ -1690,13 +1755,13 @@
   },
   {
     "slug": "dive",
-    "path": "vex/dive/2026-11-11b",
+    "path": "vex/dive/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/dive/2026-11-11b",
+      "@id": "https://quench-works.com/vex/dive/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-11T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -1749,6 +1814,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-41568 is in the Moby/Docker daemon: a race in docker cp mountpoint creation (createIfNotExists) that creates files at host paths. Both affected module paths have no fix (only moby/moby/v2 2.0.0-beta.14). The image links Docker client code only and runs no dockerd. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/docker/daemon and moby/moby/daemon (the function table keeps them in stripped binaries); every one returned 0 matches, while client-package symbols were found where the client is linked, so the search sees the module. The melange recipe repeats the daemon search on every build output and fails the build if one appears."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the dive source links only docker/docker API type and client packages, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon or libnetwork package is ever linked. Verified 2026-12-06 from source."
         }
       ]
     }
@@ -2181,8 +2259,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/external-secrets/2026-10-13",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-10-13T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-07T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -2196,6 +2274,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-25727 is stack exhaustion in the time crate when PARSING untrusted input with the RFC 2822 format (parsing::parsable Rfc2822 and its comment combinators), fixed in 0.3.47. time 0.3.46 reaches the image only inside core.wasm of github.com/1password/onepassword-sdk-go v0.4.1 (internal/wasm/core.wasm, go:embed, closed source, used by both 2.11.0 and 2.12.0 go.mod line 195), which external-secrets embeds in /usr/bin/external-secrets. core.wasm keeps a full wasm name section (971494 bytes); grep -aoE '_ZN4time[^ ]*' core.wasm lists 13 parsing symbols and the only well-known parser present is Rfc3339 (time::parsing::parsable ... Rfc3339 parse_offset_date_time); grep -aci rfc2822 core.wasm returned 0, and no time-0.3.46/src/parsing/combinator/rfc/rfc2822.rs source path is present. The RFC 2822 parser is not compiled in. The recipe fails the build if the name section disappears or any rfc2822 symbol appears. Verified 2026-10-13."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "impact_statement": "CVE-2023-49092 (RUSTSEC-2023-0071, Marvin) is a timing side channel in rsa private-key operations: an attacker who can submit very many chosen ciphertexts to a decryption and measure each one's time may recover the key. rsa 0.10.0 fixes it. rsa 0.9.10 reaches the image only inside core.wasm of github.com/1password/onepassword-sdk-go v0.4.1 (internal/wasm/core.wasm, go:embed, closed source), embedded in /usr/bin/external-secrets for the onepasswordSDK provider; v0.5.0, the newest SDK, still bundles rsa 0.9.10. core.wasm does decrypt with RSA (its RsaDecryptFailed error path and RsaPrivateKey symbols), so the code runs, but only on the account's own vault key material returned by the authenticated 1Password API over TLS, inside the operator process, and only when a SecretStore uses that provider. No party outside the 1Password service can choose those ciphertexts, and none can time individual decryptions in-process, so the oracle the attack needs does not exist. Verified 2026-12-07 from the v0.4.1 and v0.5.0 core.wasm name sections; re-check on each SDK bump."
         }
       ]
     }
@@ -2371,13 +2462,13 @@
   },
   {
     "slug": "ghost",
-    "path": "vex/ghost/2026-11-01",
+    "path": "vex/ghost/2026-12-07",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/ghost/2026-11-01",
+      "@id": "https://quench-works.com/vex/ghost/2026-12-07",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-02T00:00:00Z",
-      "version": 3,
+      "timestamp": "2026-12-07T00:00:00Z",
+      "version": 6,
       "statements": [
         {
           "vulnerability": {
@@ -2638,6 +2729,58 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the ghost tree is not the npm release 7.5.24: apps/ghost/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits, including the linkpath depth limit), the fix OSV lists for this CVE (GHSA-xm6h-2993-3ch9) alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-03 with gh api repos/isaacs/node-tar/compare/73b352e0...2b84c67b (73b352e0 is an ancestor) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140231"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar's parser buffers inflated data without bound while extracting or listing an untrusted compressed archive; fixed only in the tar 8 rewrite (da66090c). In Ghost 6.67.0 the only package that requires tar is node-gyp 13.0.1, pulled in by re2 1.26.1 for its install script (install-from-cache, falling back to node-gyp rebuild); node-gyp uses tar only to fetch Node headers while building the addon. At runtime re2.js loads only ./build/Release/re2.node, and no Ghost workspace package lists tar (pnpm-lock importers), so no archive reaches tar while Ghost serves requests. Ghost 6.78 and later carry no tar copy. Verified 2026-12-03 from the v6.67.0 pnpm-lock.yaml and the re2 1.26.1 package."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy in the ghost tree is not the npm release 7.5.24: apps/ghost/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144291"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/glob@6.0.4"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g): glob's ignore option brace-expands an absolute ignore rule built from a root or cwd containing braces, so ignored files can be returned. glob 6.0.4 is in the tree only as bunyan (optional) > mv 2.1.1 > rimraf 2.4.5 > glob. mv calls rimraf only with { disableGlob: true } (mv/index.js lines 92 and 102), so rimraf never calls glob, and nothing passes an ignore option. Verified 2026-12-06 from the Ghost v6.67.0 pnpm-lock.yaml and the mv 2.1.1 and rimraf 2.4.5 npm tarballs."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144291"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/glob@7.2.3"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g): glob's ignore option brace-expands an absolute ignore rule built from a root or cwd containing braces, so ignored files can be returned. In Ghost 6.67.0, 6.79.0, 6.80.0 and 6.81.2, glob 7.2.3 reaches the production install only as ghost > leaky-bucket 2.2.0 > ee-log 3.0.9 > logd-console-output 1.3.0 > glob. logd-console-output calls glob once, glob.sync(path.join(__dirname, './renderer/*.js')) in src/Console.js loadRenderers(): a fixed pattern inside its own package with no ignore option, so the vulnerable ignore code never runs. The other glob 7.2.3 parents in the lockfile (jest, test-exclude, section-tests, globby 10, rimraf 2 and 3) are dev-only and absent from the pnpm install --prod tree. Verified 2026-12-07 from each tag's pnpm-lock.yaml (production reachability from every workspace importer) and the logd-console-output 1.3.0 npm tarball."
         }
       ]
     }
@@ -2670,13 +2813,13 @@
   },
   {
     "slug": "gitlab-rails",
-    "path": "vex/gitlab-rails/2026-11-23",
+    "path": "vex/gitlab-rails/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/gitlab-rails/2026-11-23",
+      "@id": "https://quench-works.com/vex/gitlab-rails/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-23T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -3184,6 +3327,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "GHSA-vvhm-j6m8-64cw is in the JsonCsrf, RemoteToken and RemoteReferrer protections, none of which GitLab mounts. rack-protection 2.2.2 is in the GitLab 19.6.1 bundle only as a dependency of omniauth (Gemfile.lock: omniauth is its sole dependent). omniauth 2.2.0 touches it in one file, lib/omniauth/authenticity_token_protection.rb (AuthenticityTokenProtection < Rack::Protection::AuthenticityToken), used only as omniauth's default request_validation_phase; GitLab replaces that default with its own Gitlab::RequestForgeryProtection (config/initializers/omniauth.rb:17-19). Verified 2026-11-23 by grepping the gitlab-foss v19.6.1 source tree (app, lib, config, gems) for Rack::Protection and rack/protection: 0 matches outside that initializer, so no Rack::Protection middleware is ever mounted. The fixed release (4.2.2) requires rack >= 3.0 while GitLab is on rack 2.2.24, and no 2.x or 3.x fix exists."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules accept forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. The image's only docker/docker copy is in the devfile gem 0.5.5's Go helper, rebuilt from the gem's own ext/ source (apps/gitlab-rails/melange.yaml, devfile step). go list -deps on that source links docker/docker api/types/{filters,registry,versions}, errdefs, internal/lazyregexp, pkg/homedir and registry, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. Verified 2026-12-06 from source."
         }
       ]
     }
@@ -3306,6 +3462,32 @@
     }
   },
   {
+    "slug": "gravitee-management-api",
+    "path": "vex/gravitee-management-api/2026-12-06",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/gravitee-management-api/2026-12-06",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59281"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "GHSA-549f-4rpc-3rw9: Spring MVC and WebFlux applications that obtain a data-binding Errors instance with HTML escaping enabled (org.springframework.web.bind.EscapedErrors) and render field errors through the no-argument getFieldErrors()/getFieldError() accessors are open to reflected XSS. The 6.2 line has no open-source fix (6.2.19 is the last affected release; the only public fix is 7.0.9). Gravitee's management API serves its REST API through Jersey and ships spring-web for dependency injection only: the image has no spring-webmvc or spring-webflux jar, and across all 608 jars in lib/ and plugins-expanded/ the only class that references web/bind/EscapedErrors is EscapedErrors itself in spring-web. Measured 2026-12-06 on the published 4.12.34 image. The recipe fails the build if spring-webmvc or spring-webflux appears or any other class references EscapedErrors."
+        }
+      ]
+    }
+  },
+  {
     "slug": "graylog",
     "path": "vex/graylog/2026-11-05",
     "doc": {
@@ -3333,13 +3515,13 @@
   },
   {
     "slug": "grist",
-    "path": "vex/grist/2026-11-01",
+    "path": "vex/grist/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/grist/2026-11-01",
+      "@id": "https://quench-works.com/vex/grist/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 4,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 6,
       "statements": [
         {
           "vulnerability": {
@@ -3652,6 +3834,35 @@
           "status": "not_affected",
           "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
           "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar's parser buffers inflated data without bound while extracting an untrusted compressed archive; fixed only in the tar 8 rewrite (da66090c). grist-core 1.7.23 calls tar in one place, app/server/lib/bootstrapFullEdition.ts downloadAndInstall(): it extracts the full-edition extensions bundle named by a per-version manifest fetched over TLS from GRIST_EXT_FULL_EDITION_BASE_URL (an operator setting; default https://grist-static.com/grist-full-edition), and download() rejects the file unless its sha256 matches the manifest before tar.x runs. The switch exists only on release builds (channel 'release') and an empty base URL disables it. Every archive tar sees is the operator's chosen, checksum-verified bundle, never user or document content; the remaining dependents (@gristlabs/sqlite3, node-gyp) use tar only at native build time. Verified 2026-12-03 from the v1.7.23 source."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy in the grist tree is not the npm release 7.5.24: apps/grist/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144291"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/glob@7.2.3"
+            },
+            {
+              "@id": "pkg:npm/glob@10.5.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g) needs glob's ignore option with an absolute pattern built from a root or cwd containing braces. No caller passes ignore. glob 10.5.0: typeorm util/DirectoryExportedClassesLoader.js calls glob.sync(path) with no options; the zip-stream copy belongs to its nested archiver-utils file.js, which nothing calls (zip-stream 6.0.1 uses only util.defaults, sanitizePath and dateify; grist's app/server/lib/Archive.js uses zip-stream and tar-stream). glob 7.2.3: archiver-utils file.js likewise (archiver lib never calls util.file; exceljs uses zip.append and zip.file), rimraf 2.7.1 reached from fstream with its defaultGlobOpts { nosort, silent }, and browserify, which nothing in the tree requires. Verified 2026-12-06 on the published ghcr.io/quenchworks/images/grist:1.7.23 (linux/amd64) filesystem."
         }
       ]
     }
@@ -4323,13 +4534,13 @@
   },
   {
     "slug": "kubescape",
-    "path": "vex/kubescape/2026-11-11b",
+    "path": "vex/kubescape/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/kubescape/2026-11-11b",
+      "@id": "https://quench-works.com/vex/kubescape/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-11T00:00:00Z",
-      "version": 4,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 5,
       "statements": [
         {
           "vulnerability": {
@@ -4395,6 +4606,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-41568 is in the Moby/Docker daemon: a race in docker cp mountpoint creation (createIfNotExists) that creates files at host paths. Both affected module paths have no fix (only moby/moby/v2 2.0.0-beta.14). The image links Docker client code only and runs no dockerd. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/docker/daemon and moby/moby/daemon (the function table keeps them in stripped binaries); every one returned 0 matches, while client-package symbols were found where the client is linked, so the search sees the module. The melange recipe repeats the daemon search on every build output and fails the build if one appears."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. The recipe prints the docker/docker and moby/moby packages every binary links; build run 45016960828 lists only API type and client packages, with no libnetwork package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon, plugin, api/server or libnetwork package is ever linked. Verified 2026-12-06 from that run's log."
         }
       ]
     }
@@ -4635,13 +4859,13 @@
   },
   {
     "slug": "kubescape-operator",
-    "path": "vex/kubescape-operator/2026-11-11b",
+    "path": "vex/kubescape-operator/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/kubescape-operator/2026-11-11b",
+      "@id": "https://quench-works.com/vex/kubescape-operator/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-11T00:00:00Z",
-      "version": 3,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 4,
       "statements": [
         {
           "vulnerability": {
@@ -4742,19 +4966,35 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-41568 is in the Moby/Docker daemon: a race in docker cp mountpoint creation (createIfNotExists) that creates files at host paths. Both affected module paths have no fix (only moby/moby/v2 2.0.0-beta.14). The image links Docker client code only and runs no dockerd. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/docker/daemon and moby/moby/daemon (the function table keeps them in stripped binaries); every one returned 0 matches, while client-package symbols were found where the client is linked, so the search sees the module. The melange recipe repeats the daemon search on every build output and fails the build if one appears."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            },
+            {
+              "@id": "pkg:golang/github.com/moby/moby@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. The recipe prints the docker/docker and moby/moby packages every binary links; build run 46258611060 lists only API type and client packages, with no libnetwork package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon, plugin, api/server or libnetwork package is ever linked. Verified 2026-12-06 from that run's log."
         }
       ]
     }
   },
   {
     "slug": "kubescape-storage",
-    "path": "vex/kubescape-storage/2026-11-11b",
+    "path": "vex/kubescape-storage/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/kubescape-storage/2026-11-11b",
+      "@id": "https://quench-works.com/vex/kubescape-storage/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-11T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -4807,19 +5047,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-41568 is in the Moby/Docker daemon: a race in docker cp mountpoint creation (createIfNotExists) that creates files at host paths. Both affected module paths have no fix (only moby/moby/v2 2.0.0-beta.14). The image links Docker client code only and runs no dockerd. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/docker/daemon and moby/moby/daemon (the function table keeps them in stripped binaries); every one returned 0 matches, while client-package symbols were found where the client is linked, so the search sees the module. The melange recipe repeats the daemon search on every build output and fails the build if one appears."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. The recipe prints the docker/docker and moby/moby packages every binary links; build run 46905610575 lists only API type and client packages, with no libnetwork package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon, plugin, api/server or libnetwork package is ever linked. Verified 2026-12-06 from that run's log."
         }
       ]
     }
   },
   {
     "slug": "kubescape-synchronizer",
-    "path": "vex/kubescape-synchronizer/2026-11-11b",
+    "path": "vex/kubescape-synchronizer/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/kubescape-synchronizer/2026-11-11b",
+      "@id": "https://quench-works.com/vex/kubescape-synchronizer/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-11T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -4872,6 +5125,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-41568 is in the Moby/Docker daemon: a race in docker cp mountpoint creation (createIfNotExists) that creates files at host paths. Both affected module paths have no fix (only moby/moby/v2 2.0.0-beta.14). The image links Docker client code only and runs no dockerd. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/docker/daemon and moby/moby/daemon (the function table keeps them in stripped binaries); every one returned 0 matches, while client-package symbols were found where the client is linked, so the search sees the module. The melange recipe repeats the daemon search on every build output and fails the build if one appears."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. The recipe prints the docker/docker and moby/moby packages every binary links; build run 46906280394 lists only API type and client packages, with no libnetwork package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon, plugin, api/server or libnetwork package is ever linked. Verified 2026-12-06 from that run's log."
         }
       ]
     }
@@ -4995,13 +5261,13 @@
   },
   {
     "slug": "litellm",
-    "path": "vex/litellm/2026-10-13",
+    "path": "vex/litellm/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/litellm/2026-10-13",
+      "@id": "https://quench-works.com/vex/litellm/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-10-13T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -5028,6 +5294,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "PROVEN not reachable. GHSA-chgr is PyCFunction::new_closure accepting a closure without a Sync bound (pyo3-0.26.0 src/types/function.rs:73). pyo3 0.26.0 is linked here only by fastuuid 0.14.0, the newest release, which does not build on pyo3 0.29 (measured 2026-10-13). grep for new_closure over the fastuuid 0.14.0 sdist src/ returned 0: fastuuid defines only #[pyclass]/#[pyfunction] items and creates no closure-backed function, so the unsound constructor is never called. The recipe fails the build if new_closure appears in fastuuid src/lib.rs. Verified 2026-10-13."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations take non-constant time, so an attacker who can submit many inputs and time them over the network may recover the key. In litellm's Rust bridge (1.111.1 and 1.112.x; older lines have none) rsa comes through jsonwebtoken 11.1.0, litellm-license and litellm-auth-gcp. Incoming JWTs and licenses are only verified with public keys (crates/gateway-auth-core/src/authn/jwt/verify.rs, crates/license). The one private-key operation signs litellm's own Google service-account assertion when a GCP credential is configured (crates/auth-gcp), at token refresh; no client of the proxy chooses what is signed or can trigger it on demand. Fixed rsa 0.10.0 needs jsonwebtoken 12, which litellm has not taken. Verified 2026-12-06 from the v1.112.1 source; re-check on each version bump."
         }
       ]
     }
@@ -6665,13 +6944,13 @@
   },
   {
     "slug": "opensearch-dashboards",
-    "path": "vex/opensearch-dashboards/2026-12-02",
+    "path": "vex/opensearch-dashboards/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/opensearch-dashboards/2026-12-02",
+      "@id": "https://quench-works.com/vex/opensearch-dashboards/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-02T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -6906,6 +7185,48 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the opensearch-dashboards tree is not the npm release 7.5.24: apps/opensearch-dashboards/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits, including the linkpath depth limit), the fix OSV lists for this CVE (GHSA-xm6h-2993-3ch9) alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-03 with gh api repos/isaacs/node-tar/compare/73b352e0...2b84c67b (73b352e0 is an ancestor) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144292"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/dompurify@3.4.17"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory needs DOMPurify's SAFE_FOR_TEMPLATES option: template expressions reassemble only when a caller sanitizes with SAFE_FOR_TEMPLATES: true and the output is reparsed. No code in the dist sets that option: a search of every .js file for a SAFE_FOR_TEMPLATES object key finds none, and every other occurrence is DOMPurify's own default (cfg.SAFE_FOR_TEMPLATES || false), in node_modules/dompurify, the five plugin copies and the compiled target/public bundles. Verified 2026-12-06 on the opensearch-dashboards-3.10.0-linux-x64 dist."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140391"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/dompurify@3.4.17"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory needs DOMPurify's SAFE_FOR_TEMPLATES option: template expressions reassemble only when a caller sanitizes with SAFE_FOR_TEMPLATES: true and the output is reparsed. No code in the dist sets that option: a search of every .js file for a SAFE_FOR_TEMPLATES object key finds none, and every other occurrence is DOMPurify's own default (cfg.SAFE_FOR_TEMPLATES || false), in node_modules/dompurify, the five plugin copies and the compiled target/public bundles. Verified 2026-12-06 on the opensearch-dashboards-3.10.0-linux-x64 dist."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144291"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/glob@7.2.0"
+            },
+            {
+              "@id": "pkg:npm/glob@7.2.3"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g) needs glob's ignore option with an absolute pattern built from a root or cwd containing braces. No caller passes ignore. glob 7.2.0 is called by src/plugins/console/server/services/spec_definitions_service.js and src/plugins/vis_type_timeline/server/lib/load_functions.js as glob.sync(pattern) with no options, and by rimraf 3.0.2 only through del 6.1.1 in @osd build scripts with glob: false. glob 7.2.3 (reportsDashboards) is reached only from archiver-utils/file.js expand(), which archiver never calls (archiver walks directories with readdir-glob; exceljs uses zip.append and zip.file). assistantDashboards' glob 11 is removed by melange.yaml. Verified 2026-12-06 on the opensearch-dashboards-3.10.0-linux-x64 dist."
         }
       ]
     }
@@ -6977,13 +7298,13 @@
   },
   {
     "slug": "promxy",
-    "path": "vex/promxy/2026-11-12",
+    "path": "vex/promxy/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/promxy/2026-11-12",
+      "@id": "https://quench-works.com/vex/promxy/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-12T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -7036,6 +7357,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-41568 is in the Moby/Docker daemon: a race in docker cp mountpoint creation that creates files at host paths. No fix exists on either module path. The image runs no dockerd. Verified for promxy v0.0.97: the upstream release binary contains 0 Go symbol names under docker/docker or moby/moby daemon, plugin or api/server (grep -c on the binary), while docker/docker/client and api/types symbols are present, so the search sees the module. Promxy reaches the module only through Prometheus' Docker service discovery, a client. The recipe runs go list -deps ./cmd/promxy and a daemon-path grep on every build output and fails the build if either finds daemon code."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the promxy source links only docker/docker API type and client packages, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon or libnetwork package is ever linked. Verified 2026-12-06 from source."
         }
       ]
     }
@@ -7146,13 +7480,13 @@
   },
   {
     "slug": "renovate",
-    "path": "vex/renovate/2026-12-02",
+    "path": "vex/renovate/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/renovate/2026-12-02",
+      "@id": "https://quench-works.com/vex/renovate/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 3,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 5,
       "statements": [
         {
           "vulnerability": {
@@ -7400,6 +7734,32 @@
           "status": "not_affected",
           "justification": "inline_mitigations_already_exist",
           "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar 7 inflates a gzip file without bound, and queues zero-size entries without limit; fixed only in the tar 8 rewrite (da66090c). Renovate 45.12.1 calls tar in one place, the apk datasource (dist/modules/datasource/apk/index.js), which extracts APKINDEX.tar.gz downloaded from a registry URL that a repository's config can name. apps/renovate/melange.yaml patches that call: the downloaded file is first inflated by node:zlib gunzipSync with maxOutputLength 256 MiB (a hard cap that throws into the datasource's existing error path; Wolfi's index is 43 MB uncompressed, Alpine's 10 MB), so tar extracts plain tar and its inflate path never runs. The recipe asserts the patched line. Verified 2026-12-03 against the renovate 45.12.1 npm package."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy under /usr/lib/node_modules is not the npm release 7.5.24: apps/renovate/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144291"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/glob@6.0.4"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g): glob's ignore option brace-expands an absolute ignore rule built from a root or cwd containing braces, so ignored files can be returned. glob 6.0.4 is in the tree only as bunyan 1.8.15 > mv 2.1.1 > rimraf 2.4.5 > glob. mv calls rimraf only with { disableGlob: true } (mv/index.js lines 92 and 102), so rimraf never calls glob, and nothing passes an ignore option. Every other glob copy is 14.0.6. Verified 2026-12-06 on the published ghcr.io/quenchworks/images/renovate:45.12.1 (linux/amd64) filesystem."
         }
       ]
     }
@@ -7549,13 +7909,13 @@
   },
   {
     "slug": "seerr",
-    "path": "vex/seerr/2026-12-02",
+    "path": "vex/seerr/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/seerr/2026-12-02",
+      "@id": "https://quench-works.com/vex/seerr/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 3,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 4,
       "statements": [
         {
           "vulnerability": {
@@ -7803,6 +8163,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar's parser buffers inflated data without bound while extracting or listing an untrusted compressed archive; fixed only in the tar 8 rewrite (da66090c). In the seerr image the only packages that require tar are node-gyp 12.2.0 and sqlite3 6.0.1, and both use it only to build native addons: sqlite3 in deps/extract.js (unpacking its bundled SQLite source during node-gyp rebuild) and node-gyp in lib/install.js (fetching Node headers). Neither runs while the app serves requests; the app's own code never requires tar, so no archive reaches tar at runtime. Verified 2026-12-03 from the published image's package.json files and the sqlite3 6.0.1 and node-gyp 12.4.0 sources."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy in the seerr tree is not the npm release 7.5.24: apps/seerr/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
         }
       ]
     }
@@ -8335,13 +8708,13 @@
   },
   {
     "slug": "tinyauth",
-    "path": "vex/tinyauth/2026-11-15",
+    "path": "vex/tinyauth/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/tinyauth/2026-11-15",
+      "@id": "https://quench-works.com/vex/tinyauth/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-15T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -8355,6 +8728,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Measured 2026-11-15. CVE-2026-33997 is a privilege-validation bypass in the Moby daemon's plugin installation. Tinyauth links the Docker client only, to read container labels for its access rules (internal/service/docker_service.go imports github.com/docker/docker/client and api/types/container). Checked with `go list -deps ./cmd/tinyauth` at v5.2.0 with docker v28.5.2+incompatible: the linked docker/docker packages are api, api/types and its subpackages, and client; no daemon, plugin manager or API server package is in the build. The melange build fails if any other docker/docker package is linked (apps/tinyauth/melange.yaml). The fix (29.3.1) exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-92542"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the tinyauth source links only docker/docker API type and client packages, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon or libnetwork package is ever linked. Verified 2026-12-06 from source."
         }
       ]
     }
@@ -8491,13 +8877,13 @@
   },
   {
     "slug": "uptime-kuma",
-    "path": "vex/uptime-kuma/2026-12-02",
+    "path": "vex/uptime-kuma/2026-12-06",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/uptime-kuma/2026-12-02",
+      "@id": "https://quench-works.com/vex/uptime-kuma/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-03T00:00:00Z",
-      "version": 3,
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 4,
       "statements": [
         {
           "vulnerability": {
@@ -8745,6 +9131,45 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory (GHSA-9hmx-4f52-v64x): tar's parser buffers inflated data without bound while extracting or listing an untrusted compressed archive; fixed only in the tar 8 rewrite (da66090c). In uptime-kuma 2.5.13 the only code of its own that requires tar is extra/download-dist.js, the maintainer script behind the 'download-dist' and 'setup' npm scripts (it fetches the release dist from GitHub); nothing under server/ loads it. The other packages that depend on tar (@louislam/sqlite3, @mapbox/node-pre-gyp, node-gyp, cacache) use it only to fetch or build native addons at install time. No archive reaches tar while the server runs. Verified 2026-12-03 from the 2.5.13 source (grep for require(\"tar\") and download-dist) and the published image's package.json files."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-140229"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/tar@7.5.24"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "Every tar 7 copy in the uptime-kuma tree is not the npm release 7.5.24: apps/uptime-kuma/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "uv",
+    "path": "vex/uv/2026-12-06",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/uv/2026-12-06",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations take non-constant time, so an attacker who can submit inputs to them and time them over the network may recover the key. uv 0.13.13 links rsa only through reqsign 3.x (reqsign-google, reqsign-azure-storage, reqsign-core). The private-key operation runs only when the user configures a GCS or Azure service-account key: the CLI then signs its own token assertion a few times per run (crates/uv-auth/src/credentials.rs). No remote party chooses what is signed or can time it, and uv serves no network endpoint. Fixed rsa 0.10.0 needs reqsign 4, which uv main has not taken. Verified 2026-12-06 from source; re-check on each version bump."
         }
       ]
     }
@@ -8797,6 +9222,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "CVE-2026-116586 is a denial of service from deeply nested JSON while parsing JOSE objects in go-jose v3 (no v3 fix; fixed in v4 4.1.6). Vault's own v3 users (wrapping, audit, PKI ACME JWS, OIDC provider, agent test helper) are ported to v4 from upstream main 644e857134 + 17daa72acd, and vault-plugin-auth-jwt v0.27.3 with cap v0.15.0 drop the plugin's v3. The one importer left is github.com/okta/okta-sdk-golang/v5/okta (Okta auth method), which uses v3 only to SIGN: createKeySigner and createClientAssertion (client.go:631-682) and the DPoP proof (client.go:1662-1663) build a jose.Signer and CompactSerialize a JWT. It never parses a JWK, parses a JOSE object or decrypts a JWE, which is where the flaw lives. The recipe fails the build if any package other than okta-sdk-golang/v5/okta imports v3 (go list -deps). Checked 2026-11-11 against vault 2.0.4 and 2.1.2 with okta-sdk-golang/v5 v5.0.2."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "vaultwarden",
+    "path": "vex/vaultwarden/2026-12-06",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/vaultwarden/2026-12-06",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-06T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations (decryption and signing) take non-constant time, so a network attacker who can time them may recover the private key. The recipe moves vaultwarden 1.37.5 to jsonwebtoken 12, so its RS256 session signing runs on the fixed rsa 0.10.0. rsa 0.9.10 stays only through openidconnect 4.1.0 for SSO, which authenticates to the provider with a client secret (src/sso_client.rs) and verifies ID tokens with the provider's public key; no private-key operation runs on 0.9.10. Verified 2026-12-06 from source; re-check on each version bump."
         }
       ]
     }
