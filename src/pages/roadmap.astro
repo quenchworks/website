@@ -225,7 +225,20 @@ const blockedGrouped = catsOf(blockedList);
                           blocked
                         </span>
                       </div>
-                      <p class="flex-1 text-sm leading-relaxed text-ash">{r.note}</p>
+                      <div class="flex-1">
+                        <p data-note class="line-clamp-4 text-sm leading-relaxed text-ash">{r.note}</p>
+                        <button
+                          type="button"
+                          data-note-open
+                          data-name={r.name}
+                          data-license={r.license}
+                          data-note={r.note}
+                          aria-haspopup="dialog"
+                          class="mt-2 font-mono text-[10px] uppercase tracking-widest text-paper/70 underline decoration-line underline-offset-4 transition-colors duration-200 hover:text-paper hover:decoration-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper/60"
+                        >
+                          read more
+                        </button>
+                      </div>
                       {r.blockedReason && (
                         <button
                           type="button"
@@ -304,7 +317,20 @@ const blockedGrouped = catsOf(blockedList);
                         </span>
                       )}
                     </div>
-                    <p class="flex-1 text-sm leading-relaxed text-ash">{r.note}</p>
+                    <div class="flex-1">
+                        <p data-note class="line-clamp-4 text-sm leading-relaxed text-ash">{r.note}</p>
+                        <button
+                          type="button"
+                          data-note-open
+                          data-name={r.name}
+                          data-license={r.license}
+                          data-note={r.note}
+                          aria-haspopup="dialog"
+                          class="mt-2 font-mono text-[10px] uppercase tracking-widest text-paper/70 underline decoration-line underline-offset-4 transition-colors duration-200 hover:text-paper hover:decoration-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper/60"
+                        >
+                          read more
+                        </button>
+                      </div>
                     {r.blocked && r.blockedReason && (
                       <button
                         type="button"
@@ -437,6 +463,50 @@ const blockedGrouped = catsOf(blockedList);
       </div>
     </div>
   </dialog>
+
+  <dialog
+    closedby="any"
+    id="note-dialog"
+    aria-labelledby="nd-title"
+    class="m-auto w-[calc(100%-2rem)] max-w-xl rounded-xl border border-line bg-graphite p-0 text-paper backdrop:bg-ink/70 backdrop:backdrop-blur-sm"
+  >
+    <div class="p-6">
+      <h2 id="nd-title" class="text-lg font-semibold tracking-tight"></h2>
+      <p id="nd-license" class="mt-2 font-mono text-[10px] uppercase tracking-widest text-ash"></p>
+      <p id="nd-note" class="mt-4 max-h-[60vh] overflow-y-auto text-sm leading-relaxed text-ash"></p>
+      <div class="mt-6 flex justify-end">
+        <button
+          id="nd-close"
+          type="button"
+          class="rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper"
+        >
+          close
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Notes are clamped to four lines; "read more" shows only where the clamp cut text, and opens the full note.
+    const nd = document.getElementById('note-dialog') as HTMLDialogElement | null;
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-note-open]')) {
+      const p = btn.previousElementSibling as HTMLElement | null;
+      if (p && p.scrollHeight <= p.clientHeight + 1) btn.hidden = true;
+      btn.addEventListener('click', () => {
+        if (!nd) return;
+        document.getElementById('nd-title')!.textContent = btn.dataset.name ?? '';
+        document.getElementById('nd-license')!.textContent = btn.dataset.license ?? '';
+        document.getElementById('nd-note')!.textContent = btn.dataset.note ?? '';
+        nd.showModal();
+      });
+    }
+    document.getElementById('nd-close')?.addEventListener('click', () => nd?.close());
+    if (nd && !('closedBy' in HTMLDialogElement.prototype)) {
+      nd.addEventListener('click', (e) => {
+        if (e.target === nd) nd.close();
+      });
+    }
+  </script>
 
   <script>
     const dlg = document.getElementById('blocked-dialog') as HTMLDialogElement | null;
