@@ -125,12 +125,22 @@
     "note": "Low-code internal-tools and admin-panel builder backed by PostgreSQL and Redis. Measured 2026-09-30 (v2.4.2, no release binaries, no Wolfi package): the upstream image is all-in-one under supervisor (Java server, React editor, Node RTS and MCP, Caddy, Redis, PostgreSQL and MongoDB). Appsmith has since removed PostgreSQL support (scripts/prepare_server_artifacts.sh builds only the MongoDB server), so the server needs MongoDB, which is SSPL. A clean image would run against an external MongoDB, or FerretDB/DocumentDB if Appsmith's use of transactions works there, which is unverified. Maven and yarn builds exceed the local gate, so it is gated in CI."
   },
   {
+    "name": "wger",
+    "category": "Apps & productivity",
+    "license": "AGPL-3.0",
+    "licenseClean": "clean",
+    "priority": "next",
+    "note": "Self-hosted fitness and workout manager: exercise database, workout plans, nutrition and weight tracking, with a REST API (Django, PostgreSQL, Redis and Celery). Sized 2026-12-07 at 2.7: package-lock.json is clean; uv.lock has 80 findings, 79 fixable by floats (certifi, djangorestframework 3.18.2 past its ~=3.17 pin, oauthlib 4, pillow 13 past its ~=12.3 pin, pyjwt 2.15, soupsieve, tornado, urllib3). One pyjwt advisory (CVE-2026-103001) has no fix: VEX from wger's JWT use or hold."
+  },
+  {
     "name": "DocuSeal",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "priority": "next",
-    "note": "Document signing: build PDF forms, send them for signature, and keep an audit trail (Ruby on Rails, PostgreSQL, Redis for Sidekiq). Sized 2026-12-07 at 3.4.2: three Ruby findings fixed by floats (puma 8.0.2 to 8.0.4, websocket-driver 0.8.2 to 0.9.2, rack-proxy 0.7.7 to 1.0.3 under shakapacker). The 200 yarn findings are front-end build tooling and not shipped. Ruby 4.0.10 and libvips come from Wolfi. pdfium needs a pinned prebuilt, and onnxruntime is vendored in its gem. The license adds attribution terms to AGPL-3.0."
+    "priority": "planned",
+    "note": "Document signing: build PDF forms, send them for signature, and keep an audit trail (Ruby on Rails, PostgreSQL, Redis for Sidekiq). Sized 2026-12-07 at 3.4.2: three Ruby findings fixed by floats (puma 8.0.2 to 8.0.4, websocket-driver 0.8.2 to 0.9.2, rack-proxy 0.7.7 to 1.0.3 under shakapacker). The 200 yarn findings are front-end build tooling and not shipped. Ruby 4.0.10 and libvips come from Wolfi. pdfium needs a pinned prebuilt, and onnxruntime is vendored in its gem. The license adds attribution terms to AGPL-3.0. HELD 2026-12-07 (images#201): every release since 2026-08 calls 9 functions that exist only in DocuSeal's own pdfium build (FPDF_HasOnlyDSSChanges, FPDF_RemoveOrphanObjects and more), published for musl only with unpublished patches, so it can be neither built nor loaded on glibc; stock pdfium stops the boot. The rest gated (0 fixable). Re-check 2026-12-21.",
+    "blocked": true,
+    "blockedReason": "Needs DocuSeal's private pdfium build (9 custom functions, musl only, patches unpublished); stock pdfium stops the boot."
   },
   {
     "name": "Huginn",
