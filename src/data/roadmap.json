@@ -125,12 +125,20 @@
     "note": "Low-code internal-tools and admin-panel builder backed by PostgreSQL and Redis. Measured 2026-09-30 (v2.4.2, no release binaries, no Wolfi package): the upstream image is all-in-one under supervisor (Java server, React editor, Node RTS and MCP, Caddy, Redis, PostgreSQL and MongoDB). Appsmith has since removed PostgreSQL support (scripts/prepare_server_artifacts.sh builds only the MongoDB server), so the server needs MongoDB, which is SSPL. A clean image would run against an external MongoDB, or FerretDB/DocumentDB if Appsmith's use of transactions works there, which is unverified. Maven and yarn builds exceed the local gate, so it is gated in CI."
   },
   {
-    "name": "Huginn",
+    "name": "Heimdall",
     "category": "Apps & productivity",
     "license": "MIT",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Agents that watch the web, react to events and run automations, like a self-hosted IFTTT or Zapier (Ruby on Rails, MySQL or PostgreSQL). v2026.11.30. Added 2026-12-07 as next after Davis shipped: Rails 8.1, one finding in its lockfile (websocket-driver 0.9.1)."
+    "note": "Application dashboard: a start page of links and live tiles for the services you run, with per-user pages (PHP / Laravel 13, SQLite). v2.8.5. Added 2026-12-07 as next after Huginn was held: findings in laravel/framework 13.39.0 and six Symfony 8.1/7.4 packages, all fixed by patch releases on their own lines."
+  },
+  {
+    "name": "Huginn",
+    "category": "Apps & productivity",
+    "license": "MIT",
+    "licenseClean": "clean",
+    "priority": "planned",
+    "note": "Agents that watch the web, react to events and run automations, like a self-hosted IFTTT or Zapier (Ruby on Rails, MySQL or PostgreSQL). v2026.11.30. Added 2026-12-07 as next after Davis shipped: Rails 8.1, one finding in its lockfile (websocket-driver 0.9.1). HELD 2026-12-07 (images#196): its JavaScript Agent runs user code in mini_racer, whose libv8-node 24.12.0.1 (the newest release) embeds the V8 from Node 24.12.0, eleven Node 24 releases behind 24.23.0 and invisible to scanners. Re-check when libv8-node publishes a newer Node 24 build."
   },
   {
     "name": "Gotenberg",
