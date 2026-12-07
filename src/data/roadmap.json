@@ -80,8 +80,8 @@
     "category": "Storage & platform",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "priority": "next",
-    "note": "Scalable distributed object store (S3 + HDFS). Measured 2026-09-28: the 2.2.1 distribution carries 143 fixable findings in 22 jars. Most swap on their own line (netty 4.1.137, jackson 2.21.5, log4j 2.26.1), but jetty-server 9.4 is fixed only in 12.1, spring-core 5.3.39 only in 7.0 and aircompressor 0.27 only in 2.x. Needs an upstream move off those lines. Re-checked 2026-11-14: 2.2.2 still pins jetty 9.4.58 and spring 5.3.39. Re-measured 2026-12-07 (2.2.2): 118 findings in 39 package lines, mostly netty 4.1.130 (same-line 4.1.137 swap), plus jetty 9.4.58 (9.4.63 for most; jetty-server fixed only on 12.x), jline 3.30.15, guava, snappy-java 1.1.10.9, kerby-asn1 2.1.2, opentelemetry 1.62 (family swap), aircompressor 2.0.3 (major), derby and spring-core 5.3.39 (fixed only on 6.x: VEX with evidence or hold)."
+    "priority": "planned",
+    "note": "Scalable distributed object store (S3 + HDFS). Measured 2026-09-28: the 2.2.1 distribution carries 143 fixable findings in 22 jars. Most swap on their own line (netty 4.1.137, jackson 2.21.5, log4j 2.26.1), but jetty-server 9.4 is fixed only in 12.1, spring-core 5.3.39 only in 7.0 and aircompressor 0.27 only in 2.x. Needs an upstream move off those lines. Re-checked 2026-11-14: 2.2.2 still pins jetty 9.4.58 and spring 5.3.39. Re-measured 2026-12-07 (2.2.2): 118 findings in 39 package lines, mostly netty 4.1.130 (same-line 4.1.137 swap), plus jetty 9.4.58 (9.4.63 for most; jetty-server fixed only on 12.x), jline 3.30.15, guava, snappy-java 1.1.10.9, kerby-asn1 2.1.2, opentelemetry 1.62 (family swap), aircompressor 2.0.3 (major), derby and spring-core 5.3.39 (fixed only on 6.x: VEX with evidence or hold). HELD 2026-12-07 (images#192): Ozone 2.2.2 runs Jetty 9.4.58, and the fixes for CVE-2026-2332 (HIGH request smuggling) and CVE-2026-10050 exist only in commercial Jetty 9.4 builds. Ozone master is on Jetty 12.1.14, kerby 2.1.2, ratis-thirdparty 1.1.1 and Spring 7 for 2.3.0, which has no release date. Re-check 2026-12-21 or at 2.3.0."
   },
   {
     "name": "Dokploy",
@@ -115,6 +115,14 @@
     "licenseClean": "agpl",
     "priority": "planned",
     "note": "PHP customer relationship management application backed by MySQL or MariaDB. Measured 2026-10-04 on 8.10.2: the shipped frontend is Angular 18 (203 yarn.lock findings, fixed only in Angular 19 and later) and api-platform/core v3.4.17 is fixed only in v4, so both need major ports upstream; guzzle and flysystem would float. Held until SuiteCRM moves to Angular 19+ and api-platform 4."
+  },
+  {
+    "name": "Node-RED",
+    "category": "Workflow & data",
+    "license": "Apache-2.0",
+    "licenseClean": "clean",
+    "priority": "next",
+    "note": "Low-code flow editor for wiring APIs, devices and services. Measured 2026-12-07: node-red 5.0.10 (2026-11-17) installs 238 production packages and Trivy (comprehensive) finds 0 fixable findings. Node app on Wolfi nodejs; chart with a persistent user directory and an admin login (adminAuth) from a Secret."
   },
   {
     "name": "Appsmith",
