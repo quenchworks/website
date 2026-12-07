@@ -125,19 +125,11 @@
     "note": "Low-code internal-tools and admin-panel builder backed by PostgreSQL and Redis. Measured 2026-09-30 (v2.4.2, no release binaries, no Wolfi package): the upstream image is all-in-one under supervisor (Java server, React editor, Node RTS and MCP, Caddy, Redis, PostgreSQL and MongoDB). Appsmith has since removed PostgreSQL support (scripts/prepare_server_artifacts.sh builds only the MongoDB server), so the server needs MongoDB, which is SSPL. A clean image would run against an external MongoDB, or FerretDB/DocumentDB if Appsmith's use of transactions works there, which is unverified. Maven and yarn builds exceed the local gate, so it is gated in CI."
   },
   {
-    "name": "wger",
-    "category": "Apps & productivity",
-    "license": "AGPL-3.0",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "Self-hosted fitness and workout manager: exercise database, workout plans, nutrition and weight tracking, with a REST API (Django, PostgreSQL, Redis and Celery). Sized 2026-12-07 at 2.7: package-lock.json is clean; uv.lock has 80 findings, 79 fixable by floats (certifi, djangorestframework 3.18.2 past its ~=3.17 pin, oauthlib 4, pillow 13 past its ~=12.3 pin, pyjwt 2.15, soupsieve, tornado, urllib3). One pyjwt advisory (CVE-2026-103001) has no fix: VEX from wger's JWT use or hold."
-  },
-  {
     "name": "Synapse",
     "category": "Messaging",
     "license": "AGPL-3.0",
     "licenseClean": "clean",
-    "priority": "planned",
+    "priority": "next",
     "note": "Matrix homeserver from Element: federated chat, rooms and end-to-end encrypted messaging with a client-server and federation API (Python with a Rust extension, PostgreSQL). Sized 2026-12-07 at v1.166.0: poetry.lock has 3 fixable findings (soupsieve 4, tornado 6.6.1, setuptools), Cargo.lock is clean; the Go findings sit in complement/, a test harness that is not shipped. Queued as next after wger."
   },
   {
