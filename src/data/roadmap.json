@@ -125,12 +125,12 @@
     "note": "Low-code internal-tools and admin-panel builder backed by PostgreSQL and Redis. Measured 2026-09-30 (v2.4.2, no release binaries, no Wolfi package): the upstream image is all-in-one under supervisor (Java server, React editor, Node RTS and MCP, Caddy, Redis, PostgreSQL and MongoDB). Appsmith has since removed PostgreSQL support (scripts/prepare_server_artifacts.sh builds only the MongoDB server), so the server needs MongoDB, which is SSPL. A clean image would run against an external MongoDB, or FerretDB/DocumentDB if Appsmith's use of transactions works there, which is unverified. Maven and yarn builds exceed the local gate, so it is gated in CI."
   },
   {
-    "name": "Davis",
+    "name": "Huginn",
     "category": "Apps & productivity",
     "license": "MIT",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "CalDAV and CardDAV server with a web admin for users, calendars and address books (PHP / Symfony on sabre/dav), backed by SQLite, MySQL or PostgreSQL. v5.6.4. Added 2026-12-07 as next after DokuWiki shipped: 16 vendored packages with findings, all fixed by patch releases on their own lines (Symfony 7.4, twig 3)."
+    "note": "Agents that watch the web, react to events and run automations, like a self-hosted IFTTT or Zapier (Ruby on Rails, MySQL or PostgreSQL). v2026.11.30. Added 2026-12-07 as next after Davis shipped: Rails 8.1, one finding in its lockfile (websocket-driver 0.9.1)."
   },
   {
     "name": "Gotenberg",
@@ -670,5 +670,13 @@
     "licenseClean": "clean",
     "priority": "planned",
     "note": "Browser-based IMAP webmail with an HTML composer, address book and plugins (PHP). 1.7.7. Added 2026-12-07. HELD 2026-12-07: the PHP dependencies scan clean, but the release bundles TinyMCE 5.10.9 (end of life; CVE-2024-29203, CVE-2024-29881, CVE-2024-38356 and CVE-2024-38357 are fixed only in 6.8 and 7.x), which scanners miss because it ships without a package.json; master is still on 5.10.9. Re-check when Roundcube moves to TinyMCE 6 or 7."
+  },
+  {
+    "name": "Pinry",
+    "category": "Apps & productivity",
+    "license": "BSD-2-Clause",
+    "licenseClean": "clean",
+    "priority": "planned",
+    "note": "Self-hosted image board for saving and tagging pictures from the web, like Pinterest (Django + Vue). v2.1.15. Added 2026-12-07. HELD 2026-12-07: the release locks Django 2.2 (end of life; fixes only in 4.2 and 5.2), Pillow 9, gunicorn 20 and a Vue 2 frontend with axios 0.21; moving those is a framework port, not a recipe float. Re-check when Pinry moves to a supported Django line."
   }
 ]
