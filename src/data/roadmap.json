@@ -125,14 +125,6 @@
     "note": "Low-code internal-tools and admin-panel builder backed by PostgreSQL and Redis. Measured 2026-09-30 (v2.4.2, no release binaries, no Wolfi package): the upstream image is all-in-one under supervisor (Java server, React editor, Node RTS and MCP, Caddy, Redis, PostgreSQL and MongoDB). Appsmith has since removed PostgreSQL support (scripts/prepare_server_artifacts.sh builds only the MongoDB server), so the server needs MongoDB, which is SSPL. A clean image would run against an external MongoDB, or FerretDB/DocumentDB if Appsmith's use of transactions works there, which is unverified. Maven and yarn builds exceed the local gate, so it is gated in CI."
   },
   {
-    "name": "Synapse",
-    "category": "Messaging",
-    "license": "AGPL-3.0",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "Matrix homeserver from Element: federated chat, rooms and end-to-end encrypted messaging with a client-server and federation API (Python with a Rust extension, PostgreSQL). Sized 2026-12-07 at v1.166.0: poetry.lock has 3 fixable findings (soupsieve 4, tornado 6.6.1, setuptools), Cargo.lock is clean; the Go findings sit in complement/, a test harness that is not shipped. Queued as next after wger."
-  },
-  {
     "name": "DocuSeal",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
@@ -706,5 +698,13 @@
     "note": "IP address management: subnets, VLANs, VRFs, scans and an API (PHP, MySQL or MariaDB). 1.9.3. Added 2026-12-07. HELD 2026-12-07: the composer lockfile scans clean, but the release vendors Bootstrap 3.4.1 (end of life; its XSS CVEs are fixed only in 4.x and 5.x), the same class that holds Roundcube. Re-check when phpIPAM moves to Bootstrap 4 or 5.",
     "blocked": true,
     "blockedReason": "1.9.3 vendors Bootstrap 3.4.1 (EOL) with XSS CVEs fixed only in Bootstrap 4.x and 5.x."
+  },
+  {
+    "name": "Homarr",
+    "category": "Apps & productivity",
+    "license": "Apache-2.0",
+    "licenseClean": "clean",
+    "priority": "next",
+    "note": "Self-hosted dashboard for a homelab or team: app tiles, widgets and integrations (Docker, *arr, Pi-hole, media servers), with users and boards. Sized 2026-12-08 at v2.16.0: a bun 1.4.5 + Turborepo monorepo on Node 24 with SQLite (or MySQL/PostgreSQL) and a bundled Redis for jobs; Wolfi carries bun 1.4.5 and nodejs-24 24.22.3, the versions upstream builds with. Image from source plus a chart with Redis as a subchart."
   }
 ]
