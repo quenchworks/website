@@ -117,20 +117,20 @@
     "note": "PHP customer relationship management application backed by MySQL or MariaDB. Measured 2026-10-04 on 8.10.2: the shipped frontend is Angular 18 (203 yarn.lock findings, fixed only in Angular 19 and later) and api-platform/core v3.4.17 is fixed only in v4, so both need major ports upstream; guzzle and flysystem would float. Held until SuiteCRM moves to Angular 19+ and api-platform 4."
   },
   {
-    "name": "Node-RED",
-    "category": "Workflow & data",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "Low-code flow editor for wiring APIs, devices and services. Measured 2026-12-07: node-red 5.0.10 (2026-11-17) installs 238 production packages and Trivy (comprehensive) finds 0 fixable findings. Node app on Wolfi nodejs; chart with a persistent user directory and an admin login (adminAuth) from a Secret."
-  },
-  {
     "name": "Appsmith",
     "category": "Apps & productivity",
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "next",
     "note": "Low-code internal-tools and admin-panel builder backed by PostgreSQL and Redis. Measured 2026-09-30 (v2.4.2, no release binaries, no Wolfi package): the upstream image is all-in-one under supervisor (Java server, React editor, Node RTS and MCP, Caddy, Redis, PostgreSQL and MongoDB). Appsmith has since removed PostgreSQL support (scripts/prepare_server_artifacts.sh builds only the MongoDB server), so the server needs MongoDB, which is SSPL. A clean image would run against an external MongoDB, or FerretDB/DocumentDB if Appsmith's use of transactions works there, which is unverified. Maven and yarn builds exceed the local gate, so it is gated in CI."
+  },
+  {
+    "name": "DokuWiki",
+    "category": "Apps & productivity",
+    "license": "GPL-2.0",
+    "licenseClean": "clean",
+    "priority": "next",
+    "note": "Wiki that stores pages as plain text files, no database. Measured 2026-12-07 with trivy rootfs (comprehensive) on dokuwiki-2026-07-14c: 1 finding, phpseclib 3.0.55 in vendor/ (fixed 3.0.57, same line). PHP on Wolfi php-fpm + nginx; chart with the data, conf and plugin dirs on a volume and the admin account from a Secret."
   },
   {
     "name": "Gotenberg",
