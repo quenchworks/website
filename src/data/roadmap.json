@@ -670,8 +670,8 @@
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "priority": "planned",
-    "note": "Logistics and supply-chain platform: fleet and order management, dispatch, driver app backend, storefront. v0.8.3 (2026-11-24). Laravel API on PHP 8.2-8.4 (one image runs the API, the queue worker and the scheduler), an Ember console, a SocketCluster realtime server and Caddy, on MySQL 8 and Redis. Its modules (core-api, fleetops-api, storefront-api, ...) are separate AGPL Composer packages. Size the PHP vendor tree's CVE findings and the Ember build first. Added 2026-11-24 on request."
+    "priority": "next",
+    "note": "Logistics and supply-chain platform: fleet and order management, dispatch, driver app backend, storefront. v0.8.3 (2026-11-24). Laravel API on PHP 8.2-8.4 (one image runs the API, the queue worker and the scheduler), an Ember console, a SocketCluster realtime server and Caddy, on MySQL 8 and Redis. Its modules (core-api, fleetops-api, storefront-api, ...) are separate AGPL Composer packages. Size the PHP vendor tree's CVE findings and the Ember build first. Added 2026-11-24 on request. Promoted to next 2026-12-08 after Portainer CE shipped: the only planned row not held or declined."
   },
   {
     "name": "Roundcube",
@@ -698,13 +698,5 @@
     "note": "IP address management: subnets, VLANs, VRFs, scans and an API (PHP, MySQL or MariaDB). 1.9.3. Added 2026-12-07. HELD 2026-12-07: the composer lockfile scans clean, but the release vendors Bootstrap 3.4.1 (end of life; its XSS CVEs are fixed only in 4.x and 5.x), the same class that holds Roundcube. Re-check when phpIPAM moves to Bootstrap 4 or 5.",
     "blocked": true,
     "blockedReason": "1.9.3 vendors Bootstrap 3.4.1 (EOL) with XSS CVEs fixed only in Bootstrap 4.x and 5.x."
-  },
-  {
-    "name": "Portainer CE",
-    "category": "Storage & platform",
-    "license": "Zlib",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "Web UI to manage Docker, Swarm and Kubernetes environments: containers, stacks, images, volumes, registries, users and teams. Added 2026-12-08 as next after Homarr shipped: 2.45.4 (2026-11-18; 2.39 is the LTS line), Zlib, maintained. Community Edition only (the Business Edition is a separate repository). Go backend plus the web frontend, built from source; the chart runs the server with its own SQLite store on a volume. Sized 2026-12-08 (images#205): docker, compose, kubectl and helm are linked into the one binary as libraries; the upstream image scans 27 fixable findings, all Go modules, closed by module floors except three daemon-side or Windows-only moby advisories, which get a VEX with symbol evidence."
   }
 ]
