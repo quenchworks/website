@@ -117,12 +117,12 @@
     "note": "PHP customer relationship management application backed by MySQL or MariaDB. Measured 2026-10-04 on 8.10.2: the shipped frontend is Angular 18 (203 yarn.lock findings, fixed only in Angular 19 and later) and api-platform/core v3.4.17 is fixed only in v4, so both need major ports upstream; guzzle and flysystem would float. Held until SuiteCRM moves to Angular 19+ and api-platform 4."
   },
   {
-    "name": "Appsmith",
-    "category": "Apps & productivity",
-    "license": "Apache-2.0",
+    "name": "Hoppscotch",
+    "category": "Developer tools",
+    "license": "MIT",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Low-code internal-tools and admin-panel builder backed by PostgreSQL and Redis. Measured 2026-09-30 (v2.4.2, no release binaries, no Wolfi package): the upstream image is all-in-one under supervisor (Java server, React editor, Node RTS and MCP, Caddy, Redis, PostgreSQL and MongoDB). Appsmith has since removed PostgreSQL support (scripts/prepare_server_artifacts.sh builds only the MongoDB server), so the server needs MongoDB, which is SSPL. A clean image would run against an external MongoDB, or FerretDB/DocumentDB if Appsmith's use of transactions works there, which is unverified. Maven and yarn builds exceed the local gate, so it is gated in CI."
+    "note": "Open-source API development platform (REST, GraphQL, WebSocket, SSE, MQTT, Socket.IO clients) with team workspaces, collections and environments: a self-hosted Postman alternative. 2026.11.1 (2026-11-30). A NestJS backend on PostgreSQL, the Vue web app and an admin dashboard (upstream ships them as one all-in-one image behind Caddy, or as separate images). Added 2026-12-08 as next after Appsmith shipped. Unsized: scan the pnpm lock and check for enterprise-only directories first."
   },
   {
     "name": "DocuSeal",
@@ -671,7 +671,7 @@
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
     "priority": "next",
-    "note": "Logistics and supply-chain platform: fleet and order management, dispatch, driver app backend, storefront. v0.9.4 (2026-12-06). Laravel API on PHP 8.2-8.4 (one image runs the API, the queue worker and the scheduler), an Ember console, a SocketCluster realtime server and Caddy, on MySQL 8 and Redis. Its modules (core-api, fleetops-api, storefront-api, ...) are separate AGPL Composer packages. Size the PHP vendor tree's CVE findings and the Ember build first. Added 2026-11-24 on request. Promoted to next 2026-12-08 after Portainer CE shipped: the only planned row not held or declined. Sized 2026-12-08 at v0.9.4 from the lockfiles: api/composer.lock has 16 findings, all in laravel/framework 12.72 and symfony 7.4.23 with fixes on the same majors (12.74, 7.4.24), so a composer float clears them; the console's pnpm lock has 90, nearly all build tooling, and the Ember console ships as static files. The modules (core-api, fleetops-api, storefront-api and others) are locked as tagged releases in composer.lock; the git submodules are dev checkouts."
+    "note": "Logistics and supply-chain platform: fleet and order management, dispatch, driver app backend, storefront. v0.9.4 (2026-12-06). Laravel API on PHP 8.2-8.4 (one image runs the API, the queue worker and the scheduler), an Ember console, a SocketCluster realtime server and Caddy, on MySQL 8 and Redis. Its modules (core-api, fleetops-api, storefront-api, ...) are separate AGPL Composer packages. Size the PHP vendor tree's CVE findings and the Ember build first. Added 2026-11-24 on request. Promoted to next 2026-12-08 after Portainer CE shipped: the only planned row not held or declined. Work started 2026-12-08 (images#207). Sized 2026-12-08 at v0.9.4 from the lockfiles: api/composer.lock has 16 findings, all in laravel/framework 12.72 and symfony 7.4.23 with fixes on the same majors (12.74, 7.4.24), so a composer float clears them; the console's pnpm lock has 90, nearly all build tooling, and the Ember console ships as static files. The modules (core-api, fleetops-api, storefront-api and others) are locked as tagged releases in composer.lock; the git submodules are dev checkouts."
   },
   {
     "name": "Roundcube",
