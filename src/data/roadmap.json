@@ -666,14 +666,6 @@
     "note": "Bans IPs from log patterns with host firewall rules. 1.1.1 (2026-08-15). Built for nodes and VMs (it edits the host's iptables/nftables), so it does not fit a container catalog; CrowdSec covers the in-cluster case. Added 2026-11-24 from an attack-protection review (IP blocking, WAF, rate limiting); the shipped Envoy Gateway, Traefik, HAProxy, Cilium and KEDA cover the rest."
   },
   {
-    "name": "Fleetbase",
-    "category": "Apps & productivity",
-    "license": "AGPL-3.0",
-    "licenseClean": "agpl",
-    "priority": "next",
-    "note": "Logistics and supply-chain platform: fleet and order management, dispatch, driver app backend, storefront. v0.9.4 (2026-12-06). Laravel API on PHP 8.2-8.4 (one image runs the API, the queue worker and the scheduler), an Ember console, a SocketCluster realtime server and Caddy, on MySQL 8 and Redis. Its modules (core-api, fleetops-api, storefront-api, ...) are separate AGPL Composer packages. Size the PHP vendor tree's CVE findings and the Ember build first. Added 2026-11-24 on request. Promoted to next 2026-12-08 after Portainer CE shipped: the only planned row not held or declined. Work started 2026-12-08 (images#207). Sized 2026-12-08 at v0.9.4 from the lockfiles: api/composer.lock has 16 findings, all in laravel/framework 12.72 and symfony 7.4.23 with fixes on the same majors (12.74, 7.4.24), so a composer float clears them; the console's pnpm lock has 90, nearly all build tooling, and the Ember console ships as static files. The modules (core-api, fleetops-api, storefront-api and others) are locked as tagged releases in composer.lock; the git submodules are dev checkouts."
-  },
-  {
     "name": "Roundcube",
     "category": "Apps & productivity",
     "license": "GPL-3.0",
@@ -698,5 +690,21 @@
     "note": "IP address management: subnets, VLANs, VRFs, scans and an API (PHP, MySQL or MariaDB). 1.9.3. Added 2026-12-07. HELD 2026-12-07: the composer lockfile scans clean, but the release vendors Bootstrap 3.4.1 (end of life; its XSS CVEs are fixed only in 4.x and 5.x), the same class that holds Roundcube. Re-check when phpIPAM moves to Bootstrap 4 or 5.",
     "blocked": true,
     "blockedReason": "1.9.3 vendors Bootstrap 3.4.1 (EOL) with XSS CVEs fixed only in Bootstrap 4.x and 5.x."
+  },
+  {
+    "name": "GlitchTip",
+    "category": "Observability",
+    "license": "MIT",
+    "licenseClean": "clean",
+    "priority": "next",
+    "note": "Error tracking that accepts the Sentry SDKs (errors, performance, uptime checks), a lighter Sentry alternative. v7.0.1 (2026-12-05), GitLab glitchtip/glitchtip-backend. A Django backend and Celery worker on PostgreSQL and Valkey, plus an Angular frontend served as static files. Added 2026-12-08 as next after Fleetbase shipped. Unsized: scan the uv lock and the frontend's npm lock first."
+  },
+  {
+    "name": "FreeScout",
+    "category": "Apps & productivity",
+    "license": "AGPL-3.0",
+    "licenseClean": "agpl",
+    "priority": "planned",
+    "note": "Help desk and shared mailbox (a Help Scout or Zendesk alternative), PHP / Laravel on MySQL or PostgreSQL. 1.8.254 (2026-12-05). Added 2026-12-08. Unsized: check the Laravel line and the vendored modules first."
   }
 ]
