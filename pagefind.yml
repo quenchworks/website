@@ -1,0 +1,9 @@
+# Pagefind indexes the English pages only. Every image, chart, VEX and docs page also exists under
+# /es/ and /ar/, and indexing all three wrote about 4,600 extra fragment files, which pushed the build
+# toward Cloudflare Pages' 20,000-file cap (website#11). Pagefind falls back to the largest index for a
+# page language it has no index for, so search on es/ar pages uses this one, and Search.astro sends
+# the reader to the localized page.
+# ponytail: the glob skips every top-level directory starting with "es" or "ar"; a new English section
+# named like that (essentials/, archive/) would drop out of search: add it here.
+site: dist
+glob: "{*.html,[!ae]*/**/*.html,a[!r]*/**/*.html,e[!s]*/**/*.html}"
