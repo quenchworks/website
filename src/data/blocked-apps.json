@@ -36,6 +36,12 @@
     "status": "STATUS: BLOCKED 2026-09-29, re-checked 2026-11-11 on 12.4. /usr/lib/jellyfin/libSkiaSharp.so\n  is a prebuilt NuGet binary (SkiaSharp.NativeAssets.Linux 3.119.4) that statically links\n  libjpeg-turbo 2.1.5.1, libpng, freetype, harfbuzz, webp and zlib where the scanner cannot\n  see them. Wolfi's apk carries the same blob and Wolfi has no Skia package.\n  UNBLOCK when Skia builds against system libraries, here or upstream.\nJellyfin from Wolfi's jellyfin and jellyfin-web apks, newest line only. Transcoding uses\nWolfi's software ffmpeg; hardware acceleration needs node GPU drivers."
   },
   {
+    "slug": "kavita",
+    "state": "held",
+    "measured": "2026-12-09",
+    "status": "STATUS 2026-12-09: HELD before first publish. Kavita 0.9.1.4 (and develop) pin AutoMapper 12.0.1, which\n  carries 3 HIGH (CVE-2026-32933, CVE-2026-128081, CVE-2026-128082, uncontrolled recursion DoS). The only\n  fixed releases are 15.1.x/16.x, relicensed RPL-1.5 or commercial (Lucky Penny Software), so neither a\n  swap nor a backport of the fix commits fits a GPL-3.0 app built clean. Resume when upstream drops or\n  replaces AutoMapper. Also pin System.Net.WebSockets.WebSocketProtocol >= 4.5.3 (CVE-2019-0564, from 4.5.1)\n  then. Chart draft and catalog row parked outside the repo; issue #219.\nkavita: Kavita (self-hosted reading server for manga, comics and books) from the release tag.\n.NET 10 server (dotnet publish of Kavita.Server, self-contained) plus the Angular UI built with npm.\nNative libraries are not taken from NuGet: NetVips.Native (prebuilt libvips) is dropped for Wolfi\nlibvips, and Docnet.Core's bundled pdfium is replaced with a current pdfium build per arch\n(bblanchon/pdfium-binaries; every pdfium entry point Kavita's Docnet calls is still exported, #219)."
+  },
+  {
     "slug": "linkwarden",
     "state": "held",
     "measured": "2026-11-17",
