@@ -1,11 +1,11 @@
 [
   {
-    "name": "Bazarr",
+    "name": "Unpackerr",
     "category": "Media & streaming",
-    "license": "GPL-3.0",
-    "licenseClean": "agpl",
+    "license": "MIT",
+    "licenseClean": "clean",
     "priority": "next",
-    "note": "Subtitle manager for Sonarr and Radarr libraries: searches providers, downloads, syncs and translates subtitles (Python + a Vite UI, SQLite or PostgreSQL). v1.6.2. Added 2026-12-10 as next after Prowlarr and Jackett shipped. Upstream vendors about 100 libraries in libs/ without metadata, so the image installs libs/version.txt as real packages and keeps only the patched forks in custom_libs."
+    "note": "Extracts completed downloads for Sonarr, Radarr, Lidarr and Readarr, or from watched folders, so the *arr apps can import them (Go with an embedded Svelte UI). v1.1.0. Added 2026-12-10 as next after Bazarr and autobrr shipped. RAR, 7z, zip and tar are decoded in Go, so the image needs no unrar or 7z."
   },
   {
     "name": "Linkwarden",
@@ -722,5 +722,15 @@
     "licenseClean": "agpl",
     "priority": "planned",
     "note": "TV series collection manager, the original *arr app. HELD 2026-12-10: the stable v4.0.20 line still builds on .NET 6 (end of life), v5 on .NET 10 is prerelease, and it carries the same ImageSharp 3.1.12 as Radarr (see Radarr). Re-check when v5 is released."
+  },
+  {
+    "name": "SABnzbd",
+    "category": "Media & streaming",
+    "license": "GPL-2.0-or-later",
+    "licenseClean": "agpl",
+    "priority": "planned",
+    "note": "Usenet downloader that pairs with Sonarr, Radarr and Prowlarr (Python, CherryPy). v5.1.3. HELD 2026-12-10: SABnzbd unpacks RAR only through RARLAB's unrar, which is freeware under a non-open license, and most Usenet releases are RAR; Wolfi also has no par2 for repairs. Unpackerr covers extraction for the *arr apps in the meantime.",
+    "blocked": true,
+    "blockedReason": "RAR extraction needs RARLAB unrar (not open source); par2 is not packaged in Wolfi."
   }
 ]
