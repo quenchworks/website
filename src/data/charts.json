@@ -24872,11 +24872,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.0",
+    "chartVersion": "1.0.2026121000",
     "appVersion": "1.7.5",
     "description": "LubeLogger: vehicle maintenance, fuel, tax and reminder records for a household, with attachments and an API. Data on a volume (LiteDB) or an external PostgreSQL. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/lubelogger",
-    "imageDigest": "sha256:f944f453b48ed59f9bd70c4bce6bf5de4475c0d81e4c05cb9b276e7ce17ba89d",
+    "imageDigest": "sha256:fe8ef0f85d9c50417d4d37c0a8bbbdaacdbf99248718b2825ab6a1078e8109f9",
     "repositoryID": "7dc09896-23b0-4a66-ab79-e61ea7d6df6d",
     "port": 8080,
     "upstream": "https://lubelogger.com",
@@ -24885,7 +24885,7 @@
     "images": [
       {
         "name": "lubelogger",
-        "image": "ghcr.io/quenchworks/images/lubelogger@sha256:f944f453b48ed59f9bd70c4bce6bf5de4475c0d81e4c05cb9b276e7ce17ba89d"
+        "image": "ghcr.io/quenchworks/images/lubelogger@sha256:fe8ef0f85d9c50417d4d37c0a8bbbdaacdbf99248718b2825ab6a1078e8109f9"
       }
     ],
     "valuesKeys": [
@@ -40217,11 +40217,11 @@
     "tier": "standard",
     "license": "BSD-3-Clause",
     "licenseClean": "clean",
-    "chartVersion": "1.0.0",
+    "chartVersion": "1.0.2026121000",
     "appVersion": "3.16.1",
     "description": "smtp4dev: a fake SMTP server for development and testing that captures every message, with a web UI, an API, IMAP and POP3 to read the mail back. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/smtp4dev",
-    "imageDigest": "sha256:f6f30842da698e1ec7e2a9e6ea4de463f44b834187a719cf83ed88aa530f968f",
+    "imageDigest": "sha256:2b5fc21eeaef2a21040fa150a0ea9744070aa391e4496e415edab0e548e030b6",
     "repositoryID": "a85a1e3a-4221-4f36-b354-254851379ee5",
     "upstream": "https://github.com/rnwood/smtp4dev",
     "chartRef": "oci://ghcr.io/quenchworks/charts/smtp4dev",
@@ -40229,7 +40229,7 @@
     "images": [
       {
         "name": "smtp4dev",
-        "image": "ghcr.io/quenchworks/images/smtp4dev@sha256:f6f30842da698e1ec7e2a9e6ea4de463f44b834187a719cf83ed88aa530f968f"
+        "image": "ghcr.io/quenchworks/images/smtp4dev@sha256:2b5fc21eeaef2a21040fa150a0ea9744070aa391e4496e415edab0e548e030b6"
       }
     ],
     "valuesKeys": [
@@ -41206,7 +41206,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026121001",
+    "chartVersion": "1.3.2026121002",
     "appVersion": "5.38.0",
     "description": "Gatus (status page and endpoint checks) with ntfy (push notifications) and Uptime Kuma (uptime monitors with a UI): Gatus alerts through ntfy and watches ntfy and Uptime Kuma from the first install. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "d2920a9d-e4a5-45f4-b177-324e6b335e72",
@@ -41230,7 +41230,7 @@
       },
       {
         "name": "uptime-kuma",
-        "image": "ghcr.io/quenchworks/images/uptime-kuma@sha256:8cda136a41043b86163c9daefed8aa98c363f48c9d43d5bcede4dc2108244bb8"
+        "image": "ghcr.io/quenchworks/images/uptime-kuma@sha256:1b5188e17ef76a36165e58af72a1605e0bf2f7e5e41bc4a0c326dade59b84c45"
       }
     ],
     "upstreams": [
@@ -41929,6 +41929,95 @@
       "tls.existingSecret",
       "tls.certManager",
       "tls.selfSigned",
+      "podLabels",
+      "podAnnotations",
+      "nodeSelector",
+      "affinity",
+      "tolerations",
+      "topologySpreadConstraints",
+      "priorityClassName",
+      "schedulerName",
+      "terminationGracePeriodSeconds",
+      "extraEnvVars",
+      "extraEnvVarsCM",
+      "extraEnvVarsSecret",
+      "extraVolumes",
+      "extraVolumeMounts",
+      "initContainers",
+      "sidecars",
+      "lifecycleHooks",
+      "podSecurityContext",
+      "containerSecurityContext",
+      "livenessProbe",
+      "readinessProbe",
+      "customLivenessProbe",
+      "customReadinessProbe",
+      "customStartupProbe",
+      "serviceAccount",
+      "serviceAccount.create",
+      "serviceAccount.name",
+      "serviceAccount.annotations",
+      "networkPolicy",
+      "networkPolicy.enabled",
+      "networkPolicy.allowExternal",
+      "podDisruptionBudget",
+      "podDisruptionBudget.enabled",
+      "podDisruptionBudget.minAvailable"
+    ]
+  },
+  {
+    "slug": "tautulli",
+    "name": "tautulli",
+    "category": "Media & streaming",
+    "summary": "Monitoring, history, statistics and notifications for a Plex Media Server, on SQLite. Built from source in a Python 3.14 virtualenv: the libraries upstream bundles without metadata are installed as real packages, so the CVE gate sees every one. Runs as uid 1001 on a read-only root filesystem.",
+    "tier": "standard",
+    "license": "GPL-3.0",
+    "licenseClean": "agpl",
+    "chartVersion": "1.0.2026121000",
+    "appVersion": "2.19.2",
+    "description": "Tautulli: monitoring, history, statistics and notifications for a Plex Media Server, on SQLite. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/tautulli",
+    "imageDigest": "sha256:e4abea1ebce5d34864d1699722bfaa16ae102f34ef1d5ca47411d651aa869bf2",
+    "repositoryID": "5976d1b1-ceea-47d6-b3b7-1259d5ee8309",
+    "port": 8181,
+    "upstream": "https://tautulli.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/tautulli",
+    "ahCategory": "skip-prediction",
+    "images": [
+      {
+        "name": "tautulli",
+        "image": "ghcr.io/quenchworks/images/tautulli@sha256:e4abea1ebce5d34864d1699722bfaa16ae102f34ef1d5ca47411d651aa869bf2"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.digest",
+      "image.pullPolicy",
+      "nameOverride",
+      "persistence",
+      "persistence.enabled",
+      "persistence.existingClaim",
+      "persistence.accessModes",
+      "persistence.size",
+      "persistence.storageClass",
+      "persistence.annotations",
+      "timezone",
+      "resources",
+      "resources.requests",
+      "resources.limits",
+      "service",
+      "service.type",
+      "service.port",
+      "service.annotations",
+      "service.externalTrafficPolicy",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.servicePort",
+      "ingress.hosts",
+      "ingress.tls",
       "podLabels",
       "podAnnotations",
       "nodeSelector",
@@ -45231,11 +45320,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121001",
+    "chartVersion": "1.0.2026121002",
     "appVersion": "2.5.13",
     "description": "Uptime Kuma, the self-hosted uptime monitor and status-page server, with SQLite on a PVC. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/uptime-kuma",
-    "imageDigest": "sha256:8cda136a41043b86163c9daefed8aa98c363f48c9d43d5bcede4dc2108244bb8",
+    "imageDigest": "sha256:1b5188e17ef76a36165e58af72a1605e0bf2f7e5e41bc4a0c326dade59b84c45",
     "repositoryID": "d65a4c9e-9401-471d-aa05-505c3b0063ec",
     "port": 3001,
     "upstream": "https://uptime.kuma.pet",
@@ -45244,7 +45333,7 @@
     "images": [
       {
         "name": "uptime-kuma",
-        "image": "ghcr.io/quenchworks/images/uptime-kuma@sha256:8cda136a41043b86163c9daefed8aa98c363f48c9d43d5bcede4dc2108244bb8"
+        "image": "ghcr.io/quenchworks/images/uptime-kuma@sha256:1b5188e17ef76a36165e58af72a1605e0bf2f7e5e41bc4a0c326dade59b84c45"
       }
     ],
     "valuesKeys": [
