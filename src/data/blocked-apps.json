@@ -54,6 +54,12 @@
     "status": "STATUS: BLOCKED 2026-10-20 on C/C++ libraries statically linked into the server, which the\nscanner cannot see. KFP v2 records every run in ML Metadata, so the kubeflow-pipelines chart\nis held on this too. Wolfi dropped the apk from its index on 2026-11-02, so unblocking needs a\nfrom-source build of upstream v1.21.0 (2026-06-09, newest).\n1.17.1 compiles in sqlite 3.39.2, zlib 1.2.12, gRPC 1.46.3, protobuf 3.21.9, mariadb\nconnector-c 3.0.8 and libpq from PostgreSQL 12.1 (zlib CVE-2022-37434, sqlite CVE-2025-6965,\nconnector/C CVE-2020-13249, gRPC CVE-2023-32731 among others); 1.21.0 still pins connector-c\n3.0.8 and PostgreSQL 12.1. Unblock when a release moves those, or with a bazel build that links\nWolfi's zlib, sqlite-libs, mariadb-connector-c and libpq via new_local_repository.\nThe CVE gate passes (it sees one Wolfi apk), so recheck-blocked skips it."
   },
   {
+    "slug": "node",
+    "state": "held",
+    "measured": "2026-12-10",
+    "status": "STATUS 2026-12-10: HELD (BLOCKED=1 since 2026-12-10, so its CVEs leave catalog totals as held; 2026-12-03 first held) on tar CVE-2026-140231 (npm's bundled tar 7.x; fixed only by da66090c in the tar 8\nrewrite, which npm has not adopted; images#186). CVE-2026-140230 is VEXed (73b352e0 is in our 2b84c67b backport).\nRe-checked 2026-12-10: unmet (npm 12.2.3 still requires tar ^7.5.22; newest 7.x is 7.5.24). node-gyp 13.2.0\nmoved to tar ^8.0.2. Re-check one week on (Dec 17): a Wolfi npm that bundles tar >= 8, or a 7.x release carrying da66090c.\nnode: apko-runtime. Wolfi packages Node by MAJOR (nodejs-<major>); the tag is the FULL version\nWolfi currently resolves. __VER__ = full version (tag + label); __VERMAJOR__ = major."
+  },
+  {
     "slug": "quickwit",
     "state": "held",
     "measured": "2026-11-30",
