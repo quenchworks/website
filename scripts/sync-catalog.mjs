@@ -235,6 +235,13 @@ try {
 for (const slug of chartDirs.sort()) {
   const dir = resolve(chartsDir, slug);
   const chartYaml = readYamlSafe(resolve(dir, 'Chart.yaml'));
+  // A deprecated chart is retired: its image is held, so the site stops offering it and the
+  // nightly scan (which reads this file) stops counting its pinned digest. Published chart
+  // versions stay on GHCR, and ArtifactHub shows the deprecation.
+  if (chartYaml?.deprecated === true) {
+    console.log(`- ${slug}: deprecated, not listed`);
+    continue;
+  }
   const valuesYaml = readYamlSafe(resolve(dir, 'values.yaml'));
   const ahRepo = readYamlSafe(resolve(dir, 'artifacthub-repo.yml'));
   const a = lockApps[slug] || {};
