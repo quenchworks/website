@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import VersionSwitcher from '../components/VersionSwitcher.astro';
 import { ghcr, CHART_VERSION_PAGES, type ChartEntry } from '../data/charts';
+import chartVersions from '../data/chart-versions.json';
 import { images } from '../data/images';
 import security from '../data/security.json';
 import CveReport from '../components/CveReport.astro';
@@ -40,6 +41,8 @@ const hasImage = images.some((i) => i.slug === entry.slug && i.status === 'avail
 const allVersions = (ah?.versions ?? []).map((v) => v.version);
 const versions = allVersions.length > 0 ? allVersions : [version];
 const isLatest = versions[0] === version;
+// Newest 12 Chart.yaml versions with the app each deploys (scripts/gen-chart-versions.mjs).
+const history = ((chartVersions as Record<string, { version: string; appVersion: string | null; date: string }[]>)[entry.slug] ?? []).slice(0, 12);
 
 const appVersion = ah?.appVersion ?? entry.appVersion;
 const signed = ah?.signed ?? true;
@@ -191,6 +194,31 @@ const ld = {
         <p class="mt-4 font-mono text-xs uppercase tracking-widest text-ash">{t('chart.ociVersion.heading')}</p>
         <pre class="mt-2 overflow-x-auto rounded-lg border border-line bg-ink p-3 font-mono text-xs text-paper"><code>{installRef}:{version}</code></pre>
         <p class="mt-2 text-xs text-ash">{t('chart.deployNote')}</p>
+      </section>
+    )}
+
+    {isLatest && history.length > 0 && (
+      <section class="mt-6 rounded-xl border border-line bg-graphite p-5" aria-labelledby="chart-history">
+        <h2 id="chart-history" class="font-mono text-xs uppercase tracking-widest text-ash">{t('chart.history.heading')}</h2>
+        <table class="mt-3 w-full text-start font-mono text-xs tabular-nums">
+          <thead class="text-ash">
+            <tr class="border-b border-line">
+              <th scope="col" class="py-1.5 pe-4 text-start font-normal">{t('chart.history.chart')}</th>
+              <th scope="col" class="py-1.5 pe-4 text-start font-normal">{t('chart.history.app')}</th>
+              <th scope="col" class="py-1.5 text-start font-normal">{t('chart.history.date')}</th>
+            </tr>
+          </thead>
+          <tbody class="text-paper">
+            {history.map((h) => (
+              <tr class="border-b border-line last:border-0">
+                <td class="py-1.5 pe-4">{h.version}</td>
+                <td class="py-1.5 pe-4">{h.appVersion ?? ''}</td>
+                <td class="py-1.5"><time datetime={h.date}>{h.date}</time></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="mt-3 text-xs text-ash">{t('chart.history.note')} <a href="/api/v1/chart-versions.json" class="text-link underline-offset-4 hover:underline">/api/v1/chart-versions.json</a></p>
       </section>
     )}
 
