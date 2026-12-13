@@ -1,5 +1,5 @@
 # Build stage: uv resolves and installs into a project venv, fast.
-FROM ghcr.io/quenchworks/images/uv:0.13.13 AS build
+FROM ghcr.io/quenchworks/images/uv:0.13.15 AS build
 USER root
 WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
@@ -12,7 +12,7 @@ COPY . .
 RUN ["uv", "sync", "--frozen", "--no-dev"]
 
 # Runtime stage: copy the venv + app onto a clean python base, nonroot.
-FROM ghcr.io/quenchworks/images/python:3.15.2 AS runtime
+FROM ghcr.io/quenchworks/images/python:3.15.3 AS runtime
 WORKDIR /app
 ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
