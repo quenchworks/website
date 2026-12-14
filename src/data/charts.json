@@ -3038,7 +3038,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121403",
+    "chartVersion": "1.2.2026121404",
     "appVersion": "1.0.0",
     "description": "Hardened Kubernetes backup: Velero with its AWS plugin, backing up to SeaweedFS over S3 in the same install, with generated keys, a bucket created at install and the backup location already configured. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "37f18e5b-c2a2-4ef9-8e60-bdc9a2c4d5cb",
@@ -3061,7 +3061,7 @@
       },
       {
         "name": "seaweedfs",
-        "image": "ghcr.io/quenchworks/images/seaweedfs@sha256:8e91754ef85eb3ffd18fad5cc4d1d35b61c4ec28d39f067215856ce36e689ff4"
+        "image": "ghcr.io/quenchworks/images/seaweedfs@sha256:27d04c00291f3857efe976ffcdc33ba985b3bbcd3034396ae370409c865f2f15"
       },
       {
         "name": "rclone",
@@ -9135,6 +9135,123 @@
     ]
   },
   {
+    "slug": "dawarich",
+    "name": "dawarich",
+    "category": "Apps & productivity",
+    "summary": "Dawarich: self-hosted location history, a Google Timeline replacement (imports from Google Takeout, OwnTracks, GPX and more; maps, trips and stats). Rails web and Sidekiq from one image, built from source on Wolfi Ruby 4.0 with rgeo on GEOS; needs PostgreSQL with PostGIS and Redis. No default admin account: ADMIN_EMAIL and ADMIN_PASSWORD create the first one. Runs as uid 1001, web on 3000.",
+    "tier": "standard",
+    "license": "AGPL-3.0",
+    "licenseClean": "agpl",
+    "chartVersion": "1.0.2026121500",
+    "appVersion": "1.25.0",
+    "description": "Dawarich, self-hosted location history (a Google Timeline replacement): web and sidekiq on the QuenchWorks image, with the bundled PostgreSQL on the postgis image and Valkey (or external ones), migrations and seeds on every start, uploads on a PVC, the first admin and the Rails secret generated once and kept across upgrades. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/dawarich",
+    "imageDigest": "sha256:6163c47c9b1a143cb910d236b74ded606e81a9c5f7ab887d9102412b38e0c2bb",
+    "repositoryID": "b77bcfc1-a8f9-4c5c-9396-67a447d8d561",
+    "port": 3000,
+    "upstream": "https://github.com/Freika/dawarich",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/dawarich",
+    "ahCategory": "skip-prediction",
+    "images": [
+      {
+        "name": "dawarich",
+        "image": "ghcr.io/quenchworks/images/dawarich@sha256:6163c47c9b1a143cb910d236b74ded606e81a9c5f7ab887d9102412b38e0c2bb"
+      },
+      {
+        "name": "postgis",
+        "image": "ghcr.io/quenchworks/images/postgis@sha256:d880399c63359ba21424688b484abca38fd17da70eb4dd37a539108b455e9167"
+      },
+      {
+        "name": "valkey",
+        "image": "ghcr.io/quenchworks/images/valkey@sha256:ba45e164e6b4a38665e0a56cf722b465117bce8a77fb88c7615bf42d8e8ab183"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.digest",
+      "image.pullPolicy",
+      "nameOverride",
+      "hosts",
+      "protocol",
+      "timezone",
+      "admin",
+      "admin.email",
+      "secrets",
+      "secrets.existingSecret",
+      "web",
+      "web.replicaCount",
+      "web.resources",
+      "sidekiq",
+      "sidekiq.replicaCount",
+      "sidekiq.extraArgs",
+      "sidekiq.resources",
+      "extraEnvVars",
+      "extraEnvVarsCM",
+      "extraEnvVarsSecret",
+      "postgresql",
+      "postgresql.enabled",
+      "postgresql.image",
+      "postgresql.auth",
+      "postgresql.primary",
+      "externalDatabase",
+      "externalDatabase.host",
+      "externalDatabase.port",
+      "externalDatabase.database",
+      "externalDatabase.username",
+      "externalDatabase.password",
+      "externalDatabase.existingSecret",
+      "externalDatabase.existingSecretPasswordKey",
+      "valkey",
+      "valkey.enabled",
+      "valkey.auth",
+      "externalRedis",
+      "externalRedis.host",
+      "externalRedis.port",
+      "externalRedis.password",
+      "externalRedis.existingSecret",
+      "externalRedis.existingSecretPasswordKey",
+      "waitForDatabase",
+      "waitForDatabase.image",
+      "persistence",
+      "persistence.enabled",
+      "persistence.size",
+      "persistence.storageClass",
+      "persistence.accessModes",
+      "persistence.existingClaim",
+      "service",
+      "service.type",
+      "service.port",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.host",
+      "ingress.tls",
+      "podLabels",
+      "podAnnotations",
+      "nodeSelector",
+      "affinity",
+      "tolerations",
+      "topologySpreadConstraints",
+      "priorityClassName",
+      "schedulerName",
+      "terminationGracePeriodSeconds",
+      "podSecurityContext",
+      "containerSecurityContext",
+      "serviceAccount",
+      "serviceAccount.create",
+      "serviceAccount.name",
+      "serviceAccount.annotations",
+      "networkPolicy",
+      "networkPolicy.enabled",
+      "networkPolicy.allowExternal",
+      "podDisruptionBudget",
+      "podDisruptionBudget.enabled",
+      "podDisruptionBudget.minAvailable"
+    ]
+  },
+  {
     "slug": "defectdojo",
     "name": "defectdojo",
     "category": "Security & supply chain",
@@ -10432,11 +10549,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
+    "chartVersion": "1.0.2026121401",
     "appVersion": "11.4.3",
     "description": "Dozzle: a real-time log viewer for Kubernetes pods (reads logs through the API), with simple auth and a generated password on by default. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/dozzle",
-    "imageDigest": "sha256:af9bb8bedfb8147cf5cc167093ba5138c4a8331514b45344dc187d4ad59092d1",
+    "imageDigest": "sha256:594bbe340a8749d879815e56a76cd8b03538427b1763efa447d67ba757756b16",
     "repositoryID": "8310588a-1c4c-47b7-9857-05c39fbf1abf",
     "port": 8080,
     "upstream": "https://dozzle.dev",
@@ -10445,7 +10562,7 @@
     "images": [
       {
         "name": "dozzle",
-        "image": "ghcr.io/quenchworks/images/dozzle@sha256:af9bb8bedfb8147cf5cc167093ba5138c4a8331514b45344dc187d4ad59092d1"
+        "image": "ghcr.io/quenchworks/images/dozzle@sha256:594bbe340a8749d879815e56a76cd8b03538427b1763efa447d67ba757756b16"
       }
     ],
     "valuesKeys": [
@@ -17079,8 +17196,8 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121401",
-    "appVersion": "4.12.41",
+    "chartVersion": "1.1.2026121402",
+    "appVersion": "4.12.42",
     "description": "Hardened Gravitee API Management (APIM) community edition on CVE-gated nonroot images. The gateway, the management API and the console, with a bundled MongoDB. Enterprise plugins are not included.",
     "imageRepository": "ghcr.io/quenchworks/images/gravitee-apim",
     "repositoryID": "68a948d3-d93d-489e-87b8-3fc020858af4",
@@ -17090,15 +17207,15 @@
     "images": [
       {
         "name": "gravitee-gateway",
-        "image": "ghcr.io/quenchworks/images/gravitee-gateway@sha256:dd42041cdb98ae0a342a54771eb01d659b84fdca1fc0de4afe102eb0830f113e"
+        "image": "ghcr.io/quenchworks/images/gravitee-gateway@sha256:a02b498fed5aa3d9d28742c20c8f908be586f32968e5e3de8a9c844529fba55c"
       },
       {
         "name": "gravitee-management-api",
-        "image": "ghcr.io/quenchworks/images/gravitee-management-api@sha256:11f30dbae85d4e0f414a537625188e22d36fdbad06dab565095ad2b2a34018c7"
+        "image": "ghcr.io/quenchworks/images/gravitee-management-api@sha256:404da6400d15d6677680084295a77e679da682fb5e75f10bb4ea510cb258818d"
       },
       {
         "name": "gravitee-console",
-        "image": "ghcr.io/quenchworks/images/gravitee-console@sha256:72f91b1f88cfe8e50c7fe70b8352e1671c2add91bcaeff2ddfb77e3c487498f2"
+        "image": "ghcr.io/quenchworks/images/gravitee-console@sha256:78e02892e286cd7db84a957fa971fea3454cff18f74d928450a8cb3f8947f760"
       },
       {
         "name": "mongodb",
@@ -24593,7 +24710,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026121400",
+    "chartVersion": "1.4.2026121401",
     "appVersion": "1.0.0",
     "description": "Hardened open lakehouse: Trino queries Apache Iceberg tables cataloged by Nessie and stored in SeaweedFS over S3, wired together with generated S3 keys and a bucket created at install. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "1ee7f195-4485-4dc4-bfe7-991a1c23e4b9",
@@ -24617,7 +24734,7 @@
       },
       {
         "name": "seaweedfs",
-        "image": "ghcr.io/quenchworks/images/seaweedfs@sha256:8e91754ef85eb3ffd18fad5cc4d1d35b61c4ec28d39f067215856ce36e689ff4"
+        "image": "ghcr.io/quenchworks/images/seaweedfs@sha256:27d04c00291f3857efe976ffcdc33ba985b3bbcd3034396ae370409c865f2f15"
       },
       {
         "name": "rclone",
@@ -40319,11 +40436,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121401",
-    "appVersion": "4.57",
+    "chartVersion": "1.1.2026121400",
+    "appVersion": "4.58",
     "description": "Fast distributed storage for blobs, objects, and files (S3 API) built on Facebook's Haystack design, with O(1) disk seeks for billions of small files. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/seaweedfs",
-    "imageDigest": "sha256:8e91754ef85eb3ffd18fad5cc4d1d35b61c4ec28d39f067215856ce36e689ff4",
+    "imageDigest": "sha256:27d04c00291f3857efe976ffcdc33ba985b3bbcd3034396ae370409c865f2f15",
     "repositoryID": "c0e22525-4794-4f13-a436-671e0a536544",
     "port": 8333,
     "upstream": "https://github.com/seaweedfs/seaweedfs",
@@ -40332,7 +40449,7 @@
     "images": [
       {
         "name": "seaweedfs",
-        "image": "ghcr.io/quenchworks/images/seaweedfs@sha256:8e91754ef85eb3ffd18fad5cc4d1d35b61c4ec28d39f067215856ce36e689ff4"
+        "image": "ghcr.io/quenchworks/images/seaweedfs@sha256:27d04c00291f3857efe976ffcdc33ba985b3bbcd3034396ae370409c865f2f15"
       }
     ],
     "valuesKeys": [
@@ -41184,7 +41301,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121402",
+    "chartVersion": "1.4.2026121400",
     "appVersion": "1.0.0",
     "description": "Self-hosted Sigstore: the Fulcio certificate authority, the Rekor v2 transparency log and the Timestamp Authority in one install, for keyless signing with cosign against your own infrastructure. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "4cfa0c3a-d87f-44a2-a39f-ec380e014b4a",
@@ -41200,11 +41317,11 @@
     "images": [
       {
         "name": "fulcio",
-        "image": "ghcr.io/quenchworks/images/fulcio@sha256:194e9656281cb605807a934bbdec0d135ed4e93b3ea482d39031555808185a1e"
+        "image": "ghcr.io/quenchworks/images/fulcio@sha256:629656ba82daeeac9c45fabcdafd0c616a09d9d9671aa2ba292c655dca8b340e"
       },
       {
         "name": "rekor-tiles",
-        "image": "ghcr.io/quenchworks/images/rekor-tiles@sha256:f365e1ebdeda65c74c42a03b2ed71bef805bc57347791bf34860dfc2b274536f"
+        "image": "ghcr.io/quenchworks/images/rekor-tiles@sha256:08737c7200e59ce75e0f3a2362f2c376f43a0f2e6c8598542c7efc173bfe84cf"
       },
       {
         "name": "caddy",
@@ -42346,11 +42463,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121402",
+    "chartVersion": "1.0.2026121403",
     "appVersion": "1.56.2",
     "description": "SpiceDB, the Authzed open-source, Google Zanzibar-inspired database for fine-grained authorization (ReBAC/relationship-based permissions) over a gRPC API. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/spicedb",
-    "imageDigest": "sha256:4a7c18ac244eb738e3cee9b41e7a4d6410a4db1667f23a716f5704480e2762b8",
+    "imageDigest": "sha256:655fad9d0bff892fa84f39e679eae5a92081a9a824780476be90543798dbacc8",
     "repositoryID": "820d8604-d2b5-459b-af41-2be29d05eccf",
     "upstream": "https://authzed.com",
     "chartRef": "oci://ghcr.io/quenchworks/charts/spicedb",
@@ -42358,7 +42475,7 @@
     "images": [
       {
         "name": "spicedb",
-        "image": "ghcr.io/quenchworks/images/spicedb@sha256:4a7c18ac244eb738e3cee9b41e7a4d6410a4db1667f23a716f5704480e2762b8"
+        "image": "ghcr.io/quenchworks/images/spicedb@sha256:655fad9d0bff892fa84f39e679eae5a92081a9a824780476be90543798dbacc8"
       }
     ],
     "valuesKeys": [
