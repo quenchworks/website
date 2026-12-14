@@ -8,12 +8,20 @@
     "note": "Collaborative bookmark manager that archives each page as a screenshot, PDF and single HTML file (Next.js + a Node worker, PostgreSQL). HELD 2026-11-17: every archive format goes through Chromium, and public Wolfi chromium has been frozen at 149.0.7827.53 since June 2026 with over 1,600 fixable findings, the same wall that holds Gotenberg. The recipe builds and is kept ready; re-check when a scannable Chromium source exists."
   },
   {
-    "name": "Seerr",
-    "category": "Media & streaming",
-    "license": "MIT",
+    "name": "PostGIS",
+    "category": "Databases & engines",
+    "license": "GPL-2.0-or-later",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Media request and discovery manager for Jellyfin, Plex and Emby (Next.js, SQLite or PostgreSQL); the merged successor of Jellyseerr and Overseerr. v3.5.2. Added 2026-12-15 as next after TubeArchivist shipped; sized clean earlier as Jellyseerr 3.5.2. It talks to a Jellyfin, Plex or Emby server and to Sonarr and Radarr over their APIs."
+    "note": "Spatial types, indexes and functions for PostgreSQL, as a PostgreSQL image with the extension built in. v3.7.0. Added 2026-12-15. Wolfi's postgis-18/19 apks link Wolfi's own PostgreSQL, and ours is built from source, so PostGIS is compiled against our server per line (17, 18, 19), on Wolfi's GEOS, PROJ and GDAL. Unblocks Dawarich."
+  },
+  {
+    "name": "Dawarich",
+    "category": "Apps & productivity",
+    "license": "AGPL-3.0",
+    "licenseClean": "clean",
+    "priority": "planned",
+    "note": "Self-hosted location history (a Google Timeline replacement): imports, maps, trips and stats. Rails with Sidekiq on PostgreSQL with PostGIS and Redis. v1.25.0. Added 2026-12-15; waits on the PostGIS image."
   },
   {
     "name": "wallabag",
