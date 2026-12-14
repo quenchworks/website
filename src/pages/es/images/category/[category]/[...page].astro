@@ -30,7 +30,7 @@ const { page, category } = Astro.props as Props;
 
 const count = images.filter((i) => i.status === 'available' && i.category === category).length;
 const heading = `${category} images`;
-const intro = `Hardened container images in the ${category.toLowerCase()} category. Built from source on Wolfi, scanned to zero fixable CVEs, cosign-signed, and pinned by digest.`;
+const intro = `Hardened container images in the ${category.toLowerCase()} category. Built from source on Wolfi, CVE-gated at build, cosign-signed, and pinned by digest.`;
 
 // Sibling categories so users can hop between them without going back out.
 const available = images.filter((i) => i.status === 'available');
