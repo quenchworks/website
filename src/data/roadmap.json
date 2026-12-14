@@ -1,13 +1,5 @@
 [
   {
-    "name": "qBittorrent",
-    "category": "Media & streaming",
-    "license": "GPL-2.0-or-later",
-    "licenseClean": "agpl",
-    "priority": "next",
-    "note": "Headless torrent client (qbittorrent-nox) with a web UI and API, the client most *arr setups use. 5.3.1. Sized 2026-12-10: Wolfi packages qt6-qtbase, Boost and OpenSSL, but not Qt Tools, whose LinguistTools the build requires, nor libtorrent-rasterbar; both build from source first (libtorrent 2.1.3, Qt Tools at the qt6-qtbase version)."
-  },
-  {
     "name": "Linkwarden",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
@@ -16,12 +8,22 @@
     "note": "Collaborative bookmark manager that archives each page as a screenshot, PDF and single HTML file (Next.js + a Node worker, PostgreSQL). HELD 2026-11-17: every archive format goes through Chromium, and public Wolfi chromium has been frozen at 149.0.7827.53 since June 2026 with over 1,600 fixable findings, the same wall that holds Gotenberg. The recipe builds and is kept ready; re-check when a scannable Chromium source exists."
   },
   {
+    "name": "TubeArchivist",
+    "category": "Media & streaming",
+    "license": "GPL-3.0",
+    "licenseClean": "clean",
+    "priority": "next",
+    "note": "Self-hosted YouTube archive: subscribe to channels and playlists, download with yt-dlp, and browse, search and watch them in a web UI (Django, Celery, React). v0.6.1 (2026-11-29). Sized 2026-12-14: Wolfi has python-3.14, ffmpeg, deno (yt-dlp challenge solving) and tini; AtomicParsley is not in Wolfi and builds from source. Needs Elasticsearch and Redis, both already in the catalog. Two requirements are git commits (django-celery-beat, the bgutil PO token plugin), pinned by hash.",
+    "blocked": true,
+    "blockedReason": "2.6.17 runs on Symfony 4.4 (EOL) and guzzle 5: 157 findings that need framework major upgrades, not dependency floats. 2.7.0 (Symfony 5.4) is alpha.1 as of 2026-11-15."
+  },
+  {
     "name": "wallabag",
     "category": "Apps & productivity",
     "license": "MIT",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Read-it-later service that saves web articles for offline reading, with tags, annotations, e-book export and mobile apps. v2.6.17, PHP (Symfony) on PostgreSQL, MySQL or SQLite. Added 2026-11-15. HELD 2026-11-15: 2.6.x is on Symfony 4.4 (EOL) and guzzle 5 (157 findings, framework majors). Re-check when 2.7.0 (Symfony 5.4) is released.",
+    "note": "Read-it-later service that saves web articles for offline reading, with tags, annotations, e-book export and mobile apps. v2.6.17, PHP (Symfony) on PostgreSQL, MySQL or SQLite. Added 2026-11-15. HELD 2026-11-15: 2.6.x is on Symfony 4.4 (EOL) and guzzle 5 (157 findings, framework majors). Re-check when 2.7.0 (Symfony 5.4) is released. Re-checked 2026-12-14: 2.6.19 is still on Symfony 4.4 and 2.7.0-alpha.2 moves to Symfony 5.4, also end of life.",
     "blocked": true,
     "blockedReason": "2.6.17 runs on Symfony 4.4 (EOL) and guzzle 5: 157 findings that need framework major upgrades, not dependency floats. 2.7.0 (Symfony 5.4) is alpha.1 as of 2026-11-15."
   },
@@ -509,7 +511,7 @@
     "license": "GPL-3.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Light LDAP server for user and group management with a web UI, as an identity backend for apps that speak LDAP. Added 2026-11-12: v0.6.3, maintained, GPL-3.0, Rust with a Rust/WASM frontend. HELD 2026-11-12: the server's auth crate pins opaque-ke 0.7, which needs curve25519-dalek 3.2.0 (CVE-2024-58262, fixed in 4.1.3); upstream main is still on both. opaque-ke 2+ changes the password protocol (stored passwords and the WASM client), so it cannot be bumped in a recipe. Also reqwest 0.11 pulls rustls 0.21 / rustls-webpki 0.101 (GHSA-82j2-j2ch-gfr8). Revisit when upstream moves to opaque-ke 2+."
+    "note": "Light LDAP server for user and group management with a web UI, as an identity backend for apps that speak LDAP. Added 2026-11-12: v0.6.3, maintained, GPL-3.0, Rust with a Rust/WASM frontend. HELD 2026-11-12: the server's auth crate pins opaque-ke 0.7, which needs curve25519-dalek 3.2.0 (CVE-2024-58262, fixed in 4.1.3); upstream main is still on both. opaque-ke 2+ changes the password protocol (stored passwords and the WASM client), so it cannot be bumped in a recipe. Also reqwest 0.11 pulls rustls 0.21 / rustls-webpki 0.101 (GHSA-82j2-j2ch-gfr8). Revisit when upstream moves to opaque-ke 2+. Re-checked 2026-12-14 at v0.6.4: main still pins opaque-ke 0.7.0 with curve25519-dalek 3.2.0."
   },
   {
     "name": "Crunchy PGO",
@@ -671,7 +673,7 @@
     "license": "GPL-3.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Browser-based IMAP webmail with an HTML composer, address book and plugins (PHP). 1.7.7. Added 2026-12-07. HELD 2026-12-07: the PHP dependencies scan clean, but the release bundles TinyMCE 5.10.9 (end of life; CVE-2024-29203, CVE-2024-29881, CVE-2024-38356 and CVE-2024-38357 are fixed only in 6.8 and 7.x), which scanners miss because it ships without a package.json; master is still on 5.10.9. Re-check when Roundcube moves to TinyMCE 6 or 7."
+    "note": "Browser-based IMAP webmail with an HTML composer, address book and plugins (PHP). 1.7.7. Added 2026-12-07. HELD 2026-12-07: the PHP dependencies scan clean, but the release bundles TinyMCE 5.10.9 (end of life; CVE-2024-29203, CVE-2024-29881, CVE-2024-38356 and CVE-2024-38357 are fixed only in 6.8 and 7.x), which scanners miss because it ships without a package.json; master is still on 5.10.9. Re-check when Roundcube moves to TinyMCE 6 or 7. Re-checked 2026-12-14 at 1.7.7: master still bundles TinyMCE 5.10.9."
   },
   {
     "name": "Pinry",
@@ -713,7 +715,7 @@
     "license": "GPL-3.0",
     "licenseClean": "agpl",
     "priority": "planned",
-    "note": "Movie collection manager that searches indexers (directly or through Prowlarr) and hands releases to a download client (.NET 10 + a webpack UI). v7.0.3.10918. HELD 2026-12-10 (images#232): it builds and boots from source, but it bundles SixLabors.ImageSharp 3.1.12 with six fixable CVEs (CVE-2026-106110, 106113-106116, 106118). The fixes ship only in 3.2.0+, which refuses to build without a commercial Six Labors license key, and upstream (master and develop) stays on 3.1.12. Re-check when upstream moves off 3.1 or a 3.1 fix appears."
+    "note": "Movie collection manager that searches indexers (directly or through Prowlarr) and hands releases to a download client (.NET 10 + a webpack UI). v7.0.3.10918. HELD 2026-12-10 (images#232): it builds and boots from source, but it bundles SixLabors.ImageSharp 3.1.12 with six fixable CVEs (CVE-2026-106110, 106113-106116, 106118). The fixes ship only in 3.2.0+, which refuses to build without a commercial Six Labors license key, and upstream (master and develop) stays on 3.1.12. Re-check when upstream moves off 3.1 or a 3.1 fix appears. Re-checked 2026-12-14: master and develop still pin ImageSharp 3.1.12; Lidarr pins the same."
   },
   {
     "name": "Sonarr",
