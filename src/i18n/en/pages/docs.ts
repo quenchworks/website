@@ -1,0 +1,30 @@
+// Copy for the docs/index page.
+const copy = {
+  n0FixableCves: '0 fixable CVEs',
+  aHardTrivyGate: 'A hard Trivy gate; a fixable CVE fails the build, so nothing ships dirty.',
+  builtFromSource: 'Built from source',
+  compiledOnWolfiWith: 'Compiled on Wolfi with melange + apko. No Dockerfile, nothing inherited.',
+  nonrootReadOnly: 'Nonroot, read-only',
+  uid1001ReadOnly: 'uid 1001, read-only root filesystem, all capabilities dropped.',
+  multiArch: 'Multi-arch',
+  linuxAmd64LinuxArm64: 'linux/amd64 + linux/arm64, one signed index.',
+  signed: 'Signed',
+  cosignKeylessTiedTo: 'cosign keyless, tied to the build workflow and logged in Rekor.',
+  pinnedByDigest: 'Pinned by digest',
+  chartsReferenceImagesBy: 'Charts reference images by sha256, never a moving tag.',
+  docs: 'docs',
+  docsQuenchworks: 'Docs · QuenchWorks',
+  howToInstallVerify: 'How to install, verify, pin, configure, and migrate to QuenchWorks images and charts.',
+  docs2: 'Docs',
+  shortPracticalGuidesFor: 'Short, practical guides for using the catalog. Install something, check that you can trust it, pin it, and tune it.',
+  guides: 'Guides',
+  buildImages: 'Build images',
+  reference: 'Reference',
+  lookingForASpecific: 'Looking for a specific datastore? Browse',
+  allCharts: 'all charts',
+  or: 'or',
+  allImages: 'all images',
+};
+
+export type Copy = typeof copy;
+export default copy;

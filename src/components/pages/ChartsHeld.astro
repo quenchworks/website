@@ -1,0 +1,49 @@
+---
+import { getLangFromUrl, localizeUrl } from '../../i18n/ui';
+import { pageCopy } from '../../i18n/copy';
+import type { Copy } from '../../i18n/en/pages/charts-held';
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import CatalogList from '../CatalogList.astro';
+import { listedCharts as charts, heldCharts, eolCharts, chartCount, chartTiers, PAGE_SIZE } from '../../data/charts';
+import { fetchArtifactHub } from '../../data/artifacthub';
+
+const lang = getLangFromUrl(Astro.url);
+const tx = pageCopy<Copy>('charts-held', lang);
+const l = (p: string) => localizeUrl(lang, p);
+
+// live chart + app versions at build time; falls back gracefully if AH is unreachable.
+const ah = await fetchArtifactHub();
+
+const entries = heldCharts.toSorted((a, b) => a.name.localeCompare(b.name));
+const categories = [...new Set(heldCharts.map((e) => e.category))].sort();
+const tierFilters = chartTiers.map((t) => ({ key: t, label: t[0].toUpperCase() + t.slice(1) }));
+
+// Held tab: every held entry on one page, next to the supported list at /charts.
+const total = 1;
+const slice = entries;
+---
+
+<Base
+  title={tx.heldChartsQuenchworks}
+  description={tx.quenchworksChartsHeldBack}
+>
+  <Header />
+  <main class="mx-auto max-w-5xl px-5 py-16">
+    <CatalogList
+      kind="charts"
+      base="/charts"
+      all={entries}
+      ah={ah}
+      page={{ data: slice, current: 1, total }}
+      count={heldCharts.length}
+      categories={categories}
+      tierFilters={tierFilters}
+      pageSize={PAGE_SIZE}
+      tab="held"
+      eolCount={eolCharts.length} heldCount={heldCharts.length}
+    />
+  </main>
+  <Footer />
+</Base>

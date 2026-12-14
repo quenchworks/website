@@ -1,0 +1,41 @@
+// Copy for the extension page.
+import type { Copy } from '../../en/pages/extension';
+
+const copy: Copy = {
+  browserExtensionQuenchworks: 'Extensión del navegador · QuenchWorks',
+  aChromeExtensionThat: 'Una extensión de Chrome que muestra, en las páginas de Docker Hub y Artifact Hub, si QuenchWorks publica una imagen endurecida o un chart de Helm para la aplicación, con su calificación de seguridad.',
+  titleBrowserExtension: 'title:Extensión del navegador',
+  theCatalogWhereYou: 'El catálogo, donde ya buscas',
+  openAnImageOn: "Abre una imagen en Docker Hub o un chart de Helm en Artifact Hub, y la extensión te dice si QuenchWorks\n        publica un reemplazo endurecido: su versión más reciente, su calificación de seguridad del escaneo nocturno\n        y enlaces a la imagen y al chart.",
+  downloadTheExtensionZip: 'Descargar la extensión (zip)',
+  chromeEdgeBraveAnd: 'Chrome, Edge, Brave y otros navegadores Chromium · Manifest V3',
+  install: 'Instalación',
+  downloadTheZipAbove: 'Descarga el zip de arriba y descomprímelo en una carpeta que conserves.',
+  open: 'Abre',
+  andTurnOnDeveloper: 'y activa el modo de desarrollador.',
+  chooseLoadUnpackedAnd: 'Elige «Cargar descomprimida» y selecciona la carpeta.',
+  pinQuenchworksFromThe: 'Fija QuenchWorks desde el menú de extensiones para buscar en el catálogo desde la barra de herramientas.',
+  itIsNotIn: "Todavía no está en Chrome Web Store, así que para actualizar hay que descargar el zip de nuevo. El código\n        fuente está en el",
+  websiteRepository: 'repositorio del sitio',
+  whatItDoes: 'Qué hace',
+  on: 'En las páginas de imágenes de',
+  imagePagesOfficialImages: "(imágenes oficiales y\n          repositorios",
+  orgName: 'org/nombre',
+  repositoriesSuchAsBitnami: 'como los de Bitnami) y en las páginas de charts de Helm de',
+  helmChartPagesA: ", un aviso en la esquina indica la\n          imagen de QuenchWorks, su versión y su calificación, con enlaces. Ciérralo con el botón de cerrar.",
+  theToolbarPopupSearches: 'La ventana de la barra de herramientas busca en todo el catálogo por nombre.',
+  dockerOfficialNamesThat: 'Los nombres oficiales de Docker que difieren de los nuestros se traducen:',
+  toPostgresql: 'a postgresql,',
+  toMongodb: 'a mongodb,',
+  toDistribution: "a\n          distribution,",
+  and: 'y ',
+  toJre: 'a jre.',
+  whatItReadsAnd: 'Qué lee y qué envía',
+  onceADayIt: 'Una vez al día descarga',
+  fromQuenchWorksCom: "de\n        quench-works.com y lo guarda en el almacenamiento de extensiones del navegador. En los dos sitios de arriba\n        lee la dirección de la página para obtener el nombre de la aplicación y la compara con esa copia. No envía\n        nada a ningún sitio, no tiene analítica y no tiene acceso a ningún otro sitio.",
+  theIndexIsPart: 'El índice es parte de la',
+  api: 'API',
+  everyImageSSlug: " pública: el identificador, el nombre y\n        la versión más reciente de cada imagen, si la publica un chart, y su calificación y número de CVE corregibles,\n        en un 4% aproximado del tamaño de",
+};
+
+export default copy;

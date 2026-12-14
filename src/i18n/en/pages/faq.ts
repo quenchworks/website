@@ -1,0 +1,37 @@
+// Copy for the faq page.
+const copy = {
+  isItReallyFree: 'Is it really free?',
+  yesTheImagesAnd: 'Yes. The images and charts are MIT licensed and published to GitHub Container Registry under ghcr.io/quenchworks. There is no account to create, no repo to add, and no paid tier. You pull what you need and run it.',
+  howIsThisDifferent: 'How is this different from Bitnami?',
+  broadcomMovedBitnamiS: "Broadcom moved Bitnami's maintained images to Bitnami Secure Images, a paid subscription, and the old free images to a frozen Bitnami Legacy registry that gets no updates. QuenchWorks is an independent rebuild from source: hardened, CVE-gated at build, signed, and pinned by digest, kept current and free. It is not affiliated with Bitnami and does not reuse their charts.",
+  howIsThisDifferent2: 'How is this different from Chainguard?',
+  chainguardOffersHardenedImages: 'Chainguard offers hardened images. A small Starter set is free; the rest of the catalog and older versions sit behind a paid subscription. QuenchWorks publishes its hardened, current images and charts for free. The two are not affiliated.',
+  howDoITrust: 'How do I trust and verify what I pull?',
+  everyImageIsBuilt: 'Every image is built from source on Wolfi, cosign-signed keyless through Sigstore, and pinned by digest. Each one also carries an SPDX software bill of materials and a SLSA build-provenance attestation on the same digest, which you can verify yourself with the GitHub CLI. The signature proves who built it, the provenance proves how, and the SBOM tells you what is inside. See the SBOM and provenance docs and the security page for the exact commands.',
+  whatAboutLicensing: 'What about licensing?',
+  theQuenchworksPackagingIs: 'The QuenchWorks packaging is MIT. The software inside each image keeps its own upstream license, which is shown on every catalog page. Where an app is source-available rather than OSI-clean, the catalog flags it and points to a clean alternative. The licensing doc explains what counts as clean, what counts as source-available, and the alternatives recommended.',
+  isThereSupport: 'Is there support?',
+  supportIsCommunityAnd: 'Support is community and best-effort through the GitHub repositories: open an issue for a bug, a CVE, or a request for a new app. There is no paid support contract. The catalog itself is maintained actively, and the changelog records what ships.',
+  howOftenIsEverything: 'How often is everything rebuilt?',
+  everyPublishedImageIs: 'Every published image is rescanned each night. An image with a fixable finding is rebuilt from source the same night (up to 15 a night; the rest follow on later nights), and its chart is re-pinned to the new digest in a follow-up release. Images held on an upstream fix, and end-of-life images, are not rebuilt; the security report lists them.',
+  canIRunMy: 'Can I run my own image, user or permissions with a QuenchWorks chart?',
+  yesEveryChartTakes: 'Yes. Every chart takes image.registry and image.repository with image.digest for your own image, or image.tag with image.digest set to an empty string. podSecurityContext.runAsUser, runAsGroup and fsGroup set the user and group the pod runs as, over the hardened defaults. serviceAccount.create, serviceAccount.name and, in charts that call the Kubernetes API, rbac.create let you bring your own ServiceAccount and RBAC. Chart defaults stay pinned to the QuenchWorks image by digest. Your image has to run as a nonroot user on a read-only root filesystem, like ours.',
+  faqQuenchworks: 'FAQ · QuenchWorks',
+  commonQuestionsAboutQuenchworks: 'Common questions about QuenchWorks: is it free, how it compares to Bitnami and Chainguard, how to verify what you pull, licensing, support, and rebuild cadence.',
+  faq: 'FAQ',
+  questionsAnswered: 'Questions, answered',
+  theThingsPeopleAsk: "The things people ask most about a free, hardened catalog: what it costs, how it compares,\n        and how you can check everything for yourself.",
+  browseByCategory: 'Browse by category',
+  jumpStraightIntoA: 'Jump straight into a slice of the catalog. Each category is its own crawlable, paginated set.',
+  imagesByCategory: 'Images by category →',
+  stillUnsureThe: 'Still unsure? The',
+  sbomProvenance: 'SBOM & provenance',
+  and: 'and ',
+  security: 'security',
+  pagesShowHowTo: 'pages show how to verify a pull, and the',
+  licensing: 'licensing',
+  docCoversWhatIs: 'doc covers what is clean and what is source-available.',
+};
+
+export type Copy = typeof copy;
+export default copy;

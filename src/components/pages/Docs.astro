@@ -1,0 +1,98 @@
+---
+import { getLangFromUrl, localizeUrl } from '../../i18n/ui';
+import { pageCopy } from '../../i18n/copy';
+import type { Copy } from '../../i18n/en/pages/docs';
+import Docs from '../../layouts/Docs.astro';
+import { getCollection } from 'astro:content';
+
+const lang = getLangFromUrl(Astro.url);
+const tx = pageCopy<Copy>('docs', lang);
+const l = (p: string) => localizeUrl(lang, p);
+
+const guarantees = [
+  [tx.n0FixableCves, tx.aHardTrivyGate],
+  [tx.builtFromSource, tx.compiledOnWolfiWith],
+  [tx.nonrootReadOnly, tx.uid1001ReadOnly],
+  [tx.multiArch, tx.linuxAmd64LinuxArm64],
+  [tx.signed, tx.cosignKeylessTiedTo],
+  [tx.pinnedByDigest, tx.chartsReferenceImagesBy],
+];
+
+// The guide and reference cards are driven by the docs collection, so adding an
+// MDX file under src/content/docs/ surfaces it here automatically.
+const docs = await getCollection(tx.docs);
+const cardsFor = (group: 'Guides' | 'Build images' | 'Reference') =>
+  docs
+    .filter((d) => d.data.group === group)
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((d) => ({ href: l(`/docs/${d.id}`), h: d.data.title, p: d.data.description }));
+
+const guides = cardsFor('Guides');
+const buildImages = cardsFor('Build images');
+const reference = cardsFor('Reference');
+---
+
+<Docs title={tx.docsQuenchworks} description={tx.howToInstallVerify}>
+  <h1>{tx.docs2}</h1>
+  <p class="lead">{tx.shortPracticalGuidesFor}</p>
+
+  <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+    {
+      guarantees.map(([h, p]) => (
+        <div class="rounded-xl border border-line bg-graphite p-4">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-paper">{h}</p>
+          <p class="mt-1.5 text-sm leading-relaxed">{p}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <h2>{tx.guides}</h2>
+  <div class="mt-4 grid gap-3">
+    {
+      guides.map((pg) => (
+        <a href={pg.href} class="group rounded-xl border border-line bg-graphite p-5 no-underline transition-colors duration-200 hover:border-paper/40">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-base font-semibold text-paper">{pg.h}</span>
+            <span class="font-mono text-sm text-ash transition-colors group-hover:text-paper" dir="ltr">&rarr;</span>
+          </div>
+          <p class="mt-1">{pg.p}</p>
+        </a>
+      ))
+    }
+  </div>
+
+  <h2>{tx.buildImages}</h2>
+  <div class="mt-4 grid gap-3">
+    {
+      buildImages.map((pg) => (
+        <a href={pg.href} class="group rounded-xl border border-line bg-graphite p-5 no-underline transition-colors duration-200 hover:border-paper/40">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-base font-semibold text-paper">{pg.h}</span>
+            <span class="font-mono text-sm text-ash transition-colors group-hover:text-paper" dir="ltr">&rarr;</span>
+          </div>
+          <p class="mt-1">{pg.p}</p>
+        </a>
+      ))
+    }
+  </div>
+
+  <h2>{tx.reference}</h2>
+  <div class="mt-4 grid gap-3">
+    {
+      reference.map((pg) => (
+        <a href={pg.href} class="group rounded-xl border border-line bg-graphite p-5 no-underline transition-colors duration-200 hover:border-paper/40">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-base font-semibold text-paper">{pg.h}</span>
+            <span class="font-mono text-sm text-ash transition-colors group-hover:text-paper" dir="ltr">&rarr;</span>
+          </div>
+          <p class="mt-1">{pg.p}</p>
+        </a>
+      ))
+    }
+  </div>
+
+  <p class="mt-10 text-sm">
+    {tx.lookingForASpecific} <a href={l('/charts')}>{tx.allCharts}</a> {tx.or} <a href={l('/images')}>{tx.allImages}</a>.
+  </p>
+</Docs>

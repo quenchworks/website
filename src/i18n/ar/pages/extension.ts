@@ -1,0 +1,41 @@
+// Copy for the extension page.
+import type { Copy } from '../../en/pages/extension';
+
+const copy: Copy = {
+  browserExtensionQuenchworks: 'إضافة المتصفح · QuenchWorks',
+  aChromeExtensionThat: 'إضافة لمتصفح Chrome تُظهر في صفحات Docker Hub وArtifact Hub ما إذا كان QuenchWorks يوفّر صورة مُحصّنة أو مخطط Helm للتطبيق، مع درجته الأمنية.',
+  titleBrowserExtension: 'title:إضافة المتصفح',
+  theCatalogWhereYou: 'الكتالوج، حيث تبحث أصلًا',
+  openAnImageOn: "افتح صورة على Docker Hub أو مخطط Helm على Artifact Hub، وستخبرك الإضافة ما إذا كان QuenchWorks\n        يوفّر بديلًا مُحصّنًا: أحدث إصدار له، ودرجته الأمنية من الفحص الليلي، وروابط إلى الصورة والمخطط.",
+  downloadTheExtensionZip: 'نزّل الإضافة (zip)',
+  chromeEdgeBraveAnd: 'Chrome وEdge وBrave ومتصفحات Chromium الأخرى · Manifest V3',
+  install: 'التثبيت',
+  downloadTheZipAbove: 'نزّل ملف zip أعلاه وفكّ ضغطه في مجلد تحتفظ به.',
+  open: 'افتح',
+  andTurnOnDeveloper: 'وفعّل وضع المطوّر.',
+  chooseLoadUnpackedAnd: 'اختر «تحميل إضافة غير مُحزّمة» وحدّد المجلد.',
+  pinQuenchworksFromThe: 'ثبّت QuenchWorks من قائمة الإضافات لتبحث في الكتالوج من شريط الأدوات.',
+  itIsNotIn: 'الإضافة ليست في متجر Chrome الإلكتروني بعد، لذا يعني التحديث تنزيل ملف zip من جديد. الشيفرة المصدرية في',
+  websiteRepository: 'مستودع الموقع',
+  whatItDoes: 'ما الذي تفعله',
+  on: 'في صفحات الصور على',
+  imagePagesOfficialImages: '(الصور الرسمية ومستودعات',
+  orgName: 'org/name',
+  repositoriesSuchAsBitnami: 'مثل مستودعات Bitnami) وصفحات مخططات Helm على',
+  helmChartPagesA: "، يظهر إشعار في الزاوية يذكر صورة QuenchWorks\n          وإصدارها ودرجتها، مع روابط. أغلقه بزر الإغلاق.",
+  theToolbarPopupSearches: 'تبحث النافذة المنبثقة في شريط الأدوات في الكتالوج كله بالاسم.',
+  dockerOfficialNamesThat: 'تُربط أسماء Docker الرسمية التي تختلف عن أسمائنا:',
+  toPostgresql: "إلى\n          postgresql، و",
+  toMongodb: 'إلى mongodb، و',
+  toDistribution: "إلى\n          distribution، و",
+  and: 'و',
+  toJre: 'إلى jre.',
+  whatItReadsAnd: 'ما الذي تقرؤه وترسله',
+  onceADayIt: 'مرة في اليوم تنزّل',
+  fromQuenchWorksCom: "من\n        quench-works.com وتحفظه في تخزين الإضافات في المتصفح. وعلى الموقعين أعلاه تقرأ عنوان الصفحة لتستخرج اسم\n        التطبيق وتقارنه بتلك النسخة. لا ترسل شيئًا إلى أي مكان، ولا تجمع تحليلات، ولا تصل إلى أي موقع آخر.",
+  theIndexIsPart: 'الفهرس جزء من',
+  api: 'الواجهة البرمجية',
+  everyImageSSlug: " العامة: المعرّف والاسم وأحدث\n        إصدار لكل صورة، وهل يوفّرها مخطط، ودرجتها وعدد ثغراتها القابلة للإصلاح، في نحو 4% من حجم",
+};
+
+export default copy;
