@@ -367,7 +367,7 @@ const dataset = all.map((e) => {
 {/* CLIENT pager for the filtered set: same page size + button markup as Pager.astro
     below, rendered/hidden by the client script (real <a href> links, JS-intercepted
     for pushState). Empty + hidden until apply() has something to paginate. */}
-<nav id="filter-pager" class="hidden mt-10 flex flex-wrap items-center justify-center gap-1.5" aria-label="Pagination"></nav>
+<nav id="filter-pager" class="hidden mt-10 flex flex-wrap items-center justify-center gap-1.5" aria-label={t('a11y.pagination')}></nav>
 
 <Pager base={pagerBase} current={page.current} total={page.total} />
 
@@ -385,6 +385,8 @@ const dataset = all.map((e) => {
   data-chartv={t('catalog.list.chartV')}
   data-result-one={t('catalog.list.resultOne')}
   data-result-many={t('catalog.list.resultMany')}
+  data-prev-page={t('a11y.prevPage')}
+  data-next-page={t('a11y.nextPage')}
   data-suggest={`/suggest/${lang}.json`}
   data-image-base={localizeUrl(lang, '/images')}
   data-chart-base={localizeUrl(lang, '/charts')}
@@ -424,13 +426,15 @@ const dataset = all.map((e) => {
   const dataEl = document.getElementById('catalog-data');
   const kind = dataEl?.getAttribute('data-kind') ?? 'charts';
   const itemBase = dataEl?.getAttribute('data-itembase') ?? `/${kind}`;
-  const tPlanned = dataEl?.getAttribute('data-planned') ?? 'Planned';
-  const tOperator = dataEl?.getAttribute('data-operator') ?? 'Operator';
-  const tUnscanned = dataEl?.getAttribute('data-unscanned') ?? 'Not scanned';
-  const tVersions = dataEl?.getAttribute('data-versions') ?? 'versions';
-  const tChartV = dataEl?.getAttribute('data-chartv') ?? 'chart v';
-  const tResultOne = dataEl?.getAttribute('data-result-one') ?? 'result';
-  const tResultMany = dataEl?.getAttribute('data-result-many') ?? 'results';
+  const tPlanned = dataEl?.getAttribute('data-planned') ?? '';
+  const tOperator = dataEl?.getAttribute('data-operator') ?? '';
+  const tUnscanned = dataEl?.getAttribute('data-unscanned') ?? '';
+  const tVersions = dataEl?.getAttribute('data-versions') ?? '';
+  const tChartV = dataEl?.getAttribute('data-chartv') ?? '';
+  const tResultOne = dataEl?.getAttribute('data-result-one') ?? '';
+  const tResultMany = dataEl?.getAttribute('data-result-many') ?? '';
+  const tPrevPage = dataEl?.getAttribute('data-prev-page') ?? '';
+  const tNextPage = dataEl?.getAttribute('data-next-page') ?? '';
   const isImages = kind === 'images';
   const all: Entry[] = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
   // Same page size as the server-rendered Pager (images.ts / charts.ts PAGE_SIZE = 12),
@@ -573,11 +577,11 @@ const dataset = all.map((e) => {
     const prevDisabled = cur <= 1;
     const nextDisabled = cur >= tot;
     const prev = prevDisabled
-      ? `<span class="${PAGER_BTN_BASE} ${PAGER_BTN_DISABLED}" aria-disabled="true" aria-label="Previous page">${PAGER_PREV_SVG}</span>`
-      : `<a href="${hrefFor(cur - 1)}" data-page="${cur - 1}" class="${PAGER_BTN_BASE} ${PAGER_BTN_IDLE}" aria-label="Previous page" rel="prev">${PAGER_PREV_SVG}</a>`;
+      ? `<span class="${PAGER_BTN_BASE} ${PAGER_BTN_DISABLED}" aria-disabled="true" aria-label="${esc(tPrevPage)}">${PAGER_PREV_SVG}</span>`
+      : `<a href="${hrefFor(cur - 1)}" data-page="${cur - 1}" class="${PAGER_BTN_BASE} ${PAGER_BTN_IDLE}" aria-label="${esc(tPrevPage)}" rel="prev">${PAGER_PREV_SVG}</a>`;
     const next = nextDisabled
-      ? `<span class="${PAGER_BTN_BASE} ${PAGER_BTN_DISABLED}" aria-disabled="true" aria-label="Next page">${PAGER_NEXT_SVG}</span>`
-      : `<a href="${hrefFor(cur + 1)}" data-page="${cur + 1}" class="${PAGER_BTN_BASE} ${PAGER_BTN_IDLE}" aria-label="Next page" rel="next">${PAGER_NEXT_SVG}</a>`;
+      ? `<span class="${PAGER_BTN_BASE} ${PAGER_BTN_DISABLED}" aria-disabled="true" aria-label="${esc(tNextPage)}">${PAGER_NEXT_SVG}</span>`
+      : `<a href="${hrefFor(cur + 1)}" data-page="${cur + 1}" class="${PAGER_BTN_BASE} ${PAGER_BTN_IDLE}" aria-label="${esc(tNextPage)}" rel="next">${PAGER_NEXT_SVG}</a>`;
     const numbers = pageTokens(cur, tot)
       .map((tok) =>
         tok === 'ellipsis'

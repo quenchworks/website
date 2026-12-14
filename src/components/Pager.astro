@@ -52,20 +52,22 @@ const BTN_DISABLED = 'border-line/60 bg-graphite/50 text-ash/40 cursor-not-allow
 const tokens = generatePageList(current, total, delta);
 const prevDisabled = current <= 1;
 const nextDisabled = current >= total;
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
 {total > 1 && (
   <nav
     id="real-pager"
     class="mt-10 flex flex-wrap items-center justify-center gap-1.5"
-    aria-label="Pagination"
+    aria-label={t('a11y.pagination')}
   >
     {prevDisabled ? (
-      <span class={`${BTN_BASE} ${BTN_DISABLED}`} aria-disabled="true" aria-label="Previous page">
+      <span class={`${BTN_BASE} ${BTN_DISABLED}`} aria-disabled="true" aria-label={t('a11y.prevPage')}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
       </span>
     ) : (
-      <a href={hrefFor(current - 1)} class={`${BTN_BASE} ${BTN_IDLE}`} aria-label="Previous page" rel="prev">
+      <a href={hrefFor(current - 1)} class={`${BTN_BASE} ${BTN_IDLE}`} aria-label={t('a11y.prevPage')} rel="prev">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
       </a>
     )}
@@ -81,11 +83,11 @@ const nextDisabled = current >= total;
     )}
 
     {nextDisabled ? (
-      <span class={`${BTN_BASE} ${BTN_DISABLED}`} aria-disabled="true" aria-label="Next page">
+      <span class={`${BTN_BASE} ${BTN_DISABLED}`} aria-disabled="true" aria-label={t('a11y.nextPage')}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
       </span>
     ) : (
-      <a href={hrefFor(current + 1)} class={`${BTN_BASE} ${BTN_IDLE}`} aria-label="Next page" rel="next">
+      <a href={hrefFor(current + 1)} class={`${BTN_BASE} ${BTN_IDLE}`} aria-label={t('a11y.nextPage')} rel="next">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
       </a>
     )}

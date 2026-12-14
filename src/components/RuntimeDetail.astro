@@ -73,7 +73,7 @@ const guide = BUILD_GUIDE[entry.slug] ?? { slug: 'build-images', label: t('runti
 const allVersions = canonicalVersions(entry.versions);
 const versions = allVersions.map((v) => v.version);
 const newest = versions[0];
-const dockerfile = dockerfileFor(entry.slug);
+const dockerfile = dockerfileFor(entry.slug, lang);
 const variants = dockerfile?.variants ?? [];
 const selected = variants.find((v) => v.version === version) ?? variants[0];
 

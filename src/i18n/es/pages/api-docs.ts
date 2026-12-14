@@ -2,6 +2,8 @@
 import type { Copy } from '../../en/pages/api-docs';
 
 const copy: Copy = {
+  metaTitle: 'API · QuenchWorks',
+  metaDescription: 'La API JSON gratuita de QuenchWorks: imágenes reforzadas, charts firmados, la hoja de ruta y conteos de CVE en vivo como JSON paginado.',
   T: {
     title: 'API JSON',
     intro: 'Una API JSON gratuita y de solo lectura sobre el catálogo. Se prerenderiza como JSON estático (el conjunto es pequeño y el sitio es estático), así que es rápida, cacheable y no requiere clave. Ruta base /api/v1.',

@@ -1,0 +1,35 @@
+// Copy for the security page.
+const copy = {
+  zeroFixableCvesAt: 'Zero fixable CVEs at build',
+  everyImageGoesThrough: 'Every image goes through a Trivy gate that fails the build on any fixable vulnerability. Every published image is rescanned nightly and rebuilt when a fix lands. Some fixes wait on an upstream or Wolfi release; those CVEs stay open until then, and the security report lists every one.',
+  builtFromSourceOn: 'Built from source on Wolfi',
+  weCompileEachApplication: 'We compile each application from source with melange, then apko assembles a small nonroot image. There are no Dockerfiles and nothing inherited from another distro, so the attack surface is only what the app needs.',
+  signedKeyless: 'Signed, keyless',
+  eachImageAndEach: 'Each image and each chart is signed with cosign using GitHub OIDC (Sigstore). There is no long-lived key to leak. The signature ties the artifact back to the workflow that built it, and anyone can check it.',
+  pinnedByDigest: 'Pinned by digest',
+  chartsReferenceImagesBy: 'Charts reference images by sha256 digest, never a moving tag. What you install is exactly the artifact that passed the gate and was signed, with no room for a tag to drift underneath you.',
+  securityQuenchworks: 'Security · QuenchWorks',
+  howQuenchworksGatesImages: 'How QuenchWorks gates images on fixable CVEs: built from source, signed with cosign, pinned by digest, rescanned nightly, with every open CVE published.',
+  security: 'Security',
+  trustYouCanVerify: 'Trust you can verify',
+  quenchworksIsBuiltSo: 'QuenchWorks is built so you never have to take our word for it. Everything below is reproducible and checkable from your own terminal.',
+  verifyItYourself: 'Verify it yourself',
+  swapInAnyImage: 'Swap in any image or chart name. These commands are real and need no key, just cosign and the GitHub CLI.',
+  confirmAnImageWas: '# confirm an image was built and signed by our CI (images have no :latest)',
+  theSameWorksFor: '# the same works for any chart, by its version tag',
+  useThePlainRef: '# use the plain ref: cosign rejects an oci:// prefix here',
+  verifyTheSpdxSbom: '# verify the SPDX SBOM attestation and the SLSA build provenance in one step',
+  thisIsTheRight: '# this is the right tool, not `cosign download sbom`',
+  resolveTheExactSha256: '# resolve the exact sha256 digest behind the tag',
+  chartsPinThisExact: '# charts pin this exact digest, never a tag, so what runs cannot drift',
+  theFixableCveGate: 'The fixable-CVE gate',
+  aTrivyScanRuns: 'A Trivy scan runs on every build and hard-fails it on any fixable vulnerability, from CRITICAL down to LOW, with',
+  soWeOnlyBlock: 'so we only block on what we can actually patch. New advisories keep landing after a build, so a published image can carry CVEs until its rebuild, or until upstream ships a fix. The live counts, per image, are in the security report and at',
+  reportingAVulnerability: 'Reporting a vulnerability',
+  foundSomethingPleaseFollow: 'Found something? Please follow the disclosure process in our security policy.',
+  securityPolicy: 'Security policy',
+  fixStats: ({ from, to, episodes, median, p90 }: { from: string; to: string; episodes: number; median: number; p90: number }) => `Across the nightly scans from ${from} to ${to}, an image's fixable findings were cleared ${episodes} times; the median time from the first scan that found them to the next clean scan was ${median} ${median === 1 ? 'day' : 'days'}, and nine in ten were cleared within ${p90} ${p90 === 1 ? 'day' : 'days'}. Findings still open at the last scan are not counted here; they are in the report.`,
+};
+
+export type Copy = typeof copy;
+export default copy;

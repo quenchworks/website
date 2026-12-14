@@ -1,5 +1,7 @@
 // Copy for components/ApiDocs.astro.
 const copy = {
+  metaTitle: 'API · QuenchWorks',
+  metaDescription: 'The free QuenchWorks JSON API: hardened images, signed charts, the roadmap, and live CVE counts as paginated JSON.',
   T: {
     title: 'JSON API',
     intro: 'A free, read-only JSON API over the catalog. It is prerendered as static JSON (the dataset is small and the site is static), so it is fast, cacheable, and needs no key. Base path /api/v1.',

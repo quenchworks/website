@@ -6,7 +6,7 @@
  * real, crawlable, paginated set without the index page's search/filter overlay.
  */
 import type { Page } from 'astro';
-import { getLangFromUrl, localizeUrl } from '../i18n/ui';
+import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
 import { localizedSummary } from '../i18n/content';
 import { categoryName } from '../i18n/categories';
 import { cardSummary } from '../data/truncate';
@@ -44,6 +44,7 @@ const { kind, heading, intro, count, page, categories = [], currentCategory } = 
 const isImages = kind === 'images';
 const noun = isImages ? 'images' : 'charts';
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
 
 const BTN_BASE =
@@ -149,13 +150,13 @@ const BTN_DISABLED = 'border-line/60 bg-graphite/50 text-ash/40 cursor-not-allow
 </ul>
 
 {page.lastPage > 1 && (
-  <nav class="mt-10 flex flex-wrap items-center justify-center gap-1.5" aria-label="Pagination">
+  <nav class="mt-10 flex flex-wrap items-center justify-center gap-1.5" aria-label={t('a11y.pagination')}>
     {page.url.prev ? (
-      <a href={page.url.prev} class={`${BTN_BASE} ${BTN_IDLE}`} aria-label="Previous page" rel="prev">
+      <a href={page.url.prev} class={`${BTN_BASE} ${BTN_IDLE}`} aria-label={t('a11y.prevPage')} rel="prev">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
       </a>
     ) : (
-      <span class={`${BTN_BASE} ${BTN_DISABLED}`} aria-disabled="true" aria-label="Previous page">
+      <span class={`${BTN_BASE} ${BTN_DISABLED}`} aria-disabled="true" aria-label={t('a11y.prevPage')}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
       </span>
     )}
@@ -165,11 +166,11 @@ const BTN_DISABLED = 'border-line/60 bg-graphite/50 text-ash/40 cursor-not-allow
     </span>
 
     {page.url.next ? (
-      <a href={page.url.next} class={`${BTN_BASE} ${BTN_IDLE}`} aria-label="Next page" rel="next">
+      <a href={page.url.next} class={`${BTN_BASE} ${BTN_IDLE}`} aria-label={t('a11y.nextPage')} rel="next">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
       </a>
     ) : (
-      <span class={`${BTN_BASE} ${BTN_DISABLED}`} aria-disabled="true" aria-label="Next page">
+      <span class={`${BTN_BASE} ${BTN_DISABLED}`} aria-disabled="true" aria-label={t('a11y.nextPage')}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
       </span>
     )}
