@@ -2,7 +2,8 @@
 import type { Copy } from '../../en/pages/images-eol';
 
 const copy: Copy = {
-  endOfLifeImages: 'صور منتهية الدعم · QuenchWorks',
+  metaDescription: "صور QuenchWorks التي لم تعد تُحدَّث، تبقى قابلة للتنزيل مع صفحاتها وذكر البديل.",
+  metaTitle: 'صور منتهية الدعم · QuenchWorks',
 };
 
 export default copy;

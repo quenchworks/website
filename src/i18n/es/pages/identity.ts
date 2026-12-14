@@ -2,6 +2,8 @@
 import type { Copy } from '../../en/pages/identity';
 
 const copy: Copy = {
+  metaTitle: "Identidad · QuenchWorks",
+  metaDescription: "La lámina de levantamiento del Hiyaz: los colores, la marca, las tipografías y las reglas de quench-works.com.",
   copy: {
     sheet: 'Hoja 01 · Identidad · Levantada en 2026',
     title: 'La lámina de levantamiento del Hiyaz',

@@ -1,5 +1,7 @@
 // Copy for components/ApiReference.astro.
 const copy = {
+  metaTitle: "API reference · QuenchWorks",
+  metaDescription: "Interactive OpenAPI reference for the free QuenchWorks JSON API, expand any endpoint and Try it out against live, same-origin data.",
   T: {
     eyebrow: 'API · REFERENCE',
     title: 'API reference',

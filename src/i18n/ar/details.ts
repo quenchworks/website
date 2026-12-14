@@ -97,4 +97,7 @@ export default {
   'detail.action.chartSource': 'مصدر المخطط',
   'detail.upstream': 'المشروع المنبع:',
   'detail.chartsUsed': 'المخططات المستخدمة:',
+  "detail.meta.image": "صورة {name} · QuenchWorks",
+  "detail.meta.chart": "مخطط {name} · QuenchWorks",
+  "detail.meta.runtime": "صورة الأساس {name} · QuenchWorks",
 } as const;

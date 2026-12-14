@@ -1,6 +1,10 @@
 ---
 import type { GetStaticPaths, Page } from 'astro';
 import Base from '../../../../../layouts/Base.astro';
+import { getLangFromUrl } from '../../../../../i18n/ui';
+import { pageCopy } from '../../../../../i18n/copy';
+import { categoryName } from '../../../../../i18n/categories';
+import type { Copy as CategoryCopy } from '../../../../../i18n/en/pages/category';
 import Header from '../../../../../components/Header.astro';
 import Footer from '../../../../../components/Footer.astro';
 import CategoryCatalog from '../../../../../components/CategoryCatalog.astro';
@@ -26,6 +30,8 @@ interface Props {
   category: string;
 }
 const { page, category } = Astro.props as Props;
+const lang = getLangFromUrl(Astro.url);
+const cx = pageCopy<CategoryCopy>('category', lang);
 
 // Live chart + app versions at build time; falls back to generated facts.
 const ah = await fetchArtifactHub();
@@ -38,8 +44,9 @@ const data = page.data.map((e) => {
   };
 });
 const count = charts.filter((c) => c.category === category).length;
-const heading = `${category} charts`;
-const intro = `Hardened Helm charts in the ${category.toLowerCase()} category. Each deploys our hardened image pinned by its signed digest, with production defaults.`;
+const name = categoryName(lang, category);
+const heading = cx.charts.heading({ category: name });
+const intro = cx.charts.intro({ category: name });
 
 // Sibling categories so users can hop between them without going back out.
 const categories = chartCategories.map((c) => ({ label: c, slug: slugify(c) }));
@@ -47,8 +54,8 @@ const currentCategory = slugify(category);
 ---
 
 <Base
-  title={`${category} charts · QuenchWorks`}
-  description={`Hardened Helm charts in the ${category} category, cosign-signed and digest-pinned.`}
+  title={cx.charts.metaTitle({ category: name })}
+  description={cx.charts.metaDescription({ category: name })}
 >
   <Header />
   <main class="mx-auto max-w-5xl px-5 py-16">

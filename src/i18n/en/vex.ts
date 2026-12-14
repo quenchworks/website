@@ -23,4 +23,5 @@ export default {
   'vex.just.vulnerable_code_not_in_execute_path': "vulnerable code not in execute path",
   'vex.just.vulnerable_code_cannot_be_controlled_by_adversary': "vulnerable code cannot be controlled by adversary",
   'vex.just.inline_mitigations_already_exist': "inline mitigations already exist",
+  "vex.metaTitle": "{name} VEX · QuenchWorks",
 } as const;

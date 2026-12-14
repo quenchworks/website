@@ -2,6 +2,8 @@
 import type { Copy } from '../../en/pages/api-reference';
 
 const copy: Copy = {
+  metaTitle: "مرجع واجهة البرمجة · QuenchWorks",
+  metaDescription: "مرجع OpenAPI تفاعلي لواجهة JSON البرمجية المجانية من QuenchWorks: وسّع أي نقطة نهاية وجرّبها مباشرة على بيانات حيّة من المصدر نفسه.",
   T: {
     eyebrow: 'الواجهة · مرجع',
     title: 'مرجع الواجهة',

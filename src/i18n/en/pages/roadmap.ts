@@ -1,6 +1,6 @@
 // Copy for the roadmap page.
 const copy = {
-  roadmapQuenchworks: 'Roadmap · QuenchWorks',
+  metaTitle: 'Roadmap · QuenchWorks',
   roadmap: 'Roadmap',
   whatIsShippedWhat: 'What is shipped, what is next',
   datastoresAndToolsAre: 'datastores and tools are hardened and shipping today. Below is what is on deck, OSI-clean options first. Every entry is built from source on Wolfi, passes the CVE gate (no fixable CVEs at build), is signed, and is pinned by digest before it moves to available.',
@@ -72,7 +72,7 @@ const copy = {
   statShipped: 'Shipped',
   statRoadmap: 'On the roadmap',
   statBlocked: 'Blocked',
-  description: ({ openTotal }: { openTotal: number }) => `What is shipped now and the ${openTotal} apps on deck for the QuenchWorks catalog, covering the most-requested datastores, infrastructure, and developer tools.`,
+  metaDescription: ({ openTotal }: { openTotal: number }) => `What is shipped now and the ${openTotal} apps on deck for the QuenchWorks catalog, covering the most-requested datastores, infrastructure, and developer tools.`,
   progressLabel: ({ shippedPct, roadmapPct, blockedPct, total }: { shippedPct: number; roadmapPct: number; blockedPct: number; total: number }) => `${shippedPct}% shipped, ${roadmapPct}% on the roadmap, ${blockedPct}% held/blocked, ${total} total`,
   updateStatus: {queued: 'queued', building: 'building', shipped: 'shipped', held: 'held', skipped: 'skipped'},
 };

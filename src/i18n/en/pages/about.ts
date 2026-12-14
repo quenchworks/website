@@ -1,7 +1,7 @@
 // Copy for the about page.
 const copy = {
-  aboutQuenchworks: 'About · QuenchWorks',
-  whyQuenchworksExistsA: 'Why QuenchWorks exists: a free, independent catalog of hardened container images and Helm charts.',
+  metaTitle: 'About · QuenchWorks',
+  metaDescription: 'Why QuenchWorks exists: a free, independent catalog of hardened container images and Helm charts.',
   about: 'About',
   freeHardeningKeptIndependent: 'Free hardening, kept independent',
   forYearsTeamsLeaned: "For years, teams leaned on a free catalog of community images and charts for the databases,\n        caches, and brokers they run every day. When the hardened, low-CVE builds moved behind a paid\n        tier and the free catalog was set aside, a lot of that ground was lost.",

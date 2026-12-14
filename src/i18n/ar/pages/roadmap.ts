@@ -2,7 +2,7 @@
 import type { Copy } from '../../en/pages/roadmap';
 
 const copy: Copy = {
-  roadmapQuenchworks: 'خارطة الطريق · QuenchWorks',
+  metaTitle: 'خارطة الطريق · QuenchWorks',
   roadmap: 'خارطة الطريق',
   whatIsShippedWhat: 'ما هو مطروح، وما هو التالي',
   datastoresAndToolsAre: 'قاعدة بيانات وأداة مُحصّنة ومطروحة اليوم. في الأسفل ما هو في الطريق، خيارات OSI النظيفة أولًا. كل مُدخَل مبني من المصدر على Wolfi، ويجتاز بوابة فحص الثغرات (لا ثغرات قابلة للإصلاح عند البناء)، وموقّع، ومثبّت بالبصمة الرقمية قبل أن ينتقل إلى المتاح.',
@@ -74,7 +74,7 @@ const copy: Copy = {
   statShipped: 'مطروح',
   statRoadmap: 'على خارطة الطريق',
   statBlocked: 'محجوبة',
-  description: ({ openTotal }: { openTotal: number }) => `ما هو مطروح الآن و${openTotal} تطبيقًا في الطريق إلى كتالوج QuenchWorks، تغطّي قواعد البيانات والبنية التحتية وأدوات المطوّرين الأكثر طلبًا.`,
+  metaDescription: ({ openTotal }: { openTotal: number }) => `ما هو مطروح الآن و${openTotal} تطبيقًا في الطريق إلى كتالوج QuenchWorks، تغطّي قواعد البيانات والبنية التحتية وأدوات المطوّرين الأكثر طلبًا.`,
   progressLabel: ({ shippedPct, roadmapPct, blockedPct, total }: { shippedPct: number; roadmapPct: number; blockedPct: number; total: number }) => `${shippedPct}% مطروح، ${roadmapPct}% على خارطة الطريق، ${blockedPct}% محجوبة، ${total} إجمالًا`,
   updateStatus: {queued: 'في الانتظار', building: 'قيد البناء', shipped: 'مطروح', held: 'محجوز', skipped: 'متخطّى'},
 };

@@ -2,6 +2,8 @@
 import type { Copy } from '../../en/pages/identity';
 
 const copy: Copy = {
+  metaTitle: "الهوية · QuenchWorks",
+  metaDescription: "لوحة مسح الحجاز: الألوان والعلامة والخطوط والقواعد خلف موقع quench-works.com.",
   copy: {
     sheet: 'اللوحة 01 · الهوية · مسح 2026',
     title: 'لوحة مسح الحجاز',

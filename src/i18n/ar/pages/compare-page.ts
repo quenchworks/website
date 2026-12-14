@@ -2,8 +2,8 @@
 import type { Copy } from '../../en/pages/compare-page';
 
 const copy: Copy = {
-  quenchworksVsTheHardened: 'QuenchWorks مقابل مزوّدي الصور المُحصّنة · مقارنة',
-  aFactualConservativeComparison: 'مقارنة واقعية ومحافظة بين QuenchWorks وBitnami وChainguard وDocker Hardened Images وRapidFort وMinimus عبر السعر والتحصين والتوقيع وقوائم SBOM والمنشأ ومخططات Helm.',
+  metaTitle: 'QuenchWorks مقابل مزوّدي الصور المُحصّنة · مقارنة',
+  metaDescription: 'مقارنة واقعية ومحافظة بين QuenchWorks وBitnami وChainguard وDocker Hardened Images وRapidFort وMinimus عبر السعر والتحصين والتوقيع وقوائم SBOM والمنشأ ومخططات Helm.',
   compare: 'المقارنة',
   quenchworksVsTheHardened2: 'QuenchWorks مقابل مزوّدي الصور المُحصّنة',
   hardenedLowCveContainer: "صار مجال الصور المُحصّنة منخفضة الثغرات مزدحمًا الآن: Bitnami (Broadcom) وChainguard\n        وDocker Hardened Images وRapidFort وMinimus جميعها تطرح صورًا موقّعة ومصغّرة مع قوائم\n        SBOM ومنشأ. الفروق في الوصول والمنهج. نقلت Bitnami كتالوجها إلى عرض تجاري وجمّدت سجلًّا\n        قديمًا؛ وتُتيح Chainguard مجموعة صغيرة مجانية وتحجب البقية خلف اشتراك؛ وفتحت Docker صور\n        Hardened Images مجانًا بمصدر Apache-2.0 أواخر 2025؛ وRapidFort وMinimus منصّتان تجاريتان.",

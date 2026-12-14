@@ -2,8 +2,8 @@
 import type { Copy } from '../../en/pages/extension';
 
 const copy: Copy = {
-  browserExtensionQuenchworks: 'Extensión del navegador · QuenchWorks',
-  aChromeExtensionThat: 'Una extensión de Chrome que muestra, en las páginas de Docker Hub y Artifact Hub, si QuenchWorks publica una imagen endurecida o un chart de Helm para la aplicación, con su calificación de seguridad.',
+  metaTitle: 'Extensión del navegador · QuenchWorks',
+  metaDescription: 'Una extensión de Chrome que muestra, en las páginas de Docker Hub y Artifact Hub, si QuenchWorks publica una imagen endurecida o un chart de Helm para la aplicación, con su calificación de seguridad.',
   titleBrowserExtension: 'title:Extensión del navegador',
   theCatalogWhereYou: 'El catálogo, donde ya buscas',
   openAnImageOn: "Abre una imagen en Docker Hub o un chart de Helm en Artifact Hub, y la extensión te dice si QuenchWorks\n        publica un reemplazo endurecido: su versión más reciente, su calificación de seguridad del escaneo nocturno\n        y enlaces a la imagen y al chart.",

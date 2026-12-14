@@ -1,7 +1,7 @@
 // Copy for the extension page.
 const copy = {
-  browserExtensionQuenchworks: 'Browser extension · QuenchWorks',
-  aChromeExtensionThat: 'A Chrome extension that shows, on Docker Hub and Artifact Hub pages, whether QuenchWorks ships a hardened image or Helm chart for the app, with its security grade.',
+  metaTitle: 'Browser extension · QuenchWorks',
+  metaDescription: 'A Chrome extension that shows, on Docker Hub and Artifact Hub pages, whether QuenchWorks ships a hardened image or Helm chart for the app, with its security grade.',
   titleBrowserExtension: 'title:Browser extension',
   theCatalogWhereYou: 'The catalog, where you already look',
   openAnImageOn: "Open an image on Docker Hub or a Helm chart on Artifact Hub, and the extension tells you whether\n        QuenchWorks ships a hardened replacement: its newest version, its security grade from the nightly\n        scan, and links to the image and the chart.",

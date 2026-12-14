@@ -59,4 +59,7 @@ export default {
     'La línea más reciente vive en la página base; las líneas más antiguas tienen su propia página para que puedas fijar y verificar exactamente esa versión.',
   'versions.olderHidden':
     'Solo se listan las versiones más recientes, un chart más antiguo fija un digest de imagen más antiguo.',
+  "catalog.tier.critical": "Crítico",
+  "catalog.tier.standard": "Estándar",
+  "catalog.tier.low": "Bajo",
 } as const;

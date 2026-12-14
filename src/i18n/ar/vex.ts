@@ -23,4 +23,5 @@ export default {
   'vex.just.vulnerable_code_not_in_execute_path': "الشيفرة المعرّضة خارج مسار التنفيذ",
   'vex.just.vulnerable_code_cannot_be_controlled_by_adversary': "لا يستطيع المهاجم التحكم بالشيفرة المعرّضة",
   'vex.just.inline_mitigations_already_exist': "توجد تدابير تخفيف مدمجة",
+  "vex.metaTitle": "VEX لـ {name} · QuenchWorks",
 } as const;

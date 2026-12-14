@@ -2,8 +2,8 @@
 import type { Copy } from '../../en/pages/about';
 
 const copy: Copy = {
-  aboutQuenchworks: 'حول · QuenchWorks',
-  whyQuenchworksExistsA: 'لماذا وُجد QuenchWorks: كتالوج مجاني ومستقل من صور الحاويات ومخططات Helm المُحصّنة.',
+  metaTitle: 'حول · QuenchWorks',
+  metaDescription: 'لماذا وُجد QuenchWorks: كتالوج مجاني ومستقل من صور الحاويات ومخططات Helm المُحصّنة.',
   about: 'حول',
   freeHardeningKeptIndependent: 'تحصين مجاني، يبقى مستقلًا',
   forYearsTeamsLeaned: "لسنوات، اعتمدت الفِرق على كتالوج مجاني من صور المجتمع ومخططاته لقواعد البيانات\n        وذاكرات التخزين المؤقت ووسطاء الرسائل التي تُشغّلها كل يوم. وحين انتقلت النسخ\n        المُحصّنة منخفضة الثغرات إلى طبقة مدفوعة وتُرك الكتالوج المجاني جانبًا، ضاع الكثير\n        من ذلك المكتسب.",

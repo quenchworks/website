@@ -2,8 +2,8 @@
 import type { Copy } from '../../en/pages/compare-page';
 
 const copy: Copy = {
-  quenchworksVsTheHardened: 'QuenchWorks frente a los proveedores de imágenes reforzadas · Comparación',
-  aFactualConservativeComparison: 'Una comparación factual y conservadora de QuenchWorks frente a Bitnami, Chainguard, Docker Hardened Images, RapidFort y Minimus en precio, endurecimiento, firma, SBOMs, procedencia y charts de Helm.',
+  metaTitle: 'QuenchWorks frente a los proveedores de imágenes reforzadas · Comparación',
+  metaDescription: 'Una comparación factual y conservadora de QuenchWorks frente a Bitnami, Chainguard, Docker Hardened Images, RapidFort y Minimus en precio, endurecimiento, firma, SBOMs, procedencia y charts de Helm.',
   compare: 'Comparar',
   quenchworksVsTheHardened2: 'QuenchWorks frente a los proveedores de imágenes reforzadas',
   hardenedLowCveContainer: "Las imágenes de contenedor reforzadas y de bajo CVE son ya un campo concurrido: Bitnami\n        (Broadcom), Chainguard, Docker Hardened Images, RapidFort y Minimus ofrecen todas imágenes\n        firmadas y mínimas con SBOMs y procedencia. Las diferencias están en el acceso y el enfoque.\n        Bitnami trasladó su catálogo a una oferta comercial y congeló un registro heredado; Chainguard\n        da un pequeño conjunto gratuito y restringe el resto tras una suscripción; Docker abrió sus\n        Hardened Images como software libre Apache-2.0 a finales de 2025; RapidFort y Minimus son\n        plataformas comerciales.",

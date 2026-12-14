@@ -2,8 +2,8 @@
 import type { Copy } from '../../en/pages/extension';
 
 const copy: Copy = {
-  browserExtensionQuenchworks: 'إضافة المتصفح · QuenchWorks',
-  aChromeExtensionThat: 'إضافة لمتصفح Chrome تُظهر في صفحات Docker Hub وArtifact Hub ما إذا كان QuenchWorks يوفّر صورة مُحصّنة أو مخطط Helm للتطبيق، مع درجته الأمنية.',
+  metaTitle: 'إضافة المتصفح · QuenchWorks',
+  metaDescription: 'إضافة لمتصفح Chrome تُظهر في صفحات Docker Hub وArtifact Hub ما إذا كان QuenchWorks يوفّر صورة مُحصّنة أو مخطط Helm للتطبيق، مع درجته الأمنية.',
   titleBrowserExtension: 'title:إضافة المتصفح',
   theCatalogWhereYou: 'الكتالوج، حيث تبحث أصلًا',
   openAnImageOn: "افتح صورة على Docker Hub أو مخطط Helm على Artifact Hub، وستخبرك الإضافة ما إذا كان QuenchWorks\n        يوفّر بديلًا مُحصّنًا: أحدث إصدار له، ودرجته الأمنية من الفحص الليلي، وروابط إلى الصورة والمخطط.",

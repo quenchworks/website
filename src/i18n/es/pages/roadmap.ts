@@ -2,7 +2,7 @@
 import type { Copy } from '../../en/pages/roadmap';
 
 const copy: Copy = {
-  roadmapQuenchworks: 'Hoja de ruta · QuenchWorks',
+  metaTitle: 'Hoja de ruta · QuenchWorks',
   roadmap: 'Hoja de ruta',
   whatIsShippedWhat: 'Lo publicado y lo que viene',
   datastoresAndToolsAre: 'bases de datos y herramientas están reforzadas y publicadas hoy. Abajo está lo que viene, primero las opciones limpias OSI. Cada entrada se compila desde el código fuente sobre Wolfi, pasa la puerta de CVE (sin CVE corregibles al compilar), se firma y se fija por digest antes de pasar a disponible.',
@@ -74,7 +74,7 @@ const copy: Copy = {
   statShipped: 'Publicado',
   statRoadmap: 'En la hoja de ruta',
   statBlocked: 'Bloqueadas',
-  description: ({ openTotal }: { openTotal: number }) => `Lo que está publicado ahora y las ${openTotal} apps en camino al catálogo de QuenchWorks, cubriendo las bases de datos, la infraestructura y las herramientas de desarrollo más solicitadas.`,
+  metaDescription: ({ openTotal }: { openTotal: number }) => `Lo que está publicado ahora y las ${openTotal} apps en camino al catálogo de QuenchWorks, cubriendo las bases de datos, la infraestructura y las herramientas de desarrollo más solicitadas.`,
   progressLabel: ({ shippedPct, roadmapPct, blockedPct, total }: { shippedPct: number; roadmapPct: number; blockedPct: number; total: number }) => `${shippedPct}% publicado, ${roadmapPct}% en la hoja de ruta, ${blockedPct}% retenido/bloqueado, ${total} en total`,
   updateStatus: {queued: 'en cola', building: 'compilando', shipped: 'publicado', held: 'retenido', skipped: 'omitido'},
 };

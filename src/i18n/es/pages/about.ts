@@ -2,8 +2,8 @@
 import type { Copy } from '../../en/pages/about';
 
 const copy: Copy = {
-  aboutQuenchworks: 'Acerca de · QuenchWorks',
-  whyQuenchworksExistsA: 'Por qué existe QuenchWorks: un catálogo libre e independiente de imágenes de contenedor y charts de Helm reforzados.',
+  metaTitle: 'Acerca de · QuenchWorks',
+  metaDescription: 'Por qué existe QuenchWorks: un catálogo libre e independiente de imágenes de contenedor y charts de Helm reforzados.',
   about: 'Acerca de',
   freeHardeningKeptIndependent: 'Endurecimiento gratuito, mantenido independiente',
   forYearsTeamsLeaned: "Durante años, los equipos se apoyaron en un catálogo gratuito de imágenes y charts\n        comunitarios para las bases de datos, cachés y brokers que ejecutan a diario. Cuando\n        las versiones reforzadas y de bajo CVE pasaron tras un nivel de pago y el catálogo\n        gratuito quedó relegado, se perdió buena parte de ese terreno.",

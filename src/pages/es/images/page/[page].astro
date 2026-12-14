@@ -1,5 +1,8 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import { getLangFromUrl, useTranslations } from '../../../../i18n/ui';
+import { pageCopy } from '../../../../i18n/copy';
+import type { Copy } from '../../../../i18n/en/pages/images';
 import Header from '../../../../components/Header.astro';
 import Footer from '../../../../components/Footer.astro';
 import CatalogList from '../../../../components/CatalogList.astro';
@@ -33,16 +36,19 @@ export function getStaticPaths() {
 }
 
 const { slice, current, total } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const tx = pageCopy<Copy>('images', lang);
+const t = useTranslations(lang);
 const ah = await fetchArtifactHub();
 
 const entries = sortImages(images);
 const categories = [...new Set(images.map((e) => e.category))].sort();
-const tierFilters = imageTiers.map((t) => ({ key: t, label: t[0].toUpperCase() + t.slice(1) }));
+const tierFilters = imageTiers.map((k) => ({ key: k, label: t(`catalog.tier.${k}`) }));
 ---
 
 <Base
-  title={`Images · Page ${current} · QuenchWorks`}
-  description="Browse QuenchWorks hardened container images, built from source on Wolfi, cosign-signed, digest-pinned, multi-arch."
+  title={tx.pagedTitle({ page: current })}
+  description={tx.metaDescription}
 >
   <Header />
   <main class="mx-auto max-w-5xl px-5 py-16">

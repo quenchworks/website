@@ -59,4 +59,7 @@ export default {
     'The latest line lives at the base page; older lines have their own page so you can pin and verify exactly that version.',
   'versions.olderHidden':
     'Only the most recent releases are listed, an older chart pins an older image digest.',
+  "catalog.tier.critical": "Critical",
+  "catalog.tier.standard": "Standard",
+  "catalog.tier.low": "Low",
 } as const;

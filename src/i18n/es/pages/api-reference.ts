@@ -2,6 +2,8 @@
 import type { Copy } from '../../en/pages/api-reference';
 
 const copy: Copy = {
+  metaTitle: "Referencia de la API · QuenchWorks",
+  metaDescription: "Referencia OpenAPI interactiva de la API JSON gratuita de QuenchWorks: despliega cualquier endpoint y pruébalo con datos en vivo del mismo origen.",
   T: {
     eyebrow: 'API · REFERENCIA',
     title: 'Referencia de la API',

@@ -1,5 +1,7 @@
 // Copy for components/Identity.astro.
 const copy = {
+  metaTitle: "Identity · QuenchWorks",
+  metaDescription: "The Hejaz Survey Plate: the colours, mark, typefaces and rules behind quench-works.com.",
   copy: {
     sheet: 'Sheet 01 · Identity · Surveyed 2026',
     title: 'The Hejaz Survey Plate',

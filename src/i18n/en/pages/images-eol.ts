@@ -1,6 +1,7 @@
 // Copy for the images/eol page.
 const copy = {
-  endOfLifeImages: 'End-of-life images · QuenchWorks',
+  metaDescription: "QuenchWorks images that are no longer updated, kept downloadable with their pages and the replacement named.",
+  metaTitle: 'End-of-life images · QuenchWorks',
 };
 
 export type Copy = typeof copy;
