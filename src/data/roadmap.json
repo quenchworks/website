@@ -1,13 +1,5 @@
 [
   {
-    "name": "Immich",
-    "category": "Media & streaming",
-    "license": "AGPL-3.0",
-    "licenseClean": "agpl",
-    "priority": "next",
-    "note": "Self-hosted photo and video library with mobile backup, face and object search, albums and sharing (NestJS server, a Python machine-learning service on ONNX Runtime, PostgreSQL, Valkey). v3.4.2. Added 2026-12-10 as next after the media-stack wave (Prowlarr, Jackett, Bazarr, autobrr, Unpackerr, Transmission, Recyclarr). Re-sized 2026-12-14: the database side is covered (pgvector is built into the QuenchWorks PostgreSQL image; Valkey is shipped). Wolfi now packages libvips 8.19 (HEIF, WebP, TIFF, EXIF), libjxl, ffmpeg and exiftool, but its libvips has no JPEG XL, colour management or RAW, so the server image builds libvips from source against Wolfi's libjxl and lcms2, plus LibRaw. The machine-learning image needs ONNX Runtime, which Wolfi does not package; Immich runs without it, so it ships after the server."
-  },
-  {
     "name": "qBittorrent",
     "category": "Media & streaming",
     "license": "GPL-2.0-or-later",
@@ -28,7 +20,7 @@
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
     "licenseClean": "caution",
-    "priority": "planned",
+    "priority": "next",
     "note": "Collaborative wiki and documentation with real-time editing (Node + PostgreSQL + Redis). Sized 2026-11-16 at v0.97.0: CVE-light (7 fixable lockfile findings in 6 packages, none without a fix), but apps/server/src/ee, apps/client/src/ee and packages/ee are under the Docmost Enterprise License, which allows production use only with a paid subscription, and upstream builds them into the server. Shipping needs a build without the ee code; re-check whether the core app builds and runs with those directories removed. HELD 2026-11-24 (v0.98.0): the release has an empty apps/server/src/ee and loads EeModule optionally, so the server core builds alone, but 70 files of the core client import apps/client/src/ee (26 modules, Docmost Enterprise License, production use needs a subscription). Shipping the web app means distributing that code or keeping a fork."
   },
   {
