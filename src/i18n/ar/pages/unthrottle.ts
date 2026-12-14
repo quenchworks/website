@@ -27,7 +27,7 @@ const copy: Copy = {
     },
     {
       "title": "يصلح عند الطلب",
-      "body": "ضع annotation على حمل العمل فيزيل unthrottle الـ <span class=\"font-mono\">limits.cpu</span> من حاوياته المخنوقة، ويبقي <span class=\"font-mono\">requests.cpu</span> أو يضبطه."
+      "body": "ضع annotation على حمل العمل فيزيل unthrottle الـ <span class=\"font-mono\">limits.cpu</span> من حاوياته المخنوقة، ويبقي <span class=\"font-mono\">requests.cpu</span> أو يضبطه. ويعرض التقرير الـ patch بالضبط قبل الموافقة، و<span class=\"font-mono\">restore=true</span> يعيد الحد، وتحتفظ أحمال العمل التي يديرها VPA أو يثبّتها CPU Manager بحدودها."
     }
   ],
   "hArch": "البنية",
@@ -51,8 +51,12 @@ const copy: Copy = {
       "body": "المقاييس نفسها عبر OTLP/HTTP إلى collector."
     },
     {
+      "name": "Grafana",
+      "body": "ConfigMap للوحة يلتقطها sidecar الخاص بـ Grafana: أكثر الحاويات اختناقًا، ومدة التوقف لكل فترة مخنوقة، والاستهلاك مقابل الحد."
+    },
+    {
       "name": "أحداث Kubernetes",
-      "body": "CPUThrottled وCPULimitRemoved على حمل العمل نفسه."
+      "body": "CPUThrottled وCPULimitRemoved وCPULimitRestored على حمل العمل نفسه."
     }
   ],
   "stacks": "ويأتي أيضًا جزءًا اختياريًا من حزم",

@@ -25,7 +25,7 @@ const copy = {
     },
     {
       "title": "Fix, when asked",
-      "body": "Annotate a workload and unthrottle removes <span class=\"font-mono\">limits.cpu</span> from its throttled containers, keeping or setting <span class=\"font-mono\">requests.cpu</span>."
+      "body": "Annotate a workload and unthrottle removes <span class=\"font-mono\">limits.cpu</span> from its throttled containers, keeping or setting <span class=\"font-mono\">requests.cpu</span>. The report shows the exact patch before you opt in, <span class=\"font-mono\">restore=true</span> puts the limit back, and workloads a VPA manages or the CPU Manager pins keep theirs."
     }
   ],
   "hArch": "Architecture",
@@ -49,8 +49,12 @@ const copy = {
       "body": "The same metrics pushed over OTLP/HTTP to a collector."
     },
     {
+      "name": "Grafana",
+      "body": "A dashboard ConfigMap for the Grafana sidecar: the most throttled containers, stall per throttled period, usage against the limit."
+    },
+    {
       "name": "Kubernetes Events",
-      "body": "CPUThrottled and CPULimitRemoved on the workload itself."
+      "body": "CPUThrottled, CPULimitRemoved and CPULimitRestored on the workload itself."
     }
   ],
   "stacks": "It also ships as an optional part of the",

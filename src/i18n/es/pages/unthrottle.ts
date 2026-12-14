@@ -27,7 +27,7 @@ const copy: Copy = {
     },
     {
       "title": "Arreglar, si lo pides",
-      "body": "Anota una carga y unthrottle quita <span class=\"font-mono\">limits.cpu</span> de sus contenedores estrangulados, manteniendo o fijando <span class=\"font-mono\">requests.cpu</span>."
+      "body": "Anota una carga y unthrottle quita <span class=\"font-mono\">limits.cpu</span> de sus contenedores estrangulados, manteniendo o fijando <span class=\"font-mono\">requests.cpu</span>. El informe muestra el patch exacto antes de que actives nada, <span class=\"font-mono\">restore=true</span> devuelve el límite, y las cargas que gestiona un VPA o que ancla el CPU Manager conservan el suyo."
     }
   ],
   "hArch": "Arquitectura",
@@ -51,8 +51,12 @@ const copy: Copy = {
       "body": "Las mismas métricas por OTLP/HTTP hacia un colector."
     },
     {
+      "name": "Grafana",
+      "body": "Un ConfigMap de dashboard para el sidecar de Grafana: los contenedores más estrangulados, la pausa por periodo estrangulado y el uso frente al límite."
+    },
+    {
       "name": "Eventos de Kubernetes",
-      "body": "CPUThrottled y CPULimitRemoved sobre la propia carga."
+      "body": "CPUThrottled, CPULimitRemoved y CPULimitRestored sobre la propia carga."
     }
   ],
   "stacks": "También se incluye como parte opcional de los stacks",
