@@ -8,20 +8,12 @@
     "note": "Collaborative bookmark manager that archives each page as a screenshot, PDF and single HTML file (Next.js + a Node worker, PostgreSQL). HELD 2026-11-17: every archive format goes through Chromium, and public Wolfi chromium has been frozen at 149.0.7827.53 since June 2026 with over 1,600 fixable findings, the same wall that holds Gotenberg. The recipe builds and is kept ready; re-check when a scannable Chromium source exists."
   },
   {
-    "name": "PostGIS",
-    "category": "Databases & engines",
-    "license": "GPL-2.0-or-later",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "Spatial types, indexes and functions for PostgreSQL, as a PostgreSQL image with the extension built in. v3.7.0. Added 2026-12-15. Wolfi's postgis-18/19 apks link Wolfi's own PostgreSQL, and ours is built from source, so PostGIS is compiled against our server per line (17, 18, 19), on Wolfi's GEOS, PROJ and GDAL. Unblocks Dawarich."
-  },
-  {
     "name": "Dawarich",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
     "licenseClean": "clean",
-    "priority": "planned",
-    "note": "Self-hosted location history (a Google Timeline replacement): imports, maps, trips and stats. Rails with Sidekiq on PostgreSQL with PostGIS and Redis. v1.25.0. Added 2026-12-15; waits on the PostGIS image."
+    "priority": "next",
+    "note": "Self-hosted location history (a Google Timeline replacement): imports, maps, trips and stats. Rails 8.1 on Ruby 4.0.10 (Wolfi ruby-4.0) with Sidekiq, PostgreSQL with PostGIS and Redis. v1.25.0. Added 2026-12-15; next once the PostGIS image shipped the same day. Sized 2026-12-15: the GEOS-backed geo gems build on Wolfi geos; the optional poster renderer is a prebuilt MapLibre native Node addon that needs Node, ICU, libjpeg, libuv, libwebp, libpng and libXext at runtime, left for a second step."
   },
   {
     "name": "wallabag",
