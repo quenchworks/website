@@ -1,10 +1,9 @@
----
-import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import UnthrottlePage, { type Copy } from '../../components/UnthrottlePage.astro';
+// Copy for the unthrottle project page.
+import type { Copy } from '../../en/pages/unthrottle';
 
-const t: Copy = {
+const copy: Copy = {
+  "metaTitle": "unthrottle · QuenchWorks",
+  "metaDescription": "يجد unthrottle حاويات Kubernetes التي تبطئها حدود المعالج، ويبلّغ عنها لكل حمل عمل، وينبّه، ويزيل الحد حيث توافق. مفتوح المصدر من QuenchWorks.",
   "h1": "اعثر على الـ pods التي تبطئها حدود المعالج",
   "lead": "الحاوية التي لها <code class=\"font-mono text-paper\">limits.cpu</code> تتوقف كلما استهلكت نصيبها من فترة 100 ميلي ثانية، حتى على عقدة خاملة. يبدو متوسط المعالج سليمًا بينما تتعطل الطلبات. يقرأ unthrottle عدادات الخنق في النواة على كل عقدة، ويسمّي أحمال العمل المتضررة، ويرفع الحد حيث توافق.",
   "cta": "على GitHub",
@@ -104,10 +103,5 @@ const t: Copy = {
     }
   ]
 };
----
 
-<Base title="unthrottle · QuenchWorks" description="يجد unthrottle حاويات Kubernetes التي تبطئها حدود المعالج، ويبلّغ عنها لكل حمل عمل، وينبّه، ويزيل الحد حيث توافق. مفتوح المصدر من QuenchWorks.">
-  <Header />
-  <UnthrottlePage t={t} />
-  <Footer />
-</Base>
+export default copy;

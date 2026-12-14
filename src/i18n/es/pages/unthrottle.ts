@@ -1,10 +1,9 @@
----
-import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import UnthrottlePage, { type Copy } from '../../components/UnthrottlePage.astro';
+// Copy for the unthrottle project page.
+import type { Copy } from '../../en/pages/unthrottle';
 
-const t: Copy = {
+const copy: Copy = {
+  "metaTitle": "unthrottle · QuenchWorks",
+  "metaDescription": "unthrottle encuentra los contenedores de Kubernetes frenados por su límite de CPU, los reporta por carga de trabajo, alerta y quita el límite donde lo autorizas. Código abierto, de QuenchWorks.",
   "h1": "Encuentra los pods que tus límites de CPU están frenando",
   "lead": "Un contenedor con <code class=\"font-mono text-paper\">limits.cpu</code> se pausa cada vez que gasta su parte de un periodo de 100 ms, aunque el nodo esté libre. La CPU media parece bien mientras las peticiones se atascan. unthrottle lee los contadores de estrangulamiento del kernel en cada nodo, nombra las cargas que sufren y quita el límite donde lo autorizas.",
   "cta": "Ver en GitHub",
@@ -104,10 +103,5 @@ const t: Copy = {
     }
   ]
 };
----
 
-<Base title="unthrottle · QuenchWorks" description="unthrottle encuentra los contenedores de Kubernetes frenados por su límite de CPU, los reporta por carga de trabajo, alerta y quita el límite donde lo autorizas. Código abierto, de QuenchWorks.">
-  <Header />
-  <UnthrottlePage t={t} />
-  <Footer />
-</Base>
+export default copy;

@@ -52,6 +52,10 @@ export default defineConfig({
     "/bitnami-alternative": "/alternative/bitnami",
     "/ar/bitnami-alternative": "/ar/alternative/bitnami",
     "/es/bitnami-alternative": "/es/alternative/bitnami",
+    // unthrottle now lives under /projects.
+    "/unthrottle": "/projects/unthrottle",
+    "/ar/unthrottle": "/ar/projects/unthrottle",
+    "/es/unthrottle": "/es/projects/unthrottle",
   },
   vite: {
     plugins: [tailwindcss()],
