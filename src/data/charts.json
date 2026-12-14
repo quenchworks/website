@@ -32958,6 +32958,56 @@
     ]
   },
   {
+    "slug": "otel-stack",
+    "name": "Otel Stack",
+    "category": "Stacks",
+    "summary": "OpenTelemetry in one install: the OpenTelemetry Operator (auto-instrumentation for annotated pods), one Collector pipeline that receives OTLP from the whole cluster, and Jaeger storing the traces it forwards and serving trace search.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026121400",
+    "appVersion": "0.165.0",
+    "description": "OpenTelemetry in one install: the OpenTelemetry Operator (auto-instrumentation for annotated pods), one Collector pipeline that receives OTLP from the whole cluster, and Jaeger storing the traces it forwards and serving trace search. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "9a5b4500-cb32-4ceb-b37e-34f87e84e968",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/otel-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "opentelemetry-operator",
+      "otel-collector",
+      "jaeger"
+    ],
+    "images": [
+      {
+        "name": "opentelemetry-operator",
+        "image": "ghcr.io/quenchworks/images/opentelemetry-operator@sha256:1f3292f610c481bc48e2e58a120a8c2c55528d99f1c0a73baea159046df1228e"
+      },
+      {
+        "name": "otel-collector",
+        "image": "ghcr.io/quenchworks/images/otel-collector@sha256:79495a80e5135c8c8db83038fc4bf8a6f129ec54bb0fecfb65286875bb884dff"
+      },
+      {
+        "name": "jaeger",
+        "image": "ghcr.io/quenchworks/images/jaeger@sha256:77a214b8211fa4573f42c0fe81227eaca28631aa0d03b531db5fdc346a6eac85"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/open-telemetry/opentelemetry-operator",
+      "https://github.com/open-telemetry/opentelemetry-collector-releases",
+      "https://github.com/jaegertracing/jaeger"
+    ],
+    "valuesKeys": [
+      "opentelemetry-operator",
+      "otel-collector",
+      "otel-collector.fullnameOverride",
+      "otel-collector.networkPolicy",
+      "otel-collector.config",
+      "jaeger",
+      "jaeger.fullnameOverride"
+    ]
+  },
+  {
     "slug": "ots",
     "name": "ots",
     "category": "Security & supply chain",
