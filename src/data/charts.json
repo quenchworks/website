@@ -7660,7 +7660,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121401",
+    "chartVersion": "1.1.2026121402",
     "appVersion": "1.121.3",
     "description": "Hardened Kubernetes cost monitoring stack: OpenCost (the CNCF cost model) reading cluster metrics from a bundled Prometheus, plus Grafana with that Prometheus provisioned as a datasource. Prometheus scrapes container usage from the kubelet (cAdvisor) and OpenCost's own pricing and allocation metrics; OpenCost serves cost allocation on <release>-opencost:9003. No operator, no CRDs. Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "66cf44d2-4e47-4d64-97f7-3df014556359",
@@ -9414,7 +9414,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121402",
+    "chartVersion": "1.2.2026121403",
     "appVersion": "15.0.11",
     "description": "Forgejo (Git hosting) with Woodpecker CI, PostgreSQL and Valkey: repositories, pull requests and pipelines in one install, with Forgejo on PostgreSQL and Valkey and the Forgejo OAuth app for Woodpecker created at install. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "ce4a9f05-a166-4c57-b0c5-931f569fa46c",
@@ -14241,6 +14241,72 @@
       "podDisruptionBudget",
       "podDisruptionBudget.enabled",
       "podDisruptionBudget.minAvailable"
+    ]
+  },
+  {
+    "slug": "gateway-api-stack",
+    "name": "Gateway Api Stack",
+    "category": "Stacks",
+    "summary": "Gateway API ingress in one install: the Gateway API CRDs, Envoy Gateway as the controller and Envoy as the data plane, cert-manager issuing each Gateway listener's certificate, and ExternalDNS publishing each HTTPRoute's hostname.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026121400",
+    "appVersion": "1.10.1",
+    "description": "Gateway API ingress in one install: the Gateway API CRDs, Envoy Gateway as the controller and Envoy as the data plane, cert-manager issuing each Gateway listener's certificate, and ExternalDNS publishing each HTTPRoute's hostname. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "b2880966-5150-443e-834b-35ecbd296025",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/gateway-api-stack",
+    "stack": true,
+    "ahCategory": "networking",
+    "components": [
+      "gateway-api-crds",
+      "envoy-gateway",
+      "cert-manager",
+      "external-dns"
+    ],
+    "images": [
+      {
+        "name": "envoy-gateway",
+        "image": "ghcr.io/quenchworks/images/envoy-gateway@sha256:dafde1d4ffd2a8c33e036985d71b2e4b57524bf69aa511ceea08bc96f3b74faf"
+      },
+      {
+        "name": "envoy",
+        "image": "ghcr.io/quenchworks/images/envoy@sha256:92e8cbfa2398fe588729e1d8fbb838872c6904025b232ee614b58f4a55fffcf2"
+      },
+      {
+        "name": "cert-manager-controller",
+        "image": "ghcr.io/quenchworks/images/cert-manager-controller@sha256:24bd5901c6e1b26239a73c8d200bd7d8b69fbc75afae9a9912933ae2770453f6"
+      },
+      {
+        "name": "cert-manager-webhook",
+        "image": "ghcr.io/quenchworks/images/cert-manager-webhook@sha256:27dd0a6c7eaf489ecebe725a5490dc8b4c3d402491bd2c3b32246cc3a7d43280"
+      },
+      {
+        "name": "cert-manager-cainjector",
+        "image": "ghcr.io/quenchworks/images/cert-manager-cainjector@sha256:9277ea53c1cefdda1073c7078d7d0c3204a132fc4c2073fe0a521c014e71ca2d"
+      },
+      {
+        "name": "cert-manager-acmesolver",
+        "image": "ghcr.io/quenchworks/images/cert-manager-acmesolver@sha256:cd6d4c234675a52c97b7cb1c020287df238c254d0f9f427a29103ca29f0bead2"
+      },
+      {
+        "name": "external-dns",
+        "image": "ghcr.io/quenchworks/images/external-dns@sha256:a170e5c47823ee38b3e017877eba7b14820e7e5620aa9b79c56571e2c752e3e8"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/envoyproxy/gateway",
+      "https://github.com/cert-manager/cert-manager",
+      "https://github.com/kubernetes-sigs/external-dns"
+    ],
+    "valuesKeys": [
+      "gateway-api-crds",
+      "envoy-gateway",
+      "cert-manager",
+      "cert-manager.controller",
+      "external-dns",
+      "external-dns.sources"
     ]
   },
   {
@@ -19387,7 +19453,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121400",
+    "chartVersion": "1.2.2026121401",
     "appVersion": "1.0.0",
     "description": "Hardened ingress with TLS out of the box: ingress-nginx as the default IngressClass and cert-manager with a cluster CA issuer the stack creates, so an Ingress gets a certificate from a single annotation. Bring your own ACME issuer for public certificates. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "1f0a96f3-a5b0-41c9-b718-a4817e8acd0b",
@@ -28653,7 +28719,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121400",
+    "chartVersion": "1.1.2026121401",
     "appVersion": "26.10.1",
     "description": "Operator-managed HA MySQL-compatible database in one install: MariaDB Operator + a 3-node Galera cluster (synchronous multi-primary replication, automatic recovery of failed nodes). Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "502d54e3-8eed-4c0b-b134-08dd9bbd124b",
@@ -34756,7 +34822,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121401",
+    "chartVersion": "1.2.2026121402",
     "appVersion": "1.0.0",
     "description": "Hardened Kubernetes policy in one install: Kyverno (admission policies and background scans that write PolicyReports) + Policy Reporter (those results over a REST API, Prometheus metrics and notification targets) + Polaris (a dashboard that audits workloads against configuration best practices). Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "63a71155-efd9-4287-bac1-c22726e51db5",
@@ -35941,7 +36007,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121400",
+    "chartVersion": "1.1.2026121401",
     "appVersion": "1.0.0",
     "description": "Hardened continuous profiling stack: Grafana Pyroscope (profile store and query) + Grafana with the Pyroscope datasource provisioned. Apps push CPU and memory profiles to <release>-pyroscope:4040 (Pyroscope SDKs or Grafana Alloy); explore them in Grafana via Explore -> Pyroscope. No operator, no CRDs. Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "7081f557-1add-46fe-abb7-7d44abdd7d98",
@@ -41964,7 +42030,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026121400",
+    "chartVersion": "1.3.2026121401",
     "appVersion": "5.38.0",
     "description": "Gatus (status page and endpoint checks) with ntfy (push notifications) and Uptime Kuma (uptime monitors with a UI): Gatus alerts through ntfy and watches ntfy and Uptime Kuma from the first install. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "d2920a9d-e4a5-45f4-b177-324e6b335e72",
@@ -42410,7 +42476,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121402",
+    "chartVersion": "1.2.2026121403",
     "appVersion": "1.0.0",
     "description": "Admission-time supply-chain control: Kyverno admits only QuenchWorks images signed by the QuenchWorks build workflows (cosign keyless, checked against Sigstore) in the namespaces you label, and trivy-operator scans what runs. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "ab2d955a-bb77-4e26-bdda-c9c058646097",
@@ -47962,7 +48028,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121400",
+    "chartVersion": "1.2.2026121401",
     "appVersion": "0.83.1",
     "description": "A self-hosted VPN and bastion: NetBird (WireGuard mesh with single sign-on, access policies and routing peers) on a highly available PostgreSQL (a 3-member Patroni cluster that fails over on its own), plus the Warpgate bastion for SSH, HTTPS and database access with session recording. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "5bbeed46-2f2c-4b6f-8fa9-36674b8d66f8",
