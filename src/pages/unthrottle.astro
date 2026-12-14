@@ -2,84 +2,112 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getLangFromUrl, localizeUrl } from '../i18n/ui';
+import UnthrottlePage, { type Copy } from '../components/UnthrottlePage.astro';
 
-const lang = getLangFromUrl(Astro.url);
-const l = (p: string) => localizeUrl(lang, p);
-const prose = 'text-paper/90 underline decoration-line underline-offset-4 hover:decoration-paper';
-const install = `helm install unthrottle oci://ghcr.io/quenchworks/charts/unthrottle \\
-  -n unthrottle-system --create-namespace
-kubectl get throttlereports -A
-kubectl annotate deploy/api unthrottle.quench-works.com/remove-cpu-limit=true`;
-const other = `go install github.com/quenchworks/unthrottle/src/cmd/unthrottle@latest
-docker pull ghcr.io/quenchworks/images/unthrottle:<version>`;
+const t: Copy = {
+  "h1": "Find the pods your CPU limits are slowing down",
+  "lead": "A container with <code class=\"font-mono text-paper\">limits.cpu</code> is paused every time it spends its share of a 100 ms period, even on an idle node. Average CPU looks fine while requests stall. unthrottle reads the kernel's throttling counters on every node, names the workloads that are hurting, and lifts the limit where you opt in.",
+  "cta": "View on GitHub",
+  "chart": "Helm chart",
+  "sub": "MIT · Go · Linux nodes on cgroup v2 · amd64 and arm64",
+  "termTitle": "kubectl, in the release gate",
+  "termNote": "Output of the chart release gate on kind: a Deployment that burns 4 cores under a 200m limit.",
+  "hSteps": "How it works",
+  "steps": [
+    {
+      "title": "Measure",
+      "body": "An agent DaemonSet reads <span class=\"font-mono\">nr_throttled</span> and <span class=\"font-mono\">nr_periods</span> from cgroup v2 for every container, read-only and unprivileged."
+    },
+    {
+      "title": "Judge",
+      "body": "The operator keeps a 10 minute window per Deployment, StatefulSet, DaemonSet or Job and flags a container throttled in 5% or more of the periods it wanted to run."
+    },
+    {
+      "title": "Report",
+      "body": "One <span class=\"font-mono\">ThrottleReport</span> per workload, plus <span class=\"font-mono\">CPUThrottled</span> Events, alerts and metrics."
+    },
+    {
+      "title": "Fix, when asked",
+      "body": "Annotate a workload and unthrottle removes <span class=\"font-mono\">limits.cpu</span> from its throttled containers, keeping or setting <span class=\"font-mono\">requests.cpu</span>."
+    }
+  ],
+  "hArch": "Architecture",
+  "archAlt": "An agent on every node reads cgroup v2 cpu.stat; the operator writes ThrottleReports and Events, alerts Alertmanager, pushes OTLP and is scraped by Prometheus.",
+  "scroll": "Scroll sideways to see the whole diagram.",
+  "hInstall": "Install",
+  "installHelm": "helm: install, read the reports, opt in",
+  "installOther": "other ways: Go, Docker, release binaries",
+  "hTele": "Wired into your monitoring",
+  "tele": [
+    {
+      "name": "Prometheus",
+      "body": "Metrics from every agent and the operator, with scrape annotations, a ServiceMonitor and a PrometheusRule."
+    },
+    {
+      "name": "Alertmanager",
+      "body": "A CPULimitThrottling alert per throttled container, resolved when it stops."
+    },
+    {
+      "name": "OpenTelemetry",
+      "body": "The same metrics pushed over OTLP/HTTP to a collector."
+    },
+    {
+      "name": "Kubernetes Events",
+      "body": "CPUThrottled and CPULimitRemoved on the workload itself."
+    }
+  ],
+  "stacks": "It also ships as an optional part of the",
+  "stacksAnd": "and",
+  "stacksEnd": " stacks.",
+  "hFast": "Fast and light",
+  "fastLead": "Agents watch their own node's pods instead of polling the API server, and the operator collects every node in parallel. The node scan was rewritten to read only kubepods trees with raw syscalls.",
+  "fastCols": [
+    "One node scan",
+    "First build",
+    "Now"
+  ],
+  "fastRows": [
+    [
+      "Time",
+      "13.9 ms",
+      "2.47 ms"
+    ],
+    [
+      "Memory",
+      "3.59 MB",
+      "0.35 MB"
+    ],
+    [
+      "Allocations",
+      "13,766",
+      "3,785"
+    ]
+  ],
+  "fastNote": "Go benchmark: a node with 110 pods of 4 containers and 200 system services. 82% faster, 90% less memory.",
+  "hReq": "Requirements",
+  "req": [
+    {
+      "name": "Kubernetes",
+      "body": "1.25 or newer, containerd or CRI-O, either cgroup driver."
+    },
+    {
+      "name": "Nodes",
+      "body": "Linux on cgroup v2: Ubuntu 21.10+, Debian 11+, Fedora 31+, RHEL, Rocky and Alma 9+, Amazon Linux 2023, Bottlerocket, Flatcar, Talos, GKE COS, AKS Azure Linux."
+    },
+    {
+      "name": "CPU",
+      "body": "amd64 and arm64."
+    },
+    {
+      "name": "Not yet",
+      "body": "cgroup v1 nodes (Amazon Linux 2, RHEL 8 without <span class=\"font-mono\">systemd.unified_cgroup_hierarchy=1</span>) are on the roadmap. Windows nodes have no CFS quota to measure."
+    }
+  ]
+};
 ---
 
-<Base
-  title="unthrottle · QuenchWorks"
-  description="unthrottle finds Kubernetes containers slowed down by their CPU limits, reports them per workload, alerts, and removes the limit where you opt in. Open source, by QuenchWorks."
->
+<Base title="unthrottle · QuenchWorks" description="unthrottle finds Kubernetes containers slowed down by their CPU limits, reports them per workload, alerts, and removes the limit where you opt in. Open source, by QuenchWorks.">
   <Header />
-  <main class="mx-auto max-w-3xl px-5 py-16" data-pagefind-body data-pagefind-meta="title:unthrottle">
-    <span hidden data-pagefind-meta="type:Page"></span>
-    <header class="max-w-2xl">
-      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Find the pods your CPU limits are slowing down</h1>
-      <p class="mt-4 leading-relaxed text-ash">
-        A container with <code class="font-mono text-paper">limits.cpu</code> is paused every time it spends its share of a 100 ms period, even on an idle node. Average CPU looks fine while requests stall. unthrottle reads the kernel's throttling counters on every node, tells you which workloads are hurting, and lifts the limit where you opt in.
-      </p>
-    </header>
-
-    <p class="mt-8 flex flex-wrap gap-3">
-      <a href="https://github.com/quenchworks/unthrottle" class="btn-cta">View on GitHub</a>
-      <a href={l('/charts/unthrottle')} class="btn-cta">Helm chart</a>
-    </p>
-    <p class="mt-3 font-mono text-xs text-ash">MIT · Go · Linux nodes on cgroup v2, amd64 and arm64</p>
-
-    <figure class="mt-12 overflow-x-auto rounded-lg border border-line bg-white p-4">
-      <img src="/unthrottle/architecture.svg" alt="Architecture: an agent on every node reads cgroup v2 cpu.stat; the operator writes ThrottleReports, Events, alerts and metrics." width="1121" height="446" class="min-w-[640px]" loading="lazy" />
-    </figure>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">Install</h2>
-      <pre class="mt-4 overflow-x-auto rounded-lg border border-line p-4 font-mono text-sm" dir="ltr"><code>{install}</code></pre>
-    </section>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">What it does</h2>
-      <ul class="mt-4 list-disc space-y-3 ps-5 leading-relaxed text-ash">
-        <li><strong class="text-paper">Measures</strong>: an agent DaemonSet reads <span class="font-mono">nr_throttled</span> and <span class="font-mono">nr_periods</span> for every container, read-only and unprivileged.</li>
-        <li><strong class="text-paper">Judges</strong>: the operator keeps a 10 minute window per Deployment, StatefulSet, DaemonSet or Job, and flags containers throttled in 5% or more of the periods they wanted to run.</li>
-        <li><strong class="text-paper">Reports</strong>: one <span class="font-mono">ThrottleReport</span> per workload, readable with <span class="font-mono">kubectl get throttlereports</span>, plus Kubernetes Events.</li>
-        <li><strong class="text-paper">Fixes, only when asked</strong>: annotate a workload and unthrottle removes <span class="font-mono">limits.cpu</span> from its throttled containers, keeping or setting <span class="font-mono">requests.cpu</span>.</li>
-      </ul>
-      <figure class="mt-8 overflow-x-auto rounded-lg border border-line bg-white p-4">
-        <img src="/unthrottle/flow.svg" alt="Measure, judge, report, opt in, fix." width="1153" height="235" class="min-w-[640px]" loading="lazy" />
-      </figure>
-    </section>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">Wired into your monitoring</h2>
-      <dl class="mt-4 divide-y divide-line leading-relaxed">
-        <div class="py-3"><dt class="font-semibold text-paper">Prometheus</dt><dd class="mt-1 text-ash">metrics from every agent and the operator, scrape annotations, ServiceMonitor and PrometheusRule</dd></div>
-        <div class="py-3"><dt class="font-semibold text-paper">Alertmanager</dt><dd class="mt-1 text-ash">a CPULimitThrottling alert per throttled container, resolved when it stops</dd></div>
-        <div class="py-3"><dt class="font-semibold text-paper">OpenTelemetry</dt><dd class="mt-1 text-ash">the same metrics pushed over OTLP/HTTP</dd></div>
-        <div class="py-3"><dt class="font-semibold text-paper">Kubernetes Events</dt><dd class="mt-1 text-ash">CPUThrottled and CPULimitRemoved on the workload</dd></div>
-      </dl>
-      <p class="mt-4 leading-relaxed text-ash">
-        It also ships as an optional part of the <a href={l('/charts/observability-stack')} class={prose}>observability-stack</a>
-        and <a href={l('/charts/autoscaling-stack')} class={prose}>autoscaling-stack</a> stacks.
-      </p>
-    </section>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">Fast and light</h2>
-      <p class="mt-4 leading-relaxed text-ash">The node scan is 82% faster and uses 90% less memory than the first version: 2.5 ms for a 110-pod node. Agents watch their own node's pods instead of polling the API server, and the operator collects every node in parallel.</p>
-    </section>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">Other ways to get it</h2>
-      <pre class="mt-4 overflow-x-auto rounded-lg border border-line p-4 font-mono text-sm" dir="ltr"><code>{other}</code></pre>
-    </section>
-  </main>
+  <UnthrottlePage t={t} />
   <Footer />
 </Base>

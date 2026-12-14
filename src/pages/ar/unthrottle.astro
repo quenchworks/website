@@ -2,84 +2,112 @@
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { getLangFromUrl, localizeUrl } from '../../i18n/ui';
+import UnthrottlePage, { type Copy } from '../../components/UnthrottlePage.astro';
 
-const lang = getLangFromUrl(Astro.url);
-const l = (p: string) => localizeUrl(lang, p);
-const prose = 'text-paper/90 underline decoration-line underline-offset-4 hover:decoration-paper';
-const install = `helm install unthrottle oci://ghcr.io/quenchworks/charts/unthrottle \\
-  -n unthrottle-system --create-namespace
-kubectl get throttlereports -A
-kubectl annotate deploy/api unthrottle.quench-works.com/remove-cpu-limit=true`;
-const other = `go install github.com/quenchworks/unthrottle/src/cmd/unthrottle@latest
-docker pull ghcr.io/quenchworks/images/unthrottle:<version>`;
+const t: Copy = {
+  "h1": "اعثر على الـ pods التي تبطئها حدود المعالج",
+  "lead": "الحاوية التي لها <code class=\"font-mono text-paper\">limits.cpu</code> تتوقف كلما استهلكت نصيبها من فترة 100 ميلي ثانية، حتى على عقدة خاملة. يبدو متوسط المعالج سليمًا بينما تتعطل الطلبات. يقرأ unthrottle عدادات الخنق في النواة على كل عقدة، ويسمّي أحمال العمل المتضررة، ويرفع الحد حيث توافق.",
+  "cta": "على GitHub",
+  "chart": "مخطط Helm",
+  "sub": "MIT · Go · عقد Linux بـ cgroup v2 · amd64 وarm64",
+  "termTitle": "kubectl، في بوابة الإصدار",
+  "termNote": "مخرجات بوابة إصدار المخطط على kind: Deployment يستهلك 4 أنوية تحت حد 200m.",
+  "hSteps": "كيف يعمل",
+  "steps": [
+    {
+      "title": "يقيس",
+      "body": "agent على شكل DaemonSet يقرأ <span class=\"font-mono\">nr_throttled</span> و<span class=\"font-mono\">nr_periods</span> من cgroup v2 لكل حاوية، للقراءة فقط وبلا صلاحيات."
+    },
+    {
+      "title": "يحكم",
+      "body": "يحتفظ الـ operator بنافذة 10 دقائق لكل Deployment أو StatefulSet أو DaemonSet أو Job، ويعلّم الحاوية المخنوقة في 5% أو أكثر من الفترات التي أرادت العمل فيها."
+    },
+    {
+      "title": "يبلّغ",
+      "body": "تقرير <span class=\"font-mono\">ThrottleReport</span> لكل حمل عمل، مع أحداث <span class=\"font-mono\">CPUThrottled</span> وتنبيهات ومقاييس."
+    },
+    {
+      "title": "يصلح عند الطلب",
+      "body": "ضع annotation على حمل العمل فيزيل unthrottle الـ <span class=\"font-mono\">limits.cpu</span> من حاوياته المخنوقة، ويبقي <span class=\"font-mono\">requests.cpu</span> أو يضبطه."
+    }
+  ],
+  "hArch": "البنية",
+  "archAlt": "agent على كل عقدة يقرأ cpu.stat من cgroup v2، والـ operator يكتب التقارير والأحداث وينبّه Alertmanager ويرسل OTLP ويجمعه Prometheus.",
+  "scroll": "مرّر جانبيًا لرؤية المخطط كاملًا.",
+  "hInstall": "التثبيت",
+  "installHelm": "helm: التثبيت وقراءة التقارير والموافقة",
+  "installOther": "طرق أخرى: Go وDocker وملفات الإصدار",
+  "hTele": "متصل بأدوات المراقبة لديك",
+  "tele": [
+    {
+      "name": "Prometheus",
+      "body": "مقاييس من كل agent ومن الـ operator، مع annotations للجمع وServiceMonitor وPrometheusRule."
+    },
+    {
+      "name": "Alertmanager",
+      "body": "تنبيه CPULimitThrottling لكل حاوية مخنوقة، يُغلق عند توقف الخنق."
+    },
+    {
+      "name": "OpenTelemetry",
+      "body": "المقاييس نفسها عبر OTLP/HTTP إلى collector."
+    },
+    {
+      "name": "أحداث Kubernetes",
+      "body": "CPUThrottled وCPULimitRemoved على حمل العمل نفسه."
+    }
+  ],
+  "stacks": "ويأتي أيضًا جزءًا اختياريًا من حزم",
+  "stacksAnd": "و",
+  "stacksEnd": ".",
+  "hFast": "سريع وخفيف",
+  "fastLead": "يراقب كل agent الـ pods على عقدته بدل الاستعلام المتكرر من الـ API server، ويجمع الـ operator كل العقد بالتوازي. أُعيدت كتابة مسح العقدة ليقرأ أشجار kubepods فقط عبر استدعاءات النظام مباشرة.",
+  "fastCols": [
+    "مسح عقدة واحدة",
+    "النسخة الأولى",
+    "الآن"
+  ],
+  "fastRows": [
+    [
+      "الزمن",
+      "13.9 ms",
+      "2.47 ms"
+    ],
+    [
+      "الذاكرة",
+      "3.59 MB",
+      "0.35 MB"
+    ],
+    [
+      "التخصيصات",
+      "13,766",
+      "3,785"
+    ]
+  ],
+  "fastNote": "قياس Go: عقدة فيها 110 pod بأربع حاويات لكل منها و200 خدمة نظام. أسرع بنسبة 82% وذاكرة أقل بنسبة 90%.",
+  "hReq": "المتطلبات",
+  "req": [
+    {
+      "name": "Kubernetes",
+      "body": "الإصدار 1.25 أو أحدث، مع containerd أو CRI-O وأي cgroup driver."
+    },
+    {
+      "name": "العقد",
+      "body": "Linux بـ cgroup v2: Ubuntu 21.10+ وDebian 11+ وFedora 31+ وRHEL وRocky وAlma 9+ وAmazon Linux 2023 وBottlerocket وFlatcar وTalos وGKE COS وAKS Azure Linux."
+    },
+    {
+      "name": "المعالج",
+      "body": "amd64 وarm64."
+    },
+    {
+      "name": "ليس بعد",
+      "body": "عقد cgroup v1 (Amazon Linux 2، وRHEL 8 دون <span class=\"font-mono\">systemd.unified_cgroup_hierarchy=1</span>) على خارطة الطريق. عقد Windows لا تملك حصة CFS لقياسها."
+    }
+  ]
+};
 ---
 
-<Base
-  title="unthrottle · QuenchWorks"
-  description="يجد unthrottle حاويات Kubernetes التي تبطئها حدود المعالج، ويبلّغ عنها لكل حمل عمل، وينبّه، ويزيل الحد حيث توافق. مفتوح المصدر من QuenchWorks."
->
+<Base title="unthrottle · QuenchWorks" description="يجد unthrottle حاويات Kubernetes التي تبطئها حدود المعالج، ويبلّغ عنها لكل حمل عمل، وينبّه، ويزيل الحد حيث توافق. مفتوح المصدر من QuenchWorks.">
   <Header />
-  <main class="mx-auto max-w-3xl px-5 py-16" data-pagefind-body data-pagefind-meta="title:unthrottle">
-    <span hidden data-pagefind-meta="type:Page"></span>
-    <header class="max-w-2xl">
-      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">اعثر على الـ pods التي تبطئها حدود المعالج</h1>
-      <p class="mt-4 leading-relaxed text-ash">
-        الحاوية التي لها <code class="font-mono text-paper">limits.cpu</code> تتوقف كلما استهلكت نصيبها من فترة 100 ميلي ثانية، حتى على عقدة خاملة. يبدو متوسط المعالج سليمًا بينما تتعطل الطلبات. يقرأ unthrottle عدادات الخنق في النواة على كل عقدة، ويخبرك بأحمال العمل المتضررة، ويرفع الحد حيث توافق.
-      </p>
-    </header>
-
-    <p class="mt-8 flex flex-wrap gap-3">
-      <a href="https://github.com/quenchworks/unthrottle" class="btn-cta">على GitHub</a>
-      <a href={l('/charts/unthrottle')} class="btn-cta">Helm chart</a>
-    </p>
-    <p class="mt-3 font-mono text-xs text-ash">MIT · Go · عقد Linux بـ cgroup v2، بمعمارية amd64 وarm64</p>
-
-    <figure class="mt-12 overflow-x-auto rounded-lg border border-line bg-white p-4">
-      <img src="/unthrottle/architecture.svg" alt="البنية: agent على كل عقدة يقرأ cpu.stat، والـ operator يكتب التقارير والأحداث والتنبيهات والمقاييس." width="1121" height="446" class="min-w-[640px]" loading="lazy" />
-    </figure>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">التثبيت</h2>
-      <pre class="mt-4 overflow-x-auto rounded-lg border border-line p-4 font-mono text-sm" dir="ltr"><code>{install}</code></pre>
-    </section>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">ماذا يفعل</h2>
-      <ul class="mt-4 list-disc space-y-3 ps-5 leading-relaxed text-ash">
-        <li><strong class="text-paper">يقيس</strong>: agent على شكل DaemonSet يقرأ <span class="font-mono">nr_throttled</span> و<span class="font-mono">nr_periods</span> لكل حاوية، للقراءة فقط وبلا صلاحيات.</li>
-        <li><strong class="text-paper">يحكم</strong>: يحتفظ الـ operator بنافذة 10 دقائق لكل Deployment أو StatefulSet أو DaemonSet أو Job، ويعلّم الحاويات المخنوقة في 5% أو أكثر من الفترات التي أرادت العمل فيها.</li>
-        <li><strong class="text-paper">يبلّغ</strong>: تقرير <span class="font-mono">ThrottleReport</span> لكل حمل عمل، يُقرأ عبر <span class="font-mono">kubectl get throttlereports</span>، مع أحداث Kubernetes.</li>
-        <li><strong class="text-paper">يصلح عند الطلب فقط</strong>: ضع annotation على حمل العمل فيزيل unthrottle الـ <span class="font-mono">limits.cpu</span> من حاوياته المخنوقة، ويبقي <span class="font-mono">requests.cpu</span> أو يضبطه.</li>
-      </ul>
-      <figure class="mt-8 overflow-x-auto rounded-lg border border-line bg-white p-4">
-        <img src="/unthrottle/flow.svg" alt="قياس، حكم، تقرير، موافقة، إصلاح." width="1153" height="235" class="min-w-[640px]" loading="lazy" />
-      </figure>
-    </section>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">متصل بأدوات المراقبة لديك</h2>
-      <dl class="mt-4 divide-y divide-line leading-relaxed">
-        <div class="py-3"><dt class="font-semibold text-paper">Prometheus</dt><dd class="mt-1 text-ash">مقاييس من كل agent ومن الـ operator، مع annotations للجمع وServiceMonitor وPrometheusRule</dd></div>
-        <div class="py-3"><dt class="font-semibold text-paper">Alertmanager</dt><dd class="mt-1 text-ash">تنبيه CPULimitThrottling لكل حاوية مخنوقة، يُغلق عند توقف الخنق</dd></div>
-        <div class="py-3"><dt class="font-semibold text-paper">OpenTelemetry</dt><dd class="mt-1 text-ash">المقاييس نفسها عبر OTLP/HTTP</dd></div>
-        <div class="py-3"><dt class="font-semibold text-paper">أحداث Kubernetes</dt><dd class="mt-1 text-ash">CPUThrottled وCPULimitRemoved على حمل العمل</dd></div>
-      </dl>
-      <p class="mt-4 leading-relaxed text-ash">
-        ويأتي أيضًا جزءًا اختياريًا من حزم <a href={l('/charts/observability-stack')} class={prose}>observability-stack</a>
-        و <a href={l('/charts/autoscaling-stack')} class={prose}>autoscaling-stack</a>.
-      </p>
-    </section>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">سريع وخفيف</h2>
-      <p class="mt-4 leading-relaxed text-ash">مسح العقدة أسرع بنسبة 82% ويستهلك ذاكرة أقل بنسبة 90% من النسخة الأولى: 2.5 ميلي ثانية لعقدة فيها 110 pod. يراقب كل agent الـ pods على عقدته بدل الاستعلام المتكرر من الـ API server، ويجمع الـ operator كل العقد بالتوازي.</p>
-    </section>
-
-    <section class="mt-14 border-t border-line pt-10">
-      <h2 class="text-xl font-semibold tracking-tight">طرق أخرى للحصول عليه</h2>
-      <pre class="mt-4 overflow-x-auto rounded-lg border border-line p-4 font-mono text-sm" dir="ltr"><code>{other}</code></pre>
-    </section>
-  </main>
+  <UnthrottlePage t={t} />
   <Footer />
 </Base>
