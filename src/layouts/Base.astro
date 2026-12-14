@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { getLangFromUrl, rtlLangs, useTranslations } from '../i18n/ui';
+import { getLangFromUrl, ogLocales, rtlLangs, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -26,7 +26,6 @@ const t = useTranslations(lang);
 const dir = rtlLangs.includes(lang) ? 'rtl' : 'ltr';
 
 // Open Graph locale code per language.
-const ogLocale: Record<string, string> = { en: 'en_US', ar: 'ar_AR', es: 'es_ES' };
 
 // Path with the locale prefix stripped, so we can build the same page under
 // each locale for the hreflang alternates. Only emit alternates for the
@@ -122,8 +121,8 @@ const jsonLd = {
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="QuenchWorks" />
-    <meta property="og:locale" content={ogLocale[lang]} />
-    {alternates.filter((a) => a.lang !== lang).map((a) => <meta property="og:locale:alternate" content={ogLocale[a.lang]} />)}
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {alternates.filter((a) => a.lang !== lang).map((a) => <meta property="og:locale:alternate" content={ogLocales[a.lang as Lang]} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

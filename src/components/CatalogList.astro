@@ -98,7 +98,7 @@ const dataset = all.map((e) => {
     tier: e.tier,
     license: e.license,
     status: e.status ?? 'available',
-    summary: localizedSummary(lang, kind, e.slug, e.summary),
+    summary: localizedSummary(lang, kind, e.slug),
     version,
     caution: !!e.caution,
     // charts only: installs CRDs, its own or a component's (stacks pass it in precomputed).
@@ -310,7 +310,7 @@ const dataset = all.map((e) => {
             </div>
             <div class="flex-1">
               <h2 class:list={['text-base font-semibold leading-tight', e.status === 'available' ? '' : 'text-paper/80']}>{e.name}</h2>
-              <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">{cardSummary(localizedSummary(lang, kind, e.slug, e.summary))}</p>
+              <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">{cardSummary(localizedSummary(lang, kind, e.slug))}</p>
             </div>
             {e.status === 'available' && latest && (
               <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-widest text-ash">
@@ -344,7 +344,7 @@ const dataset = all.map((e) => {
           </div>
           <div class="flex-1">
             <h2 class="text-base font-semibold leading-tight">{e.name}</h2>
-            <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">{cardSummary(localizedSummary(lang, kind, e.slug, e.summary))}</p>
+            <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">{cardSummary(localizedSummary(lang, kind, e.slug))}</p>
           </div>
           <p class="font-mono text-[10px] uppercase tracking-widest text-ash">
             {t('catalog.list.chartV')}{chartVer ?? '?'}{appVer ? ` · ${t('catalog.list.appV')}${appVer}` : ''}

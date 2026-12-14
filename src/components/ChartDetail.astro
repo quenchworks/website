@@ -34,7 +34,7 @@ const { entry, version, ah, versionTs } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
-const summary = localizedSummary(lang, 'charts', entry.slug, entry.summary);
+const summary = localizedSummary(lang, 'charts', entry.slug);
 const hasImage = images.some((i) => i.slug === entry.slug && i.status === 'available');
 
 // The newest chart version (ArtifactHub history is newest-first). The base page

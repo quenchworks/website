@@ -22,7 +22,7 @@ export function getStaticPaths() {
 const lang = getLangFromUrl(Astro.url);
 const { name, index } = Astro.props;
 const meta = vendorMeta[index];
-const intro = vendorIntro[vendorSlug(name)] ?? { headline: { en: `QuenchWorks vs ${name}`, ar: `QuenchWorks مقابل ${name}`, es: `QuenchWorks frente a ${name}` }, body: meta.blurb };
+const intro = vendorIntro[vendorSlug(name)];
 
 // Narrow each capability row to the two columns this page compares.
 const compared = rows.map((r) => ({ label: r.label, quench: r.cells[0], rival: r.cells[index] }));

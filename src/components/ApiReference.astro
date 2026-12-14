@@ -1,4 +1,6 @@
 ---
+import { pageCopy } from '../i18n/copy';
+import type { Copy } from '../i18n/en/pages/api-reference';
 // The interactive /api/reference page: Swagger UI mounted on the same-origin
 // /openapi.json with "Try it out" enabled, wrapped in localized (en/ar/es) page
 // chrome. Rendered by src/pages/api/reference.astro + its /ar /es counterparts;
@@ -13,29 +15,13 @@ import Footer from './Footer.astro';
 import { getLangFromUrl, localizeUrl } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
+const c = pageCopy<Copy>('api-reference', lang);
 const l = (p: string) => localizeUrl(lang, p);
 
 // Pinned vendored Swagger UI. Bump this string to re-vendor a new release.
 const SWAGGER_VERSION = '5.18.2';
 
-type Lang = 'en' | 'ar' | 'es';
-const T: Record<string, Record<Lang, string>> = {
-  eyebrow: { en: 'API · REFERENCE', ar: 'الواجهة · مرجع', es: 'API · REFERENCIA' },
-  title: { en: 'API reference', ar: 'مرجع الواجهة', es: 'Referencia de la API' },
-  intro: {
-    en: 'An interactive reference for the read-only JSON API, driven by the OpenAPI spec. Expand any endpoint and use "Try it out" to send a live request and read the real response, no key, no auth, same-origin.',
-    ar: 'مرجع تفاعلي لواجهة JSON البرمجية للقراءة فقط، مبني على مواصفة OpenAPI. وسِّع أي نقطة نهاية واستخدم «Try it out» لإرسال طلب حيّ وقراءة الاستجابة الفعلية، بلا مفتاح ولا مصادقة ومن نفس النطاق.',
-    es: 'Una referencia interactiva de la API JSON de solo lectura, generada a partir de la especificación OpenAPI. Expande cualquier endpoint y usa «Try it out» para enviar una petición en vivo y leer la respuesta real, sin clave, sin autenticación, mismo origen.',
-  },
-  docsLink: { en: 'Prose API docs', ar: 'توثيق الواجهة النصي', es: 'Documentación de la API' },
-  specLink: { en: 'Raw OpenAPI spec', ar: 'مواصفة OpenAPI الخام', es: 'Especificación OpenAPI' },
-  noscript: {
-    en: 'The interactive tester needs JavaScript. The raw OpenAPI spec is available directly:',
-    ar: 'يحتاج المُختبِر التفاعلي إلى جافاسكربت. مواصفة OpenAPI الخام متوفرة مباشرةً:',
-    es: 'El probador interactivo necesita JavaScript. La especificación OpenAPI está disponible directamente:',
-  },
-};
-const tr = (k: string) => T[k][lang as Lang] ?? T[k].en;
+const tr = (k: keyof typeof c.T) => c.T[k];
 ---
 
 <Base

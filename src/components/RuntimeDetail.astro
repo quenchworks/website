@@ -26,7 +26,7 @@ const { entry, version } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
-const summary = localizedSummary(lang, 'images', entry.slug, entry.summary);
+const summary = localizedSummary(lang, 'images', entry.slug);
 const image = entry.image || `${ghcr}/images/${entry.slug}`;
 
 // Turn a build timestamp into a short, friendly label.

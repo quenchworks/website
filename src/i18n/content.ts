@@ -1,13 +1,8 @@
-// i18n for the per-item CATALOG DATA (image/chart summaries, chart descriptions,
-// and roadmap notes). The English values live in the data files (images.json,
-// charts.json, roadmap.json) and stay the source of truth / fallback; the
-// translated strings live in <lang>/summaries.ts keyed by slug (images/charts)
-// or by name (roadmap).
-//
-// NOTE: the ar/es strings are INITIAL machine-assisted translations and should
-// be reviewed by a native speaker before launch.
+// Catalog item text (image and chart summaries, chart descriptions, roadmap notes) for every
+// language, read from <lang>/summaries.ts. English builds from the data files; ar and es
+// translate the same keys.
 import type { Lang } from './ui';
-import { defaultLang } from './ui';
+import en from './en/summaries';
 import ar from './ar/summaries';
 import es from './es/summaries';
 
@@ -19,24 +14,9 @@ export type ContentKind = 'images' | 'charts' | 'chartsDescription' | 'roadmap';
 
 type Dict = Record<ContentKind, Record<string, string>>;
 
-const dicts: Partial<Record<Lang, Dict>> = {
-  ar: ar as Dict,
-  es: es as Dict,
-};
+const dicts: Record<Lang, Dict> = { en, ar: ar as Dict, es: es as Dict };
 
-/**
- * Localized lookup for catalog item text. Returns the translated string for the
- * given language/kind/key, or `fallback` (the English value from the data file)
- * when the language is the default (en), the locale has no dictionary, or the
- * key is missing.
- */
-export function localizedSummary(
-  lang: Lang,
-  kind: ContentKind,
-  key: string,
-  fallback: string,
-): string {
-  if (lang === defaultLang) return fallback;
-  const dict = dicts[lang];
-  return dict?.[kind]?.[key] ?? fallback;
+/** Catalog item text in `lang`; a key the locale has not translated yet reads the English entry. */
+export function localizedSummary(lang: Lang, kind: ContentKind, key: string): string {
+  return dicts[lang][kind][key] || dicts.en[kind][key];
 }

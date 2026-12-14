@@ -8,6 +8,9 @@ export const languages = { en: 'English', ar: 'العربية', es: 'Español' }
 
 export const defaultLang = 'en' as const;
 
+/** Open Graph locale tag per language. */
+export const ogLocales = { en: 'en_US', ar: 'ar_AR', es: 'es_ES' } as const;
+
 export type Lang = keyof typeof languages;
 
 export const rtlLangs: Lang[] = ['ar'];

@@ -1,0 +1,65 @@
+// Copy for components/Identity.astro.
+import type { Copy } from '../../en/pages/identity';
+
+const copy: Copy = {
+  copy: {
+    sheet: 'Hoja 01 · Identidad · Levantada en 2026',
+    title: 'La lámina de levantamiento del Hiyaz',
+    lede: 'El sistema visual de quench-works.com: de dónde viene, qué hace cada color, cómo se coloca la marca, qué tipografías lo sostienen y las reglas que lo mantienen coherente. Lo comparte con mkabumattar.com.',
+    sharedLink: 'Volumen 01 en mkabumattar.com',
+    s1: 'La lámina',
+    s1a: 'El ferrocarril del Hiyaz se levantó a través de Amán, Qatrana y Ma’an a comienzos del siglo XX. Las láminas que lo registraron son documentos de ingeniería bilingües: tablas de estaciones, perfiles de pendiente, postes kilométricos, todo rayado y sellado y nada decorado. Se dibujaron para usarse, y un siglo después siguen siendo legibles.',
+    s1b: 'Un catálogo de imágenes reforzadas es el mismo tipo de documento. Una lista de charts es una tabla de estaciones, un historial de CVE es un perfil de pendiente, una versión es un poste kilométrico. Por eso el sitio se dibuja como una lámina, y sus cifras son el argumento.',
+    s2: 'Cuatro principios',
+    principles: [
+      ['Medidas antes que adjetivos', 'Un digest, una nota o un recuento de CVE en vivo vale más que una frase que promete seguridad. Cada cifra sale de los datos, nunca se escribe a mano.'],
+      ['Rayado, nunca decorado', 'La estructura se dibuja con reglas y bloques. Sin degradados, sin vidrio, sin sombras difuminadas.'],
+      ['Se lee desde el margen inicial', 'Una lámina se lee desde su borde inicial hacia abajo: la izquierda en español e inglés, la derecha en árabe.'],
+      ['Mono significa máquina', 'Lo que escribió una persona va en la tipografía de lectura. Lo que produjo un sistema (versiones, digests, recuentos) va en mono.'],
+    ],
+    s3: 'La marca',
+    s3a: 'Un cubo en capas: la pila de capas de la que se construye un contenedor. Un solo archivo lleva los dos temas, así que la marca nunca necesita un segundo recurso.',
+    markDay: 'Sobre papel de lámina',
+    markNight: 'Sobre Black Iris',
+    clear: 'Espacio libre: una altura de la marca por cada lado.',
+    min: 'Tamaño mínimo: 20 px en pantalla.',
+    s4: 'Color',
+    s4a: 'Colores de la identidad jordana. De día, papel de lámina con tinta de ruta en rojo keffiyeh; de noche, Black Iris con tinta de ruta en arena de Wadi Rum. Cada acento desaparece sobre el otro fondo, así que el acento cambia de color entre temas en lugar de cambiar de brillo. El selector de la cabecera fija cualquiera de los dos.',
+    day: 'Día',
+    night: 'Noche',
+    roles: { ink: 'Fondo', graphite: 'Superficie', line: 'Línea fina', ash: 'Texto corrido', paper: 'Títulos y reglas', route: 'Tinta de ruta', link: 'Enlaces' },
+    measured: 'Medido',
+    ratioNote: 'Ratios WCAG 2.1, calculados a partir de la hoja de estilos al construir el sitio.',
+    pairs: ['Títulos sobre el fondo', 'Texto corrido sobre el fondo', 'Etiqueta del sello sobre tinta de ruta', 'Enlaces sobre el fondo'],
+    proportion: 'La mayor parte de cada página es papel de lámina. La tinta de ruta es el campo más pequeño: la acción principal, dónde estás y la ruta. Nunca cifras, nunca datos.',
+    s5: 'Severidad',
+    s5a: 'Las notas de CVE tienen su propia escala, tomada de la misma paleta y nunca de la tinta de ruta. La letra lleva el significado; el color solo lo repite.',
+    sev: [['A+', 'perfect', 'Sin hallazgos'], ['A', 'info', 'Solo severidad desconocida'], ['B', 'warn', 'Baja o media'], ['D', 'bad', 'Alta o crítica']],
+    s6: 'Tipografía',
+    faces: [
+      ['Archivo', 'display', 'Títulos de estación, en 800 y 900 con espaciado ajustado para que un título largo siga siendo un bloque.', 'Imágenes y charts reforzados'],
+      ['Public Sans', 'sans', 'Cada párrafo y etiqueta que escribió una persona. Una tipografía de documentación de obras públicas, el registro al que pertenece una lámina.', 'Cada chart fija su imagen por un digest sha256 firmado.'],
+      ['JetBrains Mono', 'mono', 'Versiones, digests, recuentos y código: todo lo que emitió una máquina, con cifras tabulares.', 'sha256:5757f14e6b23 · v0.0.42 · 0 FIXABLE'],
+    ],
+    s7: 'Las piezas de la lámina',
+    parts: [
+      ['La lámina', 'Una regla fina de 16 px y una división gruesa de 96 px tras la portada, desvanecidas hacia abajo para que el margen siga siendo papel.'],
+      ['La ruta', 'Una línea de 3 px de tinta de ruta con un poste cuadrado por etapa. Así se dibuja el pipeline de construcción.'],
+      ['El sello', 'La única acción principal de cada vista: tinta de ruta sólida, etiqueta mono y un desplazamiento duro de 3 px que se cierra al pulsar.'],
+      ['La regla de cabecera', 'Una regla de 3 px bajo la cabecera, en tinta de títulos de día y en arena de noche.'],
+    ],
+    stamp: 'Explorar los charts',
+    ghost: 'Ver en GitHub',
+    corner: 'El radio de las esquinas es cero en todos los casos. La única sombra es el desplazamiento duro del sello.',
+    s8: 'Voz',
+    voice: [
+      'Da la medida: "0 CVE corregibles al construir", no "seguro por defecto".',
+      'Nombra al actor: "una puerta de Trivy hace fallar la compilación", no "las compilaciones se revisan".',
+      'Ningún adjetivo hace el trabajo de una cifra. Si no se puede comprobar, no es una afirmación.',
+      'Mayúscula solo inicial en los títulos. La lámina rotula; no anuncia.',
+      'Reconoce lo pendiente. Un informe de seguridad que lista los CVE abiertos es más creíble que uno que los oculta.',
+    ],
+  },
+};
+
+export default copy;

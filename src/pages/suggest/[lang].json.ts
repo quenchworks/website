@@ -32,7 +32,7 @@ export const GET: APIRoute = ({ params }) => {
     e.name === e.slug ? 0 : e.name,
     categoryName(lang, e.category),
     cardSummary(
-      localizedSummary(lang, kind === 0 ? 'images' : 'charts', e.slug, e.summary),
+      localizedSummary(lang, kind === 0 ? 'images' : 'charts', e.slug),
       SUGGEST_SNIPPET,
     ),
   ];
