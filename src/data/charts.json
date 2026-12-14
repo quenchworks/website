@@ -4486,7 +4486,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121401",
+    "chartVersion": "1.0.2026121402",
     "appVersion": "3.32.0",
     "description": "Project Calico networking and network policy, installed by the Tigera operator. Hardened by QuenchWorks: the operator and every Calico image built from source on Wolfi, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/tigera-operator",
@@ -4535,7 +4535,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       }
     ],
     "valuesKeys": [
@@ -6219,7 +6219,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121403",
+    "chartVersion": "1.2.2026121404",
     "appVersion": "1.30.1",
     "description": "Operator-managed HA PostgreSQL in one install: the CloudNativePG operator + a replicated Cluster (streaming replication, automated failover, built-in metrics) + a PgBouncer Pooler in front of the primary. Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "54fc1458-1892-4ee0-a219-fa310ee6811a",
@@ -6246,7 +6246,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       }
     ],
     "upstreams": [
@@ -6669,7 +6669,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121403",
+    "chartVersion": "1.1.2026121404",
     "appVersion": "8.3.4",
     "description": "Hardened Concourse CI (web node and privileged containerd worker) on a CVE-gated image, with a bundled PostgreSQL.",
     "imageRepository": "ghcr.io/quenchworks/images/concourse",
@@ -6686,7 +6686,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       },
       {
         "name": "postgresql",
@@ -8894,7 +8894,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026121400",
+    "chartVersion": "1.4.2026121401",
     "appVersion": "1.10.0",
     "description": "Hardened DataHub metadata platform (GMS, React frontend and the SystemUpdate setup job) on CVE-gated nonroot images, with bundled MySQL, Kafka and Elasticsearch.",
     "imageRepository": "ghcr.io/quenchworks/images/datahub",
@@ -8918,7 +8918,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       },
       {
         "name": "mysql",
@@ -9526,7 +9526,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121405",
+    "chartVersion": "1.2.2026121406",
     "appVersion": "15.0.11",
     "description": "Forgejo (Git hosting) with Woodpecker CI, PostgreSQL and Valkey: repositories, pull requests and pipelines in one install, with Forgejo on PostgreSQL and Valkey and the Forgejo OAuth app for Woodpecker created at install. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "ce4a9f05-a166-4c57-b0c5-931f569fa46c",
@@ -9559,7 +9559,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       }
     ],
     "upstreams": [
@@ -11272,6 +11272,102 @@
     ],
     "caution": true,
     "cleanAlternative": "OpenSearch (Apache-2.0), the open drop-in fork of Elasticsearch."
+  },
+  {
+    "slug": "element-web",
+    "name": "element-web",
+    "category": "Apps & productivity",
+    "summary": "Matrix web client, the browser front end for a Matrix homeserver such as Synapse. Built from source and served as static files by hardened nginx; the homeserver and branding come from a mounted config.json.",
+    "tier": "standard",
+    "license": "AGPL-3.0-only OR GPL-3.0",
+    "licenseClean": "agpl",
+    "chartVersion": "1.0.2026121400",
+    "appVersion": "1.12.36",
+    "description": "Element Web, the Matrix web client, served as static files by nginx. Point it at your homeserver (such as the Synapse chart) through config. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/element-web",
+    "imageDigest": "sha256:74dff20f522fde27c0f14ca32767897b47d1a799fbad38eb5aa0ef8290a9b6b1",
+    "repositoryID": "34b36c79-ab1b-427c-9e81-323dd8f6c6f1",
+    "port": 80,
+    "upstream": "https://element.io",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/element-web",
+    "ahCategory": "skip-prediction",
+    "images": [
+      {
+        "name": "element-web",
+        "image": "ghcr.io/quenchworks/images/element-web@sha256:74dff20f522fde27c0f14ca32767897b47d1a799fbad38eb5aa0ef8290a9b6b1"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.digest",
+      "image.pullPolicy",
+      "config",
+      "existingConfigMap",
+      "nameOverride",
+      "replicaCount",
+      "resources",
+      "resources.requests",
+      "resources.limits",
+      "service",
+      "service.type",
+      "service.port",
+      "service.httpsPort",
+      "tls",
+      "tls.enabled",
+      "tls.existingSecret",
+      "tls.certManager",
+      "tls.selfSigned",
+      "autoscaling",
+      "autoscaling.enabled",
+      "autoscaling.minReplicas",
+      "autoscaling.maxReplicas",
+      "autoscaling.targetCPUUtilizationPercentage",
+      "podLabels",
+      "podAnnotations",
+      "nodeSelector",
+      "affinity",
+      "tolerations",
+      "topologySpreadConstraints",
+      "priorityClassName",
+      "schedulerName",
+      "terminationGracePeriodSeconds",
+      "updateStrategy",
+      "extraEnvVars",
+      "extraEnvVarsCM",
+      "extraEnvVarsSecret",
+      "extraVolumes",
+      "extraVolumeMounts",
+      "initContainers",
+      "sidecars",
+      "lifecycleHooks",
+      "podSecurityContext",
+      "containerSecurityContext",
+      "livenessProbe",
+      "readinessProbe",
+      "customLivenessProbe",
+      "customReadinessProbe",
+      "customStartupProbe",
+      "serviceAccount",
+      "serviceAccount.create",
+      "serviceAccount.name",
+      "serviceAccount.annotations",
+      "rbac",
+      "rbac.create",
+      "networkPolicy",
+      "networkPolicy.enabled",
+      "networkPolicy.allowExternal",
+      "podDisruptionBudget",
+      "podDisruptionBudget.enabled",
+      "podDisruptionBudget.minAvailable",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.servicePort",
+      "ingress.hosts",
+      "ingress.tls"
+    ]
   },
   {
     "slug": "emissary",
@@ -13203,11 +13299,11 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121404",
-    "appVersion": "0.9.7",
+    "chartVersion": "1.1.2026121405",
+    "appVersion": "0.9.8",
     "description": "Fleetbase: open-source logistics and supply-chain platform (orders, fleets, drivers, routing, storefronts). Hardened by QuenchWorks: API, console and socket server built from source, nonroot, CVE-gated, cosign-signed and pinned by digest. Bundles MySQL and Valkey, or uses external ones.",
     "imageRepository": "ghcr.io/quenchworks/images/fleetbase-api",
-    "imageDigest": "sha256:39a799fecc80aa7ea5fcbb32c293fab2772a903d6542b011deb97df544340d68",
+    "imageDigest": "sha256:80bddd84e94eef289f837f229d13411a0c249aaf9a70362fd68665bf22d3aa5d",
     "repositoryID": "9f5b58a3-5236-41b6-863e-ed08a36f7435",
     "port": 8000,
     "upstream": "https://quench-works.com",
@@ -13216,15 +13312,15 @@
     "images": [
       {
         "name": "fleetbase-api",
-        "image": "ghcr.io/quenchworks/images/fleetbase-api@sha256:39a799fecc80aa7ea5fcbb32c293fab2772a903d6542b011deb97df544340d68"
+        "image": "ghcr.io/quenchworks/images/fleetbase-api@sha256:80bddd84e94eef289f837f229d13411a0c249aaf9a70362fd68665bf22d3aa5d"
       },
       {
         "name": "fleetbase-console",
-        "image": "ghcr.io/quenchworks/images/fleetbase-console@sha256:8dfca3f3c86a955ed3619cd32325b8f1b9669283386168fc5f1f0554ea042eb3"
+        "image": "ghcr.io/quenchworks/images/fleetbase-console@sha256:368dfceaf48b8ca0eed63606434ed82a7a0e743bcfca31fe50422bc8ab09f6f6"
       },
       {
         "name": "fleetbase-socket",
-        "image": "ghcr.io/quenchworks/images/fleetbase-socket@sha256:f2813dc2d9c93439224a24d895a4b6ad522c67fc5c1f2939581e3d926abad6e5"
+        "image": "ghcr.io/quenchworks/images/fleetbase-socket@sha256:821b23a25a6da9bfde1def35759cb93cc185a65a1b2231f8a1b17a22574ecff8"
       },
       {
         "name": "mysql",
@@ -17313,11 +17409,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121401",
+    "chartVersion": "1.0.2026121402",
     "appVersion": "4.7.1",
     "description": "Grocy: groceries and household management (stock and expiry, shopping lists, recipes, chores) with the first user generated at install, SQLite on a volume and native TLS. Hardened by QuenchWorks: nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/grocy",
-    "imageDigest": "sha256:15475a065e6167d06369cddd4f629a515136cbee319dbbc3d1f6389c3655ed2e",
+    "imageDigest": "sha256:1a4957a68e9914d581a8429f636059d97c596a285c4000456a6fe159dabe3f53",
     "repositoryID": "71818f5a-1c90-4302-ae54-6b3745c7e55f",
     "port": 8080,
     "upstream": "https://github.com/grocy/grocy",
@@ -17326,7 +17422,7 @@
     "images": [
       {
         "name": "grocy",
-        "image": "ghcr.io/quenchworks/images/grocy@sha256:15475a065e6167d06369cddd4f629a515136cbee319dbbc3d1f6389c3655ed2e"
+        "image": "ghcr.io/quenchworks/images/grocy@sha256:1a4957a68e9914d581a8429f636059d97c596a285c4000456a6fe159dabe3f53"
       }
     ],
     "valuesKeys": [
@@ -19800,7 +19896,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121402",
+    "chartVersion": "1.2.2026121403",
     "appVersion": "1.0.0",
     "description": "Hardened ingress with TLS out of the box: ingress-nginx as the default IngressClass and cert-manager with a cluster CA issuer the stack creates, so an Ingress gets a certificate from a single annotation. Bring your own ACME issuer for public certificates. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "1f0a96f3-a5b0-41c9-b718-a4817e8acd0b",
@@ -19815,7 +19911,7 @@
     "images": [
       {
         "name": "ingress-nginx-controller",
-        "image": "ghcr.io/quenchworks/images/ingress-nginx@sha256:b3b4f50dccaea530d82c9d30018c483fe85fb392f8b18029079ebabfcf5d44fa"
+        "image": "ghcr.io/quenchworks/images/ingress-nginx@sha256:4ae9fab439a117792f25ce3a0868dc0c561a61bd76924d136c7edb0dd42e53e2"
       },
       {
         "name": "cert-manager-controller",
@@ -19835,7 +19931,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       }
     ],
     "upstreams": [
@@ -19865,11 +19961,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121401",
-    "appVersion": "1.15.19",
+    "chartVersion": "1.1.2026121400",
+    "appVersion": "1.15.20",
     "description": "Ingress NGINX Controller: the Kubernetes-maintained Ingress controller built on NGINX. Watches Ingress resources of the nginx IngressClass and configures NGINX to load-balance and route HTTP/HTTPS traffic to backend Services, with a validating admission webhook that rejects malformed Ingress objects before they are persisted. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest. The controller runs as a single Deployment; the admission webhook's serving certificate is bootstrapped by a self-contained pre/post-install Job pair (no external cert-manager dependency).",
     "imageRepository": "ghcr.io/quenchworks/images/ingress-nginx",
-    "imageDigest": "sha256:b3b4f50dccaea530d82c9d30018c483fe85fb392f8b18029079ebabfcf5d44fa",
+    "imageDigest": "sha256:4ae9fab439a117792f25ce3a0868dc0c561a61bd76924d136c7edb0dd42e53e2",
     "repositoryID": "1f5e0727-cf7e-4b35-8cd1-e58c15da8d10",
     "upstream": "https://kubernetes.github.io/ingress-nginx",
     "chartRef": "oci://ghcr.io/quenchworks/charts/ingress-nginx",
@@ -19877,7 +19973,7 @@
     "images": [
       {
         "name": "ingress-nginx-controller",
-        "image": "ghcr.io/quenchworks/images/ingress-nginx@sha256:b3b4f50dccaea530d82c9d30018c483fe85fb392f8b18029079ebabfcf5d44fa"
+        "image": "ghcr.io/quenchworks/images/ingress-nginx@sha256:4ae9fab439a117792f25ce3a0868dc0c561a61bd76924d136c7edb0dd42e53e2"
       }
     ],
     "valuesKeys": [
@@ -22228,11 +22324,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.0.2026121401",
+    "chartVersion": "1.0.2026121402",
     "appVersion": "2.72.1",
     "description": "Kimai: open-source time tracking for freelancers and teams, with timesheets, projects, invoices, reports and a REST API, the admin and APP_SECRET generated at install and a bundled MariaDB. Hardened by QuenchWorks: nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/kimai",
-    "imageDigest": "sha256:ea5b78b3d04fd3292c1df9b8e8260324e0556685d1868edf842b0824e5120f99",
+    "imageDigest": "sha256:8b56ee2b5c272da669f209ac539db925edf55b2c7e247c2bff8bdddf3455792b",
     "repositoryID": "8c5eba96-ccbb-486b-b9f2-2ef1a31ca551",
     "port": 8080,
     "upstream": "https://github.com/kimai/kimai",
@@ -22241,7 +22337,7 @@
     "images": [
       {
         "name": "kimai",
-        "image": "ghcr.io/quenchworks/images/kimai@sha256:ea5b78b3d04fd3292c1df9b8e8260324e0556685d1868edf842b0824e5120f99"
+        "image": "ghcr.io/quenchworks/images/kimai@sha256:8b56ee2b5c272da669f209ac539db925edf55b2c7e247c2bff8bdddf3455792b"
       }
     ],
     "valuesKeys": [
@@ -23730,7 +23826,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
+    "chartVersion": "1.0.2026121401",
     "appVersion": "0.2.279",
     "description": "Kubescape in-cluster: the operator, the configuration scanner (ksserver), the image vulnerability scanner (kubevuln) and the storage API server that keeps the results as Kubernetes objects. Hardened by QuenchWorks: every component built from source on Wolfi, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/kubescape-operator",
@@ -23753,7 +23849,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       },
       {
         "name": "kubescape-node-agent",
@@ -24249,7 +24345,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121401",
+    "chartVersion": "1.0.2026121402",
     "appVersion": "1.19.2",
     "description": "Kyverno: policy as code for Kubernetes. Validates, mutates, generates and cleans up resources from ClusterPolicy/Policy CRs and the CEL-based policies.kyverno.io API, with no new language to learn. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest. One image drives four deployments (admission, background, cleanup and reports controllers); the admission controller mints its own CA and serving certificate and registers its own webhook configurations, so no cert-manager dependency is required.",
     "imageRepository": "ghcr.io/quenchworks/images/kyverno",
@@ -24280,7 +24376,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       }
     ],
     "valuesKeys": [
@@ -29125,7 +29221,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121402",
+    "chartVersion": "1.1.2026121403",
     "appVersion": "26.10.1",
     "description": "Operator-managed HA MySQL-compatible database in one install: MariaDB Operator + a 3-node Galera cluster (synchronous multi-primary replication, automatic recovery of failed nodes). Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "502d54e3-8eed-4c0b-b134-08dd9bbd124b",
@@ -29152,7 +29248,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       }
     ],
     "upstreams": [
@@ -34726,7 +34822,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121401",
+    "chartVersion": "1.1.2026121402",
     "appVersion": "1.0.0",
     "description": "Hardened internal PKI in one install: step-ca (your own certificate authority) + cert-manager (certificate lifecycle) + step-issuer (cert-manager signs through step-ca) + trust-manager (the CA root distributed to every namespace). A post-install Job wires a StepClusterIssuer and a trust Bundle, so a Certificate with issuerRef <release>-step-ca just works and every namespace gets the root in ConfigMap <release>-root-ca. Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "56114c25-6c70-4b4a-bf12-a4b05f8fc21d",
@@ -34767,11 +34863,11 @@
       },
       {
         "name": "trust-manager",
-        "image": "ghcr.io/quenchworks/images/trust-manager@sha256:6b5be2cb7ee8ba8eeb6aca97d534e56193e962ebee891519d11b7a5fb897d0b5"
+        "image": "ghcr.io/quenchworks/images/trust-manager@sha256:3bac1f6705f63db155e645dbeee0825ce1725950d72e8c8acfc2b565ad426e7a"
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       }
     ],
     "upstreams": [
@@ -35281,7 +35377,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121403",
+    "chartVersion": "1.2.2026121404",
     "appVersion": "1.0.0",
     "description": "Hardened Kubernetes policy in one install: Kyverno (admission policies and background scans that write PolicyReports) + Policy Reporter (those results over a REST API, Prometheus metrics and notification targets) + Polaris (a dashboard that audits workloads against configuration best practices). Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "63a71155-efd9-4287-bac1-c22726e51db5",
@@ -35301,11 +35397,11 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       },
       {
         "name": "policy-reporter",
-        "image": "ghcr.io/quenchworks/images/policy-reporter@sha256:429f7856ae9fc1228a3b0264fa2bf2efa1a7dd269576a08dd0143a5844e24a96"
+        "image": "ghcr.io/quenchworks/images/policy-reporter@sha256:0c773e04bbcfa72b144a33be468993044ad26b0c2029fba1748f93355d0342c3"
       },
       {
         "name": "polaris",
@@ -35341,11 +35437,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
+    "chartVersion": "1.0.2026121401",
     "appVersion": "3.10.0",
     "description": "Policy Reporter, Kyverno's PolicyReport aggregator: reads PolicyReport results from Kyverno and other engines, serves them over a REST API and Prometheus metrics, and pushes new violations to Slack, Loki, Elasticsearch, webhooks and more. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/policy-reporter",
-    "imageDigest": "sha256:429f7856ae9fc1228a3b0264fa2bf2efa1a7dd269576a08dd0143a5844e24a96",
+    "imageDigest": "sha256:0c773e04bbcfa72b144a33be468993044ad26b0c2029fba1748f93355d0342c3",
     "repositoryID": "1fe8a15f-9dac-40c8-a744-a91f03634c84",
     "port": 8080,
     "upstream": "https://kyverno.github.io/policy-reporter/",
@@ -35354,7 +35450,7 @@
     "images": [
       {
         "name": "policy-reporter",
-        "image": "ghcr.io/quenchworks/images/policy-reporter@sha256:429f7856ae9fc1228a3b0264fa2bf2efa1a7dd269576a08dd0143a5844e24a96"
+        "image": "ghcr.io/quenchworks/images/policy-reporter@sha256:0c773e04bbcfa72b144a33be468993044ad26b0c2029fba1748f93355d0342c3"
       }
     ],
     "valuesKeys": [
@@ -37953,11 +38049,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.0.2026121402",
-    "appVersion": "4.17.2",
+    "chartVersion": "1.1.2026121400",
+    "appVersion": "4.17.3",
     "description": "Rallly: meeting scheduling polls (a self-hosted Doodle alternative) with sign-in by emailed code, on the bundled PostgreSQL. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/rallly",
-    "imageDigest": "sha256:29cf844dea1f5d3df30053b24df8858d6b5483d7c11c741bf40111f838274529",
+    "imageDigest": "sha256:1d2fc23134998bddddc9455b5b4930066cbf00711d806aae1af88141db3877a7",
     "repositoryID": "67e72430-6d52-463d-8c0b-b8d090a1c12e",
     "port": 3000,
     "upstream": "https://github.com/lukevella/rallly",
@@ -37966,7 +38062,7 @@
     "images": [
       {
         "name": "rallly",
-        "image": "ghcr.io/quenchworks/images/rallly@sha256:29cf844dea1f5d3df30053b24df8858d6b5483d7c11c741bf40111f838274529"
+        "image": "ghcr.io/quenchworks/images/rallly@sha256:1d2fc23134998bddddc9455b5b4930066cbf00711d806aae1af88141db3877a7"
       },
       {
         "name": "postgresql",
@@ -39370,7 +39466,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121401",
+    "chartVersion": "1.1.2026121402",
     "appVersion": "1.0.0",
     "description": "Hardened runtime security in one install: Falco (syscall rules with the modern eBPF probe, JSON alerts naming the container) + Tetragon (kernel-level process, file and network events with TracingPolicy hooks and enforcement). Every image is QuenchWorks-hardened, built from source, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "a10189a3-8435-4f6d-aed8-14d16566281c",
@@ -39393,7 +39489,7 @@
       },
       {
         "name": "tetragon-operator",
-        "image": "ghcr.io/quenchworks/images/tetragon-operator@sha256:d5c0c8272b30391350e8ca5f047a95c11fe8e9007d4d0c27865825de41f4f5b7"
+        "image": "ghcr.io/quenchworks/images/tetragon-operator@sha256:3455af85c7e6c0adc0a61ef71fb92f1fcedc79e1e2cdb2df2934443736918ddc"
       }
     ],
     "upstreams": [
@@ -40277,11 +40373,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
+    "chartVersion": "1.0.2026121401",
     "appVersion": "1.6.2",
     "description": "Secrets Store CSI Driver: mounts secrets from external stores (Vault, cloud KMS, through their providers) into pods as volumes, and optionally syncs them to Kubernetes Secrets. Hardened by QuenchWorks: built from source on Wolfi, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/secrets-store-csi-driver",
-    "imageDigest": "sha256:64d10f6af0e6049691f78b3ac29d50d9415665e9b5fb775fc1b8eab9b76e62ca",
+    "imageDigest": "sha256:6781d6a103059b41eac92e8a412a1e60abe9097db6a34b46db72e029aed6b717",
     "repositoryID": "0d49468e-1c8c-492a-a830-f5e0d055ac85",
     "upstream": "https://github.com/kubernetes-sigs/secrets-store-csi-driver",
     "chartRef": "oci://ghcr.io/quenchworks/charts/secrets-store-csi-driver",
@@ -40289,7 +40385,7 @@
     "images": [
       {
         "name": "secrets-store-csi-driver",
-        "image": "ghcr.io/quenchworks/images/secrets-store-csi-driver@sha256:64d10f6af0e6049691f78b3ac29d50d9415665e9b5fb775fc1b8eab9b76e62ca"
+        "image": "ghcr.io/quenchworks/images/secrets-store-csi-driver@sha256:6781d6a103059b41eac92e8a412a1e60abe9097db6a34b46db72e029aed6b717"
       },
       {
         "name": "csi-node-driver-registrar",
@@ -40988,7 +41084,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121400",
+    "chartVersion": "1.2.2026121401",
     "appVersion": "1.0.0",
     "description": "Self-hosted Sigstore: the Fulcio certificate authority, the Rekor v2 transparency log and the Timestamp Authority in one install, for keyless signing with cosign against your own infrastructure. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "4cfa0c3a-d87f-44a2-a39f-ec380e014b4a",
@@ -41016,7 +41112,7 @@
       },
       {
         "name": "timestamp-authority",
-        "image": "ghcr.io/quenchworks/images/timestamp-authority@sha256:1231cf0677526b4bd475196b254440e42ebf28598969b1232aafa10f7ee0277c"
+        "image": "ghcr.io/quenchworks/images/timestamp-authority@sha256:7c33a7fadab82642e6581b8c66806dd5a8e65b72becaa7ebe8dcde9fb0663382"
       }
     ],
     "upstreams": [
@@ -42935,7 +43031,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121404",
+    "chartVersion": "1.2.2026121405",
     "appVersion": "1.0.0",
     "description": "Admission-time supply-chain control: Kyverno admits only QuenchWorks images signed by the QuenchWorks build workflows (cosign keyless, checked against Sigstore) in the namespaces you label, and trivy-operator scans what runs. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "ab2d955a-bb77-4e26-bdda-c9c058646097",
@@ -42954,7 +43050,7 @@
       },
       {
         "name": "kubectl",
-        "image": "ghcr.io/quenchworks/images/kubectl@sha256:dcaebe8f94052c66fee3b7bee957e2677c6b7e166c725cfd1f93d2469f5adf48"
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:87c2141eb039a3ddabc9112c405fef7cd65757362abfcb4f83259bbc05135226"
       },
       {
         "name": "trivy-operator",
@@ -43947,7 +44043,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121001",
+    "chartVersion": "1.0.2026121400",
     "appVersion": "1.8.0",
     "description": "Tetragon eBPF runtime security: an agent on every node that sees process execution, file access and network activity in the kernel, with TracingPolicy CRDs for custom hooks and enforcement. Hardened by QuenchWorks, images built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/tetragon",
@@ -43963,7 +44059,7 @@
       },
       {
         "name": "tetragon-operator",
-        "image": "ghcr.io/quenchworks/images/tetragon-operator@sha256:d5c0c8272b30391350e8ca5f047a95c11fe8e9007d4d0c27865825de41f4f5b7"
+        "image": "ghcr.io/quenchworks/images/tetragon-operator@sha256:3455af85c7e6c0adc0a61ef71fb92f1fcedc79e1e2cdb2df2934443736918ddc"
       }
     ],
     "valuesKeys": [
@@ -44589,11 +44685,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026120900",
+    "chartVersion": "1.0.2026121400",
     "appVersion": "2.1.6",
     "description": "The Sigstore Timestamp Authority: an RFC 3161 timestamping server that countersigns artifact hashes, with an in-memory signer for testing and a file signer from a Secret. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/timestamp-authority",
-    "imageDigest": "sha256:1231cf0677526b4bd475196b254440e42ebf28598969b1232aafa10f7ee0277c",
+    "imageDigest": "sha256:7c33a7fadab82642e6581b8c66806dd5a8e65b72becaa7ebe8dcde9fb0663382",
     "repositoryID": "8584da66-7c6d-44f7-9d7e-b395edbbaa07",
     "port": 3000,
     "upstream": "https://github.com/sigstore/timestamp-authority",
@@ -44602,7 +44698,7 @@
     "images": [
       {
         "name": "timestamp-authority",
-        "image": "ghcr.io/quenchworks/images/timestamp-authority@sha256:1231cf0677526b4bd475196b254440e42ebf28598969b1232aafa10f7ee0277c"
+        "image": "ghcr.io/quenchworks/images/timestamp-authority@sha256:7c33a7fadab82642e6581b8c66806dd5a8e65b72becaa7ebe8dcde9fb0663382"
       }
     ],
     "valuesKeys": [
@@ -46003,11 +46099,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
+    "chartVersion": "1.0.2026121401",
     "appVersion": "0.25.0",
     "description": "trust-manager, cert-manager's trust bundle distributor: a Bundle gathers CA certificates from ConfigMaps, Secrets and inline PEM and writes them into every selected namespace. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/trust-manager",
-    "imageDigest": "sha256:6b5be2cb7ee8ba8eeb6aca97d534e56193e962ebee891519d11b7a5fb897d0b5",
+    "imageDigest": "sha256:3bac1f6705f63db155e645dbeee0825ce1725950d72e8c8acfc2b565ad426e7a",
     "repositoryID": "e71cca3a-0bd7-4730-b4ae-1a00bd77a06e",
     "port": 443,
     "upstream": "https://cert-manager.io/docs/trust/trust-manager/",
@@ -46016,7 +46112,7 @@
     "images": [
       {
         "name": "trust-manager",
-        "image": "ghcr.io/quenchworks/images/trust-manager@sha256:6b5be2cb7ee8ba8eeb6aca97d534e56193e962ebee891519d11b7a5fb897d0b5"
+        "image": "ghcr.io/quenchworks/images/trust-manager@sha256:3bac1f6705f63db155e645dbeee0825ce1725950d72e8c8acfc2b565ad426e7a"
       }
     ],
     "valuesKeys": [
@@ -46838,6 +46934,84 @@
       "podDisruptionBudget",
       "podDisruptionBudget.enabled",
       "podDisruptionBudget.minAvailable"
+    ]
+  },
+  {
+    "slug": "unthrottle",
+    "name": "unthrottle",
+    "category": "Observability",
+    "summary": "QuenchWorks' own CPU throttling operator. A DaemonSet agent reads cgroup v2 cpu.stat on every node, and the operator writes a ThrottleReport per workload, raises Events and Alertmanager alerts, exports Prometheus and OTLP metrics, and removes limits.cpu from workloads that opt in.",
+    "tier": "standard",
+    "license": "MIT",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026121401",
+    "appVersion": "1.0.2026121401",
+    "description": "unthrottle: finds Kubernetes containers throttled by their CPU limits. An agent DaemonSet reads cgroup v2 cpu.stat on every node; the operator writes a ThrottleReport per workload, records Events, alerts through Alertmanager, exports Prometheus and OTLP metrics, and removes limits.cpu from workloads that opt in. Built by QuenchWorks: from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/unthrottle",
+    "imageDigest": "sha256:58c120ee88ae37564616e6a75950b6c2d24c339f118876aaec98401ec9aca190",
+    "repositoryID": "9020ce12-974c-4b8d-bfb0-ddc8ccf794e4",
+    "upstream": "https://github.com/quenchworks/unthrottle",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/unthrottle",
+    "ahCategory": "monitoring-logging",
+    "operator": true,
+    "crds": [
+      "ThrottleReport"
+    ],
+    "images": [
+      {
+        "name": "unthrottle",
+        "image": "ghcr.io/quenchworks/images/unthrottle@sha256:58c120ee88ae37564616e6a75950b6c2d24c339f118876aaec98401ec9aca190"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.tag",
+      "image.digest",
+      "image.pullPolicy",
+      "imagePullSecrets",
+      "podSecurityContext",
+      "containerSecurityContext",
+      "commonLabels",
+      "otlpEndpoint",
+      "logLevel",
+      "agent",
+      "agent.cgroupRoot",
+      "agent.interval",
+      "agent.port",
+      "agent.resources",
+      "agent.tolerations",
+      "agent.nodeSelector",
+      "agent.priorityClassName",
+      "agent.podAnnotations",
+      "agent.extraArgs",
+      "operator",
+      "operator.interval",
+      "operator.window",
+      "operator.threshold",
+      "operator.minPeriods",
+      "operator.remediate",
+      "operator.namespaces",
+      "operator.excludeNamespaces",
+      "operator.alertmanagerURL",
+      "operator.port",
+      "operator.resources",
+      "operator.nodeSelector",
+      "operator.tolerations",
+      "operator.affinity",
+      "operator.podAnnotations",
+      "operator.extraArgs",
+      "scrapeAnnotations",
+      "serviceMonitor",
+      "serviceMonitor.enabled",
+      "serviceMonitor.interval",
+      "serviceMonitor.labels",
+      "prometheusRule",
+      "prometheusRule.enabled",
+      "prometheusRule.labels",
+      "prometheusRule.threshold",
+      "prometheusRule.for",
+      "prometheusRule.severity"
     ]
   },
   {
