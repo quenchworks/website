@@ -1,15 +1,15 @@
 // i18n for the per-item CATALOG DATA (image/chart summaries, chart descriptions,
 // and roadmap notes). The English values live in the data files (images.json,
 // charts.json, roadmap.json) and stay the source of truth / fallback; the
-// translated strings live in summaries.<lang>.json keyed by slug (images/charts)
+// translated strings live in <lang>/summaries.ts keyed by slug (images/charts)
 // or by name (roadmap).
 //
 // NOTE: the ar/es strings are INITIAL machine-assisted translations and should
 // be reviewed by a native speaker before launch.
 import type { Lang } from './ui';
 import { defaultLang } from './ui';
-import ar from './summaries.ar.json';
-import es from './summaries.es.json';
+import ar from './ar/summaries';
+import es from './es/summaries';
 
 /** The kinds of catalog text we localize. Keys differ per kind:
  *  - images / charts / chartsDescription -> keyed by slug

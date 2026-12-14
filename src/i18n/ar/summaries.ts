@@ -1,4 +1,6 @@
-{
+// Translated catalog text: image and chart summaries, chart descriptions and roadmap notes.
+// Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
+export default {
   "images": {
     "alertmanager": "مكوّن مرافق لـ Prometheus يقوم بتوجيه التنبيهات وتجميعها وإزالة المكرر منها وكتمها، ثم يرسلها إلى البريد الإلكتروني وSlack وPagerDuty وغيرها.",
     "aspnet": "بيئة تشغيل ASP.NET Core مُحصّنة لتطبيقات الويب وواجهات API، بدون SDK. ابنِ على صورة dotnet ثم شغّل هنا. الإصدارات 8/9/10.",
@@ -393,4 +395,4 @@
     "Unleash": "خادم إدارة أعلام الميزات (feature flags) والمفاتيح (toggles) مدعوم بـ PostgreSQL.",
     "Element Web": "عميل Matrix للويب، الواجهة في المتصفح لخادم Synapse الموجود في الفهرس. الإصدار v1.12.36 (2026-11-24). تطبيق صفحة واحدة ثابت يُبنى من المصدر ويقدّمه nginx بمستخدم غير جذري، فلا يعمل في الصورة سوى nginx وملفات ثابتة. أُضيف في 2026-12-14 كالتالي بعد شحن Docmost."
   }
-}
+};

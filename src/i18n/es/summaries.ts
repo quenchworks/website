@@ -1,4 +1,6 @@
-{
+// Translated catalog text: image and chart summaries, chart descriptions and roadmap notes.
+// Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
+export default {
   "images": {
     "alertmanager": "Complemento de Prometheus que enruta, agrupa, deduplica y silencia alertas y las envía a correo electrónico, Slack, PagerDuty y más.",
     "aspnet": "Runtime reforzado de ASP.NET Core para aplicaciones web y APIs, sin SDK. Compila sobre la imagen dotnet y luego ejecuta aquí. Líneas 8/9/10.",
@@ -393,4 +395,4 @@
     "Unleash": "Servidor de gestión de feature flags y toggles respaldado por PostgreSQL.",
     "Element Web": "Cliente web de Matrix, la interfaz en el navegador del servidor Synapse que ya está en el catálogo. v1.12.36 (2026-11-24). Una aplicación de una sola página estática, compilada desde el código fuente y servida por nginx con un usuario no root, así que en la imagen solo corren nginx y archivos estáticos. Añadido el 2026-12-14 como siguiente tras publicar Docmost."
   }
-}
+};
