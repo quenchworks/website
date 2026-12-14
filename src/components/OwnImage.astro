@@ -1,0 +1,101 @@
+---
+// "Use your own image": builds the helm command that swaps the chart's pinned QuenchWorks image for the reader's
+// own image, user and group (quench-common: image.repository + image.digest, or image.tag with image.digest="";
+// podSecurityContext.runAsUser/runAsGroup/fsGroup; serviceAccount.*). Runs in the browser, sends nothing.
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+interface Props {
+  slug: string;
+  installRef: string;
+  version: string;
+}
+const { slug, installRef, version } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+const field = 'mt-1 w-full rounded-lg border border-line bg-ink px-3 py-2 font-mono text-sm text-paper placeholder:text-ash/70 focus:border-paper focus:outline-none';
+const label = 'block text-xs text-ash';
+---
+
+<details class="own-image mt-5 rounded-xl border border-line bg-ink" data-release={`my-${slug}`} data-ref={installRef} data-version={version}>
+  <summary class="cursor-pointer select-none px-4 py-3 text-sm font-medium text-paper">{t('chart.own.summary')}</summary>
+  <div class="border-t border-line px-4 pb-4 pt-3">
+    <p class="text-sm leading-relaxed text-ash">{t('chart.own.intro')}</p>
+    <form class="mt-4 grid gap-3 sm:grid-cols-2" novalidate>
+      <label class:list={[label, 'sm:col-span-2']}>{t('chart.own.repository')}
+        <input name="repository" class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="registry.example.com/team/app" />
+      </label>
+      <label class={label}>{t('chart.own.tag')}
+        <input name="tag" class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="1.2.3" />
+      </label>
+      <label class={label}>{t('chart.own.digest')}
+        <input name="digest" class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="sha256:…" pattern="sha256:[0-9a-f]{64}" />
+      </label>
+      <label class={label}>{t('chart.own.uid')}
+        <input name="uid" class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
+      </label>
+      <label class={label}>{t('chart.own.gid')}
+        <input name="gid" class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
+      </label>
+      <label class={label}>{t('chart.own.fsGroup')}
+        <input name="fsGroup" class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
+      </label>
+      <label class={label}>{t('chart.own.serviceAccount')}
+        <input name="serviceAccount" class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="my-app" />
+      </label>
+    </form>
+    <p class="own-error mt-3 hidden text-xs text-amber-400" role="alert"></p>
+    <div class="mt-4 flex items-center justify-between gap-3">
+      <p class="font-mono text-xs uppercase tracking-widest text-ash">{t('chart.own.command')}</p>
+      <button type="button" class="own-copy rounded border border-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-paper transition-colors hover:bg-graphite" data-done={t('chart.own.copied')}>{t('chart.own.copy')}</button>
+    </div>
+    <pre class="mt-2 overflow-x-auto rounded-lg border border-line bg-graphite p-3 font-mono text-xs leading-relaxed text-paper" dir="ltr"><code class="own-out"></code></pre>
+    <p class="mt-3 text-xs leading-relaxed text-ash">{t('chart.own.note')}</p>
+  </div>
+</details>
+
+<script>
+  // Shell-quote a value for the generated command; plain tokens stay unquoted.
+  const q = (v: string) => (/^[A-Za-z0-9._\/:@=+-]+$/.test(v) ? v : `'${v.replace(/'/g, `'\\''`)}'`);
+
+  for (const box of document.querySelectorAll<HTMLDetailsElement>('details.own-image')) {
+    const form = box.querySelector('form')!;
+    const out = box.querySelector<HTMLElement>('.own-out')!;
+    const err = box.querySelector<HTMLElement>('.own-error')!;
+    const copy = box.querySelector<HTMLButtonElement>('.own-copy')!;
+    const { release, ref, version } = box.dataset;
+
+    const render = () => {
+      const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement).value || '').trim();
+      const bad = [...form.querySelectorAll<HTMLInputElement>('input')].filter((i) => i.value.trim() && !i.checkValidity());
+      err.classList.toggle('hidden', bad.length === 0);
+      err.textContent = bad.map((i) => i.closest('label')?.firstChild?.textContent?.trim()).join(', ');
+      const sets: string[] = [];
+      const repo = v('repository');
+      if (repo) {
+        sets.push(`image.repository=${repo}`);
+        if (v('digest')) sets.push(`image.digest=${v('digest')}`);
+        else sets.push(`image.tag=${v('tag') || 'latest'}`, 'image.digest=""');
+      }
+      if (v('uid')) sets.push(`podSecurityContext.runAsUser=${v('uid')}`);
+      if (v('gid')) sets.push(`podSecurityContext.runAsGroup=${v('gid')}`);
+      if (v('fsGroup')) sets.push(`podSecurityContext.fsGroup=${v('fsGroup')}`);
+      if (v('serviceAccount')) sets.push('serviceAccount.create=false', `serviceAccount.name=${v('serviceAccount')}`);
+      const lines = [`helm install ${release} ${ref} --version ${version}`];
+      for (const s of sets) lines.push(s === 'image.digest=""' ? `  --set-string image.digest=` : `  --set ${q(s)}`);
+      out.textContent = lines.join(' \\\n');
+    };
+
+    form.addEventListener('input', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(out.textContent ?? '');
+        const label = copy.textContent;
+        copy.textContent = copy.dataset.done ?? label;
+        setTimeout(() => (copy.textContent = label), 1500);
+      } catch {
+        // clipboard blocked (insecure origin or permissions): the command stays selectable
+      }
+    });
+    render();
+  }
+</script>

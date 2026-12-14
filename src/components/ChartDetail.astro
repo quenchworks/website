@@ -10,6 +10,7 @@ import chartVersions from '../data/chart-versions.json';
 import { images } from '../data/images';
 import security from '../data/security.json';
 import CveReport from '../components/CveReport.astro';
+import OwnImage from '../components/OwnImage.astro';
 import { resolveAlternatives } from '../data/alternatives';
 import { slugify } from '../data/slugify';
 import type { AhDetail } from '../data/artifacthub';
@@ -314,6 +315,8 @@ const ld = {
 
       <p class="mt-5 font-mono text-xs uppercase tracking-widest text-ash">{isLatest ? t('chart.install.labelLatest') : `${t('chart.install.labelPinnedPre')} ${version})`}</p>
       <pre class="mt-2 overflow-x-auto rounded-xl border border-line bg-ink p-4 font-mono text-sm text-paper"><code>helm install my-{entry.slug} {installRef} --version {version}</code></pre>
+
+      {isLatest && <OwnImage slug={entry.slug} installRef={installRef} version={version} />}
 
       {isLatest && deployed.length > 0 && (
         <>
