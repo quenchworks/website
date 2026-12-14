@@ -1,5 +1,5 @@
 # Build stage: fetch deps and assemble a prod mix release.
-FROM ghcr.io/quenchworks/images/elixir:1.17.3 AS build
+FROM ghcr.io/quenchworks/images/elixir:1.19.7 AS build
 USER root
 WORKDIR /app
 ENV MIX_ENV=prod \
@@ -15,7 +15,7 @@ COPY . .
 RUN ["mix", "release"]
 
 # Runtime stage: copy the self-contained release onto a clean elixir base.
-FROM ghcr.io/quenchworks/images/elixir:1.17.3 AS runtime
+FROM ghcr.io/quenchworks/images/elixir:1.19.7 AS runtime
 WORKDIR /app
 ENV HOME=/tmp
 COPY --from=build /app/_build/prod/rel/app ./
