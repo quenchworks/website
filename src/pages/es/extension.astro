@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getLangFromUrl, localizeUrl } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const l = (p: string) => localizeUrl(lang, p);
+const prose = 'text-paper/90 underline decoration-line underline-offset-4 hover:decoration-paper';
+---
+
+<Base
+  title="Extensión del navegador · QuenchWorks"
+  description="Una extensión de Chrome que muestra, en las páginas de Docker Hub y Artifact Hub, si QuenchWorks publica una imagen endurecida o un chart de Helm para la aplicación, con su calificación de seguridad."
+>
+  <Header />
+  <main class="mx-auto max-w-3xl px-5 py-16" data-pagefind-body data-pagefind-meta="title:Extensión del navegador">
+    <span hidden data-pagefind-meta="type:Page"></span>
+    <header class="max-w-2xl">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">El catálogo, donde ya buscas</h1>
+      <p class="mt-4 leading-relaxed text-ash">
+        Abre una imagen en Docker Hub o un chart de Helm en Artifact Hub, y la extensión te dice si QuenchWorks
+        publica un reemplazo endurecido: su versión más reciente, su calificación de seguridad del escaneo nocturno
+        y enlaces a la imagen y al chart.
+      </p>
+    </header>
+
+    <p class="mt-8">
+      <a href="/downloads/quenchworks-extension.zip" download class="btn-cta">Descargar la extensión (zip)</a>
+    </p>
+    <p class="mt-3 font-mono text-xs text-ash">Chrome, Edge, Brave y otros navegadores Chromium · Manifest V3</p>
+
+    <section class="mt-14 border-t border-line pt-10">
+      <h2 class="text-xl font-semibold tracking-tight">Instalación</h2>
+      <ol class="mt-4 list-decimal space-y-2 ps-5 leading-relaxed text-ash">
+        <li>Descarga el zip de arriba y descomprímelo en una carpeta que conserves.</li>
+        <li>Abre <code class="font-mono text-paper">chrome://extensions</code> y activa el modo de desarrollador.</li>
+        <li>Elige «Cargar descomprimida» y selecciona la carpeta.</li>
+        <li>Fija QuenchWorks desde el menú de extensiones para buscar en el catálogo desde la barra de herramientas.</li>
+      </ol>
+      <p class="mt-4 leading-relaxed text-ash">
+        Todavía no está en Chrome Web Store, así que para actualizar hay que descargar el zip de nuevo. El código
+        fuente está en el <a href="https://github.com/quenchworks/website/tree/main/extension" class={prose}>repositorio del sitio</a>.
+      </p>
+    </section>
+
+    <section class="mt-14 border-t border-line pt-10">
+      <h2 class="text-xl font-semibold tracking-tight">Qué hace</h2>
+      <ul class="mt-4 list-disc space-y-2 ps-5 leading-relaxed text-ash">
+        <li>
+          En las páginas de imágenes de <span class="font-mono text-paper">hub.docker.com</span> (imágenes oficiales y
+          repositorios <span class="font-mono text-paper">org/nombre</span> como los de Bitnami) y en las páginas de
+          charts de Helm de <span class="font-mono text-paper">artifacthub.io</span>, un aviso en la esquina indica la
+          imagen de QuenchWorks, su versión y su calificación, con enlaces. Ciérralo con el botón de cerrar.
+        </li>
+        <li>La ventana de la barra de herramientas busca en todo el catálogo por nombre.</li>
+        <li>
+          Los nombres oficiales de Docker que difieren de los nuestros se traducen: <span class="font-mono">postgres</span>
+          a postgresql, <span class="font-mono">mongo</span> a mongodb, <span class="font-mono">registry</span> a
+          distribution, <span class="font-mono">openjdk</span> y <span class="font-mono">eclipse-temurin</span> a jre.
+        </li>
+      </ul>
+    </section>
+
+    <section class="mt-14 border-t border-line pt-10">
+      <h2 class="text-xl font-semibold tracking-tight">Qué lee y qué envía</h2>
+      <p class="mt-4 leading-relaxed text-ash">
+        Una vez al día descarga <a href="/api/v1/index.json" class={prose}>/api/v1/index.json</a> de
+        quench-works.com y lo guarda en el almacenamiento de extensiones del navegador. En los dos sitios de arriba
+        lee la dirección de la página para obtener el nombre de la aplicación y la compara con esa copia. No envía
+        nada a ningún sitio, no tiene analítica y no tiene acceso a ningún otro sitio.
+      </p>
+      <p class="mt-4 leading-relaxed text-ash">
+        El índice es parte de la <a href={l('/api/docs')} class={prose}>API</a> pública: el identificador, el nombre y
+        la versión más reciente de cada imagen, si la publica un chart, y su calificación y número de CVE corregibles,
+        en un 4% aproximado del tamaño de <span class="font-mono">images.json</span>.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Base>
