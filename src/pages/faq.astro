@@ -39,6 +39,10 @@ const faqs: { q: string; a: string }[] = [
     q: 'How often is everything rebuilt?',
     a: 'Every published image is rescanned each night. An image with a fixable finding is rebuilt from source the same night (up to 15 a night; the rest follow on later nights), and its chart is re-pinned to the new digest in a follow-up release. Images held on an upstream fix, and end-of-life images, are not rebuilt; the security report lists them.',
   },
+  {
+    q: 'Can I run my own image, user or permissions with a QuenchWorks chart?',
+    a: 'Yes. Every chart takes image.registry and image.repository with image.digest for your own image, or image.tag with image.digest set to an empty string. podSecurityContext.runAsUser, runAsGroup and fsGroup set the user and group the pod runs as, over the hardened defaults. serviceAccount.create, serviceAccount.name and, in charts that call the Kubernetes API, rbac.create let you bring your own ServiceAccount and RBAC. Chart defaults stay pinned to the QuenchWorks image by digest. Your image has to run as a nonroot user on a read-only root filesystem, like ours.',
+  },
 ];
 
 const jsonLd = {
