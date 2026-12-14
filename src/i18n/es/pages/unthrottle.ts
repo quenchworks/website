@@ -15,15 +15,15 @@ const copy: Copy = {
   "steps": [
     {
       "title": "Medir",
-      "body": "Un agente DaemonSet lee <span class=\"font-mono\">nr_throttled</span> y <span class=\"font-mono\">nr_periods</span> de cgroup v2 para cada contenedor, en solo lectura y sin privilegios."
+      "body": "Un agente DaemonSet lee <span class=\"font-mono\">nr_throttled</span> y <span class=\"font-mono\">nr_periods</span> de cgroup v2 para cada contenedor, en solo lectura y sin privilegios, y además <span class=\"font-mono\">cpu.pressure</span> donde el kernel tiene PSI, que capta también esperas de CPU que no causó el límite."
     },
     {
       "title": "Juzgar",
-      "body": "El operator mantiene una ventana de 10 minutos por Deployment, StatefulSet, DaemonSet o Job y marca el contenedor estrangulado en el 5% o más de los periodos en que quería ejecutarse."
+      "body": "El operator mantiene una ventana de 10 minutos por Deployment, StatefulSet, DaemonSet o Job y marca el contenedor estrangulado en el 5% o más de los periodos en que quería ejecutarse. Dos o más réplicas del operator eligen un líder mediante un Lease."
     },
     {
       "title": "Informar",
-      "body": "Un <span class=\"font-mono\">ThrottleReport</span> por carga, más eventos <span class=\"font-mono\">CPUThrottled</span>, alertas y métricas."
+      "body": "Un <span class=\"font-mono\">ThrottleReport</span> por carga, con la pausa que cada periodo estrangulado añade a una petición, más eventos <span class=\"font-mono\">CPUThrottled</span>, alertas y métricas."
     },
     {
       "title": "Arreglar, si lo pides",

@@ -13,15 +13,15 @@ const copy = {
   "steps": [
     {
       "title": "Measure",
-      "body": "An agent DaemonSet reads <span class=\"font-mono\">nr_throttled</span> and <span class=\"font-mono\">nr_periods</span> from cgroup v2 for every container, read-only and unprivileged."
+      "body": "An agent DaemonSet reads <span class=\"font-mono\">nr_throttled</span> and <span class=\"font-mono\">nr_periods</span> from cgroup v2 for every container, read-only and unprivileged, plus <span class=\"font-mono\">cpu.pressure</span> where the kernel has PSI, which also catches CPU waits the limit did not cause."
     },
     {
       "title": "Judge",
-      "body": "The operator keeps a 10 minute window per Deployment, StatefulSet, DaemonSet or Job and flags a container throttled in 5% or more of the periods it wanted to run."
+      "body": "The operator keeps a 10 minute window per Deployment, StatefulSet, DaemonSet or Job and flags a container throttled in 5% or more of the periods it wanted to run. Two or more operator replicas elect a leader through a Lease."
     },
     {
       "title": "Report",
-      "body": "One <span class=\"font-mono\">ThrottleReport</span> per workload, plus <span class=\"font-mono\">CPUThrottled</span> Events, alerts and metrics."
+      "body": "One <span class=\"font-mono\">ThrottleReport</span> per workload, with the stall each throttled period adds to a request, plus <span class=\"font-mono\">CPUThrottled</span> Events, alerts and metrics."
     },
     {
       "title": "Fix, when asked",

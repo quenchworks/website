@@ -15,15 +15,15 @@ const copy: Copy = {
   "steps": [
     {
       "title": "يقيس",
-      "body": "agent على شكل DaemonSet يقرأ <span class=\"font-mono\">nr_throttled</span> و<span class=\"font-mono\">nr_periods</span> من cgroup v2 لكل حاوية، للقراءة فقط وبلا صلاحيات."
+      "body": "agent على شكل DaemonSet يقرأ <span class=\"font-mono\">nr_throttled</span> و<span class=\"font-mono\">nr_periods</span> من cgroup v2 لكل حاوية، للقراءة فقط وبلا صلاحيات، مع <span class=\"font-mono\">cpu.pressure</span> حيث تدعم النواة PSI، فيلتقط أيضًا انتظار المعالج الذي لم يسببه الحد."
     },
     {
       "title": "يحكم",
-      "body": "يحتفظ الـ operator بنافذة 10 دقائق لكل Deployment أو StatefulSet أو DaemonSet أو Job، ويعلّم الحاوية المخنوقة في 5% أو أكثر من الفترات التي أرادت العمل فيها."
+      "body": "يحتفظ الـ operator بنافذة 10 دقائق لكل Deployment أو StatefulSet أو DaemonSet أو Job، ويعلّم الحاوية المخنوقة في 5% أو أكثر من الفترات التي أرادت العمل فيها. وتنتخب نسختان أو أكثر من الـ operator قائدًا عبر Lease."
     },
     {
       "title": "يبلّغ",
-      "body": "تقرير <span class=\"font-mono\">ThrottleReport</span> لكل حمل عمل، مع أحداث <span class=\"font-mono\">CPUThrottled</span> وتنبيهات ومقاييس."
+      "body": "تقرير <span class=\"font-mono\">ThrottleReport</span> لكل حمل عمل، يذكر مدة التوقف التي تضيفها كل فترة مخنوقة إلى الطلب، مع أحداث <span class=\"font-mono\">CPUThrottled</span> وتنبيهات ومقاييس."
     },
     {
       "title": "يصلح عند الطلب",
