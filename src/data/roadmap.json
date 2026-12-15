@@ -1,19 +1,11 @@
 [
   {
-    "name": "local-path-provisioner",
+    "name": "snapshot-controller",
     "category": "Storage & platform",
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Dynamic hostPath PersistentVolumes on each node's local disk, the default StorageClass of k3s and kind. v0.0.39 (2026-12-13), Go. Added 2026-12-15: image from source, chart with the StorageClass and helper-pod config."
-  },
-  {
-    "name": "csi-driver-nfs",
-    "category": "Storage & platform",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "planned",
-    "note": "Kubernetes CSI driver that provisions PersistentVolumes as subdirectories of an existing NFS export. v4.13.6 (2026-10-23), Go. Controller and node plugin plus the CSI sidecars, most of which the catalog already builds."
+    "note": "Kubernetes CSI snapshot controller and the VolumeSnapshot, VolumeSnapshotClass and VolumeSnapshotContent CRDs: the cluster half that lets CSI drivers (csi-driver-nfs, Longhorn, Ceph CSI) take snapshots through the csi-snapshotter sidecar the catalog already builds. v8.7.1 (2026-11-23), Go, same repository as csi-snapshotter. Added 2026-12-15."
   },
   {
     "name": "Spegel",
