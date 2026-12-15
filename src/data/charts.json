@@ -2234,6 +2234,95 @@
     ]
   },
   {
+    "slug": "atuin",
+    "name": "atuin",
+    "category": "Apps & productivity",
+    "summary": "Self-hosted sync server for Atuin shell history. Clients encrypt history before upload, so the server stores only ciphertext; SQLite by default, PostgreSQL or MySQL through ATUIN_DB_URI.",
+    "tier": "standard",
+    "license": "MIT",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026121500",
+    "appVersion": "18.28.0",
+    "description": "Atuin sync server: self-hosted sync for Atuin shell history across machines. Clients encrypt history before upload, so the server stores only ciphertext; SQLite on a volume by default, PostgreSQL or MySQL through a Secret. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/atuin",
+    "imageDigest": "sha256:411dc4bf42f54ec9cdef428a261f61494a0a0fbfb970d04bdf0e6755aa1d65a2",
+    "repositoryID": "2ac5a531-9c47-47fd-9a61-6e90cba8409a",
+    "port": 8888,
+    "upstream": "https://github.com/atuinsh/atuin",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/atuin",
+    "ahCategory": "skip-prediction",
+    "images": [
+      {
+        "name": "atuin",
+        "image": "ghcr.io/quenchworks/images/atuin@sha256:411dc4bf42f54ec9cdef428a261f61494a0a0fbfb970d04bdf0e6755aa1d65a2"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.digest",
+      "image.pullPolicy",
+      "nameOverride",
+      "replicaCount",
+      "updateStrategy",
+      "updateStrategy.type",
+      "openRegistration",
+      "database",
+      "database.existingSecret",
+      "database.uriKey",
+      "settings",
+      "persistence",
+      "persistence.enabled",
+      "persistence.existingClaim",
+      "persistence.accessModes",
+      "persistence.size",
+      "persistence.storageClass",
+      "persistence.annotations",
+      "resources",
+      "resources.requests",
+      "resources.limits",
+      "service",
+      "service.type",
+      "service.port",
+      "service.annotations",
+      "service.externalTrafficPolicy",
+      "podLabels",
+      "podAnnotations",
+      "nodeSelector",
+      "affinity",
+      "tolerations",
+      "topologySpreadConstraints",
+      "priorityClassName",
+      "schedulerName",
+      "terminationGracePeriodSeconds",
+      "extraEnvVars",
+      "extraEnvVarsCM",
+      "extraEnvVarsSecret",
+      "extraVolumes",
+      "extraVolumeMounts",
+      "initContainers",
+      "sidecars",
+      "lifecycleHooks",
+      "podSecurityContext",
+      "containerSecurityContext",
+      "livenessProbe",
+      "readinessProbe",
+      "customLivenessProbe",
+      "customReadinessProbe",
+      "customStartupProbe",
+      "serviceAccount",
+      "serviceAccount.create",
+      "serviceAccount.name",
+      "serviceAccount.annotations",
+      "networkPolicy",
+      "networkPolicy.enabled",
+      "networkPolicy.allowExternal",
+      "podDisruptionBudget",
+      "podDisruptionBudget.enabled",
+      "podDisruptionBudget.minAvailable"
+    ]
+  },
+  {
     "slug": "atuin-server",
     "name": "atuin-server",
     "category": "Developer tools / IDE",
@@ -2861,7 +2950,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.10.2026121500",
+    "chartVersion": "1.11.2026121500",
     "appVersion": "2.21.1",
     "description": "Kubernetes autoscaling in one install: metrics-server for the resource metrics API, KEDA for event-driven and resource scaling, the Vertical Pod Autoscaler for right-sizing requests, and the descheduler for rebalancing pods. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "c6e25c62-746c-4258-a1ba-cac4ce886342",
@@ -2875,6 +2964,7 @@
       "vertical-pod-autoscaler",
       "descheduler",
       "unthrottle",
+      "unoom",
       "goldilocks"
     ],
     "images": [
@@ -2908,6 +2998,8 @@
       "descheduler",
       "unthrottle",
       "unthrottle.enabled",
+      "unoom",
+      "unoom.enabled",
       "goldilocks",
       "goldilocks.enabled"
     ]
@@ -3041,11 +3133,11 @@
     "tier": "standard",
     "license": "GPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.0.2026121500",
+    "chartVersion": "1.0.2026121501",
     "appVersion": "1.15.1",
     "description": "Backrest: a web UI and scheduler for restic backups to local, S3, SFTP, B2 or rclone repositories, with prune, check and restore from the browser. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/backrest",
-    "imageDigest": "sha256:33e1b0c77d27a319b12981719a8d287db54853f707c05629f134171e256436da",
+    "imageDigest": "sha256:0312b62ff58d03e4706413267f976a1c38596d1f58781bd635a33b25f67eed76",
     "repositoryID": "afb6df96-70cf-4d1e-b958-cbbe4cd495fb",
     "port": 9898,
     "upstream": "https://garethgeorge.github.io/backrest",
@@ -3054,7 +3146,7 @@
     "images": [
       {
         "name": "backrest",
-        "image": "ghcr.io/quenchworks/images/backrest@sha256:33e1b0c77d27a319b12981719a8d287db54853f707c05629f134171e256436da"
+        "image": "ghcr.io/quenchworks/images/backrest@sha256:0312b62ff58d03e4706413267f976a1c38596d1f58781bd635a33b25f67eed76"
       }
     ],
     "valuesKeys": [
@@ -3473,7 +3565,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.5.2026121500",
+    "chartVersion": "1.5.2026121501",
     "appVersion": "0.63.22",
     "description": "Metabase (dashboards and questions) with ClickHouse (columnar analytics database) and PostgreSQL (Metabase's application database): Metabase is set up at install with an administrator and ClickHouse as a data source. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "d9d5809d-8e2e-4583-b095-04cf08941860",
@@ -3492,7 +3584,7 @@
       },
       {
         "name": "clickhouse",
-        "image": "ghcr.io/quenchworks/images/clickhouse@sha256:55d6bb077d51de1c8d532c8cef098dcbb9a3f63a7157315b4d9b29ecf0d6c47a"
+        "image": "ghcr.io/quenchworks/images/clickhouse@sha256:a8ac5a18c87d66f82a63ed22b68dd329ada4f8415f7a324fe9b265d8f9ee39a6"
       },
       {
         "name": "postgresql",
@@ -6057,11 +6149,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121400",
+    "chartVersion": "1.1.2026121500",
     "appVersion": "26.11.20.21",
     "description": "Column-oriented OLAP database for real-time analytical queries over very large datasets, with high ingest rates and fast aggregations. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/clickhouse",
-    "imageDigest": "sha256:55d6bb077d51de1c8d532c8cef098dcbb9a3f63a7157315b4d9b29ecf0d6c47a",
+    "imageDigest": "sha256:a8ac5a18c87d66f82a63ed22b68dd329ada4f8415f7a324fe9b265d8f9ee39a6",
     "repositoryID": "1ad6f385-dcc4-4892-b1f9-f3fb12a906e0",
     "upstream": "https://github.com/ClickHouse/ClickHouse",
     "chartRef": "oci://ghcr.io/quenchworks/charts/clickhouse",
@@ -6069,7 +6161,7 @@
     "images": [
       {
         "name": "clickhouse",
-        "image": "ghcr.io/quenchworks/images/clickhouse@sha256:55d6bb077d51de1c8d532c8cef098dcbb9a3f63a7157315b4d9b29ecf0d6c47a"
+        "image": "ghcr.io/quenchworks/images/clickhouse@sha256:a8ac5a18c87d66f82a63ed22b68dd329ada4f8415f7a324fe9b265d8f9ee39a6"
       }
     ],
     "valuesKeys": [
@@ -6381,7 +6473,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121404",
+    "chartVersion": "1.2.2026121500",
     "appVersion": "1.30.1",
     "description": "Operator-managed HA PostgreSQL in one install: the CloudNativePG operator + a replicated Cluster (streaming replication, automated failover, built-in metrics) + a PgBouncer Pooler in front of the primary. Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "54fc1458-1892-4ee0-a219-fa310ee6811a",
@@ -6404,7 +6496,7 @@
       },
       {
         "name": "pgbouncer",
-        "image": "ghcr.io/quenchworks/images/pgbouncer@sha256:b6f878f37ff2453fc98d076c9c2706c60519c9f05392706b592998d7b876c4f8"
+        "image": "ghcr.io/quenchworks/images/pgbouncer@sha256:726378716304b044360e75882c128dea8ca024c1e905cc34bafd6310ba9e41a5"
       },
       {
         "name": "kubectl",
@@ -11770,11 +11862,11 @@
     "tier": "standard",
     "license": "AGPL-3.0-only OR GPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.0.2026121400",
-    "appVersion": "1.12.36",
+    "chartVersion": "1.1.2026121500",
+    "appVersion": "1.12.37",
     "description": "Element Web, the Matrix web client, served as static files by nginx. Point it at your homeserver (such as the Synapse chart) through config. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/element-web",
-    "imageDigest": "sha256:74dff20f522fde27c0f14ca32767897b47d1a799fbad38eb5aa0ef8290a9b6b1",
+    "imageDigest": "sha256:9a109672b043e6b02ae279a6ccad38ec0f309059efab2c5d51455098688dfcfa",
     "repositoryID": "34b36c79-ab1b-427c-9e81-323dd8f6c6f1",
     "port": 80,
     "upstream": "https://element.io",
@@ -11783,7 +11875,7 @@
     "images": [
       {
         "name": "element-web",
-        "image": "ghcr.io/quenchworks/images/element-web@sha256:74dff20f522fde27c0f14ca32767897b47d1a799fbad38eb5aa0ef8290a9b6b1"
+        "image": "ghcr.io/quenchworks/images/element-web@sha256:9a109672b043e6b02ae279a6ccad38ec0f309059efab2c5d51455098688dfcfa"
       }
     ],
     "valuesKeys": [
@@ -12531,11 +12623,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.5.2026121400",
+    "chartVersion": "1.5.2026121500",
     "appVersion": "3.3.27",
     "description": "Etherpad: real-time collaborative document editing with plugins, an HTTP API and an admin UI, on the bundled PostgreSQL. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/etherpad",
-    "imageDigest": "sha256:8854bd608450c4efcb087a78a190667f95fdfb00429cd02ecb1a57cc7c681bc7",
+    "imageDigest": "sha256:632e6f72072a7b56be9e1946617f734bcfed9ece7d585fc816268f3a4adfe948",
     "repositoryID": "62392f06-fdb9-47ac-8cdb-420abcc98fb0",
     "port": 9001,
     "upstream": "https://github.com/ether/etherpad",
@@ -12544,7 +12636,7 @@
     "images": [
       {
         "name": "etherpad",
-        "image": "ghcr.io/quenchworks/images/etherpad@sha256:8854bd608450c4efcb087a78a190667f95fdfb00429cd02ecb1a57cc7c681bc7"
+        "image": "ghcr.io/quenchworks/images/etherpad@sha256:632e6f72072a7b56be9e1946617f734bcfed9ece7d585fc816268f3a4adfe948"
       },
       {
         "name": "postgresql",
@@ -16030,11 +16122,11 @@
     "tier": "standard",
     "license": "LGPL-3.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
+    "chartVersion": "1.0.2026121500",
     "appVersion": "4.5.10",
     "description": "Glances: cross-platform system monitoring (CPU, memory, disks, network, sensors, processes) with a web UI and a REST API, one per node. Hardened by QuenchWorks: CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/glances",
-    "imageDigest": "sha256:07d101c2c326acc9f147323b41b15648335d9f23f3b2282468dbd38bd4075c50",
+    "imageDigest": "sha256:3916fa66f972356199f60c443ba44ce7887b055a0f68ed1a7c6c96a573731a95",
     "repositoryID": "c56fbbbf-4815-4f85-a26e-3a9cbf9e5ac4",
     "port": 61208,
     "upstream": "https://nicolargo.github.io/glances/",
@@ -16043,7 +16135,7 @@
     "images": [
       {
         "name": "glances",
-        "image": "ghcr.io/quenchworks/images/glances@sha256:07d101c2c326acc9f147323b41b15648335d9f23f3b2282468dbd38bd4075c50"
+        "image": "ghcr.io/quenchworks/images/glances@sha256:3916fa66f972356199f60c443ba44ce7887b055a0f68ed1a7c6c96a573731a95"
       }
     ],
     "valuesKeys": [
@@ -18541,11 +18633,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121500",
-    "appVersion": "2.51.9",
+    "chartVersion": "1.2.2026121500",
+    "appVersion": "2.51.10",
     "description": "Hardened Hasura GraphQL Engine (Community Edition) on a CVE-gated nonroot image, with a bundled PostgreSQL metadata database.",
     "imageRepository": "ghcr.io/quenchworks/images/hasura",
-    "imageDigest": "sha256:e986dbc15e3a39ad28f2f908c41b311725b9418e4b1829558198c1690b9fb30b",
+    "imageDigest": "sha256:3e8badb10e1eb6457a9811a5bba738b0bb3c0d76c4a5690a3f92458b9dba704b",
     "repositoryID": "8682deb1-ac91-4449-8e84-fff3e40de208",
     "port": 8080,
     "upstream": "https://github.com/hasura/graphql-engine",
@@ -18554,7 +18646,7 @@
     "images": [
       {
         "name": "hasura",
-        "image": "ghcr.io/quenchworks/images/hasura@sha256:e986dbc15e3a39ad28f2f908c41b311725b9418e4b1829558198c1690b9fb30b"
+        "image": "ghcr.io/quenchworks/images/hasura@sha256:3e8badb10e1eb6457a9811a5bba738b0bb3c0d76c4a5690a3f92458b9dba704b"
       },
       {
         "name": "postgresql",
@@ -26478,7 +26570,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026121500",
+    "chartVersion": "1.4.2026121501",
     "appVersion": "1.0.0",
     "description": "Self-hosted LLM stack: Ollama runs the models, LiteLLM serves them through one OpenAI-compatible API with a generated key, and Qdrant stores embeddings for retrieval. The models you list are pulled at install. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "ff84a3b9-4bf9-49fd-be69-4b4e771b851a",
@@ -26502,7 +26594,7 @@
       },
       {
         "name": "qdrant",
-        "image": "ghcr.io/quenchworks/images/qdrant@sha256:1bea198edcd163dd989d07d3f9ee6fddd6f952103f5d2314c0ef34547771aae2"
+        "image": "ghcr.io/quenchworks/images/qdrant@sha256:57e2d2811cc0d82533ac46a197c692de32b949e580bcec4d3a2dd87c273b4e0a"
       }
     ],
     "upstreams": [
@@ -27463,11 +27555,11 @@
     "tier": "standard",
     "license": "GPL-3.0+",
     "licenseClean": "agpl",
-    "chartVersion": "1.1.2026121500",
-    "appVersion": "5.14.3",
+    "chartVersion": "1.2.2026121500",
+    "appVersion": "5.14.4",
     "description": "Matomo -- self-hosted, privacy-respecting web analytics; you keep the raw data. Runs nginx + php-fpm from a hardened, nonroot, CVE-gated image built from source on Wolfi, cosign-signed and pinned by digest. Bring your own MySQL/MariaDB.",
     "imageRepository": "ghcr.io/quenchworks/images/matomo",
-    "imageDigest": "sha256:9e40d12914d371ba073b944e754628dfc7706c6c334cc11724e81f19a6582002",
+    "imageDigest": "sha256:fc5ebc865e16a6662036e4c8b9a28d28bd27eaac5a8dfcccffdbaffd7776c0a3",
     "repositoryID": "0aa18123-5c33-4c2b-b076-e4f9aa991442",
     "port": 8080,
     "upstream": "https://matomo.org",
@@ -27476,7 +27568,7 @@
     "images": [
       {
         "name": "matomo",
-        "image": "ghcr.io/quenchworks/images/matomo@sha256:9e40d12914d371ba073b944e754628dfc7706c6c334cc11724e81f19a6582002"
+        "image": "ghcr.io/quenchworks/images/matomo@sha256:fc5ebc865e16a6662036e4c8b9a28d28bd27eaac5a8dfcccffdbaffd7776c0a3"
       }
     ],
     "valuesKeys": [
@@ -30403,11 +30495,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026121501",
+    "chartVersion": "1.3.2026121502",
     "appVersion": "3.3.0",
     "description": "Nautobot: the network source of truth and automation platform (Jobs, GraphQL, Git-backed data), with Celery and the bundled PostgreSQL and Valkey. Hardened by QuenchWorks: built from the release wheel, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/nautobot",
-    "imageDigest": "sha256:96bb47b3e2d0fef0c617efd4bb6c847ca007daee08d1b2bcec0eca8b42875c04",
+    "imageDigest": "sha256:fed9081f66ddaae85ec2befb9e22b05c7894ea091a1879aac04af5759bb97899",
     "repositoryID": "82ce01b9-3365-4c6a-84a3-fba89cf8fd40",
     "port": 8080,
     "upstream": "https://networktocode.com/nautobot/",
@@ -30416,7 +30508,7 @@
     "images": [
       {
         "name": "nautobot",
-        "image": "ghcr.io/quenchworks/images/nautobot@sha256:96bb47b3e2d0fef0c617efd4bb6c847ca007daee08d1b2bcec0eca8b42875c04"
+        "image": "ghcr.io/quenchworks/images/nautobot@sha256:fed9081f66ddaae85ec2befb9e22b05c7894ea091a1879aac04af5759bb97899"
       },
       {
         "name": "postgresql",
@@ -32375,7 +32467,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.12.2026121500",
+    "chartVersion": "1.13.2026121500",
     "appVersion": "2.20.0",
     "description": "Hardened, operator-free observability stack: Prometheus + Grafana + Alertmanager + kube-state-metrics + node-exporter + cAdvisor, wired together for metrics, alerting, and populated Kubernetes dashboards. No Prometheus Operator, no CRDs. All components are QuenchWorks-hardened, nonroot, CVE-gated images pinned by digest and cosign-signed. node-exporter and cAdvisor take host access by design (the stack's purpose is node + container observability); both are toggleable.",
     "repositoryID": "b35aa9cc-1558-4053-b967-ae9f74250035",
@@ -32387,7 +32479,8 @@
       "prometheus",
       "grafana",
       "alertmanager",
-      "unthrottle"
+      "unthrottle",
+      "unoom"
     ],
     "images": [
       {
@@ -32446,6 +32539,9 @@
       "unthrottle",
       "unthrottle.enabled",
       "unthrottle.operator",
+      "unoom",
+      "unoom.enabled",
+      "unoom.operator",
       "kubeStateMetrics",
       "kubeStateMetrics.enabled",
       "kubeStateMetrics.image",
@@ -35134,11 +35230,11 @@
     "tier": "standard",
     "license": "ISC",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121500",
-    "appVersion": "1.26.1",
+    "chartVersion": "1.2.2026121500",
+    "appVersion": "1.26.2",
     "description": "Lightweight connection pooler for PostgreSQL that fronts thousands of client connections with a small backend pool, cutting per-connection overhead. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/pgbouncer",
-    "imageDigest": "sha256:b6f878f37ff2453fc98d076c9c2706c60519c9f05392706b592998d7b876c4f8",
+    "imageDigest": "sha256:726378716304b044360e75882c128dea8ca024c1e905cc34bafd6310ba9e41a5",
     "repositoryID": "464615b6-6f41-496a-a458-d27fea6e29e5",
     "port": 6432,
     "upstream": "https://github.com/pgbouncer/pgbouncer",
@@ -35147,7 +35243,7 @@
     "images": [
       {
         "name": "pgbouncer",
-        "image": "ghcr.io/quenchworks/images/pgbouncer@sha256:b6f878f37ff2453fc98d076c9c2706c60519c9f05392706b592998d7b876c4f8"
+        "image": "ghcr.io/quenchworks/images/pgbouncer@sha256:726378716304b044360e75882c128dea8ca024c1e905cc34bafd6310ba9e41a5"
       },
       {
         "name": "postgresql",
@@ -35806,7 +35902,7 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.3.2026121400",
+    "chartVersion": "1.3.2026121500",
     "appVersion": "3.2.2",
     "description": "Plausible Analytics Community Edition: privacy-friendly web analytics without cookies, on the bundled PostgreSQL and ClickHouse. Hardened by QuenchWorks: built from source without the proprietary extra/ code, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/plausible",
@@ -35826,7 +35922,7 @@
       },
       {
         "name": "clickhouse",
-        "image": "ghcr.io/quenchworks/images/clickhouse@sha256:55d6bb077d51de1c8d532c8cef098dcbb9a3f63a7157315b4d9b29ecf0d6c47a"
+        "image": "ghcr.io/quenchworks/images/clickhouse@sha256:a8ac5a18c87d66f82a63ed22b68dd329ada4f8415f7a324fe9b265d8f9ee39a6"
       }
     ],
     "valuesKeys": [
@@ -36527,7 +36623,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.6.2026121500",
+    "chartVersion": "1.6.2026121501",
     "appVersion": "1.0.0",
     "description": "Hardened PostgreSQL HA stack: a 3-node Patroni cluster with automatic failover, PgBouncer pooling in front of the elected leader, postgres_exporter on the leader, and Prometheus + Grafana with the postgres_exporter overview dashboard. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "9d95ad7a-c488-4051-8849-1f81533342e4",
@@ -36548,7 +36644,7 @@
       },
       {
         "name": "pgbouncer",
-        "image": "ghcr.io/quenchworks/images/pgbouncer@sha256:b6f878f37ff2453fc98d076c9c2706c60519c9f05392706b592998d7b876c4f8"
+        "image": "ghcr.io/quenchworks/images/pgbouncer@sha256:726378716304b044360e75882c128dea8ca024c1e905cc34bafd6310ba9e41a5"
       },
       {
         "name": "postgres-exporter",
@@ -38572,11 +38668,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026121400",
-    "appVersion": "1.20.3",
+    "chartVersion": "1.2.2026121500",
+    "appVersion": "1.20.4",
     "description": "Vector database and similarity-search engine for AI embeddings, powering semantic search, recommendations, and RAG with filtered nearest-neighbor queries. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/qdrant",
-    "imageDigest": "sha256:1bea198edcd163dd989d07d3f9ee6fddd6f952103f5d2314c0ef34547771aae2",
+    "imageDigest": "sha256:57e2d2811cc0d82533ac46a197c692de32b949e580bcec4d3a2dd87c273b4e0a",
     "repositoryID": "a2deb908-d256-44ff-a71b-fe4c316619d0",
     "port": 6333,
     "upstream": "https://github.com/qdrant/qdrant",
@@ -38585,7 +38681,7 @@
     "images": [
       {
         "name": "qdrant",
-        "image": "ghcr.io/quenchworks/images/qdrant@sha256:1bea198edcd163dd989d07d3f9ee6fddd6f952103f5d2314c0ef34547771aae2"
+        "image": "ghcr.io/quenchworks/images/qdrant@sha256:57e2d2811cc0d82533ac46a197c692de32b949e580bcec4d3a2dd87c273b4e0a"
       }
     ],
     "valuesKeys": [
@@ -43792,7 +43888,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026121400",
+    "chartVersion": "1.4.2026121500",
     "appVersion": "5.38.0",
     "description": "Gatus (status page and endpoint checks) with ntfy (push notifications) and Uptime Kuma (uptime monitors with a UI): Gatus alerts through ntfy and watches ntfy and Uptime Kuma from the first install. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "d2920a9d-e4a5-45f4-b177-324e6b335e72",
@@ -43816,7 +43912,7 @@
       },
       {
         "name": "uptime-kuma",
-        "image": "ghcr.io/quenchworks/images/uptime-kuma@sha256:b11d83b87453d78c3d46ce8802abb13fb521f5e70c6bcfc1118b853b3690d6ba"
+        "image": "ghcr.io/quenchworks/images/uptime-kuma@sha256:49b298a774578fc2b8208a883842d73297e62a87ecb8fe3f181ddaa44550c31f"
       }
     ],
     "upstreams": [
@@ -48177,11 +48273,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121500",
-    "appVersion": "1.0.2026121500",
+    "chartVersion": "1.1.2026121500",
+    "appVersion": "1.1.2026121500",
     "description": "unoom: finds Kubernetes containers OOM killed by, or living at, their memory limits. An agent DaemonSet reads cgroup memory, peaks and OOM kills (v2 or v1) on every node; the operator writes a MemoryReport per workload, records Events, alerts through Alertmanager, exports Prometheus and OTLP metrics, and raises limits.memory on workloads that opt in (with a dry-run patch for the rest, and restore). Built by QuenchWorks: from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/unoom",
-    "imageDigest": "sha256:37490e3a34833e0e0e64942bb91d63f9fc4fdb00204e29e2e07ea0bd59b62885",
+    "imageDigest": "sha256:d2dce0db4228965e2cac46160eee345539b30e3cb504f460c8124062a926a931",
     "repositoryID": "b4395814-e8ff-4621-8dca-e9e264654b91",
     "upstream": "https://github.com/quenchworks/unoom",
     "chartRef": "oci://ghcr.io/quenchworks/charts/unoom",
@@ -48193,7 +48289,7 @@
     "images": [
       {
         "name": "unoom",
-        "image": "ghcr.io/quenchworks/images/unoom@sha256:37490e3a34833e0e0e64942bb91d63f9fc4fdb00204e29e2e07ea0bd59b62885"
+        "image": "ghcr.io/quenchworks/images/unoom@sha256:d2dce0db4228965e2cac46160eee345539b30e3cb504f460c8124062a926a931"
       }
     ],
     "valuesKeys": [
@@ -48438,11 +48534,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
+    "chartVersion": "1.0.2026121500",
     "appVersion": "2.5.13",
     "description": "Uptime Kuma, the self-hosted uptime monitor and status-page server, with SQLite on a PVC. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/uptime-kuma",
-    "imageDigest": "sha256:b11d83b87453d78c3d46ce8802abb13fb521f5e70c6bcfc1118b853b3690d6ba",
+    "imageDigest": "sha256:49b298a774578fc2b8208a883842d73297e62a87ecb8fe3f181ddaa44550c31f",
     "repositoryID": "d65a4c9e-9401-471d-aa05-505c3b0063ec",
     "port": 3001,
     "upstream": "https://uptime.kuma.pet",
@@ -48451,7 +48547,7 @@
     "images": [
       {
         "name": "uptime-kuma",
-        "image": "ghcr.io/quenchworks/images/uptime-kuma@sha256:b11d83b87453d78c3d46ce8802abb13fb521f5e70c6bcfc1118b853b3690d6ba"
+        "image": "ghcr.io/quenchworks/images/uptime-kuma@sha256:49b298a774578fc2b8208a883842d73297e62a87ecb8fe3f181ddaa44550c31f"
       }
     ],
     "valuesKeys": [
