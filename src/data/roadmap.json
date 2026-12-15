@@ -1,19 +1,19 @@
 [
   {
-    "name": "Spegel",
-    "category": "Storage & platform",
-    "license": "MIT",
-    "licenseClean": true,
-    "priority": "next",
-    "note": "Stateless peer-to-peer OCI registry mirror: each node serves the images it already holds to the others through containerd, so pulls survive a registry outage and stop paying egress per node. v0.8.3 (2026-12-08), Go. Added 2026-12-15: one image from source and a DaemonSet chart."
-  },
-  {
     "name": "Capsule",
     "category": "Security & supply chain",
     "license": "Apache-2.0",
     "licenseClean": true,
+    "priority": "next",
+    "note": "Multi-tenancy operator: a Tenant resource groups namespaces under shared quotas, network policies and allowed registries. v0.15.2 (2026-10-26), Go. Added 2026-12-15: operator image from source, chart with the CRDs."
+  },
+  {
+    "name": "Spegel",
+    "category": "Storage & platform",
+    "license": "MIT",
+    "licenseClean": true,
     "priority": "planned",
-    "note": "Multi-tenancy operator: a Tenant resource groups namespaces under shared quotas, network policies and allowed registries. v0.15.2 (2026-10-26), Go. Added 2026-12-15."
+    "note": "Stateless peer-to-peer OCI registry mirror: each node serves the images its containerd already holds to the others. v0.8.3, Go, MIT. Held 2026-12-15: the image builds and passes the CVE gate, but Spegel's preflight refuses to start inside Kubernetes unless the image is upstream's own Distroless build, and we do not patch out that check. Revisit if upstream accepts other base images."
   },
   {
     "name": "Linkwarden",
