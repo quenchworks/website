@@ -8,30 +8,30 @@ const copy: Copy = {
   "lead": "Un contenedor con <code class=\"font-mono text-paper\">limits.cpu</code> se pausa cada vez que gasta su parte de un periodo de 100 ms, aunque el nodo esté libre. La CPU media parece bien mientras las peticiones se atascan. unthrottle lee los contadores de estrangulamiento del kernel en cada nodo, nombra las cargas que sufren y quita el límite donde lo autorizas.",
   "cta": "Ver en GitHub",
   "chart": "Chart de Helm",
-  "sub": "MIT · Go · nodos Linux con cgroup v2 · amd64 y arm64",
+  "sub": "MIT · Go · nodos Linux con cgroup v2 o v1 · amd64 y arm64",
   "termTitle": "kubectl, en la prueba de publicación",
   "termNote": "Salida de la prueba de publicación del chart en kind: un Deployment que consume 4 núcleos con un límite de 200m.",
   "hSteps": "Cómo funciona",
   "steps": [
     {
       "title": "Medir",
-      "body": "Un agente DaemonSet lee <span class=\"font-mono\">nr_throttled</span> y <span class=\"font-mono\">nr_periods</span> de cgroup v2 para cada contenedor, en solo lectura y sin privilegios, y además <span class=\"font-mono\">cpu.pressure</span> donde el kernel tiene PSI, que capta también esperas de CPU que no causó el límite."
+      "body": "Un agente DaemonSet lee <span class=\"font-mono\">nr_throttled</span> y <span class=\"font-mono\">nr_periods</span> de cgroup v2 (o del controlador <span class=\"font-mono\">cpu,cpuacct</span> de v1) para cada contenedor, en solo lectura y sin privilegios, y además <span class=\"font-mono\">cpu.pressure</span> donde el kernel tiene PSI, que capta también esperas de CPU que no causó el límite."
     },
     {
       "title": "Juzgar",
-      "body": "El operator mantiene una ventana de 10 minutos por Deployment, StatefulSet, DaemonSet o Job y marca el contenedor estrangulado en el 5% o más de los periodos en que quería ejecutarse. Dos o más réplicas del operator eligen un líder mediante un Lease."
+      "body": "El operator mantiene una ventana de 10 minutos por Deployment, StatefulSet, DaemonSet o Job y marca el contenedor estrangulado en el 5% o más de los periodos en que quería ejecutarse. Una anotación <span class=\"font-mono\">throttle-threshold</span> en la carga o en su Namespace fija un umbral más estricto o más laxo, y tras un reinicio la ventana se retoma del último informe en vez de esperar 10 minutos. Dos o más réplicas del operator eligen un líder mediante un Lease."
     },
     {
       "title": "Informar",
-      "body": "Un <span class=\"font-mono\">ThrottleReport</span> por carga, con la pausa que cada periodo estrangulado añade a una petición, más eventos <span class=\"font-mono\">CPUThrottled</span>, alertas y métricas."
+      "body": "Un <span class=\"font-mono\">ThrottleReport</span> por carga, con la pausa que cada periodo estrangulado añade a una petición y el umbral con el que se juzgó, más eventos <span class=\"font-mono\">CPUThrottled</span>, alertas y métricas. Una política de admisión opcional avisa cuando un apply mantiene un límite que estranguló."
     },
     {
       "title": "Arreglar, si lo pides",
-      "body": "Anota una carga y unthrottle quita <span class=\"font-mono\">limits.cpu</span> de sus contenedores estrangulados, manteniendo o fijando <span class=\"font-mono\">requests.cpu</span>. El informe muestra el patch exacto antes de que actives nada, <span class=\"font-mono\">restore=true</span> devuelve el límite, y las cargas que gestiona un VPA o que ancla el CPU Manager conservan el suyo."
+      "body": "Anota una carga, o todo su Namespace, y unthrottle quita <span class=\"font-mono\">limits.cpu</span> de sus contenedores estrangulados, manteniendo o fijando <span class=\"font-mono\">requests.cpu</span>, o sube el límite paso a paso hasta un techo que tú fijas. Los pods sueltos y los de Job en ejecución se redimensionan en caliente. El informe muestra el patch exacto antes de que actives nada, <span class=\"font-mono\">restore=true</span> devuelve el límite, y los contenedores excluidos, las cargas que gestiona un VPA y los pods que ancla el CPU Manager conservan el suyo."
     }
   ],
   "hArch": "Arquitectura",
-  "archAlt": "Un agente en cada nodo lee cpu.stat de cgroup v2; el operator escribe ThrottleReports y eventos, alerta a Alertmanager, envía OTLP y Prometheus lo recoge.",
+  "archAlt": "Un agente en cada nodo lee cpu.stat de cgroup v2 (o v1); el operator escribe ThrottleReports y eventos, alerta a Alertmanager, envía OTLP y Prometheus lo recoge.",
   "scroll": "Desplaza de lado para ver el diagrama completo.",
   "hInstall": "Instalación",
   "installHelm": "helm: instalar, leer los informes, autorizar",
@@ -56,7 +56,7 @@ const copy: Copy = {
     },
     {
       "name": "Eventos de Kubernetes",
-      "body": "CPUThrottled, CPULimitRemoved y CPULimitRestored sobre la propia carga."
+      "body": "CPUThrottled, CPULimitRemoved, CPULimitRaised y CPULimitRestored sobre la propia carga."
     }
   ],
   "stacks": "También se incluye como parte opcional de los stacks",
@@ -91,11 +91,11 @@ const copy: Copy = {
   "req": [
     {
       "name": "Kubernetes",
-      "body": "1.25 o posterior, containerd o CRI-O, cualquier driver de cgroup."
+      "body": "1.25 o posterior, containerd o CRI-O, cualquier driver de cgroup. Redimensionar pods en ejecución requiere 1.33 o posterior."
     },
     {
       "name": "Nodos",
-      "body": "Linux con cgroup v2: Ubuntu 21.10+, Debian 11+, Fedora 31+, RHEL, Rocky y Alma 9+, Amazon Linux 2023, Bottlerocket, Flatcar, Talos, GKE COS, AKS Azure Linux."
+      "body": "Linux con cgroup v2: Ubuntu 21.10+, Debian 11+, Fedora 31+, RHEL, Rocky y Alma 9+, Amazon Linux 2023, Bottlerocket, Flatcar, Talos, GKE COS, AKS Azure Linux. En cgroup v1 (Amazon Linux 2, RHEL 8) todo salvo los totales de espera PSI."
     },
     {
       "name": "CPU",
@@ -103,7 +103,7 @@ const copy: Copy = {
     },
     {
       "name": "Aún no",
-      "body": "Los nodos con cgroup v1 (Amazon Linux 2, RHEL 8 sin <span class=\"font-mono\">systemd.unified_cgroup_hierarchy=1</span>) están en la hoja de ruta. Los nodos Windows no tienen cuota CFS que medir."
+      "body": "Los nodos Windows no tienen cuota CFS que medir. El juicio con ráfagas espera a que Kubernetes permita a un pod pedir <span class=\"font-mono\">cpu.max.burst</span>."
     }
   ]
 };

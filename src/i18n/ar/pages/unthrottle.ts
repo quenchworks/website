@@ -8,30 +8,30 @@ const copy: Copy = {
   "lead": "الحاوية التي لها <code class=\"font-mono text-paper\">limits.cpu</code> تتوقف كلما استهلكت نصيبها من فترة 100 ميلي ثانية، حتى على عقدة خاملة. يبدو متوسط المعالج سليمًا بينما تتعطل الطلبات. يقرأ unthrottle عدادات الخنق في النواة على كل عقدة، ويسمّي أحمال العمل المتضررة، ويرفع الحد حيث توافق.",
   "cta": "على GitHub",
   "chart": "مخطط Helm",
-  "sub": "MIT · Go · عقد Linux بـ cgroup v2 · amd64 وarm64",
+  "sub": "MIT · Go · عقد Linux بـ cgroup v2 أو v1 · amd64 وarm64",
   "termTitle": "kubectl، في بوابة الإصدار",
   "termNote": "مخرجات بوابة إصدار المخطط على kind: Deployment يستهلك 4 أنوية تحت حد 200m.",
   "hSteps": "كيف يعمل",
   "steps": [
     {
       "title": "يقيس",
-      "body": "agent على شكل DaemonSet يقرأ <span class=\"font-mono\">nr_throttled</span> و<span class=\"font-mono\">nr_periods</span> من cgroup v2 لكل حاوية، للقراءة فقط وبلا صلاحيات، مع <span class=\"font-mono\">cpu.pressure</span> حيث تدعم النواة PSI، فيلتقط أيضًا انتظار المعالج الذي لم يسببه الحد."
+      "body": "agent على شكل DaemonSet يقرأ <span class=\"font-mono\">nr_throttled</span> و<span class=\"font-mono\">nr_periods</span> من cgroup v2 (أو من متحكم <span class=\"font-mono\">cpu,cpuacct</span> في v1) لكل حاوية، للقراءة فقط وبلا صلاحيات، مع <span class=\"font-mono\">cpu.pressure</span> حيث تدعم النواة PSI، فيلتقط أيضًا انتظار المعالج الذي لم يسببه الحد."
     },
     {
       "title": "يحكم",
-      "body": "يحتفظ الـ operator بنافذة 10 دقائق لكل Deployment أو StatefulSet أو DaemonSet أو Job، ويعلّم الحاوية المخنوقة في 5% أو أكثر من الفترات التي أرادت العمل فيها. وتنتخب نسختان أو أكثر من الـ operator قائدًا عبر Lease."
+      "body": "يحتفظ الـ operator بنافذة 10 دقائق لكل Deployment أو StatefulSet أو DaemonSet أو Job، ويعلّم الحاوية المخنوقة في 5% أو أكثر من الفترات التي أرادت العمل فيها. ويضع annotation باسم <span class=\"font-mono\">throttle-threshold</span> على حمل العمل أو على الـ Namespace عتبة أشد أو أرخى، وبعد إعادة التشغيل تُستأنف النافذة من آخر تقرير بدل انتظار 10 دقائق. وتنتخب نسختان أو أكثر من الـ operator قائدًا عبر Lease."
     },
     {
       "title": "يبلّغ",
-      "body": "تقرير <span class=\"font-mono\">ThrottleReport</span> لكل حمل عمل، يذكر مدة التوقف التي تضيفها كل فترة مخنوقة إلى الطلب، مع أحداث <span class=\"font-mono\">CPUThrottled</span> وتنبيهات ومقاييس."
+      "body": "تقرير <span class=\"font-mono\">ThrottleReport</span> لكل حمل عمل، يذكر مدة التوقف التي تضيفها كل فترة مخنوقة إلى الطلب والعتبة التي حُكم بها، مع أحداث <span class=\"font-mono\">CPUThrottled</span> وتنبيهات ومقاييس. وتنبّه سياسة admission اختيارية عندما يُبقي apply حدًا سبّب الخنق."
     },
     {
       "title": "يصلح عند الطلب",
-      "body": "ضع annotation على حمل العمل فيزيل unthrottle الـ <span class=\"font-mono\">limits.cpu</span> من حاوياته المخنوقة، ويبقي <span class=\"font-mono\">requests.cpu</span> أو يضبطه. ويعرض التقرير الـ patch بالضبط قبل الموافقة، و<span class=\"font-mono\">restore=true</span> يعيد الحد، وتحتفظ أحمال العمل التي يديرها VPA أو يثبّتها CPU Manager بحدودها."
+      "body": "ضع annotation على حمل العمل، أو على الـ Namespace كله، فيزيل unthrottle الـ <span class=\"font-mono\">limits.cpu</span> من حاوياته المخنوقة، ويبقي <span class=\"font-mono\">requests.cpu</span> أو يضبطه، أو يرفع الحد خطوة بعد خطوة حتى سقف تحدده. وتُعدَّل الـ Pods المستقلة وPods الـ Job أثناء تشغيلها. ويعرض التقرير الـ patch بالضبط قبل الموافقة، و<span class=\"font-mono\">restore=true</span> يعيد الحد، وتحتفظ الحاويات المستثناة وأحمال العمل التي يديرها VPA والـ Pods التي يثبّتها CPU Manager بحدودها."
     }
   ],
   "hArch": "البنية",
-  "archAlt": "agent على كل عقدة يقرأ cpu.stat من cgroup v2، والـ operator يكتب التقارير والأحداث وينبّه Alertmanager ويرسل OTLP ويجمعه Prometheus.",
+  "archAlt": "agent على كل عقدة يقرأ cpu.stat من cgroup v2 (أو v1)، والـ operator يكتب التقارير والأحداث وينبّه Alertmanager ويرسل OTLP ويجمعه Prometheus.",
   "scroll": "مرّر جانبيًا لرؤية المخطط كاملًا.",
   "hInstall": "التثبيت",
   "installHelm": "helm: التثبيت وقراءة التقارير والموافقة",
@@ -56,7 +56,7 @@ const copy: Copy = {
     },
     {
       "name": "أحداث Kubernetes",
-      "body": "CPUThrottled وCPULimitRemoved وCPULimitRestored على حمل العمل نفسه."
+      "body": "CPUThrottled وCPULimitRemoved وCPULimitRaised وCPULimitRestored على حمل العمل نفسه."
     }
   ],
   "stacks": "ويأتي أيضًا جزءًا اختياريًا من حزم",
@@ -91,11 +91,11 @@ const copy: Copy = {
   "req": [
     {
       "name": "Kubernetes",
-      "body": "الإصدار 1.25 أو أحدث، مع containerd أو CRI-O وأي cgroup driver."
+      "body": "الإصدار 1.25 أو أحدث، مع containerd أو CRI-O وأي cgroup driver. وتعديل الـ Pods أثناء تشغيلها يحتاج 1.33 أو أحدث."
     },
     {
       "name": "العقد",
-      "body": "Linux بـ cgroup v2: Ubuntu 21.10+ وDebian 11+ وFedora 31+ وRHEL وRocky وAlma 9+ وAmazon Linux 2023 وBottlerocket وFlatcar وTalos وGKE COS وAKS Azure Linux."
+      "body": "Linux بـ cgroup v2: Ubuntu 21.10+ وDebian 11+ وFedora 31+ وRHEL وRocky وAlma 9+ وAmazon Linux 2023 وBottlerocket وFlatcar وTalos وGKE COS وAKS Azure Linux. وعلى cgroup v1 (Amazon Linux 2 وRHEL 8) كل شيء ما عدا إجماليات انتظار PSI."
     },
     {
       "name": "المعالج",
@@ -103,7 +103,7 @@ const copy: Copy = {
     },
     {
       "name": "ليس بعد",
-      "body": "عقد cgroup v1 (Amazon Linux 2، وRHEL 8 دون <span class=\"font-mono\">systemd.unified_cgroup_hierarchy=1</span>) على خارطة الطريق. عقد Windows لا تملك حصة CFS لقياسها."
+      "body": "عقد Windows لا تملك حصة CFS لقياسها. والحكم المراعي للـ burst ينتظر أن تسمح Kubernetes للـ Pod بطلب <span class=\"font-mono\">cpu.max.burst</span>."
     }
   ]
 };

@@ -6,30 +6,30 @@ const copy = {
   "lead": "A container with <code class=\"font-mono text-paper\">limits.cpu</code> is paused every time it spends its share of a 100 ms period, even on an idle node. Average CPU looks fine while requests stall. unthrottle reads the kernel's throttling counters on every node, names the workloads that are hurting, and lifts the limit where you opt in.",
   "cta": "View on GitHub",
   "chart": "Helm chart",
-  "sub": "MIT · Go · Linux nodes on cgroup v2 · amd64 and arm64",
+  "sub": "MIT · Go · Linux nodes on cgroup v2 or v1 · amd64 and arm64",
   "termTitle": "kubectl, in the release gate",
   "termNote": "Output of the chart release gate on kind: a Deployment that burns 4 cores under a 200m limit.",
   "hSteps": "How it works",
   "steps": [
     {
       "title": "Measure",
-      "body": "An agent DaemonSet reads <span class=\"font-mono\">nr_throttled</span> and <span class=\"font-mono\">nr_periods</span> from cgroup v2 for every container, read-only and unprivileged, plus <span class=\"font-mono\">cpu.pressure</span> where the kernel has PSI, which also catches CPU waits the limit did not cause."
+      "body": "An agent DaemonSet reads <span class=\"font-mono\">nr_throttled</span> and <span class=\"font-mono\">nr_periods</span> from cgroup v2 (or the v1 <span class=\"font-mono\">cpu,cpuacct</span> controller) for every container, read-only and unprivileged, plus <span class=\"font-mono\">cpu.pressure</span> where the kernel has PSI, which also catches CPU waits the limit did not cause."
     },
     {
       "title": "Judge",
-      "body": "The operator keeps a 10 minute window per Deployment, StatefulSet, DaemonSet or Job and flags a container throttled in 5% or more of the periods it wanted to run. Two or more operator replicas elect a leader through a Lease."
+      "body": "The operator keeps a 10 minute window per Deployment, StatefulSet, DaemonSet or Job and flags a container throttled in 5% or more of the periods it wanted to run. A <span class=\"font-mono\">throttle-threshold</span> annotation on a workload or its Namespace sets a tighter or looser bar, and a restart picks the window up from the last report instead of waiting 10 minutes. Two or more operator replicas elect a leader through a Lease."
     },
     {
       "title": "Report",
-      "body": "One <span class=\"font-mono\">ThrottleReport</span> per workload, with the stall each throttled period adds to a request, plus <span class=\"font-mono\">CPUThrottled</span> Events, alerts and metrics."
+      "body": "One <span class=\"font-mono\">ThrottleReport</span> per workload, with the stall each throttled period adds to a request and the threshold it was judged at, plus <span class=\"font-mono\">CPUThrottled</span> Events, alerts and metrics. An optional admission policy warns when an apply keeps a limit that throttled."
     },
     {
       "title": "Fix, when asked",
-      "body": "Annotate a workload and unthrottle removes <span class=\"font-mono\">limits.cpu</span> from its throttled containers, keeping or setting <span class=\"font-mono\">requests.cpu</span>. The report shows the exact patch before you opt in, <span class=\"font-mono\">restore=true</span> puts the limit back, and workloads a VPA manages or the CPU Manager pins keep theirs."
+      "body": "Annotate a workload, or its whole Namespace, and unthrottle removes <span class=\"font-mono\">limits.cpu</span> from its throttled containers, keeping or setting <span class=\"font-mono\">requests.cpu</span>, or raises the limit step by step up to a ceiling you set. Running bare pods and Job pods are resized in place. The report shows the exact patch before you opt in, <span class=\"font-mono\">restore=true</span> puts the limit back, and excluded containers, workloads a VPA manages and pods the CPU Manager pins keep theirs."
     }
   ],
   "hArch": "Architecture",
-  "archAlt": "An agent on every node reads cgroup v2 cpu.stat; the operator writes ThrottleReports and Events, alerts Alertmanager, pushes OTLP and is scraped by Prometheus.",
+  "archAlt": "An agent on every node reads cpu.stat from cgroup v2 (or v1); the operator writes ThrottleReports and Events, alerts Alertmanager, pushes OTLP and is scraped by Prometheus.",
   "scroll": "Scroll sideways to see the whole diagram.",
   "hInstall": "Install",
   "installHelm": "helm: install, read the reports, opt in",
@@ -54,7 +54,7 @@ const copy = {
     },
     {
       "name": "Kubernetes Events",
-      "body": "CPUThrottled, CPULimitRemoved and CPULimitRestored on the workload itself."
+      "body": "CPUThrottled, CPULimitRemoved, CPULimitRaised and CPULimitRestored on the workload itself."
     }
   ],
   "stacks": "It also ships as an optional part of the",
@@ -89,11 +89,11 @@ const copy = {
   "req": [
     {
       "name": "Kubernetes",
-      "body": "1.25 or newer, containerd or CRI-O, either cgroup driver."
+      "body": "1.25 or newer, containerd or CRI-O, either cgroup driver. In-place resize of running pods needs 1.33 or newer."
     },
     {
       "name": "Nodes",
-      "body": "Linux on cgroup v2: Ubuntu 21.10+, Debian 11+, Fedora 31+, RHEL, Rocky and Alma 9+, Amazon Linux 2023, Bottlerocket, Flatcar, Talos, GKE COS, AKS Azure Linux."
+      "body": "Linux on cgroup v2: Ubuntu 21.10+, Debian 11+, Fedora 31+, RHEL, Rocky and Alma 9+, Amazon Linux 2023, Bottlerocket, Flatcar, Talos, GKE COS, AKS Azure Linux. On cgroup v1 (Amazon Linux 2, RHEL 8) everything but the PSI stall totals."
     },
     {
       "name": "CPU",
@@ -101,7 +101,7 @@ const copy = {
     },
     {
       "name": "Not yet",
-      "body": "cgroup v1 nodes (Amazon Linux 2, RHEL 8 without <span class=\"font-mono\">systemd.unified_cgroup_hierarchy=1</span>) are on the roadmap. Windows nodes have no CFS quota to measure."
+      "body": "Windows nodes have no CFS quota to measure. Burst-aware judgement waits for Kubernetes to let a pod ask for <span class=\"font-mono\">cpu.max.burst</span>."
     }
   ]
 };
