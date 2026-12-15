@@ -29,6 +29,7 @@ const copy: Copy = {
   ],
   "hCompare": "Cómo se compara",
   "compareLead": "VPA y Goldilocks dimensionan los requests a partir del uso, una pregunta distinta de si un límite te está pausando. Funcionan junto a unthrottle, que nunca quita un límite que gestiona un VPA en modo Auto o Recreate.",
+  "compareBoth": "Ambos están en este catálogo, endurecidos y fijados por digest:",
   "compareCols": [
     "",
     "unthrottle",

@@ -27,6 +27,7 @@ const copy = {
   ],
   "hCompare": "How it compares",
   "compareLead": "VPA and Goldilocks size requests from usage, a different question from whether a limit is pausing you. They work alongside unthrottle, which never removes a limit that a VPA in Auto or Recreate mode manages.",
+  "compareBoth": "Both ship in this catalog, hardened and pinned by digest:",
   "compareCols": [
     "",
     "unthrottle",

@@ -29,6 +29,7 @@ const copy: Copy = {
   ],
   "hCompare": "المقارنة",
   "compareLead": "يحدد VPA وGoldilocks قيم الـ requests من الاستهلاك، وهذا سؤال مختلف عن كون الحد يوقفك. يعملان مع unthrottle، الذي لا يزيل أبدًا حدًا يديره VPA في وضع Auto أو Recreate.",
+  "compareBoth": "كلاهما موجود في هذا الكتالوج، مُحصّنان ومثبّتان بالـ digest:",
   "compareCols": [
     "",
     "unthrottle",
