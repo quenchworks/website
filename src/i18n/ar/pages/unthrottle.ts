@@ -102,8 +102,8 @@ const copy: Copy = {
       "body": "amd64 وarm64."
     },
     {
-      "name": "ليس بعد",
-      "body": "عقد Windows لا تملك حصة CFS لقياسها. والحكم المراعي للـ burst ينتظر أن تسمح Kubernetes للـ Pod بطلب <span class=\"font-mono\">cpu.max.burst</span>."
+      "name": "الحدود",
+      "body": "عقد Windows غير مدعومة: لا تملك حصة CFS لقياسها. ولا يُقرأ الـ burst (<span class=\"font-mono\">cpu.max.burst</span>) لأن Kubernetes لا توفر حقلًا يطلبه به الـ Pod؛ وحين توفره سيأخذه unthrottle في الحكم."
     }
   ]
 };

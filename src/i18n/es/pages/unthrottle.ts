@@ -102,8 +102,8 @@ const copy: Copy = {
       "body": "amd64 y arm64."
     },
     {
-      "name": "Aún no",
-      "body": "Los nodos Windows no tienen cuota CFS que medir. El juicio con ráfagas espera a que Kubernetes permita a un pod pedir <span class=\"font-mono\">cpu.max.burst</span>."
+      "name": "Límites",
+      "body": "Los nodos Windows no están soportados: no tienen cuota CFS que medir. La ráfaga de CPU (<span class=\"font-mono\">cpu.max.burst</span>) no se lee, porque Kubernetes no tiene un campo para que un pod la pida; cuando lo tenga, unthrottle la tendrá en cuenta."
     }
   ]
 };

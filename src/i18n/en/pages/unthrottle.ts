@@ -100,8 +100,8 @@ const copy = {
       "body": "amd64 and arm64."
     },
     {
-      "name": "Not yet",
-      "body": "Windows nodes have no CFS quota to measure. Burst-aware judgement waits for Kubernetes to let a pod ask for <span class=\"font-mono\">cpu.max.burst</span>."
+      "name": "Limits",
+      "body": "Windows nodes are not supported: they have no CFS quota to measure. CPU burst (<span class=\"font-mono\">cpu.max.burst</span>) is not read, because Kubernetes has no field for a pod to ask for it; once it does, unthrottle will judge with it."
     }
   ]
 };
