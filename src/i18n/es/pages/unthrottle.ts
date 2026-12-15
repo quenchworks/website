@@ -7,6 +7,7 @@ const copy: Copy = {
   "h1": "Encuentra los pods que tus límites de CPU están frenando",
   "lead": "Un contenedor con <code class=\"font-mono text-paper\">limits.cpu</code> se pausa cada vez que gasta su parte de un periodo de 100 ms, aunque el nodo esté libre. La CPU media parece bien mientras las peticiones se atascan. unthrottle lee los contadores de estrangulamiento del kernel en cada nodo, nombra las cargas que sufren y quita el límite donde lo autorizas.",
   "cta": "Ver en GitHub",
+  "changelog": "Qué cambió en cada versión",
   "chart": "Chart de Helm",
   "sub": "MIT · Go · nodos Linux con cgroup v2 o v1 · amd64 y arm64",
   "termTitle": "kubectl, en la prueba de publicación",
@@ -40,7 +41,7 @@ const copy: Copy = {
   "tele": [
     {
       "name": "Prometheus",
-      "body": "Métricas de cada agente y del operator, con anotaciones de scrape, ServiceMonitor y un PrometheusRule cuya alerta salta con el propio juicio del operator, al umbral de cada carga."
+      "body": "Métricas de cada agente y del operator, con anotaciones de scrape, ServiceMonitor y un PrometheusRule cuya alerta salta con el propio juicio del operator, al umbral de cada carga. También avisa si el operator deja de informar o falta un agente en un nodo donde debería correr."
     },
     {
       "name": "Alertmanager",

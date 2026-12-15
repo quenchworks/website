@@ -6,6 +6,7 @@ const copy = {
   "lead": "A container with <code class=\"font-mono text-paper\">limits.cpu</code> is paused every time it spends its share of a 100 ms period, even on an idle node. Average CPU looks fine while requests stall. unthrottle reads the kernel's throttling counters on every node, names the workloads that are hurting, and lifts the limit where you opt in.",
   "cta": "View on GitHub",
   "chart": "Helm chart",
+  "changelog": "What changed in each release",
   "sub": "MIT · Go · Linux nodes on cgroup v2 or v1 · amd64 and arm64",
   "termTitle": "kubectl, in the release gate",
   "termNote": "Output of the chart release gate on kind: a Deployment that burns 4 cores under a 200m limit.",
@@ -38,7 +39,7 @@ const copy = {
   "tele": [
     {
       "name": "Prometheus",
-      "body": "Metrics from every agent and the operator, with scrape annotations, a ServiceMonitor and a PrometheusRule whose alert fires on the operator's own verdict, at each workload's threshold."
+      "body": "Metrics from every agent and the operator, with scrape annotations, a ServiceMonitor and a PrometheusRule whose alert fires on the operator's own verdict, at each workload's threshold. It also alerts when the operator stops reporting or an agent is missing from a node it should run on."
     },
     {
       "name": "Alertmanager",

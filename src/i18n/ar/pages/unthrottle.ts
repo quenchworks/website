@@ -7,6 +7,7 @@ const copy: Copy = {
   "h1": "اعثر على الـ pods التي تبطئها حدود المعالج",
   "lead": "الحاوية التي لها <code class=\"font-mono text-paper\">limits.cpu</code> تتوقف كلما استهلكت نصيبها من فترة 100 ميلي ثانية، حتى على عقدة خاملة. يبدو متوسط المعالج سليمًا بينما تتعطل الطلبات. يقرأ unthrottle عدادات الخنق في النواة على كل عقدة، ويسمّي أحمال العمل المتضررة، ويرفع الحد حيث توافق.",
   "cta": "على GitHub",
+  "changelog": "ما الذي تغيّر في كل إصدار",
   "chart": "مخطط Helm",
   "sub": "MIT · Go · عقد Linux بـ cgroup v2 أو v1 · amd64 وarm64",
   "termTitle": "kubectl، في بوابة الإصدار",
@@ -40,7 +41,7 @@ const copy: Copy = {
   "tele": [
     {
       "name": "Prometheus",
-      "body": "مقاييس من كل agent ومن الـ operator، مع annotations للجمع وServiceMonitor وPrometheusRule يُطلق تنبيهه بحكم الـ operator نفسه، على عتبة كل حمل عمل."
+      "body": "مقاييس من كل agent ومن الـ operator، مع annotations للجمع وServiceMonitor وPrometheusRule يُطلق تنبيهه بحكم الـ operator نفسه، على عتبة كل حمل عمل. وينبّه أيضًا إذا توقف الـ operator عن الإبلاغ أو غاب agent عن عقدة يجب أن يعمل عليها."
     },
     {
       "name": "Alertmanager",
