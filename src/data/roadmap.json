@@ -1,5 +1,13 @@
 [
   {
+    "name": "karma",
+    "category": "Observability",
+    "license": "Apache-2.0",
+    "licenseClean": "clean",
+    "priority": "next",
+    "note": "Dashboard for Prometheus Alertmanager: groups, filters and silences alerts from one or many Alertmanagers in one view. v0.134. Sized 2026-12-17 as next: a Go binary with the React UI embedded; Go findings are stdlib only, and the UI has one, linkify-it 2.2.0 pulled by react-linkify, to raise to 5.x with an override. images#298."
+  },
+  {
     "name": "SearXNG",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
@@ -282,7 +290,7 @@
     "license": "MIT",
     "licenseClean": "clean",
     "priority": "exploring",
-    "note": "Self-hosted Git server with built-in CI/CD, issues and kanban (Java). Heavier than Gitea/Gogs but far lighter than GitLab; an all-in-one gitops-stack backend option. Measured 2026-10-07 at 16.8.5 (47 findings): jackson-databind/core 2.22.2 in lib/ swap cleanly, but Hazelcast 5.7.0 (its newest release) relocates jackson 2.21.2 and tools.jackson 3.1.2 under com/hazelcast/shaded/, which needs a bytecode relocation rewrite or a Hazelcast release; logback 1.4.14 needs the 1.5 line; boot/ ships prebuilt Tanuki wrapper binaries. HELD 2026-11-23: OneDev 17.x cannot ship as open source. The MIT repo's ce profile builds, but the server does not boot: Guice finds no implementation for ClusterService, AuditService, StorageService, SubscriptionService and JobTerminalService, which live in the server-ee git submodule (https://code.onedev.io/onedev/server-ee.git, private: clone asks for credentials). The upstream distribution bundles io.onedev.server-ee-17.2.2.jar with license-key classes. Prepared and kept for a re-check: Hazelcast 5.7.0 rebuilt from source with jackson 2.21.7/3.1.7 and org.json 20260719 scans 0. Re-check when server-ee becomes public or the core services move back into server-core."
+    "note": "Self-hosted Git server with built-in CI/CD, issues and kanban (Java). Heavier than Gitea/Gogs but far lighter than GitLab; an all-in-one gitops-stack backend option. Measured 2026-10-07 at 16.8.5 (47 findings): jackson-databind/core 2.22.2 in lib/ swap cleanly, but Hazelcast 5.7.0 (its newest release) relocates jackson 2.21.2 and tools.jackson 3.1.2 under com/hazelcast/shaded/, which needs a bytecode relocation rewrite or a Hazelcast release; logback 1.4.14 needs the 1.5 line; boot/ ships prebuilt Tanuki wrapper binaries. HELD 2026-11-23: OneDev 17.x cannot ship as open source. The MIT repo's ce profile builds, but the server does not boot: Guice finds no implementation for ClusterService, AuditService, StorageService, SubscriptionService and JobTerminalService, which live in the server-ee git submodule (https://code.onedev.io/onedev/server-ee.git, private: clone asks for credentials). The upstream distribution bundles io.onedev.server-ee-17.2.2.jar with license-key classes. Prepared and kept for a re-check: Hazelcast 5.7.0 rebuilt from source with jackson 2.21.7/3.1.7 and org.json 20260719 scans 0. Re-check when server-ee becomes public or the core services move back into server-core. Re-checked 2026-12-17 at v17.2.11: server-ee still asks for credentials and ClusterService has no public implementation."
   },
   {
     "name": "Percona XtraDB Cluster Operator",
