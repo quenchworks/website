@@ -4,8 +4,8 @@
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
     "licenseClean": "clean",
-    "priority": "next",
-    "note": "Privacy-respecting metasearch engine: queries many search engines and merges the results without tracking. Sized 2026-12-15: no releases, upstream ships from master, so each image pins a commit by date. Python (Flask); Trivy finds nothing in its pinned requirements. curl_cffi bundles a prebuilt curl-impersonate library that scanners cannot see into, the one open question."
+    "priority": "exploring",
+    "note": "Privacy-respecting metasearch engine: queries many search engines and merges the results without tracking. Sized 2026-12-15: no releases, so each image would pin a commit by date; its Python requirements scan clean. HELD 2026-12-15: its network layer, curl_cffi, statically bundles curl-impersonate. That builds from source on Wolfi with clang, but on curl 8.23.0, where 7 curl advisories apply to a BoringSSL build (CVE-2026-111480, -111481, -111950, -111954, -124333, -125700, -125701), all fixed in 8.24.0, and no scanner can see inside the bundled library. Upstream's newest releases still pin 8.23.0 and their patch fails 95 hunks on 8.24.0. Re-check when curl-impersonate moves to curl 8.24 or later."
   },
   {
     "name": "Spegel",
