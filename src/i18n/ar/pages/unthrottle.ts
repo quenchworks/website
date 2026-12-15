@@ -40,7 +40,7 @@ const copy: Copy = {
   "tele": [
     {
       "name": "Prometheus",
-      "body": "مقاييس من كل agent ومن الـ operator، مع annotations للجمع وServiceMonitor وPrometheusRule."
+      "body": "مقاييس من كل agent ومن الـ operator، مع annotations للجمع وServiceMonitor وPrometheusRule يُطلق تنبيهه بحكم الـ operator نفسه، على عتبة كل حمل عمل."
     },
     {
       "name": "Alertmanager",

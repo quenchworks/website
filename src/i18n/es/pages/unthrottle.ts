@@ -40,7 +40,7 @@ const copy: Copy = {
   "tele": [
     {
       "name": "Prometheus",
-      "body": "Métricas de cada agente y del operator, con anotaciones de scrape, ServiceMonitor y PrometheusRule."
+      "body": "Métricas de cada agente y del operator, con anotaciones de scrape, ServiceMonitor y un PrometheusRule cuya alerta salta con el propio juicio del operator, al umbral de cada carga."
     },
     {
       "name": "Alertmanager",
