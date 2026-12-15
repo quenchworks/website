@@ -99,11 +99,17 @@ const copy = {
     }
   ],
   "hArch": "Architecture",
-  "archAlt": "An agent on every node reads cpu.stat from cgroup v2 (or v1); the operator writes ThrottleReports and Events, alerts Alertmanager, pushes OTLP and is scraped by Prometheus.",
+  "archAlt": "An agent on every node reads cpu.stat from cgroup v2 (or v1); the operator judges each workload against its threshold, writes ThrottleReports and Events, removes or raises opted-in limits, alerts Alertmanager, pushes OTLP, and is scraped by Prometheus for the Grafana dashboard.",
   "scroll": "Scroll sideways to see the whole diagram.",
   "hInstall": "Install",
   "installHelm": "helm: install, read the reports, opt in",
   "installOther": "other ways: Go, Docker, release binaries",
+  "hKeep": "Keep the limit off",
+  "keepLead": "A removed limit comes back with the next deploy that still sets it. <span class=\"font-mono\">unthrottle policy</span> turns the workloads it fixed into an admission policy that denies, warns about or audits a <span class=\"font-mono\">limits.cpu</span> on them, in the engine your cluster already runs. Every format carries the same check; run it again after unthrottle fixes more workloads.",
+  "keepAlt": "unthrottle policy lists the fixed workloads and prints one CEL check as a ValidatingAdmissionPolicy, a Kyverno ValidatingPolicy or a Gatekeeper ConstraintTemplate; the next deploy that sets limits.cpu on a fixed container is denied, warned or audited.",
+  "keepVap": "Kubernetes 1.30+: nothing to install",
+  "keepKyverno": "Kyverno 1.20+: a ValidatingPolicy",
+  "keepGatekeeper": "Gatekeeper 3.16+: template, then constraint",
   "hTele": "Wired into your monitoring",
   "tele": [
     {

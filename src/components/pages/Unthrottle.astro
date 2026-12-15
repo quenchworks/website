@@ -20,6 +20,18 @@ kubectl annotate deploy/api \\
 const other = `go install github.com/quenchworks/unthrottle/src/cmd/unthrottle@latest
 docker pull ghcr.io/quenchworks/images/unthrottle:<version>
 gh release download -R quenchworks/unthrottle`;
+const keepVap = `unthrottle policy --action Deny | kubectl apply -f -
+kubectl -n shop set resources deploy/api --limits=cpu=200m
+# denied: unthrottle removed limits.cpu from app
+#   in Deployment/shop/api because the limit throttled it`;
+const keepKyverno = `unthrottle policy --format kyverno --action Deny \\
+  | kubectl apply -f -
+kubectl get validatingpolicy unthrottle-keep-cpu-limits-off`;
+const keepGatekeeper = `unthrottle policy --format gatekeeper --action Deny \\
+  > keep-cpu-limits-off.yaml
+kubectl apply -f keep-cpu-limits-off.yaml
+# again once Gatekeeper has made the Constraint kind
+kubectl apply -f keep-cpu-limits-off.yaml`;
 const term = 'whitespace-pre overflow-x-auto px-4 py-4 font-mono text-[12.5px] leading-relaxed text-paper';
 ---
 
@@ -95,7 +107,7 @@ CPUThrottled      burn: remove limits.cpu, keep requests.cpu: burn
       <h2 class="text-2xl tracking-tight sm:text-3xl">{t.hArch}</h2>
       <figure class="mt-8">
         <div dir="ltr" class="overflow-x-auto rounded-xl border border-line bg-white p-4 sm:p-6">
-          <img src="/unthrottle/architecture.svg" alt={t.archAlt} width="1121" height="446" class="mx-auto w-full min-w-[760px] max-w-5xl" loading="lazy" />
+          <img src="/unthrottle/architecture.svg" alt={t.archAlt} width="1141" height="490" class="mx-auto w-full min-w-[760px] max-w-5xl" loading="lazy" />
         </div>
         <figcaption class="mt-2 font-mono text-[11px] text-ash sm:hidden">{t.scroll}</figcaption>
       </figure>
@@ -105,6 +117,22 @@ CPUThrottled      burn: remove limits.cpu, keep requests.cpu: burn
       <h2 class="text-2xl tracking-tight sm:text-3xl">{t.hInstall}</h2>
       <div class="mt-8 grid gap-6 lg:grid-cols-2" dir="ltr">
         {[[t.installHelm, install], [t.installOther, other]].map(([title, code]) => (
+          <div class="overflow-hidden rounded-xl border border-line bg-graphite text-start">
+            <div class="border-b border-line px-4 py-3 font-mono text-xs text-ash">{title}</div>
+            <pre class={term}><code>{code}</code></pre>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="border-t border-line py-16">
+      <h2 class="text-2xl tracking-tight sm:text-3xl">{t.hKeep}</h2>
+      <p class="mt-4 max-w-3xl leading-relaxed text-ash text-pretty" set:html={t.keepLead} />
+      <div dir="ltr" class="mt-8 overflow-x-auto rounded-xl border border-line bg-white p-4 sm:p-6">
+        <img src="/unthrottle/policy.svg" alt={t.keepAlt} width="1311" height="329" class="mx-auto w-full min-w-[760px] max-w-5xl" loading="lazy" />
+      </div>
+      <div class="mt-8 grid gap-6 lg:grid-cols-3" dir="ltr">
+        {[[t.keepVap, keepVap], [t.keepKyverno, keepKyverno], [t.keepGatekeeper, keepGatekeeper]].map(([title, code]) => (
           <div class="overflow-hidden rounded-xl border border-line bg-graphite text-start">
             <div class="border-b border-line px-4 py-3 font-mono text-xs text-ash">{title}</div>
             <pre class={term}><code>{code}</code></pre>

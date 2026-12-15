@@ -101,11 +101,17 @@ const copy: Copy = {
     }
   ],
   "hArch": "البنية",
-  "archAlt": "agent على كل عقدة يقرأ cpu.stat من cgroup v2 (أو v1)، والـ operator يكتب التقارير والأحداث وينبّه Alertmanager ويرسل OTLP ويجمعه Prometheus.",
+  "archAlt": "وكيل على كل عقدة يقرأ cpu.stat من cgroup v2 (أو v1)؛ ويحكم المشغّل على كل حمل عمل بعتبته، ويكتب ThrottleReports والأحداث، ويزيل الحدود أو يرفعها عند الطلب، وينبّه Alertmanager، ويرسل OTLP، ويجمع Prometheus مقاييسه للوحة Grafana.",
   "scroll": "مرّر جانبيًا لرؤية المخطط كاملًا.",
   "hInstall": "التثبيت",
   "installHelm": "helm: التثبيت وقراءة التقارير والموافقة",
   "installOther": "طرق أخرى: Go وDocker وملفات الإصدار",
+  "hKeep": "إبقاء الحد محذوفًا",
+  "keepLead": "يعود الحد المحذوف مع أول نشر لاحق ما زال يعرّفه. يحوّل <span class=\"font-mono\">unthrottle policy</span> أحمال العمل التي أصلحها إلى سياسة قبول ترفض أو تحذّر أو تدقّق أي <span class=\"font-mono\">limits.cpu</span> عليها، بالمحرك الذي يشغّله عنقودك أصلًا. كل الصيغ تحمل الفحص نفسه؛ أعد تشغيله بعد أن يصلح unthrottle أحمالًا أخرى.",
+  "keepAlt": "يسرد unthrottle policy أحمال العمل المُصلَحة ويطبع فحص CEL واحدًا بصيغة ValidatingAdmissionPolicy أو ValidatingPolicy من Kyverno أو ConstraintTemplate من Gatekeeper؛ ويُرفض أو يُحذَّر أو يُدقَّق أول نشر يضع limits.cpu على حاوية مُصلَحة.",
+  "keepVap": "Kubernetes 1.30+: لا شيء لتثبيته",
+  "keepKyverno": "Kyverno 1.20+: سياسة ValidatingPolicy",
+  "keepGatekeeper": "Gatekeeper 3.16+: القالب ثم القيد",
   "hTele": "متصل بأدوات المراقبة لديك",
   "tele": [
     {

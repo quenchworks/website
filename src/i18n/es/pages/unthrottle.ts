@@ -101,11 +101,17 @@ const copy: Copy = {
     }
   ],
   "hArch": "Arquitectura",
-  "archAlt": "Un agente en cada nodo lee cpu.stat de cgroup v2 (o v1); el operator escribe ThrottleReports y eventos, alerta a Alertmanager, envía OTLP y Prometheus lo recoge.",
+  "archAlt": "Un agente en cada nodo lee cpu.stat de cgroup v2 (o v1); el operador juzga cada carga contra su umbral, escribe ThrottleReports y Events, elimina o sube los límites de las cargas que lo piden, alerta a Alertmanager, envía OTLP y Prometheus lo raspa para el panel de Grafana.",
   "scroll": "Desplaza de lado para ver el diagrama completo.",
   "hInstall": "Instalación",
   "installHelm": "helm: instalar, leer los informes, autorizar",
   "installOther": "otras formas: Go, Docker, binarios",
+  "hKeep": "Que el límite no vuelva",
+  "keepLead": "Un límite eliminado vuelve con el siguiente despliegue que aún lo declare. <span class=\"font-mono\">unthrottle policy</span> convierte las cargas que corrigió en una política de admisión que deniega, avisa o audita un <span class=\"font-mono\">limits.cpu</span> en ellas, en el motor que ya usa tu clúster. Todos los formatos llevan la misma comprobación; vuelve a ejecutarlo cuando unthrottle corrija más cargas.",
+  "keepAlt": "unthrottle policy lista las cargas corregidas e imprime una misma comprobación CEL como ValidatingAdmissionPolicy, ValidatingPolicy de Kyverno o ConstraintTemplate de Gatekeeper; el siguiente despliegue que fije limits.cpu en un contenedor corregido se deniega, avisa o audita.",
+  "keepVap": "Kubernetes 1.30+: nada que instalar",
+  "keepKyverno": "Kyverno 1.20+: una ValidatingPolicy",
+  "keepGatekeeper": "Gatekeeper 3.16+: plantilla y luego restricción",
   "hTele": "Conectado a tu monitorización",
   "tele": [
     {
