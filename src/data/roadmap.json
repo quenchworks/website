@@ -3,7 +3,7 @@
     "name": "SearXNG",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
-    "licenseClean": "clean",
+    "licenseClean": "agpl",
     "priority": "exploring",
     "note": "Privacy-respecting metasearch engine: queries many search engines and merges the results without tracking. Sized 2026-12-15: no releases, so each image would pin a commit by date; its Python requirements scan clean. HELD 2026-12-15: its network layer, curl_cffi, statically bundles curl-impersonate. That builds from source on Wolfi with clang, but on curl 8.23.0, where 7 curl advisories apply to a BoringSSL build (CVE-2026-111480, -111481, -111950, -111954, -124333, -125700, -125701), all fixed in 8.24.0, and no scanner can see inside the bundled library. Upstream's newest releases still pin 8.23.0 and their patch fails 95 hunks on 8.24.0. Re-check when curl-impersonate moves to curl 8.24 or later."
   },
@@ -11,7 +11,7 @@
     "name": "Spegel",
     "category": "Storage & platform",
     "license": "MIT",
-    "licenseClean": true,
+    "licenseClean": "clean",
     "priority": "planned",
     "note": "Stateless peer-to-peer OCI registry mirror: each node serves the images its containerd already holds to the others. v0.8.3, Go, MIT. Held 2026-12-15: the image builds and passes the CVE gate, but Spegel's preflight refuses to start inside Kubernetes unless the image is upstream's own Distroless build, and we do not patch out that check. Revisit if upstream accepts other base images."
   },
@@ -19,7 +19,7 @@
     "name": "Linkwarden",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
-    "licenseClean": "clean",
+    "licenseClean": "agpl",
     "priority": "planned",
     "note": "Collaborative bookmark manager that archives each page as a screenshot, PDF and single HTML file (Next.js + a Node worker, PostgreSQL). HELD 2026-11-17: every archive format goes through Chromium, and public Wolfi chromium has been frozen at 149.0.7827.53 since June 2026 with over 1,600 fixable findings, the same wall that holds Gotenberg. The recipe builds and is kept ready; re-check when a scannable Chromium source exists."
   },
@@ -104,7 +104,7 @@
     "name": "Discourse",
     "category": "Apps & productivity",
     "license": "GPL-2.0-or-later",
-    "licenseClean": "agpl",
+    "licenseClean": "clean",
     "priority": "planned",
     "note": "Ruby discussion and forum platform backed by PostgreSQL and Redis. Measured 2026-09-29 at 2026.9.0: the Gemfile.lock and pnpm-lock.yaml scan clean and Wolfi has ruby-3.4, ImageMagick 7, pngquant and oxipng, but two native gems ship only prebuilt binaries the scanner cannot see into: libv8-node (V8 for mini_racer, which PrettyText needs; a source build is a multi-hour Node V8 compile per arch) and sass-embedded (a bundled dart-sass, needed at runtime for theme CSS; Wolfi has the Dart SDK, so that half is buildable). Held on the V8 build."
   },
@@ -112,7 +112,7 @@
     "name": "Moodle",
     "category": "Apps & productivity",
     "license": "GPL-3.0-or-later",
-    "licenseClean": "agpl",
+    "licenseClean": "clean",
     "priority": "planned",
     "note": "PHP learning management system backed by MySQL, MariaDB, or PostgreSQL. Measured 2026-09-29 at 5.2.3: the PHP side is fixable (5.2 runs composer install at build, so guzzle, psr7, aws-sdk-php, php-jwt, slim and jmespath float like mediawiki), but the H5P editor ships a prebuilt CKEditor 5 43.0.0 bundle (CVE-2024-45613, CVE-2026-28343 fixed only in 47.6.0; lodash-es CVE-2026-4800 HIGH). The fix is a four-major rebuild of a custom H5P build nothing would test, so the image is held until Moodle updates that bundle."
   },
@@ -166,7 +166,7 @@
     "name": "Jellyfin",
     "category": "Media & streaming",
     "license": "GPL-2.0-only",
-    "licenseClean": "agpl",
+    "licenseClean": "clean",
     "priority": "planned",
     "note": "Self-hosted media server for movies, music, and live TV. Built 2026-09-29 from Wolfi's jellyfin 12.1 apks and it gates clean (0 fixable CVEs, boot test passes), but it is held: libSkiaSharp.so, a prebuilt NuGet binary from a Debian 10 clang 13 build, statically links libjpeg-turbo 2.1.5.1 (behind several upstream security fixes), libpng and other image libraries the scanner cannot see. Needs Skia built against the system libraries. The recipe is committed as blocked."
   },
@@ -248,7 +248,7 @@
     "name": "Wazuh",
     "category": "Security & supply chain",
     "license": "GPL-2.0-only",
-    "licenseClean": "agpl",
+    "licenseClean": "clean",
     "priority": "planned",
     "note": "SIEM and XDR platform with manager, indexer, and dashboard components. Measured 2026-11-02 on 4.14.9: the manager package scans 36 findings, all Python packages in its embedded framework (PyJWT, urllib3, pyasn1, setuptools; fixable by upgrading them), but that framework is Wazuh's own CPython 3.10 build (3.10 reached end of life in October 2026), so the manager needs a from-source build on a supported Python. The dashboard is an OpenSearch Dashboards fork and the indexer an OpenSearch fork. 5.0.0 is at rc2 across all three; re-measure at 5.0 GA before starting."
   },
@@ -264,7 +264,7 @@
     "name": "Percona PMM",
     "category": "Observability",
     "license": "AGPL-3.0",
-    "licenseClean": "clean",
+    "licenseClean": "agpl",
     "priority": "planned",
     "note": "Percona Monitoring and Management, deep MySQL/PostgreSQL/MongoDB observability (query analytics) built on Prometheus, Grafana and VictoriaMetrics. AGPL, OSI-approved. Sized 2026-10-08 at v3.9.1 (no release binaries): pmm-server is one container that an Ansible playbook assembles on Oracle Linux 9 from eight RPMs built in the repo (pmm-managed, qan-api2, vmproxy, pmm-dump, pmm-ui, percona-dashboards) plus Percona forks of Grafana (12.4.5, frontend changes, so a full Node build unlike our grafana image) and VictoriaMetrics (pmm-6401-v1.149.0), with ClickHouse, PostgreSQL 14, nginx and supervisord in the same image. Several images of work plus a multi-process supervisor design; it waits for local gates (the btrfs metadata hold). Promoted to next 2026-12-03. Design settled 2026-12-06 (images#187): one image under supervisord as upstream, because pmm-managed writes the other services' supervisord programs and drives supervisorctl; the Ansible init becomes a short script. ClickHouse 26.3.62.3 and PostgreSQL 18 are pinned upstream. Build order: Go services, the VictoriaMetrics fork, the Grafana fork and UI, then the assembled image. 2026-12-07: the Go services and the VictoriaMetrics fork build clean; Percona's Grafana fork (12.4.14) pins openfga 1.18.3 (CVE-2026-137181, fixed 1.23.0), the same hold as the grafana image: openfga 1.22+ needs k8s.io 0.37, which Grafana's apiserver code does not build on. PMM waits on that."
   },
@@ -272,7 +272,7 @@
     "name": "Tiny RDM",
     "category": "Databases & engines",
     "license": "GPL-3.0",
-    "licenseClean": "agpl",
+    "licenseClean": "clean",
     "priority": "exploring",
     "note": "Modern Redis/Valkey desktop GUI (Wails/Go+Vue). A desktop client, not a deployable server, so it falls outside the hardened in-cluster image model, a web Redis UI (e.g. redis-commander) would be the cache-stack UI instead. Decided 2026-12-07: will not ship (a desktop client, not a deployable server)."
   },
@@ -547,7 +547,7 @@
     "name": "HedgeDoc",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
-    "licenseClean": "clean",
+    "licenseClean": "agpl",
     "priority": "planned",
     "note": "Collaborative real-time Markdown editor (Node, yarn 4). HELD 2026-11-15: 1.12.1 and 1.12.2 are withdrawn upstream (\"might break your instance\"), so 1.12.0 is the release. Its production install (yarn workspaces focus --production) carries 146 fixable and 163 total findings. HedgeDoc itself pins sequelize 5 (fixes need 6, a breaking major for its models and migrations), and request 2.88 and xmldom 0.1.31 have no fix at all; dozens of transitive pins (undici, tar 6, axios, qs, markdown-it) would need swaps on top. Revisit when upstream moves to sequelize 6 or HedgeDoc 2 ships."
   },
@@ -585,7 +585,7 @@
     "name": "Fider",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
-    "licenseClean": "clean",
+    "licenseClean": "agpl",
     "priority": "planned",
     "note": "Feedback and feature-voting portal (Go + React, PostgreSQL). Sized 2026-11-16 at v0.40.0: the Go module needs only the usual x/* floors, but server-side rendering runs on rogchap.com/v8go v0.9.0 (released 2023-03, upstream inactive since 2024-08), which links a 2023 V8 statically; scanners cannot see that V8 and a recipe cannot patch it. HELD until Fider moves to a maintained JS engine or v8go fork. Re-checked 2026-12-10: 0.42.0 (2026-12-02) still links rogchap.com/v8go v0.9.0.",
     "blocked": true,
@@ -613,7 +613,7 @@
     "name": "Shannon",
     "category": "Security & supply chain",
     "license": "AGPL-3.0",
-    "licenseClean": "clean",
+    "licenseClean": "agpl",
     "priority": "planned",
     "note": "AI pentester for web applications and APIs: reads the source, then runs real exploits against the running app to confirm findings. TypeScript, v3.6.1 (2026-11-20). Requested 2026-11-22 alongside ARTEX. For authorized testing only. HELD 2026-11-23 at v3.6.1: the npm tree (374 packages) clears with same-major pnpm overrides, but the worker drives Chromium through Playwright, and public Wolfi chromium is frozen at 149.0.7827.53 with 1,600+ fixable findings (the wall that holds Gotenberg and Linkwarden). It also needs a Temporal server. Re-check when a scanner-clean Chromium is available."
   },
@@ -653,7 +653,7 @@
     "name": "Tandoor Recipes",
     "category": "Apps & productivity",
     "license": "AGPL-3.0 + Commons Clause",
-    "licenseClean": "blocked",
+    "licenseClean": "caution",
     "priority": "exploring",
     "note": "Recipe manager and meal planner (Django). Checked 2026-11-25 at 2.7.6: AGPL-3.0 with the Commons Clause, which forbids selling the software, so it is not OSI open source. Will not ship unless relicensed."
   },
@@ -719,7 +719,7 @@
     "name": "Radarr",
     "category": "Media & streaming",
     "license": "GPL-3.0",
-    "licenseClean": "agpl",
+    "licenseClean": "clean",
     "priority": "planned",
     "note": "Movie collection manager that searches indexers (directly or through Prowlarr) and hands releases to a download client (.NET 10 + a webpack UI). v7.0.3.10918. HELD 2026-12-10 (images#232): it builds and boots from source, but it bundles SixLabors.ImageSharp 3.1.12 with six fixable CVEs (CVE-2026-106110, 106113-106116, 106118). The fixes ship only in 3.2.0+, which refuses to build without a commercial Six Labors license key, and upstream (master and develop) stays on 3.1.12. Re-check when upstream moves off 3.1 or a 3.1 fix appears. Re-checked 2026-12-14: master and develop still pin ImageSharp 3.1.12; Lidarr pins the same."
   },
@@ -727,7 +727,7 @@
     "name": "Sonarr",
     "category": "Media & streaming",
     "license": "GPL-3.0",
-    "licenseClean": "agpl",
+    "licenseClean": "clean",
     "priority": "planned",
     "note": "TV series collection manager, the original *arr app. HELD 2026-12-10: the stable v4.0.20 line still builds on .NET 6 (end of life), v5 on .NET 10 is prerelease, and it carries the same ImageSharp 3.1.12 as Radarr (see Radarr). Re-check when v5 is released."
   },
@@ -735,7 +735,7 @@
     "name": "SABnzbd",
     "category": "Media & streaming",
     "license": "GPL-2.0-or-later",
-    "licenseClean": "agpl",
+    "licenseClean": "clean",
     "priority": "planned",
     "note": "Usenet downloader that pairs with Sonarr, Radarr and Prowlarr (Python, CherryPy). v5.1.3. HELD 2026-12-10: SABnzbd unpacks RAR only through RARLAB's unrar, which is freeware under a non-open license, and most Usenet releases are RAR; Wolfi also has no par2 for repairs. Unpackerr covers extraction for the *arr apps in the meantime.",
     "blocked": true,
