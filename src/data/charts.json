@@ -2861,7 +2861,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.6.2026121501",
+    "chartVersion": "1.8.2026121500",
     "appVersion": "2.21.1",
     "description": "Kubernetes autoscaling in one install: metrics-server for the resource metrics API, KEDA for event-driven and resource scaling, the Vertical Pod Autoscaler for right-sizing requests, and the descheduler for rebalancing pods. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "c6e25c62-746c-4258-a1ba-cac4ce886342",
@@ -16869,6 +16869,62 @@
     ]
   },
   {
+    "slug": "goldilocks",
+    "name": "goldilocks",
+    "category": "Observability",
+    "summary": "Goldilocks: the controller creates recommendation-only VerticalPodAutoscalers in labelled namespaces, and the dashboard shows the CPU and memory requests they recommend for each workload. One binary, built from the FairwindsOps release tag, dashboard assets embedded, nonroot; /goldilocks as upstream's chart expects.",
+    "tier": "standard",
+    "license": "Apache-2.0",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026121500",
+    "appVersion": "4.16.6",
+    "description": "Goldilocks: creates recommendation-only VerticalPodAutoscalers per namespace and shows the CPU and memory requests they recommend in a dashboard. Hardened by QuenchWorks: built from source, nonroot, read-only rootfs, CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/goldilocks",
+    "imageDigest": "sha256:6e89abbcd71da8963374674a5dd967b7e4c9219f11272a2dea316b39946c1eb1",
+    "repositoryID": "56578172-83c8-4c4a-ad3a-8b70504d4e59",
+    "port": 80,
+    "upstream": "https://goldilocks.docs.fairwinds.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/goldilocks",
+    "ahCategory": "monitoring-logging",
+    "images": [
+      {
+        "name": "goldilocks",
+        "image": "ghcr.io/quenchworks/images/goldilocks@sha256:6e89abbcd71da8963374674a5dd967b7e4c9219f11272a2dea316b39946c1eb1"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.digest",
+      "image.pullPolicy",
+      "nameOverride",
+      "controller",
+      "controller.enabled",
+      "controller.onByDefault",
+      "controller.extraArgs",
+      "controller.resources",
+      "dashboard",
+      "dashboard.enabled",
+      "dashboard.replicas",
+      "dashboard.excludeContainers",
+      "dashboard.extraArgs",
+      "dashboard.resources",
+      "service",
+      "service.type",
+      "service.port",
+      "networkPolicy",
+      "networkPolicy.enabled",
+      "networkPolicy.allowExternal",
+      "podLabels",
+      "nodeSelector",
+      "affinity",
+      "tolerations",
+      "priorityClassName",
+      "podSecurityContext",
+      "containerSecurityContext"
+    ]
+  },
+  {
     "slug": "gonic",
     "name": "gonic",
     "category": "Apps & productivity",
@@ -20873,11 +20929,11 @@
     "tier": "standard",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121401",
-    "appVersion": "0.25.164",
+    "chartVersion": "1.3.2026121500",
+    "appVersion": "0.25.176",
     "description": "Jackett: Torznab and TorrentPotato API proxy for Sonarr, Radarr, Lidarr and download clients. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/jackett",
-    "imageDigest": "sha256:4808994a9b67201961931c165421c726ff810049acbeff40b60b6032ad1ee776",
+    "imageDigest": "sha256:4a855926cce86137b5d49de5002f7700a98fa68b0a00e17549bffa99d2c710d5",
     "repositoryID": "61244e4d-f384-4abd-a709-e6a6e015a523",
     "port": 9117,
     "upstream": "https://github.com/Jackett/Jackett",
@@ -20886,7 +20942,7 @@
     "images": [
       {
         "name": "jackett",
-        "image": "ghcr.io/quenchworks/images/jackett@sha256:4808994a9b67201961931c165421c726ff810049acbeff40b60b6032ad1ee776"
+        "image": "ghcr.io/quenchworks/images/jackett@sha256:4a855926cce86137b5d49de5002f7700a98fa68b0a00e17549bffa99d2c710d5"
       }
     ],
     "valuesKeys": [
@@ -32316,7 +32372,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.9.2026121500",
+    "chartVersion": "1.11.2026121500",
     "appVersion": "2.20.0",
     "description": "Hardened, operator-free observability stack: Prometheus + Grafana + Alertmanager + kube-state-metrics + node-exporter + cAdvisor, wired together for metrics, alerting, and populated Kubernetes dashboards. No Prometheus Operator, no CRDs. All components are QuenchWorks-hardened, nonroot, CVE-gated images pinned by digest and cosign-signed. node-exporter and cAdvisor take host access by design (the stack's purpose is node + container observability); both are toggleable.",
     "repositoryID": "b35aa9cc-1558-4053-b967-ae9f74250035",
@@ -48111,11 +48167,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.7.2026121500",
-    "appVersion": "1.7.2026121500",
+    "chartVersion": "1.9.2026121501",
+    "appVersion": "1.9.2026121501",
     "description": "unthrottle: finds Kubernetes containers throttled by their CPU limits. An agent DaemonSet reads cgroup cpu.stat (v2 or v1) on every node; the operator writes a ThrottleReport per workload, records Events, alerts through Alertmanager, exports Prometheus and OTLP metrics, and removes or raises limits.cpu on workloads that opt in (with a dry-run patch for the rest, and restore). Built by QuenchWorks: from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/unthrottle",
-    "imageDigest": "sha256:7a803a94c9405fa03459cd5547c19227d71d8e269f0bc180fd4b29eab10a98cd",
+    "imageDigest": "sha256:dc9d3b6c2c7c10885d91161087bfbcb01eeaba01ced04c6ba53f26c35619e6b6",
     "repositoryID": "9020ce12-974c-4b8d-bfb0-ddc8ccf794e4",
     "upstream": "https://github.com/quenchworks/unthrottle",
     "chartRef": "oci://ghcr.io/quenchworks/charts/unthrottle",
@@ -48127,7 +48183,7 @@
     "images": [
       {
         "name": "unthrottle",
-        "image": "ghcr.io/quenchworks/images/unthrottle@sha256:7a803a94c9405fa03459cd5547c19227d71d8e269f0bc180fd4b29eab10a98cd"
+        "image": "ghcr.io/quenchworks/images/unthrottle@sha256:dc9d3b6c2c7c10885d91161087bfbcb01eeaba01ced04c6ba53f26c35619e6b6"
       }
     ],
     "valuesKeys": [
