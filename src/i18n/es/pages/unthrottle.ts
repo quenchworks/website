@@ -52,7 +52,7 @@ const copy: Copy = {
     },
     {
       "name": "Grafana",
-      "body": "Un ConfigMap de dashboard para el sidecar de Grafana: los contenedores más estrangulados, la pausa por periodo estrangulado y el uso frente al límite."
+      "body": "Un ConfigMap de dashboard para el sidecar de Grafana: los contenedores que el operator juzga estrangulados, cada uno junto a su umbral, y luego los más estrangulados, la pausa por periodo estrangulado y el uso frente al límite."
     },
     {
       "name": "Eventos de Kubernetes",

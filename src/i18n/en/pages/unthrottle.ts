@@ -50,7 +50,7 @@ const copy = {
     },
     {
       "name": "Grafana",
-      "body": "A dashboard ConfigMap for the Grafana sidecar: the most throttled containers, stall per throttled period, usage against the limit."
+      "body": "A dashboard ConfigMap for the Grafana sidecar: the containers the operator judges throttled, each beside its own threshold, then the most throttled containers, stall per throttled period, usage against the limit."
     },
     {
       "name": "Kubernetes Events",
