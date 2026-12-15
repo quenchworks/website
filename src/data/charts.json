@@ -2861,7 +2861,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.8.2026121500",
+    "chartVersion": "1.10.2026121500",
     "appVersion": "2.21.1",
     "description": "Kubernetes autoscaling in one install: metrics-server for the resource metrics API, KEDA for event-driven and resource scaling, the Vertical Pod Autoscaler for right-sizing requests, and the descheduler for rebalancing pods. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "c6e25c62-746c-4258-a1ba-cac4ce886342",
@@ -2874,7 +2874,8 @@
       "keda",
       "vertical-pod-autoscaler",
       "descheduler",
-      "unthrottle"
+      "unthrottle",
+      "goldilocks"
     ],
     "images": [
       {
@@ -2906,7 +2907,9 @@
       "vertical-pod-autoscaler",
       "descheduler",
       "unthrottle",
-      "unthrottle.enabled"
+      "unthrottle.enabled",
+      "goldilocks",
+      "goldilocks.enabled"
     ]
   },
   {
@@ -14115,11 +14118,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
-    "appVersion": "2.6.0",
+    "chartVersion": "1.1.2026121500",
+    "appVersion": "2.7.0",
     "description": "Floci, the self-hosted, LocalStack-compatible local AWS emulator (Quarkus). This chart ships ONLY the in-process services (S3, DynamoDB, SQS, SNS, IAM) that run nonroot without a Docker socket; the Docker-backed services (Lambda, RDS, ECS, EKS, ...) are out of scope. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/floci",
-    "imageDigest": "sha256:8284357251f96d5078d66b7017d54ff5cb956901126d3a671f4c70c5adbc291b",
+    "imageDigest": "sha256:8aa4ad341bdb0286bab883429e9ee6d021d9f29f5070d56f53f3d8d46569d9b6",
     "repositoryID": "3abdd874-e669-4028-8d15-dc03ef8ff2e7",
     "port": 4566,
     "upstream": "https://floci.io",
@@ -14128,11 +14131,11 @@
     "images": [
       {
         "name": "floci",
-        "image": "ghcr.io/quenchworks/images/floci@sha256:8284357251f96d5078d66b7017d54ff5cb956901126d3a671f4c70c5adbc291b"
+        "image": "ghcr.io/quenchworks/images/floci@sha256:8aa4ad341bdb0286bab883429e9ee6d021d9f29f5070d56f53f3d8d46569d9b6"
       },
       {
         "name": "floci-full",
-        "image": "ghcr.io/quenchworks/images/floci-full@sha256:764a2e25f0ad6fb17c426ace47002bcf6802127239ddc1ac7f315627895bad6b"
+        "image": "ghcr.io/quenchworks/images/floci-full@sha256:d39a7b2083f23da7d8380514b45f86f876868d0f3f5d2fa708431f1347d32646"
       }
     ],
     "valuesKeys": [
@@ -19936,11 +19939,11 @@
     "tier": "low",
     "license": "Elastic-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
+    "chartVersion": "1.0.2026121500",
     "appVersion": "0.5.0",
     "description": "HydraDB -- graph database on object storage (SlateDB on S3 or a local volume) with OpenCypher over Bolt and HTTP. Shipped under the Elastic License 2.0, which is NOT OSI-approved and bars offering it to third parties as a hosted or managed service; read the licence before deploying. Single-node shape. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image with usage reporting off, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/hydradb",
-    "imageDigest": "sha256:73ac809d5b3841293309db7448a08b6abad207c96b469dd8559d39327fad7e5c",
+    "imageDigest": "sha256:2857a3f5bd339cfb7df38b8f57b0edb31c75c5862344edb6bda2ceaa1a1e550f",
     "repositoryID": "9134d72d-0ce6-48b8-849f-88382932f30b",
     "upstream": "https://github.com/hydra-db/hydradb",
     "chartRef": "oci://ghcr.io/quenchworks/charts/hydradb",
@@ -19948,7 +19951,7 @@
     "images": [
       {
         "name": "hydradb",
-        "image": "ghcr.io/quenchworks/images/hydradb@sha256:73ac809d5b3841293309db7448a08b6abad207c96b469dd8559d39327fad7e5c"
+        "image": "ghcr.io/quenchworks/images/hydradb@sha256:2857a3f5bd339cfb7df38b8f57b0edb31c75c5862344edb6bda2ceaa1a1e550f"
       }
     ],
     "valuesKeys": [
@@ -32372,7 +32375,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.11.2026121500",
+    "chartVersion": "1.12.2026121500",
     "appVersion": "2.20.0",
     "description": "Hardened, operator-free observability stack: Prometheus + Grafana + Alertmanager + kube-state-metrics + node-exporter + cAdvisor, wired together for metrics, alerting, and populated Kubernetes dashboards. No Prometheus Operator, no CRDs. All components are QuenchWorks-hardened, nonroot, CVE-gated images pinned by digest and cosign-signed. node-exporter and cAdvisor take host access by design (the stack's purpose is node + container observability); both are toggleable.",
     "repositoryID": "b35aa9cc-1558-4053-b967-ae9f74250035",
@@ -43686,6 +43689,102 @@
     ]
   },
   {
+    "slug": "stalwart",
+    "name": "stalwart",
+    "category": "Apps & productivity",
+    "summary": "Stalwart: an all-in-one mail and collaboration server in one Rust binary (SMTP, IMAP, JMAP, POP3, CalDAV, CardDAV, WebDAV, spam filtering) on RocksDB, PostgreSQL, MySQL or S3. Built from source without the enterprise feature, so AGPL-3.0 only; the web UI and spam rules are baked in at pinned versions.",
+    "tier": "standard",
+    "license": "AGPL-3.0",
+    "licenseClean": "agpl",
+    "chartVersion": "1.0.2026121500",
+    "appVersion": "1.3.0",
+    "description": "Stalwart: an all-in-one mail and collaboration server (SMTP, IMAP, JMAP, POP3, ManageSieve, CalDAV, CardDAV, WebDAV, spam filtering) in one Rust binary, with a web admin UI. Hardened by QuenchWorks: built from source on Wolfi without the enterprise feature (AGPL-3.0 only), CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/stalwart",
+    "imageDigest": "sha256:3b20f10122378beacfddd578cc5c5fe03d440e135efa4173929d92c2f72f698e",
+    "repositoryID": "89a33d68-8959-4e92-b1c4-ceb170def7a9",
+    "upstream": "https://stalw.art",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/stalwart",
+    "ahCategory": "skip-prediction",
+    "images": [
+      {
+        "name": "stalwart",
+        "image": "ghcr.io/quenchworks/images/stalwart@sha256:3b20f10122378beacfddd578cc5c5fe03d440e135efa4173929d92c2f72f698e"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.digest",
+      "image.pullPolicy",
+      "nameOverride",
+      "persistence",
+      "persistence.enabled",
+      "persistence.existingClaim",
+      "persistence.accessModes",
+      "persistence.size",
+      "persistence.storageClass",
+      "persistence.annotations",
+      "datastore",
+      "datastore.@type",
+      "datastore.path",
+      "hostname",
+      "auth",
+      "auth.enabled",
+      "auth.password",
+      "auth.existingSecret",
+      "auth.existingSecretPasswordKey",
+      "resources",
+      "resources.requests",
+      "resources.limits",
+      "service",
+      "service.type",
+      "service.ports",
+      "service.annotations",
+      "service.externalTrafficPolicy",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.servicePort",
+      "ingress.hosts",
+      "ingress.tls",
+      "podLabels",
+      "podAnnotations",
+      "nodeSelector",
+      "affinity",
+      "tolerations",
+      "topologySpreadConstraints",
+      "priorityClassName",
+      "schedulerName",
+      "terminationGracePeriodSeconds",
+      "extraEnvVars",
+      "extraEnvVarsCM",
+      "extraEnvVarsSecret",
+      "extraVolumes",
+      "extraVolumeMounts",
+      "initContainers",
+      "sidecars",
+      "lifecycleHooks",
+      "podSecurityContext",
+      "containerSecurityContext",
+      "livenessProbe",
+      "readinessProbe",
+      "customLivenessProbe",
+      "customReadinessProbe",
+      "customStartupProbe",
+      "serviceAccount",
+      "serviceAccount.create",
+      "serviceAccount.name",
+      "serviceAccount.annotations",
+      "networkPolicy",
+      "networkPolicy.enabled",
+      "networkPolicy.allowExternal",
+      "podDisruptionBudget",
+      "podDisruptionBudget.enabled",
+      "podDisruptionBudget.minAvailable"
+    ]
+  },
+  {
     "slug": "status-stack",
     "name": "Status Stack",
     "category": "Stacks",
@@ -44198,11 +44297,11 @@
     "tier": "standard",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "0.0.2",
+    "chartVersion": "1.0.2026121500",
     "appVersion": "8.0.8",
     "description": "Suricata: network intrusion detection on every node, matching traffic against the Emerging Threats open rules and writing alerts as EVE JSON. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/suricata",
-    "imageDigest": "sha256:ea68850728926015573ff57bbbe2c6222f501467825e0f268c86af26002295b2",
+    "imageDigest": "sha256:99ccd6c34c02af4119f574d369034d904eaf0c3a596573c0e11df94647ed5893",
     "repositoryID": "6f947207-eb64-4a4d-a993-f384511614fa",
     "upstream": "https://suricata.io",
     "chartRef": "oci://ghcr.io/quenchworks/charts/suricata",
@@ -44210,7 +44309,7 @@
     "images": [
       {
         "name": "suricata",
-        "image": "ghcr.io/quenchworks/images/suricata@sha256:ea68850728926015573ff57bbbe2c6222f501467825e0f268c86af26002295b2"
+        "image": "ghcr.io/quenchworks/images/suricata@sha256:99ccd6c34c02af4119f574d369034d904eaf0c3a596573c0e11df94647ed5893"
       }
     ],
     "valuesKeys": [
@@ -48071,6 +48170,92 @@
     ]
   },
   {
+    "slug": "unoom",
+    "name": "unoom",
+    "category": "Observability",
+    "summary": "QuenchWorks' own memory limit operator. A DaemonSet agent reads cgroup memory, peaks and OOM kills on every node, and the operator writes a MemoryReport per workload, raises Events and Alertmanager alerts, exports Prometheus and OTLP metrics, and raises limits.memory on workloads that opt in.",
+    "tier": "standard",
+    "license": "MIT",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026121500",
+    "appVersion": "1.0.2026121500",
+    "description": "unoom: finds Kubernetes containers OOM killed by, or living at, their memory limits. An agent DaemonSet reads cgroup memory, peaks and OOM kills (v2 or v1) on every node; the operator writes a MemoryReport per workload, records Events, alerts through Alertmanager, exports Prometheus and OTLP metrics, and raises limits.memory on workloads that opt in (with a dry-run patch for the rest, and restore). Built by QuenchWorks: from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/unoom",
+    "imageDigest": "sha256:37490e3a34833e0e0e64942bb91d63f9fc4fdb00204e29e2e07ea0bd59b62885",
+    "repositoryID": "b4395814-e8ff-4621-8dca-e9e264654b91",
+    "upstream": "https://github.com/quenchworks/unoom",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/unoom",
+    "ahCategory": "monitoring-logging",
+    "operator": true,
+    "crds": [
+      "MemoryReport"
+    ],
+    "images": [
+      {
+        "name": "unoom",
+        "image": "ghcr.io/quenchworks/images/unoom@sha256:37490e3a34833e0e0e64942bb91d63f9fc4fdb00204e29e2e07ea0bd59b62885"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.tag",
+      "image.digest",
+      "image.pullPolicy",
+      "imagePullSecrets",
+      "podSecurityContext",
+      "containerSecurityContext",
+      "commonLabels",
+      "otlpEndpoint",
+      "logLevel",
+      "agent",
+      "agent.cgroupRoot",
+      "agent.interval",
+      "agent.port",
+      "agent.resources",
+      "agent.tolerations",
+      "agent.nodeSelector",
+      "agent.priorityClassName",
+      "agent.podAnnotations",
+      "agent.extraArgs",
+      "operator",
+      "operator.replicas",
+      "operator.interval",
+      "operator.window",
+      "operator.threshold",
+      "operator.raiseFactor",
+      "operator.headroom",
+      "operator.remediate",
+      "operator.namespaces",
+      "operator.excludeNamespaces",
+      "operator.namespaceSelector",
+      "operator.alertmanagerURL",
+      "operator.admissionWarning",
+      "operator.port",
+      "operator.resources",
+      "operator.nodeSelector",
+      "operator.tolerations",
+      "operator.affinity",
+      "operator.podAnnotations",
+      "operator.extraArgs",
+      "scrapeAnnotations",
+      "serviceMonitor",
+      "serviceMonitor.enabled",
+      "serviceMonitor.interval",
+      "serviceMonitor.labels",
+      "grafanaDashboard",
+      "grafanaDashboard.enabled",
+      "grafanaDashboard.namespace",
+      "grafanaDashboard.labels",
+      "grafanaDashboard.annotations",
+      "prometheusRule",
+      "prometheusRule.enabled",
+      "prometheusRule.labels",
+      "prometheusRule.for",
+      "prometheusRule.severity"
+    ]
+  },
+  {
     "slug": "unpackerr",
     "name": "unpackerr",
     "category": "Media & streaming",
@@ -48167,11 +48352,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.9.2026121501",
-    "appVersion": "1.9.2026121501",
+    "chartVersion": "1.10.2026121500",
+    "appVersion": "1.10.2026121500",
     "description": "unthrottle: finds Kubernetes containers throttled by their CPU limits. An agent DaemonSet reads cgroup cpu.stat (v2 or v1) on every node; the operator writes a ThrottleReport per workload, records Events, alerts through Alertmanager, exports Prometheus and OTLP metrics, and removes or raises limits.cpu on workloads that opt in (with a dry-run patch for the rest, and restore). Built by QuenchWorks: from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/unthrottle",
-    "imageDigest": "sha256:dc9d3b6c2c7c10885d91161087bfbcb01eeaba01ced04c6ba53f26c35619e6b6",
+    "imageDigest": "sha256:cc60051bd86e371df3873ee3f54562c425d1b0e790c0d343c51ffd74d7199fda",
     "repositoryID": "9020ce12-974c-4b8d-bfb0-ddc8ccf794e4",
     "upstream": "https://github.com/quenchworks/unthrottle",
     "chartRef": "oci://ghcr.io/quenchworks/charts/unthrottle",
@@ -48183,7 +48368,7 @@
     "images": [
       {
         "name": "unthrottle",
-        "image": "ghcr.io/quenchworks/images/unthrottle@sha256:dc9d3b6c2c7c10885d91161087bfbcb01eeaba01ced04c6ba53f26c35619e6b6"
+        "image": "ghcr.io/quenchworks/images/unthrottle@sha256:cc60051bd86e371df3873ee3f54562c425d1b0e790c0d343c51ffd74d7199fda"
       }
     ],
     "valuesKeys": [
@@ -50765,11 +50950,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
-    "appVersion": "3.13.2",
+    "chartVersion": "1.1.2026121500",
+    "appVersion": "3.13.3",
     "description": "WireMock, the HTTP API mock server: stubs from values, response templating, proxying, fault injection, a request journal and the admin API, on Jetty 12. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/wiremock",
-    "imageDigest": "sha256:7332572492a03ad592a267270b10c1ae71da30bd0b7dd507a4a873bef31b2ede",
+    "imageDigest": "sha256:1b66f3f5ed90135e955982f6b26da9c798c11007d732adb2dfffa8af3756dcea",
     "repositoryID": "086367b3-af0e-43f7-b72d-a6231f89553a",
     "port": 8080,
     "upstream": "https://wiremock.org",
@@ -50778,7 +50963,7 @@
     "images": [
       {
         "name": "wiremock",
-        "image": "ghcr.io/quenchworks/images/wiremock@sha256:7332572492a03ad592a267270b10c1ae71da30bd0b7dd507a4a873bef31b2ede"
+        "image": "ghcr.io/quenchworks/images/wiremock@sha256:1b66f3f5ed90135e955982f6b26da9c798c11007d732adb2dfffa8af3756dcea"
       }
     ],
     "valuesKeys": [
