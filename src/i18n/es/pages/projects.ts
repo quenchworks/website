@@ -16,6 +16,12 @@ const copy: Copy = {
       meta: 'MIT · Go · amd64 + arm64',
       summary: 'Encuentra los pods de Kubernetes que sus límites de CPU ralentizan, los reporta por carga de trabajo, lanza alertas y quita el límite donde lo permitas.',
     },
+    {
+      slug: 'unoom',
+      name: 'unoom',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'Encuentra los pods de Kubernetes que sus límites de memoria matan por OOM, o están a punto de matar, los reporta por carga, alerta y sube el límite donde tú lo autorizas.',
+    },
   ],
 };
 

@@ -14,6 +14,12 @@ const copy = {
       meta: 'MIT · Go · amd64 + arm64',
       summary: 'Finds the Kubernetes pods that CPU limits are slowing down, reports them per workload, raises alerts, and removes the limit where you opt in.',
     },
+    {
+      slug: 'unoom',
+      name: 'unoom',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'Finds the Kubernetes pods that memory limits are OOM killing, or are about to, reports them per workload, raises alerts, and raises the limit where you opt in.',
+    },
   ],
 };
 
