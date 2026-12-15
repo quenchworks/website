@@ -10,6 +10,74 @@ const copy = {
   "sub": "MIT · Go · Linux nodes on cgroup v2 or v1 · amd64 and arm64",
   "termTitle": "kubectl, in the release gate",
   "termNote": "Output of the chart release gate on kind: a Deployment that burns 4 cores under a 200m limit.",
+  "hWhy": "Why you need it",
+  "why": [
+    {
+      "title": "Average CPU hides it",
+      "body": "CFS gives each container its limit as a quota per 100 ms period. A container that bursts spends it early and is paused for the rest of the period, so a pod averaging 20% of its limit can still be throttled in half its periods."
+    },
+    {
+      "title": "It shows up as latency",
+      "body": "A throttled period adds stall time to whatever request was running. It reaches you as p99 latency and timeouts while the CPU graphs look healthy, so nobody suspects the limit."
+    },
+    {
+      "title": "Finding it by hand is slow",
+      "body": "The counters live per container in every node's cgroups. Without a tool you write PromQL over cAdvisor series, roll it up per workload, decide what is bad enough, and edit the YAML yourself."
+    }
+  ],
+  "hCompare": "How it compares",
+  "compareLead": "VPA and Goldilocks size requests from usage, a different question from whether a limit is pausing you. They work alongside unthrottle, which never removes a limit that a VPA in Auto or Recreate mode manages.",
+  "compareCols": [
+    "",
+    "unthrottle",
+    "VPA",
+    "Goldilocks",
+    "Alert on cAdvisor"
+  ],
+  "compareRows": [
+    [
+      "Reads the kernel's throttling counters",
+      "Yes",
+      "No, sizes requests from usage",
+      "No, shows VPA recommendations",
+      "Yes, per container"
+    ],
+    [
+      "One verdict per workload, at its own threshold",
+      "Yes",
+      "No",
+      "No",
+      "You write the rollup"
+    ],
+    [
+      "Shows how long each throttled period stalls",
+      "Yes",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "Removes or raises limits.cpu when you opt in, and restores it",
+      "Yes",
+      "Changes requests, keeps the limit-to-request ratio",
+      "No, recommends only",
+      "No"
+    ],
+    [
+      "Warns about or denies an apply that keeps a throttling limit",
+      "Yes",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "Results without Prometheus",
+      "Yes, ThrottleReports and Events",
+      "Yes, needs metrics-server",
+      "Needs VPA",
+      "No"
+    ]
+  ],
   "hSteps": "How it works",
   "steps": [
     {
@@ -22,7 +90,7 @@ const copy = {
     },
     {
       "title": "Report",
-      "body": "One <span class=\"font-mono\">ThrottleReport</span> per workload, with the stall each throttled period adds to a request and the threshold it was judged at, plus <span class=\"font-mono\">CPUThrottled</span> Events, alerts and metrics. An optional admission policy warns when an apply keeps a limit that throttled."
+      "body": "One <span class=\"font-mono\">ThrottleReport</span> per workload, with the stall each throttled period adds to a request and the threshold it was judged at, plus <span class=\"font-mono\">CPUThrottled</span> Events, alerts and metrics. An optional admission policy warns, or denies, when an apply keeps a limit that throttled."
     },
     {
       "title": "Fix, when asked",

@@ -12,6 +12,74 @@ const copy: Copy = {
   "sub": "MIT · Go · nodos Linux con cgroup v2 o v1 · amd64 y arm64",
   "termTitle": "kubectl, en la prueba de publicación",
   "termNote": "Salida de la prueba de publicación del chart en kind: un Deployment que consume 4 núcleos con un límite de 200m.",
+  "hWhy": "Por qué lo necesitas",
+  "why": [
+    {
+      "title": "La CPU media lo esconde",
+      "body": "CFS da a cada contenedor su límite como una cuota por periodo de 100 ms. Un contenedor que tiene un pico la gasta pronto y queda en pausa el resto del periodo, así que un pod que usa de media el 20% de su límite puede estar estrangulado en la mitad de sus periodos."
+    },
+    {
+      "title": "Se nota como latencia",
+      "body": "Un periodo estrangulado añade tiempo de pausa a la petición que estaba en curso. Llega como latencia p99 y timeouts mientras las gráficas de CPU se ven sanas, así que nadie sospecha del límite."
+    },
+    {
+      "title": "Encontrarlo a mano es lento",
+      "body": "Los contadores están por contenedor en los cgroups de cada nodo. Sin una herramienta escribes PromQL sobre series de cAdvisor, lo agrupas por carga, decides qué es grave y editas el YAML tú mismo."
+    }
+  ],
+  "hCompare": "Cómo se compara",
+  "compareLead": "VPA y Goldilocks dimensionan los requests a partir del uso, una pregunta distinta de si un límite te está pausando. Funcionan junto a unthrottle, que nunca quita un límite que gestiona un VPA en modo Auto o Recreate.",
+  "compareCols": [
+    "",
+    "unthrottle",
+    "VPA",
+    "Goldilocks",
+    "Alerta sobre cAdvisor"
+  ],
+  "compareRows": [
+    [
+      "Lee los contadores de estrangulamiento del kernel",
+      "Sí",
+      "No, dimensiona requests por uso",
+      "No, muestra recomendaciones de VPA",
+      "Sí, por contenedor"
+    ],
+    [
+      "Un juicio por carga, a su propio umbral",
+      "Sí",
+      "No",
+      "No",
+      "Agregación a mano"
+    ],
+    [
+      "Muestra cuánto pausa cada periodo estrangulado",
+      "Sí",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "Quita o sube limits.cpu cuando lo autorizas, y lo restaura",
+      "Sí",
+      "Cambia requests, mantiene la proporción límite/request",
+      "No, solo recomienda",
+      "No"
+    ],
+    [
+      "Avisa o rechaza un apply que mantiene un límite que estrangula",
+      "Sí",
+      "No",
+      "No",
+      "No"
+    ],
+    [
+      "Resultados sin Prometheus",
+      "Sí, ThrottleReports y Events",
+      "Sí, necesita metrics-server",
+      "Necesita VPA",
+      "No"
+    ]
+  ],
   "hSteps": "Cómo funciona",
   "steps": [
     {
@@ -24,7 +92,7 @@ const copy: Copy = {
     },
     {
       "title": "Informar",
-      "body": "Un <span class=\"font-mono\">ThrottleReport</span> por carga, con la pausa que cada periodo estrangulado añade a una petición y el umbral con el que se juzgó, más eventos <span class=\"font-mono\">CPUThrottled</span>, alertas y métricas. Una política de admisión opcional avisa cuando un apply mantiene un límite que estranguló."
+      "body": "Un <span class=\"font-mono\">ThrottleReport</span> por carga, con la pausa que cada periodo estrangulado añade a una petición y el umbral con el que se juzgó, más eventos <span class=\"font-mono\">CPUThrottled</span>, alertas y métricas. Una política de admisión opcional avisa, o rechaza, cuando un apply mantiene un límite que estranguló."
     },
     {
       "title": "Arreglar, si lo pides",
