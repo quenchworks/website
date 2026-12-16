@@ -16,6 +16,8 @@ export default {
   'chart.history.chart': 'Chart',
   'chart.history.app': 'Aplicación',
   'chart.history.date': 'Fecha',
+  'chart.history.count': 'Versiones: {n}',
+  'chart.history.showAll': 'Ver todas las versiones ({n})',
   'chart.history.note': 'Cada versión del chart con la versión de la aplicación que despliega. El parche es la fecha de publicación más un contador del mismo día: 1.3.2026121300 es la primera publicación de la línea 1.3 del 2026-12-13. Todas las versiones:',
   'chart.ociVersion.heading': 'Versión OCI del chart',
   'chart.deployNote':

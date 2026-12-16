@@ -1,0 +1,41 @@
+---
+/** Version history rows: one per app version, its chart releases as chips, newest first. */
+interface Props {
+  groups: { app: string; releases: { version: string; date: string }[] }[];
+  appLabel: string;
+  chartLabel: string;
+  /** The newest group: its newest release is marked as the current one. */
+  newest?: boolean;
+}
+const { groups, appLabel, chartLabel, newest = false } = Astro.props;
+---
+
+<ol class="mt-3 border-t border-line" dir="ltr">
+  {groups.map((g, gi) => {
+    const first = g.releases.at(-1)!;
+    const last = g.releases[0];
+    const current = newest && gi === 0;
+    return (
+      <li class="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 border-b border-line py-3 last:border-0 sm:grid-cols-[9rem_minmax(0,1fr)]">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-ash/70">{appLabel}</p>
+          <p class:list={['mt-0.5 font-mono text-sm font-bold tabular-nums', current ? 'text-paper' : 'text-ash']}>{g.app || '-'}</p>
+          <p class="mt-0.5 flex flex-col font-mono text-[11px] tabular-nums text-ash/70">
+            <time datetime={first.date}>{first.date}</time>
+            {g.releases.length > 1 && last.date !== first.date && <span>→ <time datetime={last.date}>{last.date}</time></span>}
+          </p>
+        </div>
+        <ul class="flex flex-wrap content-start gap-1.5" aria-label={chartLabel}>
+          {g.releases.map((h, hi) => (
+            <li>
+              <span
+                class:list={['inline-block border px-2 py-0.5 font-mono text-xs tabular-nums', current && hi === 0 ? 'border-route text-paper' : 'border-line text-ash']}
+                title={h.date}
+              >{h.version}</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    );
+  })}
+</ol>

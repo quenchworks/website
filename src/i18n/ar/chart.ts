@@ -16,6 +16,8 @@ export default {
   'chart.history.chart': 'المخطط',
   'chart.history.app': 'التطبيق',
   'chart.history.date': 'التاريخ',
+  'chart.history.count': 'الإصدارات: {n}',
+  'chart.history.showAll': 'عرض كل الإصدارات ({n})',
   'chart.history.note': 'كل إصدار من المخطط مع إصدار التطبيق الذي ينشره. رقم الترقيع هو تاريخ الإصدار يليه عدّاد لليوم نفسه، فالإصدار 1.3.2026121300 هو أول إصدار من الخط 1.3 بتاريخ 2026-12-13. كل الإصدارات:',
   'chart.ociVersion.heading': 'إصدار OCI للمخطط',
   'chart.deployNote':

@@ -16,6 +16,8 @@ export default {
   'chart.history.chart': 'Chart',
   'chart.history.app': 'App',
   'chart.history.date': 'Date',
+  'chart.history.count': 'Releases: {n}',
+  'chart.history.showAll': 'Show every release ({n})',
   'chart.history.note': 'Each chart version with the app version it deploys. The patch is the release date plus a same-day counter, so 1.3.2026121300 is the first 1.3 release of 2026-12-13. Every version:',
   'chart.ociVersion.heading': 'Chart OCI version',
   'chart.deployNote':

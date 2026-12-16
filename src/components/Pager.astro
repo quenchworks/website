@@ -18,8 +18,10 @@ interface Props {
   total: number;
   /** delta of numbered pages shown either side of the current one. */
   delta?: number;
+  /** Path before the page number: "page/" gives <base>/page/2; "" gives <base>/2 (category pages). */
+  segment?: string;
 }
-const { base, current, total, delta = 1 } = Astro.props;
+const { base, current, total, delta = 1, segment = 'page/' } = Astro.props;
 
 type PageToken = number | 'ellipsis';
 
@@ -41,7 +43,7 @@ function generatePageList(cur: number, tot: number, d: number): PageToken[] {
 }
 
 /** URL for a page number. Page 1 maps to the base path, not /page/1. */
-const hrefFor = (p: number) => (p <= 1 ? `${base}/` : `${base}/page/${p}/`);
+const hrefFor = (p: number) => (p <= 1 ? `${base}/` : `${base}/${segment}${p}/`);
 
 const BTN_BASE =
   'inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border px-3 py-1.5 font-mono text-xs uppercase tracking-widest transition-colors duration-200 focus-visible:outline-2';
