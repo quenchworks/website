@@ -241,8 +241,8 @@
     "category": "Databases & engines",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "priority": "exploring",
-    "note": "Distributed graph database over pluggable storage backends. Measured 2026-09-26: the newest release (1.1.0, 2024-11) carries 57 vulnerable packages (4 CRITICAL, 35 HIGH) in its dist. The project is active but has not released since; shipping at 0 CVEs needs a from-source Maven build with dependency management across the tree."
+    "priority": "next",
+    "note": "Distributed graph database over pluggable storage backends. Sized 2026-12-18 at 1.2.0 (released 2026-10-25): the distribution scans 51 vulnerable packages (5 CRITICAL, 128 HIGH findings), but 34 of them sit inside the Spark and Hadoop jars of the OLAP graph computer and the HBase shaded client (Jetty 9.4, Spark 3.3.2, protobuf 2.5.0, guava 14), and the Jetty 10 findings come with the Solr client (10.0.26 is the last Jetty 10 on Maven Central). The plan: a JanusGraph Server image for the CQL (Cassandra, ScyllaDB), BerkeleyDB and in-memory backends with Elasticsearch and Lucene indexes, without OLAP, HBase, Bigtable or Solr, and the rest swapped on their own lines: gremlin-shaded 3.8.3 (jackson 2.18.12), guava, opentelemetry-api and context 1.67.0, bcprov, amqp-client, kerby, lz4, snappy and jline; logback goes, since the server logs through log4j2."
   },
   {
     "name": "Wazuh",
