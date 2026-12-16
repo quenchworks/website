@@ -98,6 +98,7 @@ export default {
   'detail.upstream': 'Proyecto original:',
   'detail.chartsUsed': 'Charts utilizados:',
   "detail.meta.image": "Imagen {name} · QuenchWorks",
+  "detail.meta.imageRef": "Imagen",
   "detail.meta.chart": "Chart {name} · QuenchWorks",
   "detail.meta.runtime": "Imagen base {name} · QuenchWorks",
 } as const;

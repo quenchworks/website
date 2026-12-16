@@ -147,7 +147,9 @@ async function fetchPackageDetailUncached(slug: string): Promise<AhDetail | null
   const snap = snapshotSecurity(slug);
   const snapOnly = (): AhDetail | null =>
     snap.securityTotal !== undefined
-      ? ({ signed: false, signatures: [], versions: [], security: snap.security, securityTotal: snap.securityTotal } as unknown as AhDetail)
+      // No answer from ArtifactHub (404 or a rate limit) is not evidence of an unsigned chart:
+      // every chart release cosign-signs, so keep the same default as the listing fallback.
+      ? ({ signed: true, signatures: [], versions: [], security: snap.security, securityTotal: snap.securityTotal } as unknown as AhDetail)
       : null;
   try {
     const res = await fetch(`${API}/packages/helm/${repo}/${slug}`, {
