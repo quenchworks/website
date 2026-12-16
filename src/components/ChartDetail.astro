@@ -91,7 +91,7 @@ const fresh = vmeta?.published ? freshness(vmeta.published) : undefined;
 // simply omit the section.
 const secAll = (security as Record<string, any>)[entry.slug];
 // the chart deploys the image at appVersion, show that version's report (falls back to latest)
-const secRec = secAll?.versions?.find((v: any) => v.version === appVersion) ?? secAll;
+const ownRec = secAll?.versions?.find((v: any) => v.version === appVersion) ?? secAll;
 // Every image the chart pins, each resolved digest -> version -> that version's scan,
 // so the report has one row per image the way ArtifactHub's does.
 const reportImages = (entry.images ?? []).map(({ name, image }) => {
@@ -99,8 +99,18 @@ const reportImages = (entry.images ?? []).map(({ name, image }) => {
   const ver = images.find((i) => i.slug === name)?.versions?.find((v) => v.digest === digest)?.version;
   const rec = (security as Record<string, any>)[name];
   const vrec = (ver && rec?.versions?.find((v: any) => v.version === ver)) || rec;
-  return vrec ? { subject: `${name} ${vrec.version ?? ver ?? ''}`.trim(), cves: vrec.cves ?? [] } : null;
-}).filter((x): x is { subject: string; cves: any[] } => x !== null);
+  return vrec ? { subject: `${name} ${vrec.version ?? ver ?? ''}`.trim(), cves: vrec.cves ?? [], rec: vrec } : null;
+}).filter((x): x is { subject: string; cves: any[]; rec: any } => x !== null);
+// A stack has no image of its own: its record is the sum of the images it pins, graded
+// by the worst of them (score too), so the security section still shows.
+const GRADES = ['A+', 'A', 'B', 'C', 'D', 'F'];
+const sum = (k: string) => reportImages.reduce((n, im) => n + (im.rec[k] ?? 0), 0);
+const secRec = ownRec ?? (reportImages.length ? {
+  critical: sum('critical'), high: sum('high'), medium: sum('medium'), low: sum('low'), unknown: sum('unknown'),
+  total: sum('total'), fixable: sum('fixable'), cves: reportImages.flatMap((im) => im.cves),
+  grade: reportImages.map((im) => im.rec.grade).sort((x, y) => GRADES.indexOf(y) - GRADES.indexOf(x))[0],
+  score: Math.min(...reportImages.map((im) => im.rec.score ?? 100)),
+} : undefined);
 const sevs: [string, number][] = secRec
   ? [
       [t('detail.security.critical'), secRec.critical],
