@@ -29,7 +29,7 @@
     "license": "MIT",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Read-it-later service that saves web articles for offline reading, with tags, annotations, e-book export and mobile apps. v2.6.17, PHP (Symfony) on PostgreSQL, MySQL or SQLite. Added 2026-11-15. HELD 2026-11-15: 2.6.x is on Symfony 4.4 (EOL) and guzzle 5 (157 findings, framework majors). Re-check when 2.7.0 (Symfony 5.4) is released. Re-checked 2026-12-14: 2.6.19 is still on Symfony 4.4 and 2.7.0-alpha.2 moves to Symfony 5.4, also end of life. Sized 2026-12-18 at 2.6.19: the release bundles Guzzle 5.3.4 (86 fixable findings in its PHP dependencies, fixes two majors up) and jQuery 1.x in the browser bundle (9 fixable). Held until a release moves off Guzzle 5. images#309.",
+    "note": "Read-it-later service that saves web articles for offline reading, with tags, annotations, e-book export and mobile apps. v2.6.17, PHP (Symfony) on PostgreSQL, MySQL or SQLite. Added 2026-11-15. HELD 2026-11-15: 2.6.x is on Symfony 4.4 (EOL) and guzzle 5 (157 findings, framework majors). Re-check when 2.7.0 (Symfony 5.4) is released. Re-checked 2026-12-14: 2.6.19 is still on Symfony 4.4 and 2.7.0-alpha.2 moves to Symfony 5.4, also end of life. Sized 2026-12-16 at 2.6.19: the release bundles Guzzle 5.3.4 (86 fixable findings in its PHP dependencies, fixes two majors up) and jQuery 1.x in the browser bundle (9 fixable). Held until a release moves off Guzzle 5. images#309.",
     "blocked": true,
     "blockedReason": "2.6.17 runs on Symfony 4.4 (EOL) and guzzle 5: 157 findings that need framework major upgrades, not dependency floats. 2.7.0 (Symfony 5.4) is alpha.1 as of 2026-11-15."
   },
@@ -106,7 +106,7 @@
     "license": "GPL-2.0-or-later",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Ruby discussion and forum platform backed by PostgreSQL and Redis. Measured 2026-09-29 at 2026.9.0: the Gemfile.lock and pnpm-lock.yaml scan clean and Wolfi has ruby-3.4, ImageMagick 7, pngquant and oxipng, but two native gems ship only prebuilt binaries the scanner cannot see into: libv8-node (V8 for mini_racer, which PrettyText needs; a source build is a multi-hour Node V8 compile per arch) and sass-embedded (a bundled dart-sass, needed at runtime for theme CSS; Wolfi has the Dart SDK, so that half is buildable). Held on the V8 build. Re-checked 2026-12-18 at v2026.12.0: still mini_racer 0.22.2 on the prebuilt libv8-node 24.12.0.1 and sass-embedded 1.108.2, and Wolfi still packages no libv8; held."
+    "note": "Ruby discussion and forum platform backed by PostgreSQL and Redis. Measured 2026-09-29 at 2026.9.0: the Gemfile.lock and pnpm-lock.yaml scan clean and Wolfi has ruby-3.4, ImageMagick 7, pngquant and oxipng, but two native gems ship only prebuilt binaries the scanner cannot see into: libv8-node (V8 for mini_racer, which PrettyText needs; a source build is a multi-hour Node V8 compile per arch) and sass-embedded (a bundled dart-sass, needed at runtime for theme CSS; Wolfi has the Dart SDK, so that half is buildable). Held on the V8 build. Re-checked 2026-12-16 at v2026.12.0: still mini_racer 0.22.2 on the prebuilt libv8-node 24.12.0.1 and sass-embedded 1.108.2, and Wolfi still packages no libv8; held."
   },
   {
     "name": "Moodle",
@@ -114,7 +114,7 @@
     "license": "GPL-3.0-or-later",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "PHP learning management system backed by MySQL, MariaDB, or PostgreSQL. Measured 2026-09-29 at 5.2.3: the PHP side is fixable (5.2 runs composer install at build, so guzzle, psr7, aws-sdk-php, php-jwt, slim and jmespath float like mediawiki), but the H5P editor ships a prebuilt CKEditor 5 43.0.0 bundle (CVE-2024-45613, CVE-2026-28343 fixed only in 47.6.0; lodash-es CVE-2026-4800 HIGH). The fix is a four-major rebuild of a custom H5P build nothing would test, so the image is held until Moodle updates that bundle. Re-checked 2026-12-18 at 5.3.2: the H5P editor (h5plib v128) still bundles CKEditor 5 43.0.0. Hold stands. images#310."
+    "note": "PHP learning management system backed by MySQL, MariaDB, or PostgreSQL. Measured 2026-09-29 at 5.2.3: the PHP side is fixable (5.2 runs composer install at build, so guzzle, psr7, aws-sdk-php, php-jwt, slim and jmespath float like mediawiki), but the H5P editor ships a prebuilt CKEditor 5 43.0.0 bundle (CVE-2024-45613, CVE-2026-28343 fixed only in 47.6.0; lodash-es CVE-2026-4800 HIGH). The fix is a four-major rebuild of a custom H5P build nothing would test, so the image is held until Moodle updates that bundle. Re-checked 2026-12-16 at 5.3.2: the H5P editor (h5plib v128) still bundles CKEditor 5 43.0.0. Hold stands. images#310."
   },
   {
     "name": "SuiteCRM",
@@ -122,7 +122,7 @@
     "license": "AGPL-3.0-only",
     "licenseClean": "agpl",
     "priority": "planned",
-    "note": "PHP customer relationship management application backed by MySQL or MariaDB. Measured 2026-10-04 on 8.10.2: the shipped frontend is Angular 18 (203 yarn.lock findings, fixed only in Angular 19 and later) and api-platform/core v3.4.17 is fixed only in v4, so both need major ports upstream; guzzle and flysystem would float. Held until SuiteCRM moves to Angular 19+ and api-platform 4. Re-checked 2026-12-18 at 8.10.3 (2026-12-15): still Angular 18.2.14 and api-platform/core 3.4.17. Hold stands. images#310."
+    "note": "PHP customer relationship management application backed by MySQL or MariaDB. Measured 2026-10-04 on 8.10.2: the shipped frontend is Angular 18 (203 yarn.lock findings, fixed only in Angular 19 and later) and api-platform/core v3.4.17 is fixed only in v4, so both need major ports upstream; guzzle and flysystem would float. Held until SuiteCRM moves to Angular 19+ and api-platform 4. Re-checked 2026-12-16 at 8.10.3 (2026-12-15): still Angular 18.2.14 and api-platform/core 3.4.17. Hold stands. images#310."
   },
   {
     "name": "DocuSeal",
@@ -168,7 +168,7 @@
     "license": "GPL-2.0-only",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Self-hosted media server for movies, music, and live TV. Built 2026-09-29 from Wolfi's jellyfin 12.1 apks and it gates clean (0 fixable CVEs, boot test passes), but it is held: libSkiaSharp.so, a prebuilt NuGet binary from a Debian 10 clang 13 build, statically links libjpeg-turbo 2.1.5.1 (behind several upstream security fixes), libpng and other image libraries the scanner cannot see. Needs Skia built against the system libraries. The recipe is committed as blocked. Re-checked 2026-12-18 at 12.4: it pins SkiaSharp 3.119.4, whose libSkiaSharp.so is still the Debian 10 clang 13 build with libjpeg-turbo 2.1.5.1 compiled in (libpng is current, 1.6.58). Hold stands. images#310."
+    "note": "Self-hosted media server for movies, music, and live TV. Built 2026-09-29 from Wolfi's jellyfin 12.1 apks and it gates clean (0 fixable CVEs, boot test passes), but it is held: libSkiaSharp.so, a prebuilt NuGet binary from a Debian 10 clang 13 build, statically links libjpeg-turbo 2.1.5.1 (behind several upstream security fixes), libpng and other image libraries the scanner cannot see. Needs Skia built against the system libraries. The recipe is committed as blocked. Re-checked 2026-12-16 at 12.4: it pins SkiaSharp 3.119.4, whose libSkiaSharp.so is still the Debian 10 clang 13 build with libjpeg-turbo 2.1.5.1 compiled in (libpng is current, 1.6.58). Hold stands. images#310."
   },
   {
     "name": "Open WebUI",
@@ -234,7 +234,7 @@
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Distributed graph database over pluggable storage backends. Sized 2026-12-18 at 1.2.0 (released 2026-10-25): the distribution scans 51 vulnerable packages (5 CRITICAL, 128 HIGH findings), but 34 of them sit inside the Spark and Hadoop jars of the OLAP graph computer and the HBase shaded client (Jetty 9.4, Spark 3.3.2, protobuf 2.5.0, guava 14), and the Jetty 10 findings come with the Solr client (10.0.26 is the last Jetty 10 on Maven Central). The plan: a JanusGraph Server image for the CQL (Cassandra, ScyllaDB), BerkeleyDB and in-memory backends with Elasticsearch and Lucene indexes, without OLAP, HBase, Bigtable or Solr, and the rest swapped on their own lines: gremlin-shaded 3.8.3 (jackson 2.18.12), guava, opentelemetry-api and context 1.67.0, bcprov, amqp-client, kerby, lz4, snappy and jline; logback goes, since the server logs through log4j2."
+    "note": "Distributed graph database over pluggable storage backends. Sized 2026-12-16 at 1.2.0 (released 2026-10-25): the distribution scans 51 vulnerable packages (5 CRITICAL, 128 HIGH findings), but 34 of them sit inside the Spark and Hadoop jars of the OLAP graph computer and the HBase shaded client (Jetty 9.4, Spark 3.3.2, protobuf 2.5.0, guava 14), and the Jetty 10 findings come with the Solr client (10.0.26 is the last Jetty 10 on Maven Central). The plan: a JanusGraph Server image for the CQL (Cassandra, ScyllaDB), BerkeleyDB and in-memory backends with Elasticsearch and Lucene indexes, without OLAP, HBase, Bigtable or Solr, and the rest swapped on their own lines: gremlin-shaded 3.8.3 (jackson 2.18.12), guava, opentelemetry-api and context 1.67.0, bcprov, amqp-client, kerby, lz4, snappy and jline; logback goes, since the server logs through log4j2."
   },
   {
     "name": "Wazuh",
@@ -274,7 +274,7 @@
     "license": "MIT",
     "licenseClean": "clean",
     "priority": "exploring",
-    "note": "Self-hosted Git server with built-in CI/CD, issues and kanban (Java). Heavier than Gitea/Gogs but far lighter than GitLab; an all-in-one gitops-stack backend option. Measured 2026-10-07 at 16.8.5 (47 findings): jackson-databind/core 2.22.2 in lib/ swap cleanly, but Hazelcast 5.7.0 (its newest release) relocates jackson 2.21.2 and tools.jackson 3.1.2 under com/hazelcast/shaded/, which needs a bytecode relocation rewrite or a Hazelcast release; logback 1.4.14 needs the 1.5 line; boot/ ships prebuilt Tanuki wrapper binaries. HELD 2026-11-23: OneDev 17.x cannot ship as open source. The MIT repo's ce profile builds, but the server does not boot: Guice finds no implementation for ClusterService, AuditService, StorageService, SubscriptionService and JobTerminalService, which live in the server-ee git submodule (https://code.onedev.io/onedev/server-ee.git, private: clone asks for credentials). The upstream distribution bundles io.onedev.server-ee-17.2.2.jar with license-key classes. Prepared and kept for a re-check: Hazelcast 5.7.0 rebuilt from source with jackson 2.21.7/3.1.7 and org.json 20260719 scans 0. Re-check when server-ee becomes public or the core services move back into server-core. Re-checked 2026-12-17 at v17.2.11: server-ee still asks for credentials and ClusterService has no public implementation."
+    "note": "Self-hosted Git server with built-in CI/CD, issues and kanban (Java). Heavier than Gitea/Gogs but far lighter than GitLab; an all-in-one gitops-stack backend option. Measured 2026-10-07 at 16.8.5 (47 findings): jackson-databind/core 2.22.2 in lib/ swap cleanly, but Hazelcast 5.7.0 (its newest release) relocates jackson 2.21.2 and tools.jackson 3.1.2 under com/hazelcast/shaded/, which needs a bytecode relocation rewrite or a Hazelcast release; logback 1.4.14 needs the 1.5 line; boot/ ships prebuilt Tanuki wrapper binaries. HELD 2026-11-23: OneDev 17.x cannot ship as open source. The MIT repo's ce profile builds, but the server does not boot: Guice finds no implementation for ClusterService, AuditService, StorageService, SubscriptionService and JobTerminalService, which live in the server-ee git submodule (https://code.onedev.io/onedev/server-ee.git, private: clone asks for credentials). The upstream distribution bundles io.onedev.server-ee-17.2.2.jar with license-key classes. Prepared and kept for a re-check: Hazelcast 5.7.0 rebuilt from source with jackson 2.21.7/3.1.7 and org.json 20260719 scans 0. Re-check when server-ee becomes public or the core services move back into server-core. Re-checked 2026-12-16 at v17.2.11: server-ee still asks for credentials and ClusterService has no public implementation."
   },
   {
     "name": "Percona XtraDB Cluster Operator",
@@ -389,7 +389,7 @@
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "exploring",
-    "note": "Horizontally scalable, multi-tenant Prometheus storage. Held 2026-10-05: four prometheus/prometheus CVEs (two HIGH) are fixed only in 0.311.3 (Prometheus 3.11.3), but Cortex 1.21.1 is on 0.308.1 and imports tsdb/errors, removed in Prometheus 3.10; Cortex master is on 0.309.1 and still imports it. Unblocks when a Cortex release moves to Prometheus 3.11. Re-checked 2026-12-18: 1.22.0 is still on Prometheus v0.309.1, and raising it fails to build (pkg/util imports tsdb/errors, which newer Prometheus removed). images#310."
+    "note": "Horizontally scalable, multi-tenant Prometheus storage. Held 2026-10-05: four prometheus/prometheus CVEs (two HIGH) are fixed only in 0.311.3 (Prometheus 3.11.3), but Cortex 1.21.1 is on 0.308.1 and imports tsdb/errors, removed in Prometheus 3.10; Cortex master is on 0.309.1 and still imports it. Unblocks when a Cortex release moves to Prometheus 3.11. Re-checked 2026-12-16: 1.22.0 is still on Prometheus v0.309.1, and raising it fails to build (pkg/util imports tsdb/errors, which newer Prometheus removed). images#310."
   },
   {
     "name": "Kubeflow Pipelines",
@@ -517,7 +517,7 @@
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Kubeflow Spark operator: SparkApplication and ScheduledSparkApplication resources. v2.6.0, Go. Added 2026-11-13 (operators track). Held 2026-11-14: the operator image must carry the Spark distribution (it runs spark-submit), and our Spark build is a long Maven build whose package other recipes cannot reuse yet. Re-checked 2026-12-18 (v2.6.1, built on Spark 4.2.1): Wolfi now packages spark-4.1 (4.1.2), but it scans with 62 fixable findings (jackson-databind 2.12, 2.19 and 2.21, netty 4.2.13, guava, lz4-java) and is a minor line behind, so it is no shortcut."
+    "note": "Kubeflow Spark operator: SparkApplication and ScheduledSparkApplication resources. v2.6.0, Go. Added 2026-11-13 (operators track). Held 2026-11-14: the operator image must carry the Spark distribution (it runs spark-submit), and our Spark build is a long Maven build whose package other recipes cannot reuse yet. Re-checked 2026-12-16 (v2.6.1, built on Spark 4.2.1): Wolfi now packages spark-4.1 (4.1.2), but it scans with 62 fixable findings (jackson-databind 2.12, 2.19 and 2.21, netty 4.2.13, guava, lz4-java) and is a minor line behind, so it is no shortcut."
   },
   {
     "name": "Team Chat Stack",
@@ -739,6 +739,6 @@
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "exploring",
-    "note": "Reactive Python notebook, run as an app or an editing server. Sized 2026-12-18 at 0.26.1: the installed Python packages (27) have no findings, but the web UI ships prebuilt inside the wheel, where a scan cannot see its JavaScript libraries, and its lockfile has 71 fixable findings, some in browser code (dompurify 2.5.9). Needs the frontend rebuilt from source with those raised before it can ship."
+    "note": "Reactive Python notebook, run as an app or an editing server. Sized 2026-12-16 at 0.26.1: the installed Python packages (27) have no findings, but the web UI ships prebuilt inside the wheel, where a scan cannot see its JavaScript libraries, and its lockfile has 71 fixable findings, some in browser code (dompurify 2.5.9). Needs the frontend rebuilt from source with those raised before it can ship."
   }
 ]
