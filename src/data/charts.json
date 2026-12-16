@@ -907,7 +907,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121500",
+    "chartVersion": "1.2.2026121600",
     "appVersion": "3.21.0",
     "description": "Apache APISIX, the cloud-native API gateway built on OpenResty/LuaJIT: dynamic routing, load balancing, authentication and observability driven by an etcd-backed control plane and a REST Admin API. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/apisix",
@@ -924,7 +924,7 @@
       },
       {
         "name": "etcd",
-        "image": "ghcr.io/quenchworks/images/etcd@sha256:5e7e63418757d51763644c652baabcaf4c7551e4ae2f4dd92ef685c034d45b7c"
+        "image": "ghcr.io/quenchworks/images/etcd@sha256:00f92a2849b45428cbcfc7980073f906a91a1503a24b03ed38bc94227f8d1cf9"
       }
     ],
     "valuesKeys": [
@@ -1034,7 +1034,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026121500",
+    "chartVersion": "1.3.2026121600",
     "appVersion": "3.19.0",
     "description": "Apache APISIX in decoupled (hybrid) mode: a control plane that owns the Admin API, data planes that only proxy, a 3-member etcd they share over mutual TLS, and the APISIX Ingress Controller writing routes through the control plane. The stack generates the etcd CA, server and client certificates and keeps them across upgrades. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "46706803-2cc8-4b2e-919e-4d05735f4502",
@@ -1056,7 +1056,7 @@
       },
       {
         "name": "etcd",
-        "image": "ghcr.io/quenchworks/images/etcd@sha256:5e7e63418757d51763644c652baabcaf4c7551e4ae2f4dd92ef685c034d45b7c"
+        "image": "ghcr.io/quenchworks/images/etcd@sha256:00f92a2849b45428cbcfc7980073f906a91a1503a24b03ed38bc94227f8d1cf9"
       },
       {
         "name": "apisix-ingress-controller",
@@ -12620,11 +12620,11 @@
     "tier": "critical",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
-    "appVersion": "3.7.4",
+    "chartVersion": "1.1.2026121600",
+    "appVersion": "3.7.5",
     "description": "Distributed, strongly consistent key-value store using Raft consensus. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/etcd",
-    "imageDigest": "sha256:5e7e63418757d51763644c652baabcaf4c7551e4ae2f4dd92ef685c034d45b7c",
+    "imageDigest": "sha256:00f92a2849b45428cbcfc7980073f906a91a1503a24b03ed38bc94227f8d1cf9",
     "repositoryID": "98517665-9758-4b43-aa34-1f32a092ab19",
     "upstream": "https://github.com/etcd-io/etcd",
     "chartRef": "oci://ghcr.io/quenchworks/charts/etcd",
@@ -12632,7 +12632,7 @@
     "images": [
       {
         "name": "etcd",
-        "image": "ghcr.io/quenchworks/images/etcd@sha256:5e7e63418757d51763644c652baabcaf4c7551e4ae2f4dd92ef685c034d45b7c"
+        "image": "ghcr.io/quenchworks/images/etcd@sha256:00f92a2849b45428cbcfc7980073f906a91a1503a24b03ed38bc94227f8d1cf9"
       }
     ],
     "valuesKeys": [
@@ -40592,6 +40592,101 @@
     ]
   },
   {
+    "slug": "reposilite",
+    "name": "reposilite",
+    "category": "CI/CD & registry",
+    "summary": "Reposilite: a lightweight Maven repository manager that hosts and proxies Maven and Gradle artifacts, with a web UI and access tokens. The upstream release jar, sha256-pinned, on openjdk-25-jre. No shell, uid 1001, port 8080, data in /app/data, log files in /tmp.",
+    "tier": "standard",
+    "license": "Apache-2.0",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026121700",
+    "appVersion": "3.6.9",
+    "description": "Reposilite: a lightweight Maven repository manager that hosts and proxies Maven and Gradle artifacts, with a web UI and access tokens. Hardened by QuenchWorks: nonroot, read-only root, no shell, CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/reposilite",
+    "imageDigest": "sha256:7a6beec65c489905a4bffea867237d89b5a64bb7bf76510c2ba12504a4b37292",
+    "repositoryID": "dbc26aaa-86e3-40a7-9eb5-41882ddc30ab",
+    "port": 8080,
+    "upstream": "https://reposilite.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/reposilite",
+    "ahCategory": "integration-delivery",
+    "images": [
+      {
+        "name": "reposilite",
+        "image": "ghcr.io/quenchworks/images/reposilite@sha256:7a6beec65c489905a4bffea867237d89b5a64bb7bf76510c2ba12504a4b37292"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.digest",
+      "image.pullPolicy",
+      "nameOverride",
+      "admin",
+      "admin.enabled",
+      "admin.name",
+      "admin.secret",
+      "admin.existingSecret",
+      "admin.existingSecretKey",
+      "extraArgs",
+      "persistence",
+      "persistence.enabled",
+      "persistence.existingClaim",
+      "persistence.storageClass",
+      "persistence.accessModes",
+      "persistence.size",
+      "persistence.annotations",
+      "resources",
+      "resources.requests",
+      "resources.limits",
+      "service",
+      "service.type",
+      "service.port",
+      "service.annotations",
+      "service.externalTrafficPolicy",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.servicePort",
+      "ingress.hosts",
+      "ingress.tls",
+      "podLabels",
+      "podAnnotations",
+      "nodeSelector",
+      "affinity",
+      "tolerations",
+      "topologySpreadConstraints",
+      "priorityClassName",
+      "schedulerName",
+      "terminationGracePeriodSeconds",
+      "extraEnvVars",
+      "extraEnvVarsCM",
+      "extraEnvVarsSecret",
+      "extraVolumes",
+      "extraVolumeMounts",
+      "initContainers",
+      "sidecars",
+      "lifecycleHooks",
+      "podSecurityContext",
+      "containerSecurityContext",
+      "livenessProbe",
+      "readinessProbe",
+      "customLivenessProbe",
+      "customReadinessProbe",
+      "customStartupProbe",
+      "serviceAccount",
+      "serviceAccount.create",
+      "serviceAccount.name",
+      "serviceAccount.annotations",
+      "networkPolicy",
+      "networkPolicy.enabled",
+      "networkPolicy.allowExternal",
+      "podDisruptionBudget",
+      "podDisruptionBudget.enabled",
+      "podDisruptionBudget.minAvailable"
+    ]
+  },
+  {
     "slug": "rest-server",
     "name": "rest-server",
     "category": "Storage & platform",
@@ -51012,11 +51107,11 @@
     "tier": "standard",
     "license": "GPL-3.0+",
     "licenseClean": "agpl",
-    "chartVersion": "1.0.2026121400",
+    "chartVersion": "1.0.2026121600",
     "appVersion": "5.11.3",
     "description": "Wallos: self-hosted subscription and recurring-cost tracker with currencies, notifications, statistics and TOTP 2FA, on SQLite, with the first account created at install and registration closed. Hardened by QuenchWorks: nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/wallos",
-    "imageDigest": "sha256:d8f49500a22c86893e3ecb64aef989c56b489843d335ab5aec26470934c50d2a",
+    "imageDigest": "sha256:91590ca58d2744f8221e53a713ba67a98c82864b634df285402bfda147a4b958",
     "repositoryID": "de74587a-a9bc-4b49-95f8-8b22c5def18f",
     "port": 8080,
     "upstream": "https://github.com/ellite/Wallos",
@@ -51025,7 +51120,7 @@
     "images": [
       {
         "name": "wallos",
-        "image": "ghcr.io/quenchworks/images/wallos@sha256:d8f49500a22c86893e3ecb64aef989c56b489843d335ab5aec26470934c50d2a"
+        "image": "ghcr.io/quenchworks/images/wallos@sha256:91590ca58d2744f8221e53a713ba67a98c82864b634df285402bfda147a4b958"
       }
     ],
     "valuesKeys": [
