@@ -210,21 +210,33 @@ const ld = {
     )}
 
 
-    <section class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-      {([
-        [t('detail.meta.signed'), signed ? t('detail.meta.signedValue') : t('chart.field.no')],
-        [t('detail.meta.sbom'), t('detail.meta.sbomOnImage')],
-        [t('detail.meta.provenance'), t('detail.meta.provenanceValue')],
-        [t('detail.meta.architectures'), t('detail.meta.archValue')],
-        [t('detail.meta.runsAs'), 'nonroot (uid 1001)'],
-        [t('detail.meta.rootFs'), t('detail.meta.rootFsValue')],
-        ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel]] as [string, string][] : []),
-      ] as [string, string][]).map(([k, v]) => (
-        <div class="rounded-lg border border-line bg-graphite p-3">
-          <div class="font-mono text-[10px] uppercase tracking-widest text-ash">{k}</div>
-          <div class="mt-1 text-sm font-medium text-paper">{v}</div>
-        </div>
-      ))}
+    {/* One ruled spec table in place of seven boxes and the key/value list that used to
+        sit inside Install the chart: every fact once, in the plate's station-table form. */}
+    <section class="mt-6 border-t border-keyline">
+      <dl class="grid text-sm sm:grid-cols-2 sm:gap-x-10">
+        {([
+          [t('chart.field.chartVersion'), version, 'mono'],
+          ...(isLatest ? [[t('chart.field.appVersion'), appVersion ?? 'n/a', 'mono']] : []),
+          // Rows ArtifactHub answers are left out when it did not answer, never guessed.
+          ...(ah?.chartLicense ? [[t('chart.field.chartLicense'), ah.chartLicense, '']] : []),
+          [t('chart.field.appLicense'), entry.license, entry.caution ? 'caution' : ''],
+          [t('chart.field.signed'), signed ? t('chart.field.signedKeyless') : t('chart.field.signedNo'), ''],
+          [t('detail.meta.provenance'), t('detail.meta.provenanceValue'), ''],
+          [t('detail.meta.sbom'), t('detail.meta.sbomOnImage'), ''],
+          ...(isLatest && ah?.hasValuesSchema !== undefined ? [[t('chart.field.valuesSchema'), ah.hasValuesSchema ? t('chart.field.yes') : t('chart.field.no'), '']] : []),
+          [t('detail.meta.architectures'), t('detail.meta.archValue'), 'mono'],
+          [t('detail.meta.runsAs'), 'nonroot (uid 1001)', 'mono'],
+          [t('detail.meta.rootFs'), t('detail.meta.rootFsValue'), ''],
+          ...(entry.port ? [[t('chart.field.servicePort'), String(entry.port), 'mono']] : []),
+          ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel, 'mono']] : []),
+          ...(releaseDate ? [[isLatest ? t('chart.field.lastPublished') : t('chart.field.released'), releaseDate, 'mono']] : []),
+        ] as [string, string, string][]).map(([k, v, kind]) => (
+          <div class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
+            <dt class="font-mono text-[11px] uppercase tracking-widest text-ash/70">{k}</dt>
+            <dd class:list={['text-end font-medium text-paper', kind === 'mono' && 'font-mono tabular-nums', kind === 'caution' && 'text-amber-400']}><bdi>{v}</bdi></dd>
+          </div>
+        ))}
+      </dl>
     </section>
 
     {entry.caution && (
@@ -346,16 +358,6 @@ const ld = {
         </>
       )}
 
-      <dl class="mt-5 space-y-2.5 text-sm">
-        <div class="flex justify-between gap-3"><dt class="text-ash">{t('chart.field.chartVersion')}</dt><dd class="font-medium">{version}</dd></div>
-        {isLatest && <div class="flex justify-between gap-3"><dt class="text-ash">{t('chart.field.appVersion')}</dt><dd class="font-medium">{appVersion ?? 'n/a'}</dd></div>}
-        <div class="flex justify-between gap-3"><dt class="text-ash">{t('chart.field.chartLicense')}</dt><dd class="font-medium">{ah?.chartLicense ?? 'MIT'}</dd></div>
-        <div class="flex justify-between gap-3"><dt class="text-ash">{t('chart.field.appLicense')}</dt><dd class:list={['font-medium', entry.caution ? 'text-amber-400' : '']}>{entry.license}</dd></div>
-        {entry.port && <div class="flex justify-between gap-3"><dt class="text-ash">{t('chart.field.servicePort')}</dt><dd class="font-medium">{entry.port}</dd></div>}
-        <div class="flex justify-between gap-3"><dt class="text-ash">{t('chart.field.signed')}</dt><dd class="font-medium">{signed ? t('chart.field.signedKeyless') : t('chart.field.signedNo')}</dd></div>
-        {isLatest && <div class="flex justify-between gap-3"><dt class="text-ash">{t('chart.field.valuesSchema')}</dt><dd class="font-medium">{ah?.hasValuesSchema ? t('chart.field.yes') : t('chart.field.no')}</dd></div>}
-        {releaseDate && <div class="flex justify-between gap-3"><dt class="text-ash">{isLatest ? t('chart.field.lastPublished') : t('chart.field.released')}</dt><dd class="font-medium">{releaseDate}</dd></div>}
-      </dl>
 
       {/* The values keys make the chart findable in search by the setting it exposes. */}
       {isLatest && entry.valuesKeys?.length && (

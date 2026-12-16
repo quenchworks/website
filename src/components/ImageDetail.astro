@@ -158,24 +158,31 @@ const sevs = sec
       </section>
     )}
 
-    <section class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-      {([
-        [t('detail.meta.imageRef'), `${image}:${pullTag}`, true],
-        [t('detail.meta.signed'), t('detail.meta.signedValue'), false],
-        [t('detail.meta.sbom'), t('detail.meta.sbomOnDigest'), false],
-        [t('detail.meta.provenance'), t('detail.meta.provenanceValue'), false],
-        [t('detail.meta.architectures'), t('detail.meta.archValue'), false],
-        [t('detail.meta.runsAs'), runsAs, false],
-        [t('detail.meta.rootFs'), t('detail.meta.rootFsValue'), false],
-        ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel, false]] as [string, string, boolean][] : []),
-      ] as [string, string, boolean][]).map(([k, v, isImg]) => (
-        <div class="rounded-lg border border-line bg-graphite p-3">
-          <div class="font-mono text-[10px] uppercase tracking-widest text-ash">{k}</div>
-          <div class="mt-1 break-all text-sm font-medium text-paper">
-            {isImg ? <a href={pkgUrl} class="underline-offset-4 transition-colors hover:text-ash hover:underline">{v}</a> : v}
-          </div>
+    {/* One ruled spec table (the plate's station table) in place of eight boxes and a
+        second key/value list further down that repeated half of them. */}
+    <section class="mt-6 border-t border-keyline">
+      <dl class="grid text-sm sm:grid-cols-2 sm:gap-x-10">
+        <div class="col-span-full flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line py-3">
+          <dt class="font-mono text-[11px] uppercase tracking-widest text-ash/70">{t('detail.meta.imageRef')}</dt>
+          <dd class="min-w-0 break-all font-mono text-sm text-paper" dir="ltr"><a href={pkgUrl} class="underline-offset-4 hover:underline">{image}:{pullTag}</a></dd>
         </div>
-      ))}
+        {([
+          [t('detail.field.appVersion'), pullTag ?? 'n/a', true],
+          [t('detail.field.license'), entry.license, false],
+          [t('detail.meta.signed'), t('detail.meta.signedValue'), false],
+          [t('detail.meta.provenance'), t('detail.meta.provenanceValue'), false],
+          [t('detail.meta.sbom'), t('detail.meta.sbomOnDigest'), false],
+          [t('detail.meta.architectures'), t('detail.meta.archValue'), true],
+          [t('detail.meta.runsAs'), runsAs, true],
+          [t('detail.meta.rootFs'), t('detail.meta.rootFsValue'), false],
+          ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel, true]] as [string, string, boolean][] : []),
+        ] as [string, string, boolean][]).map(([k, v, mono]) => (
+          <div class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
+            <dt class="font-mono text-[11px] uppercase tracking-widest text-ash/70">{k}</dt>
+            <dd class:list={['text-end font-medium text-paper', mono && 'font-mono tabular-nums', k === t('detail.field.license') && entry.caution && 'text-amber-400']}><bdi>{v}</bdi></dd>
+          </div>
+        ))}
+      </dl>
     </section>
 
     {allVersions.length > 0 && (
@@ -300,13 +307,6 @@ const sevs = sec
         </>
       )}
 
-      <dl class="mt-5 space-y-2.5 text-sm">
-        <div class="flex justify-between gap-3"><dt class="text-ash">{t('detail.field.appVersion')}</dt><dd class="font-medium">{pullTag ?? 'n/a'}</dd></div>
-        <div class="flex justify-between gap-3"><dt class="text-ash">{t('detail.meta.architectures')}</dt><dd class="font-medium">amd64, arm64</dd></div>
-        <div class="flex justify-between gap-3"><dt class="text-ash">{t('detail.meta.runsAs')}</dt><dd class="font-medium">{runsAs}</dd></div>
-        <div class="flex justify-between gap-3"><dt class="text-ash">{t('detail.meta.rootFs')}</dt><dd class="font-medium">{t('detail.meta.rootFsValue')}</dd></div>
-        <div class="flex justify-between gap-3"><dt class="text-ash">{t('detail.field.license')}</dt><dd class:list={['font-medium', entry.caution ? 'text-amber-400' : '']}>{entry.license}</dd></div>
-      </dl>
 
       <p class="mt-5 font-mono text-xs uppercase tracking-widest text-ash">{t('detail.verify.heading')}</p>
       <p class="mt-2 text-sm leading-relaxed text-ash">
