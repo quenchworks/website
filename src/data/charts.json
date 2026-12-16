@@ -900,6 +900,76 @@
     ]
   },
   {
+    "slug": "apicurio-registry",
+    "name": "apicurio-registry",
+    "category": "Messaging",
+    "summary": "Apicurio Registry, the API and schema registry (Avro, Protobuf, JSON Schema, OpenAPI, AsyncAPI) with a Confluent-compatible API. The upstream Quarkus distribution on openjdk-21-jre, with guava and org.json swapped to fixed releases and the opentelemetry-api tracestate parser backported from 1.67.0. In-memory H2 by default, PostgreSQL by environment; no shell, uid 1001.",
+    "tier": "standard",
+    "license": "Apache-2.0",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026121800",
+    "appVersion": "3.4.1",
+    "description": "Apicurio Registry, the API and schema registry: Avro, Protobuf, JSON Schema, OpenAPI and AsyncAPI artifacts with versions, rules and a Confluent-compatible API for Kafka serdes. In-memory H2 for a quick start, PostgreSQL (bundled or external) for production. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/apicurio-registry",
+    "imageDigest": "sha256:6fa5e41d2df79eaf2c528d86fc2abdff91ca75ad9bcfe6972f305b42c5b9797f",
+    "repositoryID": "69a93163-4fe3-4506-85f4-c1b2028280cc",
+    "port": 8080,
+    "upstream": "https://www.apicur.io/registry/",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/apicurio-registry",
+    "ahCategory": "streaming-messaging",
+    "images": [
+      {
+        "name": "apicurio-registry",
+        "image": "ghcr.io/quenchworks/images/apicurio-registry@sha256:6fa5e41d2df79eaf2c528d86fc2abdff91ca75ad9bcfe6972f305b42c5b9797f"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.digest",
+      "image.pullPolicy",
+      "nameOverride",
+      "fullnameOverride",
+      "imagePullSecrets",
+      "storage",
+      "postgresql",
+      "postgresql.enabled",
+      "postgresql.auth",
+      "postgresql.primary",
+      "externalDatabase",
+      "externalDatabase.url",
+      "externalDatabase.existingSecret",
+      "externalDatabase.usernameKey",
+      "externalDatabase.passwordKey",
+      "replicas",
+      "extraEnvVars",
+      "podAnnotations",
+      "javaOpts",
+      "resources",
+      "resources.requests",
+      "resources.limits",
+      "nodeSelector",
+      "tolerations",
+      "affinity",
+      "service",
+      "service.type",
+      "service.port",
+      "service.managementPort",
+      "service.httpsPort",
+      "tls",
+      "tls.enabled",
+      "tls.existingSecret",
+      "tls.certManager",
+      "tls.selfSigned",
+      "serviceAccount",
+      "serviceAccount.create",
+      "serviceAccount.name",
+      "serviceAccount.annotations",
+      "podSecurityContext",
+      "containerSecurityContext"
+    ]
+  },
+  {
     "slug": "apisix",
     "name": "apisix",
     "category": "Gateway",
@@ -3656,7 +3726,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.6.2026121500",
+    "chartVersion": "1.6.2026121600",
     "appVersion": "0.63.22",
     "description": "Metabase (dashboards and questions) with ClickHouse (columnar analytics database) and PostgreSQL (Metabase's application database): Metabase is set up at install with an administrator and ClickHouse as a data source. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "d9d5809d-8e2e-4583-b095-04cf08941860",
@@ -3671,7 +3741,7 @@
     "images": [
       {
         "name": "metabase",
-        "image": "ghcr.io/quenchworks/images/metabase@sha256:bad9c3f9ef9f91cd5a431a265248116adf11c4a387696f16f848355c1204bbb0"
+        "image": "ghcr.io/quenchworks/images/metabase@sha256:68b30af41d64727d4715f00a3a264ee21953b9fb0f81bde0197a290aa4cda5bc"
       },
       {
         "name": "clickhouse",
@@ -11451,7 +11521,7 @@
   {
     "slug": "druid",
     "name": "druid",
-    "category": "Workflow & data",
+    "category": "Databases & engines",
     "summary": "Apache Druid: a real-time analytics database for fast OLAP queries over event data. The binary distribution, sha256-pinned, on openjdk-25-jre; one role per container (coordinator, overlord, broker, historical, middleManager, indexer, router), config from the classpath. The Hadoop-backed extensions (HDFS, ORC, Parquet, Kerberos) and the Google extension are left out. No shell, uid 1001, data in /var/lib/druid.",
     "tier": "standard",
     "license": "Apache-2.0",
@@ -15997,7 +16067,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026121501",
+    "chartVersion": "1.2.2026121601",
     "appVersion": "19.6.4",
     "description": "GitLab CE: the Git forge, CI/CD and container registry front end, as webservice (Puma + Workhorse), Sidekiq, Gitaly and gitlab-shell on QuenchWorks images built from the MIT gitlab-foss source, with the bundled PostgreSQL and Valkey. Hardened by QuenchWorks: CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/gitlab",
@@ -16012,11 +16082,11 @@
       },
       {
         "name": "gitlab-workhorse",
-        "image": "ghcr.io/quenchworks/images/gitlab-workhorse@sha256:d662060e8ea669f3bce0b40f623b603e390b45c664c877dcfe1d9aa5a0c681a9"
+        "image": "ghcr.io/quenchworks/images/gitlab-workhorse@sha256:7cc3b08a4f4f2d29e5d4f22bab0da1c4cf4a081a7ad52d482803f0758b286f82"
       },
       {
         "name": "gitaly",
-        "image": "ghcr.io/quenchworks/images/gitaly@sha256:a869d198972616a0eea795225140ba1950711dc6735b6c67276d1a09217f5005"
+        "image": "ghcr.io/quenchworks/images/gitaly@sha256:275fa1891bbabae49ad75dc2b2281dd344d002ce3fa8b0a520d0c3c676317483"
       },
       {
         "name": "gitlab-shell",
@@ -28900,11 +28970,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.3.2026121500",
+    "chartVersion": "1.3.2026121600",
     "appVersion": "0.65.10",
     "description": "Metabase open-source edition: self-service BI and dashboards, with its application database on a bundled PostgreSQL. Hardened by QuenchWorks, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/metabase",
-    "imageDigest": "sha256:bad9c3f9ef9f91cd5a431a265248116adf11c4a387696f16f848355c1204bbb0",
+    "imageDigest": "sha256:68b30af41d64727d4715f00a3a264ee21953b9fb0f81bde0197a290aa4cda5bc",
     "repositoryID": "d0d770bc-9f20-456f-8dfc-3d1055a5722a",
     "port": 3000,
     "upstream": "https://www.metabase.com",
@@ -28913,7 +28983,7 @@
     "images": [
       {
         "name": "metabase",
-        "image": "ghcr.io/quenchworks/images/metabase@sha256:bad9c3f9ef9f91cd5a431a265248116adf11c4a387696f16f848355c1204bbb0"
+        "image": "ghcr.io/quenchworks/images/metabase@sha256:68b30af41d64727d4715f00a3a264ee21953b9fb0f81bde0197a290aa4cda5bc"
       },
       {
         "name": "postgresql",
