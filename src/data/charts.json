@@ -45323,8 +45323,8 @@
     "tier": "standard",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121500",
-    "appVersion": "8.0.8",
+    "chartVersion": "1.0.2026121600",
+    "appVersion": "8.0.9",
     "description": "Suricata: network intrusion detection on every node, matching traffic against the Emerging Threats open rules and writing alerts as EVE JSON. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/suricata",
     "imageDigest": "sha256:99ccd6c34c02af4119f574d369034d904eaf0c3a596573c0e11df94647ed5893",
@@ -51638,6 +51638,63 @@
       "podDisruptionBudget",
       "podDisruptionBudget.enabled",
       "podDisruptionBudget.minAvailable"
+    ]
+  },
+  {
+    "slug": "wazuh",
+    "name": "wazuh",
+    "category": "Datastore",
+    "summary": "Hardened wazuh image, built from source on Wolfi.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026121600",
+    "appVersion": "5.0.0",
+    "description": "Wazuh SIEM and XDR: the indexer and the manager (agent listener, analysis engine, Server API). Hardened by QuenchWorks as CVE-gated images, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/wazuh",
+    "repositoryID": "a6bb28df-e74b-43fa-bb70-d0f5755e206e",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/wazuh",
+    "ahCategory": "security",
+    "images": [
+      {
+        "name": "wazuh-indexer",
+        "image": "ghcr.io/quenchworks/images/wazuh-indexer@sha256:2ebcb71c9936dbd8b8a410b35c9159a361447103d4df222f09940d70dfdb6ada"
+      },
+      {
+        "name": "wazuh-manager",
+        "image": "ghcr.io/quenchworks/images/wazuh-manager@sha256:b0c5969e5816a4e100b2eb1cf0dca4cbc6a029008aad8914bb226ec0fe2538d3"
+      }
+    ],
+    "valuesKeys": [
+      "nameOverride",
+      "fullnameOverride",
+      "commonLabels",
+      "commonAnnotations",
+      "podLabels",
+      "podAnnotations",
+      "imagePullSecrets",
+      "nodeSelector",
+      "tolerations",
+      "affinity",
+      "priorityClassName",
+      "secrets",
+      "secrets.existingSecret",
+      "indexer",
+      "indexer.image",
+      "indexer.heapSize",
+      "indexer.resources",
+      "indexer.persistence",
+      "indexer.service",
+      "indexer.engine",
+      "indexer.extraEnvVars",
+      "manager",
+      "manager.image",
+      "manager.resources",
+      "manager.persistence",
+      "manager.service",
+      "manager.certSans",
+      "manager.extraEnvVars"
     ]
   },
   {
