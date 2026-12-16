@@ -29,10 +29,15 @@ export default {
   'lang.label': 'اللغة',
   'theme.toLight': 'التبديل إلى المظهر الفاتح',
   'theme.toDark': 'التبديل إلى المظهر الداكن',
-  'footer.resources': 'الموارد',
   'footer.developers': 'المطوّرون',
   'footer.project': 'المشروع',
   'footer.tagline':
     'مرخّص بموجب MIT. مبني بشكل مستقل وغير تابع لأي مورّد خارجي.',
-  'footer.builtBy': 'بناه',
+  'nav.catalog': 'الكتالوج',
+  'a11y.closeMenu': 'إغلاق القائمة',
+  'footer.drawnBy': 'رسمه',
+  'footer.licence': 'الترخيص',
+  'footer.built': 'تاريخ البناء',
+  'footer.sheet': 'اللوحة',
+  'footer.feed': 'الخلاصة',
 } as const;

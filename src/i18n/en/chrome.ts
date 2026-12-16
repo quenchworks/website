@@ -29,10 +29,15 @@ export default {
   'lang.label': 'Language',
   'theme.toLight': 'Switch to the light theme',
   'theme.toDark': 'Switch to the dark theme',
-  'footer.resources': 'Resources',
   'footer.developers': 'Developers',
   'footer.project': 'Project',
   'footer.tagline':
     'MIT licensed. Built independently, not affiliated with any upstream vendor.',
-  'footer.builtBy': 'Built by',
+  'nav.catalog': 'Catalog',
+  'a11y.closeMenu': 'Close menu',
+  'footer.drawnBy': 'Drawn by',
+  'footer.licence': 'Licence',
+  'footer.built': 'Built',
+  'footer.sheet': 'Sheet',
+  'footer.feed': 'Feed',
 } as const;

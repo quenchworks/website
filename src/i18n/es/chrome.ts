@@ -29,10 +29,15 @@ export default {
   'lang.label': 'Idioma',
   'theme.toLight': 'Cambiar al tema claro',
   'theme.toDark': 'Cambiar al tema oscuro',
-  'footer.resources': 'Recursos',
   'footer.developers': 'Desarrolladores',
   'footer.project': 'Proyecto',
   'footer.tagline':
     'Con licencia MIT. Desarrollado de forma independiente, sin afiliación con ningún proveedor.',
-  'footer.builtBy': 'Hecho por',
+  'nav.catalog': 'Catálogo',
+  'a11y.closeMenu': 'Cerrar menú',
+  'footer.drawnBy': 'Dibujado por',
+  'footer.licence': 'Licencia',
+  'footer.built': 'Generado',
+  'footer.sheet': 'Lámina',
+  'footer.feed': 'Canal',
 } as const;
