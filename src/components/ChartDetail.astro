@@ -92,6 +92,15 @@ const fresh = vmeta?.published ? freshness(vmeta.published) : undefined;
 const secAll = (security as Record<string, any>)[entry.slug];
 // the chart deploys the image at appVersion, show that version's report (falls back to latest)
 const secRec = secAll?.versions?.find((v: any) => v.version === appVersion) ?? secAll;
+// Every image the chart pins, each resolved digest -> version -> that version's scan,
+// so the report has one row per image the way ArtifactHub's does.
+const reportImages = (entry.images ?? []).map(({ name, image }) => {
+  const digest = image.split('@')[1];
+  const ver = images.find((i) => i.slug === name)?.versions?.find((v) => v.digest === digest)?.version;
+  const rec = (security as Record<string, any>)[name];
+  const vrec = (ver && rec?.versions?.find((v: any) => v.version === ver)) || rec;
+  return vrec ? { subject: `${name} ${vrec.version ?? ver ?? ''}`.trim(), cves: vrec.cves ?? [] } : null;
+}).filter((x): x is { subject: string; cves: any[] } => x !== null);
 const sevs: [string, number][] = secRec
   ? [
       [t('detail.security.critical'), secRec.critical],
@@ -279,7 +288,7 @@ const ld = {
               : secRec.fixable
                 ? <span class="font-mono text-[11px] uppercase tracking-widest text-amber-300">{secRec.fixable} fixable · rebuild clears {secRec.fixable === 1 ? 'it' : 'them'}</span>
                 : <span class="font-mono text-[11px] uppercase tracking-widest text-ash">{secRec.total} open · no upstream fix yet</span>}
-            <CveReport cves={secRec.cves} subject={`${entry.slug} ${secRec.version ?? appVersion ?? ''}`.trim()} />
+            <CveReport cves={secRec.cves} subject={`${entry.slug} ${secRec.version ?? appVersion ?? ''}`.trim()} images={reportImages.length ? reportImages : undefined} />
           </div>
         </div>
         <div class="mt-4 grid grid-cols-5 gap-3 text-center">

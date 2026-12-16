@@ -72,7 +72,7 @@ export default {
   'detail.security.image': 'Imagen',
   'detail.security.rating': 'Calificación',
   'detail.security.total': 'Total',
-  'detail.security.detected': 'Se detectaron {n} vulnerabilidades ({u} únicas) en esta imagen.',
+  'detail.security.detected': 'Se detectaron {n} vulnerabilidades ({u} únicas).',
   'detail.security.uniqueN': 'Vulnerabilidades únicas ({n})',
   'detail.security.allN': 'Todas las vulnerabilidades ({n})',
   'detail.security.details': 'Detalle de vulnerabilidades',

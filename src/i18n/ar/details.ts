@@ -72,7 +72,7 @@ export default {
   'detail.security.image': 'الصورة',
   'detail.security.rating': 'التقييم',
   'detail.security.total': 'المجموع',
-  'detail.security.detected': 'رُصدت {n} ثغرة ({u} فريدة) في هذه الصورة.',
+  'detail.security.detected': 'رُصدت {n} ثغرة ({u} فريدة).',
   'detail.security.uniqueN': 'الثغرات الفريدة ({n})',
   'detail.security.allN': 'كل الثغرات ({n})',
   'detail.security.details': 'تفاصيل الثغرات',
