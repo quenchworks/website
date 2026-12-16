@@ -3,6 +3,7 @@
 // If AH is unreachable, callers fall back to static catalog values so a deploy never breaks.
 
 import securitySnapshot from './security.json';
+import chartsJson from './charts.json';
 import { compareVersionsDesc } from './versions';
 
 const API = 'https://artifacthub.io/api/v1';
@@ -11,8 +12,27 @@ const repoOf = (slug: string) => `quench-${slug}`;
 
 // Per-image CVE summary from the committed snapshot (scripts/scan-images.mjs, nightly Trivy scan).
 // Used everywhere instead of the rate-limited live call so the build never blanks.
+// A stack is an umbrella chart with no image of its own: its grade is the worst of the
+// images it deploys, and its counts are their sum. Scanned images only; none scanned = no grade.
+const GRADES = ['A+', 'A', 'B', 'C', 'D', 'F'];
+const stackImages = new Map<string, string[]>(
+  (chartsJson as { slug: string; stack?: boolean; images?: { name: string }[] }[])
+    .filter((c) => c.stack && c.images?.length)
+    .map((c) => [c.slug, c.images!.map((i) => i.name)]),
+);
+function stackRecord(name: string): Record<string, any> | undefined {
+  const recs = (stackImages.get(name) ?? []).map((i) => (securitySnapshot as Record<string, any>)[i]).filter(Boolean);
+  if (!recs.length) return undefined;
+  const sum = (k: string) => recs.reduce((n, r) => n + (r[k] ?? 0), 0);
+  const worst = recs.reduce((w, r) => (GRADES.indexOf(r.grade) > GRADES.indexOf(w) ? r.grade : w), 'A+');
+  return {
+    critical: sum('critical'), high: sum('high'), medium: sum('medium'), low: sum('low'), unknown: sum('unknown'),
+    total: sum('total'), fixable: sum('fixable'), grade: worst, score: Math.min(...recs.map((r) => r.score ?? 100)),
+  };
+}
+
 function snapshotSecurity(name: string): { security?: SecuritySummary; securityTotal?: number } {
-  const rec = (securitySnapshot as Record<string, any>)[name];
+  const rec = (securitySnapshot as Record<string, any>)[name] ?? stackRecord(name);
   if (!rec) return {};
   return {
     security: {
@@ -80,7 +100,7 @@ async function fetchArtifactHubUncached(): Promise<Record<string, AhFacts>> {
   }
   // Overlay the committed CVE snapshot so every package has reliable security data
   // even when the live call was rate-limited or returned a subset.
-  for (const name of Object.keys(securitySnapshot as Record<string, any>)) {
+  for (const name of [...Object.keys(securitySnapshot as Record<string, any>), ...stackImages.keys()]) {
     out[name] = {
       ...(out[name] ?? { signed: true, signatures: [], repo: repoOf(name), url: '', version: '' }),
       ...snapshotSecurity(name),

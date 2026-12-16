@@ -352,7 +352,7 @@ const dataset = all.map((e) => {
           <div class="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
             <span class="rounded bg-ink px-2 py-0.5">{categoryName(lang, e.category)}</span>
             <span class="rounded bg-ink px-2 py-0.5">{e.tier}</span>
-            <span class:list={['rounded bg-ink px-2 py-0.5', e.caution ? 'text-amber-400' : '']}>{e.license}</span>
+            {e.license !== 'Unknown' && <span class:list={['rounded bg-ink px-2 py-0.5', e.caution ? 'text-amber-400' : '']}>{e.license}</span>}
             {(e.operator || e.crds?.length) && <span class="rounded border border-line px-2 py-0.5">{t('catalog.list.badgeOperator')}</span>}
           </div>
         </a>
@@ -651,7 +651,7 @@ const dataset = all.map((e) => {
       <div class="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
         <span class="rounded bg-ink px-2 py-0.5">${esc(e.categoryLabel)}</span>
         <span class="rounded bg-ink px-2 py-0.5">${esc(e.tier)}</span>
-        <span class="${licCls}">${esc(e.license)}</span>
+        ${e.license !== 'Unknown' ? `<span class="${licCls}">${esc(e.license)}</span>` : ''}
         ${e.operator ? `<span class="rounded border border-line px-2 py-0.5">${esc(tOperator)}</span>` : ''}
       </div>
     </a></li>`;
