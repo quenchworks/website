@@ -1,5 +1,5 @@
 # Build stage: uv resolves and installs into a project venv, fast.
-FROM ghcr.io/quenchworks/images/uv:0.13.15 AS build
+FROM ghcr.io/quenchworks/images/uv:0.13.16 AS build
 USER root
 WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
