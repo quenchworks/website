@@ -17,6 +17,9 @@ export interface CveRow {
   url?: string | null;
   targets?: string[];
   targetsMore?: number;
+  desc?: string | null;
+  cvss?: { source: string; vector: string; score: number | null } | null;
+  modified?: string | null;
 }
 
 interface Props {
@@ -36,12 +39,57 @@ const chip = (s: string) =>
     ? 'border-red-500/40 bg-red-500/10 text-red-300'
     : s === 'MEDIUM'
       ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
-      : 'border-line bg-ink text-ash';
+      : s === 'UNKNOWN'
+        ? 'border-sky-500/40 bg-sky-500/10 text-sky-300'
+        : 'border-line bg-ink text-ash';
 
-// The targets a finding was seen in (deduped rows union them), supplementary detail,
-// so it rides along as a tooltip instead of a seventh column.
-const where = (r: CveRow) =>
-  r.targets?.length ? r.targets.join(', ') + (r.targetsMore ? ` +${r.targetsMore} more` : '') : undefined;
+// ArtifactHub's report shape: a severity summary, then findings grouped by the scan
+// target they were seen in, each finding a row that opens to its description.
+const SEVERITIES = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN'];
+const rank = (sev: string) => (SEVERITIES.indexOf(sev) + 1 || SEVERITIES.length + 1);
+const sorted = [...cves].sort((a, b) => rank(a.severity) - rank(b.severity) || a.id.localeCompare(b.id));
+import { gradeTone, GRADE_CHIP } from '../data/grade';
+const countBy = (rows: CveRow[]) => SEVERITIES.map((sev) => rows.filter((c) => c.severity === sev).length);
+// Same rule as scripts/scan-images.mjs gradeOf: the worst known severity sets the letter.
+const gradeOf = (n: number[]) =>
+  n[0] ? 'F' : n[1] ? 'D' : n[2] ? 'C' : n[3] ? 'B' : n[4] ? 'A' : 'A+';
+const all = countBy(cves);
+const uniq = SEVERITIES.map((sev) => new Set(cves.filter((c) => c.severity === sev).map((c) => c.id)).size);
+const uniqTotal = new Set(cves.map((c) => c.id)).size;
+// "ghcr.io/.../x@sha256:... (wolfi 20230201)" is the OS layer: show "wolfi 20230201", as ArtifactHub does.
+const shortTarget = (tg: string) => tg.match(/@sha256:[0-9a-f]+ \((.+)\)$/)?.[1] ?? tg;
+const targets = new Map<string, CveRow[]>();
+for (const r of sorted) {
+  for (const tg of r.targets?.length ? r.targets : [subject]) {
+    const key = shortTarget(tg);
+    if (!targets.has(key)) targets.set(key, []);
+    targets.get(key)!.push(r);
+  }
+}
+// CVSS v3 base metrics, each with its possible values in the order ArtifactHub shows them.
+const METRICS: { group: 'exploitability' | 'impact'; key: string; values: [string, string][] }[] = [
+  { group: 'exploitability', key: 'AV', values: [['P', 'vP'], ['L', 'vL'], ['A', 'vA'], ['N', 'vN']] },
+  { group: 'exploitability', key: 'AC', values: [['H', 'vH'], ['L', 'vLow']] },
+  { group: 'exploitability', key: 'PR', values: [['H', 'vH'], ['L', 'vLow'], ['N', 'vNone']] },
+  { group: 'exploitability', key: 'UI', values: [['R', 'vR'], ['N', 'vNone']] },
+  { group: 'exploitability', key: 'S', values: [['U', 'vU'], ['C', 'vCh']] },
+  { group: 'impact', key: 'C', values: [['N', 'vNone'], ['L', 'vLow'], ['H', 'vH']] },
+  { group: 'impact', key: 'I', values: [['N', 'vNone'], ['L', 'vLow'], ['H', 'vH']] },
+  { group: 'impact', key: 'A', values: [['N', 'vNone'], ['L', 'vLow'], ['H', 'vH']] },
+];
+const parseVector = (v: string) => Object.fromEntries(v.split('/').slice(1).map((p) => p.split(':')));
+const tk = (k: string) => t(`cvss.${k}` as Parameters<typeof t>[0]);
+const scoreSeverity = (n: number) => (n >= 9 ? 'CRITICAL' : n >= 7 ? 'HIGH' : n >= 4 ? 'MEDIUM' : 'LOW');
+const BAR = ['bg-red-500', 'bg-red-500/70', 'bg-amber-500', 'bg-ash/40', 'bg-sky-500'];
+// How bad each CVSS value is, for the underline under the selected one.
+const TONE: Record<string, Record<string, string>> = {
+  AV: { P: 'ok', L: 'warn', A: 'warn', N: 'bad' }, AC: { H: 'warn', L: 'bad' },
+  PR: { H: 'ok', L: 'warn', N: 'bad' }, UI: { R: 'warn', N: 'bad' }, S: { U: 'warn', C: 'bad' },
+  C: { N: 'ok', L: 'warn', H: 'bad' }, I: { N: 'ok', L: 'warn', H: 'bad' }, A: { N: 'ok', L: 'warn', H: 'bad' },
+};
+const UNDER: Record<string, string> = { ok: 'border-b-emerald-500', warn: 'border-b-amber-500', bad: 'border-b-red-500' };
+const th = 'border border-line px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-ash';
+const td = 'border border-line px-3 py-2 text-center font-mono text-sm tabular-nums text-paper';
 ---
 
 {cves.length > 0 && (
@@ -52,7 +100,7 @@ const where = (r: CveRow) =>
       commandfor={dialogId}
       command="show-modal"
       aria-haspopup="dialog"
-      class="rounded-lg border border-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-paper transition-colors duration-200 hover:border-paper/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+      class="border border-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-paper transition-colors duration-200 hover:border-paper/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
     >
       {t('detail.security.fullReport')}
     </button>
@@ -62,63 +110,157 @@ const where = (r: CveRow) =>
       data-cve-dialog
       closedby="any"
       aria-labelledby={`${dialogId}-title`}
-      class="m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-4xl rounded-xl border border-line bg-graphite p-0 text-paper backdrop:bg-ink/70 backdrop:backdrop-blur-sm"
+      class="m-auto flex max-h-[90vh] w-[calc(100%-2rem)] max-w-6xl flex-col border border-line bg-graphite p-0 text-paper backdrop:bg-ink/80 not-open:hidden"
     >
-      <div class="p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 id={`${dialogId}-title`} class="text-lg font-semibold tracking-tight">{t('detail.security.reportHeading')}</h2>
-          <span class="font-mono text-[10px] uppercase tracking-widest tabular-nums text-ash">{subject} · {cves.length} CVE</span>
-        </div>
-        <div class="mt-4 max-h-[60vh] overflow-auto">
-          <table class="w-full min-w-[34rem] text-start text-sm">
-            <thead>
-              <tr class="border-b border-line font-mono text-[10px] uppercase tracking-widest text-ash">
-                <th scope="col" class="py-2 pe-4 font-medium">{t('detail.security.colCve')}</th>
-                <th scope="col" class="py-2 pe-4 font-medium">{t('detail.security.colSeverity')}</th>
-                <th scope="col" class="py-2 pe-4 font-medium">{t('detail.security.colPackage')}</th>
-                <th scope="col" class="py-2 pe-4 font-medium">{t('detail.security.colInstalled')}</th>
-                <th scope="col" class="py-2 pe-4 font-medium">{t('detail.security.colFixed')}</th>
-                <th scope="col" class="py-2 font-medium">{t('detail.security.colTitle')}</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-line/60">
-              {cves.map((r) => (
-                <tr>
-                  <td class="py-2.5 pe-4 font-mono text-xs">
-                    {r.url ? (
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" class="text-paper underline-offset-4 hover:underline">{r.id}</a>
-                    ) : (
-                      <span class="text-paper">{r.id}</span>
-                    )}
-                  </td>
-                  <td class="py-2.5 pe-4">
-                    <span class:list={['inline-flex items-center rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest', chip(r.severity)]}>{r.severity}</span>
-                  </td>
-                  <td class="py-2.5 pe-4 font-mono text-xs text-ash" title={where(r)}>{r.pkg ?? ', '}</td>
-                  <td class="py-2.5 pe-4 font-mono text-xs tabular-nums text-ash">{r.installed ?? ', '}</td>
-                  <td class="py-2.5 pe-4 font-mono text-xs tabular-nums">
-                    {r.fixed
-                      ? <span class="text-paper">{r.fixed}</span>
-                      : <span class="text-ash">, <span class="uppercase tracking-widest text-[10px] text-ash/70">{t('detail.security.notFixable')}</span></span>}
-                  </td>
-                  <td class="py-2.5 text-ash">{r.title ?? ', '}</td>
-                </tr>
-              ))}
-            </tbody>
+      <header class="flex items-center justify-between gap-4 border-b border-keyline bg-ink px-6 py-4">
+        <h2 id={`${dialogId}-title`} class="text-xl font-bold tracking-tight">{t('detail.security.reportHeading')}</h2>
+        <button type="button" commandfor={dialogId} command="close" data-cve-close aria-label={t('detail.security.close')} class="p-1 text-ash hover:text-route">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+
+      <div class="min-h-0 flex-1 overflow-y-auto px-6 py-6">
+        <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-paper">{t('detail.security.summary')}</h3>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead><tr>
+              <th class:list={[th, 'text-start']}>{t('detail.security.image')}</th>
+              <th class={th}>{t('detail.security.rating')}</th>
+              {SEVERITIES.map((sev) => <th class={th}>{sev}</th>)}
+              <th class={th}>{t('detail.security.total')}</th>
+            </tr></thead>
+            <tbody><tr>
+              <td class="border border-line px-3 py-2 font-mono text-sm text-paper" dir="ltr">{subject}</td>
+              <td class={td}><span class:list={['inline-flex border px-1.5 text-[11px] font-bold', GRADE_CHIP[gradeTone(gradeOf(all), true)]]}>{gradeOf(all)}</span></td>
+              {all.map((n) => <td class={td}>{n}</td>)}
+              <td class:list={[td, 'font-bold']}>{cves.length}</td>
+            </tr></tbody>
           </table>
         </div>
-        <div class="mt-6 flex justify-end">
-          <button
-            type="button"
-            data-cve-close
-            commandfor={dialogId}
-            command="close"
-            class="rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper"
-          >
-            {t('detail.security.close')}
-          </button>
-        </div>
+        <p class="mt-5 text-base text-ash">{t('detail.security.detected').replace('{n}', String(cves.length)).replace('{u}', String(uniqTotal))}</p>
+        {([['uniqueN', uniq, uniqTotal], ['allN', all, cves.length]] as const).map(([key, n, total]) => (
+          <div class="mt-4">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-ash">{t(`detail.security.${key}`).replace('{n}', String(total))}</p>
+            <div class="mt-1.5 flex h-6 w-full gap-px bg-ink" role="img" aria-label={SEVERITIES.map((sev, i) => `${sev} ${n[i]}`).join(', ')}>
+              {n.map((c, i) => c > 0 && (
+                <span class:list={['grid min-w-8 place-items-center', BAR[i]]} style={`flex-grow:${c}`}>
+                  <span class="bg-ink px-1.5 font-mono text-[11px] font-bold tabular-nums text-paper">{c}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <h3 class="mt-10 font-mono text-xs font-bold uppercase tracking-widest text-paper">{t('detail.security.details')}</h3>
+        <p class="mt-3 flex items-center gap-2 font-mono text-sm">
+          <span class="text-[11px] uppercase tracking-widest text-ash">{t('detail.security.image')}:</span>
+          <span class="font-bold text-paper" dir="ltr">{subject}</span>
+        </p>
+        {[...targets].map(([target, rows], ti) => {
+          const n = countBy(rows);
+          return (
+            <details class="group/target mt-2 ms-4" open={ti === 0}>
+              <summary class="flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 py-1.5 font-mono text-sm marker:text-ash">
+                <span class="text-[11px] uppercase tracking-widest text-ash">{t('detail.security.target')}:</span>
+                <span class="min-w-0 break-all font-semibold text-paper" dir="ltr">{target}</span>
+                <span class="text-[11px] uppercase tracking-widest text-ash">{t('detail.security.rating')}:</span>
+                <span class:list={['border px-1.5 text-[11px] font-bold', GRADE_CHIP[gradeTone(gradeOf(n), true)]]}>{gradeOf(n)}</span>
+                <span class="border border-line bg-ink px-2 py-0.5 text-[11px] text-ash group-open/target:hidden">{t('detail.security.show')}</span>
+                <span class="hidden border border-line bg-ink px-2 py-0.5 text-[11px] text-ash group-open/target:inline">{t('detail.security.hide')}</span>
+              </summary>
+              <div class="mt-2 overflow-x-auto">
+                <table class="w-full border-collapse">
+                  <thead><tr>{SEVERITIES.map((sev) => <th class={th}>{sev}</th>)}<th class={th}>{t('detail.security.total')}</th></tr></thead>
+                  <tbody><tr>{n.map((c) => <td class={td}>{c}</td>)}<td class:list={[td, 'font-bold']}>{rows.length}</td></tr></tbody>
+                </table>
+              </div>
+              <div class="mt-4" dir="ltr">
+                <div class="grid grid-cols-[minmax(0,1.5fr)_5.5rem_minmax(0,1fr)] gap-x-3 bg-ink px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-ash sm:grid-cols-[13rem_7rem_minmax(0,1fr)_9rem_9rem]">
+                  <span>{t('detail.security.colCve')}</span>
+                  <span>{t('detail.security.colSeverity')}</span>
+                  <span>{t('detail.security.colPackage')}</span>
+                  <span class="hidden sm:block">{t('detail.security.colInstalled')}</span>
+                  <span class="hidden sm:block">{t('detail.security.colFixed')}</span>
+                </div>
+                {rows.map((r) => (
+                  <details class="group/row border-b border-line">
+                    <summary class="grid cursor-pointer grid-cols-[minmax(0,1.5fr)_5.5rem_minmax(0,1fr)] items-center gap-x-3 px-3 py-2 font-mono text-sm hover:bg-ink/60 sm:grid-cols-[13rem_7rem_minmax(0,1fr)_9rem_9rem]">
+                      <span class="flex min-w-0 items-center gap-1.5 text-paper">
+                        <svg viewBox="0 0 24 24" class="size-3 shrink-0 text-ash transition-transform group-open/row:rotate-90" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                        <span class="truncate">{r.id}</span>
+                      </span>
+                      <span class="flex items-center gap-2 text-[11px] uppercase tracking-widest text-ash">
+                        <span class:list={['size-3 shrink-0', BAR[rank(r.severity) - 1] ?? 'bg-line']} aria-hidden="true" />{r.severity}
+                      </span>
+                      <span class="truncate text-paper">{r.pkg ?? '-'}</span>
+                      <span class="hidden truncate tabular-nums text-ash sm:block">{r.installed ?? '-'}</span>
+                      <span class="hidden truncate tabular-nums sm:block">
+                        {r.fixed ? <span class="text-paper">{r.fixed}</span> : <span class="text-[11px] uppercase tracking-widest text-ash/70">{t('detail.security.notFixable')}</span>}
+                      </span>
+                    </summary>
+                    <div class="px-5 pb-6 pt-2 text-sm leading-relaxed text-ash">
+                      <p class="mb-2 font-mono text-xs tabular-nums sm:hidden">{t('detail.security.colInstalled')} {r.installed ?? '-'} · {t('detail.security.colFixed')} {r.fixed ?? t('detail.security.notFixable')}</p>
+                      {r.title && <p class="text-base font-semibold text-paper">{r.title}</p>}
+                      {r.desc && r.desc !== r.title && <p class="mt-2">{r.desc}</p>}
+                      <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+                        {r.url ? (
+                          <a href={r.url} target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-link underline-offset-4 hover:underline">{t('detail.security.advisory')}: {r.id}</a>
+                        ) : <span />}
+                        {r.modified && <p class="font-mono text-[11px] text-ash/70">{tk('updated')} <time datetime={r.modified} class="tabular-nums">{r.modified}</time></p>}
+                      </div>
+                      {r.cvss && (
+                        <div class="mt-5">
+                          <p class="text-base font-semibold text-paper">{tk('cvssSource').replace('{s}', r.cvss.source)}</p>
+                          {r.cvss.score != null && (
+                            <p class="mt-2 font-mono text-sm"><span class="uppercase tracking-widest text-ash">{tk('score')}:</span> <span class="font-bold tabular-nums text-paper">{r.cvss.score.toFixed(1)}</span></p>
+                          )}
+                          <code class="mt-1 block break-all font-mono text-[11px] text-ash/70">{r.cvss.vector}</code>
+                          <div class="mt-4 grid gap-6 lg:grid-cols-2">
+                            {(['exploitability', 'impact'] as const).map((g) => (
+                              <div>
+                                <p class="font-mono text-xs font-bold uppercase tracking-widest text-paper">{tk(g)}</p>
+                                <dl class="mt-2 grid gap-y-1.5">
+                                  {METRICS.filter((x) => x.group === g).map((x) => (
+                                    <div class="grid grid-cols-[10rem_minmax(0,1fr)] items-center gap-x-3">
+                                      <dt class="font-mono text-[11px] uppercase tracking-wider text-ash">{tk(x.key)}:</dt>
+                                      <dd class="grid grid-cols-4 gap-1">
+                                        {x.values.map(([code, label]) => {
+                                          const on = parseVector(r.cvss!.vector)[x.key] === code;
+                                          return (
+                                            <span
+                                              class:list={['border-b-2 bg-ink px-1.5 py-0.5 text-center text-xs', on ? ['font-bold text-paper', UNDER[TONE[x.key][code]]] : 'border-b-transparent text-ash/70']}
+                                              aria-current={on ? 'true' : undefined}
+                                            >{tk(label)}</span>
+                                          );
+                                        })}
+                                      </dd>
+                                    </div>
+                                  ))}
+                                </dl>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </details>
+          );
+        })}
       </div>
+
+      <footer class="flex justify-end border-t border-line px-6 py-3">
+        <button
+          type="button"
+          commandfor={dialogId}
+          command="close"
+          class="border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-route hover:bg-route hover:text-on-route"
+        >
+          {t('detail.security.close')}
+        </button>
+      </footer>
     </dialog>
   </>
 )}

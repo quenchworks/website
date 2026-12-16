@@ -71,6 +71,16 @@ function scoreOf(c) {
 // findings that are a handful of real CVEs), and a 49-row table of the same ID is noise.
 // Duplicates merge into one row whose `targets` is the union (capped, with `targetsMore`).
 // Sorted severity-first, then fixable-first, then id, worst + actionable at the top.
+// CVSS v3 from Trivy's per-source map: NVD first (what ArtifactHub shows), else the vendor's.
+function cvssOf(map) {
+  if (!map) return null;
+  for (const src of ['nvd', 'ghsa', 'redhat', ...Object.keys(map)]) {
+    const m = map[src];
+    if (m?.V3Vector) return { source: src, vector: m.V3Vector, score: m.V3Score ?? null };
+  }
+  return null;
+}
+
 function parseReport(data) {
   const c = { critical: 0, high: 0, medium: 0, low: 0, unknown: 0, fixable: 0 };
   const rows = new Map();
@@ -92,6 +102,10 @@ function parseReport(data) {
           fixed: v.FixedVersion ?? null, // null => nothing to rebuild into yet
           title: v.Title ?? v.Description?.slice(0, 160) ?? null,
           url: v.PrimaryURL ?? (v.References || []).find((u) => /^https?:\/\//.test(u)) ?? null,
+          // The expanded row (ArtifactHub-style): full text, CVSS v3 and when the advisory last changed.
+          desc: v.Description ? (v.Description.length > 1000 ? v.Description.slice(0, 1000).trimEnd() + '…' : v.Description) : null,
+          cvss: cvssOf(v.CVSS),
+          modified: v.LastModifiedDate?.slice(0, 10) ?? null,
           targets: [],
         });
       }
@@ -165,7 +179,8 @@ if (only[0] === '--selftest') {
   const got = parseReport({
     Results: [
       { Target: 'a.jar', Vulnerabilities: [
-        { VulnerabilityID: 'CVE-1', Severity: 'CRITICAL', PkgName: 'q', InstalledVersion: '1', Description: 'd'.repeat(300), References: ['ftp://nope', 'https://ref'] },
+        { VulnerabilityID: 'CVE-1', Severity: 'CRITICAL', PkgName: 'q', InstalledVersion: '1', Description: 'd'.repeat(1200), References: ['ftp://nope', 'https://ref'],
+          LastModifiedDate: '2026-06-01T10:00:00Z', CVSS: { ghsa: { V3Vector: 'CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N', V3Score: 3.9 }, nvd: { V3Vector: 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H', V3Score: 9.8 } } },
         { VulnerabilityID: 'CVE-0', Severity: 'HIGH', PkgName: 'p', InstalledVersion: '1', Title: 't0' }, // no FixedVersion
       ] },
       ...Array.from({ length: 10 }, (_, i) => dupe(`t${i}.jar`)), // same CVE in 10 targets
@@ -180,6 +195,10 @@ if (only[0] === '--selftest') {
   assert.equal(got.cves[2].fixed, null, 'no FixedVersion => null');
   assert.equal(got.cves[0].url, 'https://ref', 'falls back to the first http(s) reference');
   assert.equal(got.cves[0].title.length, 160, 'description truncated to 160');
+  assert.ok(got.cves[0].desc.length === 1001 && got.cves[0].desc.endsWith('…'), 'description capped at 1000 and marked as cut');
+  assert.deepEqual(got.cves[0].cvss, { source: 'nvd', vector: 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H', score: 9.8 }, 'NVD vector preferred');
+  assert.equal(got.cves[0].modified, '2026-06-01');
+  assert.equal(got.cves[2].cvss, null, 'no CVSS => null');
   assert.equal(got.cves[1].targets.length, TARGETS_CAP, 'targets capped');
   assert.equal(got.cves[1].targetsMore, 2, 'and the remainder counted');
   console.error('selftest OK');

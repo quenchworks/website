@@ -1,0 +1,41 @@
+---
+// Home band for the tools QuenchWorks writes besides the catalog. Same copy as /projects
+// (src/i18n/<lang>/pages/projects.ts), so the two never disagree.
+import { getLangFromUrl, localizeUrl } from '../i18n/ui';
+import { pageCopy } from '../i18n/copy';
+import type { Copy } from '../i18n/en/pages/projects';
+
+const lang = getLangFromUrl(Astro.url);
+const tx = pageCopy<Copy>('projects', lang);
+const l = (p: string) => localizeUrl(lang, p);
+---
+
+<section class="mx-auto max-w-5xl px-5 py-16" aria-labelledby="home-projects">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="max-w-2xl">
+      <h2 id="home-projects" class="text-3xl font-bold tracking-tight sm:text-4xl">
+        <a href={l('/projects')} class="hover:text-route">{tx.h1}</a>
+      </h2>
+      <p class="mt-4 text-pretty text-sm leading-relaxed text-ash sm:text-base">{tx.lead}</p>
+    </div>
+  </div>
+  <ul class="mt-8 grid border-t border-keyline sm:grid-cols-2 sm:gap-x-10">
+    {
+      tx.items.map((p) => (
+        <li class="flex flex-col gap-3 border-b border-line py-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 class="font-mono text-xl font-bold text-paper">
+              <a href={l(`/projects/${p.slug}`)} class="hover:text-route">{p.name}</a>
+            </h3>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-ash/70" dir="ltr">{p.meta}</p>
+          </div>
+          <p class="flex-1 text-sm leading-relaxed text-ash">{p.summary}</p>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-widest">
+            <a href={l(`/projects/${p.slug}`)} class="text-paper underline-offset-4 hover:text-route hover:underline">{tx.open}</a>
+            <a href={`https://github.com/quenchworks/${p.slug}`} class="text-ash underline-offset-4 hover:text-paper hover:underline">{tx.source}</a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
