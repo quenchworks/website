@@ -1,5 +1,13 @@
 [
   {
+    "name": "Zammad",
+    "category": "Apps & productivity",
+    "license": "AGPL-3.0",
+    "licenseClean": "agpl",
+    "priority": "next",
+    "note": "Helpdesk and ticketing system: email, chat, phone and social channels in one queue, with a knowledge base (Ruby on Rails, PostgreSQL, Redis, optional Elasticsearch or OpenSearch). Next since 2026-12-17 at 7.3.1: one image runs the Rails server, websocket server and background worker by command; sizing its Gemfile.lock and pnpm lock against the CVE gate."
+  },
+  {
     "name": "SearXNG",
     "category": "Apps & productivity",
     "license": "AGPL-3.0",
@@ -432,14 +440,6 @@
     "note": "Headless browser for rendering, scraping, and PDF export."
   },
   {
-    "name": "ai-stack",
-    "category": "Stacks",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "Ollama (or vLLM) + Open WebUI + Qdrant: self-hosted LLM serving, a chat UI, and a vector DB for retrieval-augmented generation. Ollama, vLLM, LiteLLM and Qdrant are built (llm-stack ships the serving half); Open WebUI still needs an image. Next since 2026-12-17: the UI becomes Langflow (MIT, shipped) instead of Open WebUI (caution license), wired to LiteLLM and Qdrant from llm-stack, so the stack needs no new image."
-  },
-  {
     "name": "analytics-stack",
     "category": "Stacks",
     "license": "Apache-2.0",
@@ -724,5 +724,21 @@
     "licenseClean": "clean",
     "priority": "planned",
     "note": "Project management with work packages, Gantt charts, boards and time tracking (Ruby on Rails, PostgreSQL). v18.0.2. Sized 2026-12-16, HELD: its Gemfile.lock has 21 fixable findings that need three majors it pins against: carrierwave 2.2.7 to 3.x (for image_processing 2.x), rack-protection 3.2 to 4.2 (pinned ~> 3.2.0 in the Gemfile) and ruby_llm 1.16 to 2.x (pinned by its LLM module). The Gemfile also requires Ruby 4.0.10 exactly, and Wolfi has 4.0.9. Re-check when upstream moves to carrierwave 3."
+  },
+  {
+    "name": "Zulip",
+    "category": "Apps & productivity",
+    "license": "Apache-2.0",
+    "licenseClean": "clean",
+    "priority": "exploring",
+    "note": "Team chat organized by topic threads (Python/Django with a pnpm-built web app; PostgreSQL, RabbitMQ, memcached and Redis). Added 2026-12-17 at 13.5: upstream installs with Puppet and runs nginx, uWSGI, Tornado and the queue workers under supervisor, so an image means splitting those into per-process containers."
+  },
+  {
+    "name": "Penpot",
+    "category": "Apps & productivity",
+    "license": "MPL-2.0",
+    "licenseClean": "clean",
+    "priority": "exploring",
+    "note": "Open-source design and prototyping tool, an alternative to Figma (Clojure backend, ClojureScript frontend, a Rust render-wasm module, PostgreSQL and Valkey). Added 2026-12-17 at 2.20.0: three images (backend, frontend, exporter); the exporter renders with a headless Chromium, so it waits with the other Chromium-bound apps."
   }
 ]

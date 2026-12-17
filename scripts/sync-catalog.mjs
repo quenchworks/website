@@ -124,7 +124,7 @@ const NAME = {
 };
 // Stack charts are named by rule, so a new stack needs no entry anywhere: words title-cased,
 // with these spelled as their projects spell them.
-const STACK_WORD = { lgtm: 'LGTM', ml: 'ML', llm: 'LLM', dns: 'DNS', pki: 'PKI', ha: 'HA', cnpg: 'CloudNativePG', mysql: 'MySQL', gitops: 'GitOps' };
+const STACK_WORD = { lgtm: 'LGTM', ml: 'ML', llm: 'LLM', ai: 'AI', iot: 'IoT', otel: 'OTel', bi: 'BI', api: 'API', apisix: 'APISIX', appsec: 'AppSec', vpn: 'VPN', dns: 'DNS', pki: 'PKI', ha: 'HA', cnpg: 'CloudNativePG', mysql: 'MySQL', gitops: 'GitOps' };
 function prettyName(slug) {
   if (NAME[slug]) return NAME[slug];
   if (slug.endsWith('-stack')) {
