@@ -7,6 +7,7 @@ const copy = {
   open: 'Read more',
   source: 'Source',
   chart: 'Helm chart',
+  image: 'Container image',
   items: [
     {
       slug: 'unthrottle',
@@ -25,6 +26,13 @@ const copy = {
       name: 'unevict',
       meta: 'MIT · Go · amd64 + arm64',
       summary: 'Finds the Kubernetes pods the kubelet evicts for ephemeral storage, or is about to, names the check that tripped, reports them per workload, and raises the limit where you opt in.',
+    },
+    {
+      slug: 'qwdiff',
+      name: 'qwdiff',
+      meta: 'MIT · Go · Linux + macOS + Windows',
+      summary: 'Compares two container images and shows what an upgrade changes: findings fixed and introduced, packages, executables, runtime config and size, with an exit code for CI.',
+      imageOnly: true,
     },
   ],
 };

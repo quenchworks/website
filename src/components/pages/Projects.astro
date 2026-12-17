@@ -32,7 +32,7 @@ const l = (p: string) => localizeUrl(lang, p);
             <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em]">
               <a href={l(`/projects/${p.slug}`)} class="btn-cta px-4 py-2.5">{tx.open}</a>
               <a href={`https://github.com/quenchworks/${p.slug}`} class="border border-line px-4 py-2.5 text-paper transition-colors hover:border-route hover:bg-route hover:text-on-route">{tx.source}</a>
-              <a href={l(`/charts/${p.slug}`)} class="border border-line px-4 py-2.5 text-paper transition-colors hover:border-route hover:bg-route hover:text-on-route">{tx.chart}</a>
+              <a href={l(p.imageOnly ? `/images/${p.slug}` : `/charts/${p.slug}`)} class="border border-line px-4 py-2.5 text-paper transition-colors hover:border-route hover:bg-route hover:text-on-route">{p.imageOnly ? tx.image : tx.chart}</a>
             </div>
           </li>
         ))

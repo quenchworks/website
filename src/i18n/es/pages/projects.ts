@@ -9,6 +9,7 @@ const copy: Copy = {
   open: 'Leer más',
   source: 'Código',
   chart: 'Chart de Helm',
+  image: 'Imagen de contenedor',
   items: [
     {
       slug: 'unthrottle',
@@ -27,6 +28,13 @@ const copy: Copy = {
       name: 'unevict',
       meta: 'MIT · Go · amd64 + arm64',
       summary: 'Encuentra los pods de Kubernetes que el kubelet desaloja por almacenamiento efímero, o está a punto de desalojar, nombra la comprobación que saltó, los reporta por carga y sube el límite donde tú lo autorizas.',
+    },
+    {
+      slug: 'qwdiff',
+      name: 'qwdiff',
+      meta: 'MIT · Go · Linux + macOS + Windows',
+      summary: 'Compara dos imágenes de contenedor y muestra qué cambia una actualización: hallazgos corregidos e introducidos, paquetes, ejecutables, configuración de arranque y tamaño, con un código de salida para CI.',
+      imageOnly: true,
     },
   ],
 };

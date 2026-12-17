@@ -9,6 +9,7 @@ const copy: Copy = {
   open: 'اقرأ المزيد',
   source: 'الشيفرة المصدرية',
   chart: 'مخطط Helm',
+  image: 'صورة الحاوية',
   items: [
     {
       slug: 'unthrottle',
@@ -27,6 +28,13 @@ const copy: Copy = {
       name: 'unevict',
       meta: 'MIT · Go · amd64 + arm64',
       summary: 'يعثر على حاويات Kubernetes التي يطردها kubelet بسبب التخزين المؤقت، أو يوشك على طردها، ويسمّي الفحص الذي أطلق الطرد، ويبلّغ عنها حسب عبء العمل، ويرفع الحد حيث تسمح.',
+    },
+    {
+      slug: 'qwdiff',
+      name: 'qwdiff',
+      meta: 'MIT · Go · Linux + macOS + Windows',
+      summary: 'يقارن بين صورتَي حاوية ويُظهر ما تغيّره الترقية: الثغرات المُصلحة والجديدة، والحزم، والملفات التنفيذية، وإعدادات التشغيل، والحجم، مع رمز خروج لـ CI.',
+      imageOnly: true,
     },
   ],
 };
