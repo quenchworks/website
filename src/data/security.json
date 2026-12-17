@@ -799,14 +799,34 @@
         "tag": "ghcr.io/quenchworks/images/appsmith:2.7.3",
         "critical": 0,
         "high": 0,
-        "medium": 0,
+        "medium": 1,
         "low": 0,
         "unknown": 0,
-        "total": 0,
+        "total": 1,
         "fixable": 0,
-        "grade": "A+",
-        "score": 100,
-        "cves": []
+        "grade": "C",
+        "score": 96,
+        "cves": [
+          {
+            "id": "CVE-2020-36843",
+            "severity": "MEDIUM",
+            "pkg": "net.i2p.crypto:eddsa",
+            "installed": "0.3.0",
+            "fixed": null,
+            "title": "The implementation of EdDSA in EdDSA-Java (aka ed25519-java) through 0 ...",
+            "url": "https://avd.aquasec.com/nvd/cve-2020-36843",
+            "desc": "The implementation of EdDSA in EdDSA-Java (aka ed25519-java) through 0.3.0 exhibits signature malleability and does not satisfy the SUF-CMA (Strong Existential Unforgeability under Chosen Message Attacks) property. This allows attackers to create new valid signatures different from previous signatures for a known message.",
+            "cvss": {
+              "source": "ghsa",
+              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:N/I:L/A:N",
+              "score": 4.3
+            },
+            "modified": "2026-06-17",
+            "targets": [
+              "Java"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1185,66 +1205,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:athens",
-        "tag": "ghcr.io/quenchworks/images/athens:chart:athens",
-        "critical": 0,
-        "high": 2,
-        "medium": 0,
-        "low": 0,
-        "unknown": 1,
-        "total": 3,
-        "fixable": 3,
-        "grade": "D",
-        "score": 63,
-        "cves": [
-          {
-            "id": "CVE-2026-97044",
-            "severity": "HIGH",
-            "pkg": "golang.org/x/net",
-            "installed": "v0.62.0",
-            "fixed": "0.64.0",
-            "title": "Conversion of Unicode hostnames to ASCII did not limit the maximum siz ...",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-97044",
-            "desc": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
-            "cvss": null,
-            "modified": "2026-12-15",
-            "targets": [
-              "usr/bin/athens-proxy"
-            ]
-          },
-          {
-            "id": "CVE-2026-97047",
-            "severity": "HIGH",
-            "pkg": "golang.org/x/net",
-            "installed": "v0.62.0",
-            "fixed": "0.64.0",
-            "title": "A malicious backend returning a very large number of trailers could ca ...",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-97047",
-            "desc": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
-            "cvss": null,
-            "modified": "2026-12-15",
-            "targets": [
-              "usr/bin/athens-proxy"
-            ]
-          },
-          {
-            "id": "GO-2026-5932",
-            "severity": "UNKNOWN",
-            "pkg": "golang.org/x/crypto",
-            "installed": "v0.58.0",
-            "fixed": "0.58.1-0.20261009181718-2f1f834330b2",
-            "title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
-            "url": "https://go.dev/issue/44226",
-            "desc": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
-            "cvss": null,
-            "modified": null,
-            "targets": [
-              "usr/bin/athens-proxy"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -5350,59 +5310,6 @@
             ]
           }
         ]
-      },
-      {
-        "version": "chart:coolify",
-        "tag": "ghcr.io/quenchworks/images/coolify-realtime:chart:coolify",
-        "critical": 0,
-        "high": 0,
-        "medium": 1,
-        "low": 1,
-        "unknown": 0,
-        "total": 2,
-        "fixable": 1,
-        "grade": "C",
-        "score": 90,
-        "cves": [
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.8.5",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          },
-          {
-            "id": "GHSA-j965-2qgj-vjmq",
-            "severity": "LOW",
-            "pkg": "aws-sdk",
-            "installed": "2.1426.0",
-            "fixed": null,
-            "title": "JavaScript SDK v2 users should add validation to the region parameter value in or migrate to v3",
-            "url": "https://github.com/advisories/GHSA-j965-2qgj-vjmq",
-            "desc": "CVSSv3.1 Rating: 3.7 (LOW)\n\nSummary\nThis notification is related to the use of specific values for the region input field when calling AWS services. An actor with access to the environment in which the SDK is used could set the region input field to an invalid value. Per the AWS shared responsibility model, customer applications should protect instances appropriately, or implement proper input sanitization checks. The AWS SDK for JavaScript v2 reached end-of-support on September 8, 2025, but a defense-in-depth enhancement has been implemented in AWS SDK for JavaScript v3. Please migrate to that version.\n\nImpact\nCustomer applications could be configured to improperly route AWS API calls to non-existent or non-AWS hosts. While the SDK itself is functioning as designed, we recommend customers migrate to AWS SDK for JavaScript v3 for continued support and enhanced security features.\n\nImpacted versions: All versions of AWS SDK for JavaScript v2\n\nPatches\nNo security patch is required, this i…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
-              "score": 3.7
-            },
-            "modified": "2026-01-08",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -6822,20 +6729,6 @@
       {
         "version": "4.9.0",
         "tag": "ghcr.io/quenchworks/images/dashy:4.9.0",
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0,
-        "unknown": 0,
-        "total": 0,
-        "fixable": 0,
-        "grade": "A+",
-        "score": 100,
-        "cves": []
-      },
-      {
-        "version": "chart:dashy",
-        "tag": "ghcr.io/quenchworks/images/dashy:chart:dashy",
         "critical": 0,
         "high": 0,
         "medium": 0,
@@ -12207,28 +12100,12 @@
     "high": 0,
     "medium": 0,
     "low": 0,
-    "unknown": 1,
-    "total": 1,
-    "fixable": 1,
-    "grade": "A",
-    "score": 93,
-    "cves": [
-      {
-        "id": "CVE-2026-149610",
-        "severity": "UNKNOWN",
-        "pkg": "symfony/mailer",
-        "installed": "v5.4.52",
-        "fixed": "5.1.0, 5.3.0, 6.1.0, 6.2.0, 6.4.0, 7.2.0, 8.1.0, 8.1.15, 5.2.0, 5.4.0, 6.3.0, 7.1.0, 8.2.2, 7.3.0, 7.4.0, 7.4.27, 5.0.0, 5.4.59, 6.4.53",
-        "title": "CVE-2026-149610: Bare Line Feeds in Messages Let SmtpTransport Send Content as SMTP Commands",
-        "url": "https://avd.aquasec.com/nvd/cve-2026-149610",
-        "desc": "In SMTP, a line with a single dot ends the data of a message. So the client must double the dot at the start of a line. SmtpTransport only doubled a dot that follows a CRLF, and it sent bare CR and LF characters as is. A server that ends lines at a bare LF could then read part of the message as the end of the data. The rest was read as new SMTP commands. These commands could send other messages through the session of the application, with a sender of the attacker's choice.\n\nThe default encodings of Email, quoted-printable and base64, are safe. Bare line endings reach the transport through a RawMessage, a MessagePart, or a text or data part with the 8bit or binary encoding. For example, a helpdesk that forwards a received email as a MessagePart, or a calendar part sent with the 8bit encoding as the docs suggest.\n\nPostfix 3.7, the version of Debian 12, ends lines at a bare LF for every client by default. Postfix 3.10 doesn't.\n\nSmtpTransport now converts bare CR and LF characters to CRLF,…",
-        "cvss": null,
-        "modified": "2026-12-16",
-        "targets": [
-          "var/www/grav/user/plugins/email/vendor/composer/installed.json"
-        ]
-      }
-    ],
+    "unknown": 0,
+    "total": 0,
+    "fixable": 0,
+    "grade": "A+",
+    "score": 100,
+    "cves": [],
     "versions": [
       {
         "version": "2.2.46",
@@ -12237,28 +12114,12 @@
         "high": 0,
         "medium": 0,
         "low": 0,
-        "unknown": 1,
-        "total": 1,
-        "fixable": 1,
-        "grade": "A",
-        "score": 93,
-        "cves": [
-          {
-            "id": "CVE-2026-149610",
-            "severity": "UNKNOWN",
-            "pkg": "symfony/mailer",
-            "installed": "v5.4.52",
-            "fixed": "5.1.0, 5.3.0, 6.1.0, 6.2.0, 6.4.0, 7.2.0, 8.1.0, 8.1.15, 5.2.0, 5.4.0, 6.3.0, 7.1.0, 8.2.2, 7.3.0, 7.4.0, 7.4.27, 5.0.0, 5.4.59, 6.4.53",
-            "title": "CVE-2026-149610: Bare Line Feeds in Messages Let SmtpTransport Send Content as SMTP Commands",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-149610",
-            "desc": "In SMTP, a line with a single dot ends the data of a message. So the client must double the dot at the start of a line. SmtpTransport only doubled a dot that follows a CRLF, and it sent bare CR and LF characters as is. A server that ends lines at a bare LF could then read part of the message as the end of the data. The rest was read as new SMTP commands. These commands could send other messages through the session of the application, with a sender of the attacker's choice.\n\nThe default encodings of Email, quoted-printable and base64, are safe. Bare line endings reach the transport through a RawMessage, a MessagePart, or a text or data part with the 8bit or binary encoding. For example, a helpdesk that forwards a received email as a MessagePart, or a calendar part sent with the 8bit encoding as the docs suggest.\n\nPostfix 3.7, the version of Debian 12, ends lines at a bare LF for every client by default. Postfix 3.10 doesn't.\n\nSmtpTransport now converts bare CR and LF characters to CRLF,…",
-            "cvss": null,
-            "modified": "2026-12-16",
-            "targets": [
-              "var/www/grav/user/plugins/email/vendor/composer/installed.json"
-            ]
-          }
-        ]
+        "unknown": 0,
+        "total": 0,
+        "fixable": 0,
+        "grade": "A+",
+        "score": 100,
+        "cves": []
       },
       {
         "version": "2.2.45",
@@ -12267,28 +12128,12 @@
         "high": 0,
         "medium": 0,
         "low": 0,
-        "unknown": 1,
-        "total": 1,
-        "fixable": 1,
-        "grade": "A",
-        "score": 93,
-        "cves": [
-          {
-            "id": "CVE-2026-149610",
-            "severity": "UNKNOWN",
-            "pkg": "symfony/mailer",
-            "installed": "v5.4.52",
-            "fixed": "5.1.0, 5.3.0, 6.1.0, 6.2.0, 6.4.0, 7.2.0, 8.1.0, 8.1.15, 5.2.0, 5.4.0, 6.3.0, 7.1.0, 8.2.2, 7.3.0, 7.4.0, 7.4.27, 5.0.0, 5.4.59, 6.4.53",
-            "title": "CVE-2026-149610: Bare Line Feeds in Messages Let SmtpTransport Send Content as SMTP Commands",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-149610",
-            "desc": "In SMTP, a line with a single dot ends the data of a message. So the client must double the dot at the start of a line. SmtpTransport only doubled a dot that follows a CRLF, and it sent bare CR and LF characters as is. A server that ends lines at a bare LF could then read part of the message as the end of the data. The rest was read as new SMTP commands. These commands could send other messages through the session of the application, with a sender of the attacker's choice.\n\nThe default encodings of Email, quoted-printable and base64, are safe. Bare line endings reach the transport through a RawMessage, a MessagePart, or a text or data part with the 8bit or binary encoding. For example, a helpdesk that forwards a received email as a MessagePart, or a calendar part sent with the 8bit encoding as the docs suggest.\n\nPostfix 3.7, the version of Debian 12, ends lines at a bare LF for every client by default. Postfix 3.10 doesn't.\n\nSmtpTransport now converts bare CR and LF characters to CRLF,…",
-            "cvss": null,
-            "modified": "2026-12-16",
-            "targets": [
-              "var/www/grav/user/plugins/email/vendor/composer/installed.json"
-            ]
-          }
-        ]
+        "unknown": 0,
+        "total": 0,
+        "fixable": 0,
+        "grade": "A+",
+        "score": 100,
+        "cves": []
       }
     ]
   },
@@ -13963,40 +13808,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:homepage",
-        "tag": "ghcr.io/quenchworks/images/homepage:chart:homepage",
-        "critical": 0,
-        "high": 0,
-        "medium": 1,
-        "low": 0,
-        "unknown": 0,
-        "total": 1,
-        "fixable": 1,
-        "grade": "C",
-        "score": 91,
-        "cves": [
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.8.5",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -19455,20 +19266,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:litellm",
-        "tag": "ghcr.io/quenchworks/images/litellm:chart:litellm",
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0,
-        "unknown": 0,
-        "total": 0,
-        "fixable": 0,
-        "grade": "A+",
-        "score": 100,
-        "cves": []
       }
     ]
   },
@@ -20162,6 +19959,37 @@
       {
         "version": "26.3.0",
         "tag": "ghcr.io/quenchworks/images/mariadb-operator:26.3.0",
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "unknown": 0,
+        "total": 0,
+        "fixable": 0,
+        "grade": "A+",
+        "score": 100,
+        "cves": []
+      }
+    ]
+  },
+  "marimo": {
+    "image": "ghcr.io/quenchworks/images/marimo",
+    "version": "0.26.1",
+    "tag": "ghcr.io/quenchworks/images/marimo:0.26.1",
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "unknown": 0,
+    "total": 0,
+    "fixable": 0,
+    "grade": "A+",
+    "score": 100,
+    "cves": [],
+    "versions": [
+      {
+        "version": "0.26.1",
+        "tag": "ghcr.io/quenchworks/images/marimo:0.26.1",
         "critical": 0,
         "high": 0,
         "medium": 0,
@@ -21660,112 +21488,6 @@
         "grade": "C",
         "score": 84,
         "cves": [
-          {
-            "id": "CVE-2024-1899",
-            "severity": "MEDIUM",
-            "pkg": "showdown",
-            "installed": "2.1.0",
-            "fixed": null,
-            "title": "Showdown vulnerable to Regular Expression Denial of Service (ReDoS) in link/anchor parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2024-1899",
-            "desc": "An issue in the anchors subparser of Showdownjs versions <= 2.1.0 could allow a remote attacker to cause denial of service conditions.\n",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-              "score": 5.3
-            },
-            "modified": "2026-06-17",
-            "targets": [
-              "Node.js"
-            ]
-          },
-          {
-            "id": "CVE-2025-57665",
-            "severity": "MEDIUM",
-            "pkg": "element-plus",
-            "installed": "2.4.3",
-            "fixed": null,
-            "title": "Element Plus Link component (el-link) implements insufficient input validation for the href attribute",
-            "url": "https://avd.aquasec.com/nvd/cve-2025-57665",
-            "desc": "Element Plus Link component (el-link) through 2.10.6 implements insufficient input validation for the href attribute, creating a security abstraction gap that obscures URL-based attack vectors. The component passes user-controlled href values directly to underlying anchor elements without protocol validation, URL sanitization, or security headers. This allows attackers to inject malicious URLs using dangerous protocols (javascript:, data:, file:) or redirect users to external malicious sites. While native HTML anchor elements present similar risks, UI component libraries bear additional responsibility for implementing security safeguards and providing clear risk documentation. The vulnerability enables XSS attacks, phishing campaigns, and open redirect exploits affecting applications that use Element Plus Link components with user-controlled or untrusted URL inputs.",
-            "cvss": null,
-            "modified": "2026-11-07",
-            "targets": [
-              "Node.js"
-            ]
-          },
-          {
-            "id": "CVE-2026-59710",
-            "severity": "MEDIUM",
-            "pkg": "showdown",
-            "installed": "2.1.0",
-            "fixed": null,
-            "title": "showdown: Showdown: Stored Cross-Site Scripting via unescaped table header ID attributes in markdown",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-59710",
-            "desc": "showdown contains a stored cross-site scripting vulnerability in the parseHeaders function of src/subParsers/makehtml/tables.js that fails to properly escape table header ID attributes. Attackers can inject arbitrary HTML and script-executing SVG elements through double-quote characters in markdown table headers, achieving stored XSS when untrusted markdown is rendered with the default github flavor configuration.",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-              "score": 6.1
-            },
-            "modified": "2026-07-07",
-            "targets": [
-              "Node.js"
-            ]
-          },
-          {
-            "id": "CVE-2026-59711",
-            "severity": "MEDIUM",
-            "pkg": "showdown",
-            "installed": "2.1.0",
-            "fixed": null,
-            "title": "showdown: Showdown: Cross-site scripting via unescaped metadata title allows arbitrary code execution",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-59711",
-            "desc": "showdown contains a cross-site scripting vulnerability in metadata title handling that allows attackers to inject arbitrary HTML and JavaScript. When completeHTMLDocument option is enabled, unescaped less-than and greater-than characters in markdown frontmatter metadata are inserted directly into HTML title tags, enabling attackers to break out of the title context and execute malicious scripts in the rendered page.",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-              "score": 6.1
-            },
-            "modified": "2026-10-25",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
-      },
-      {
-        "version": "chart:automation-stack",
-        "tag": "ghcr.io/quenchworks/images/n8n:chart:automation-stack",
-        "critical": 0,
-        "high": 0,
-        "medium": 5,
-        "low": 0,
-        "unknown": 0,
-        "total": 5,
-        "fixable": 1,
-        "grade": "C",
-        "score": 75,
-        "cves": [
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.7.3",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          },
           {
             "id": "CVE-2024-1899",
             "severity": "MEDIUM",
@@ -24048,10 +23770,10 @@
     "version": "26.14.0",
     "tag": "ghcr.io/quenchworks/images/node:26.14.0",
     "critical": 0,
-    "high": 31,
-    "medium": 15,
+    "high": 30,
+    "medium": 13,
     "low": 4,
-    "unknown": 0,
+    "unknown": 3,
     "total": 50,
     "fixable": 50,
     "grade": "D",
@@ -24518,25 +24240,6 @@
         ]
       },
       {
-        "id": "CVE-2026-143948",
-        "severity": "HIGH",
-        "pkg": "nodejs-26",
-        "installed": "26.14.0-r0",
-        "fixed": "26.15.0-r0",
-        "title": "nodejs: Node.js: Denial of service via unhandled passphrase prompt during PEM public key parsing",
-        "url": "https://avd.aquasec.com/nvd/cve-2026-143948",
-        "desc": "A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries Proc-Type: 4,ENCRYPTED and DEK-Info headers. When parsing PUBLIC KEY, RSA PUBLIC KEY and CERTIFICATE PEM data, TryParsePublicKeyInner() in deps/ncrypto passed no password callback to OpenSSL, so OpenSSL fell back to PEM_def_callback(), which prints a pass phrase prompt and synchronously reads from the terminal or stdin. Applications that pass untrusted key material to crypto.createPublicKey(), crypto.verify(), Verify#verify(), crypto.publicEncrypt(), crypto.publicDecrypt() or crypto.encapsulate() hang as soon as such a key is parsed whenever stdin is an idle pipe, which is the child_process.spawn() default, or a terminal or console is attached, and try/catch does not help because the read never returns. A single small request is enough to make the whole process unresponsive. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
-        "cvss": {
-          "source": "redhat",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-          "score": 7.5
-        },
-        "modified": "2026-12-15",
-        "targets": [
-          "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
-        ]
-      },
-      {
         "id": "CVE-2026-140006",
         "severity": "MEDIUM",
         "pkg": "npm-12",
@@ -24723,25 +24426,6 @@
         ]
       },
       {
-        "id": "CVE-2026-143949",
-        "severity": "MEDIUM",
-        "pkg": "nodejs-26",
-        "installed": "26.14.0-r0",
-        "fixed": "26.15.0-r0",
-        "title": "nodejs: nodejs: Authorization bypass via omitted network block list during server transfer to worker threads",
-        "url": "https://avd.aquasec.com/nvd/cve-2026-143949",
-        "desc": "An authorization bypass in Node.js net lets clients from blocked addresses reach a TCP server whose blockList stops being enforced after the server is transferred to a Worker. A net.Server created with the blockList option rejects listed peers in onconnection() before a socket is created or the connection event is emitted, but when a listening server is transferred with worker.postMessage(..., [server]), Server.prototype[kTransfer] copies the other construction-time options without the block list, and the server rebuilt in the receiving Worker has none. Every connection is then accepted, including from addresses the application explicitly blocked, and reaches the application's connection handler without any error or warning. An application that relies on blockList to restrict which network peers can connect therefore silently fails open once it moves its listening server to a Worker. This vulnerability affects Node.js 26.x and 24.x.",
-        "cvss": {
-          "source": "redhat",
-          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
-          "score": 4.8
-        },
-        "modified": "2026-12-15",
-        "targets": [
-          "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
-        ]
-      },
-      {
         "id": "CVE-2026-144275",
         "severity": "MEDIUM",
         "pkg": "nodejs-26",
@@ -24794,25 +24478,6 @@
           "score": 5.9
         },
         "modified": "2026-12-14",
-        "targets": [
-          "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
-        ]
-      },
-      {
-        "id": "CVE-2026-144283",
-        "severity": "MEDIUM",
-        "pkg": "nodejs-26",
-        "installed": "26.14.0-r0",
-        "fixed": "26.15.0-r0",
-        "title": "nodejs: nodejs: Authorization bypass via improper socket handling during TLS connection rejection",
-        "url": "https://avd.aquasec.com/nvd/cve-2026-144283",
-        "desc": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a client that the application refuses during the TLS handshake still have its requests processed. The server's own 'secureConnection' listener attaches the HTTP parser or the HTTP/2 session to the TLS socket before listeners added by the application run, and socket.destroy() only closes the native handle later, so requests that arrive in the same read as the end of the handshake are still parsed and delivered to the 'request' or 'stream' handler, request bodies included. An application that rejects unauthorized clients by calling socket.destroy() in a 'secureConnection' listener, for example when rejectUnauthorized is false or to refuse a client certificate by name, therefore runs request handlers for clients it intended to block. The same missing check lets a request pipelined in the same read run after a request handler destroys the socket. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
-        "cvss": {
-          "source": "redhat",
-          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
-          "score": 5.9
-        },
-        "modified": "2026-12-15",
         "targets": [
           "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
         ]
@@ -24873,6 +24538,51 @@
         "targets": [
           "Node.js"
         ]
+      },
+      {
+        "id": "CVE-2026-143948",
+        "severity": "UNKNOWN",
+        "pkg": "nodejs-26",
+        "installed": "26.14.0-r0",
+        "fixed": "26.15.0-r0",
+        "title": "A denial of service in Node.js crypto lets a remote attacker block the ...",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-143948",
+        "desc": "A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries Proc-Type: 4,ENCRYPTED and DEK-Info headers. When parsing PUBLIC KEY, RSA PUBLIC KEY and CERTIFICATE PEM data, TryParsePublicKeyInner() in deps/ncrypto passed no password callback to OpenSSL, so OpenSSL fell back to PEM_def_callback(), which prints a pass phrase prompt and synchronously reads from the terminal or stdin. Applications that pass untrusted key material to crypto.createPublicKey(), crypto.verify(), Verify#verify(), crypto.publicEncrypt(), crypto.publicDecrypt() or crypto.encapsulate() hang as soon as such a key is parsed whenever stdin is an idle pipe, which is the child_process.spawn() default, or a terminal or console is attached, and try/catch does not help because the read never returns. A single small request is enough to make the whole process unresponsive. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+        "cvss": null,
+        "modified": "2026-12-15",
+        "targets": [
+          "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
+        ]
+      },
+      {
+        "id": "CVE-2026-143949",
+        "severity": "UNKNOWN",
+        "pkg": "nodejs-26",
+        "installed": "26.14.0-r0",
+        "fixed": "26.15.0-r0",
+        "title": "An authorization bypass in Node.js net lets clients from blocked addre ...",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-143949",
+        "desc": "An authorization bypass in Node.js net lets clients from blocked addresses reach a TCP server whose blockList stops being enforced after the server is transferred to a Worker. A net.Server created with the blockList option rejects listed peers in onconnection() before a socket is created or the connection event is emitted, but when a listening server is transferred with worker.postMessage(..., [server]), Server.prototype[kTransfer] copies the other construction-time options without the block list, and the server rebuilt in the receiving Worker has none. Every connection is then accepted, including from addresses the application explicitly blocked, and reaches the application's connection handler without any error or warning. An application that relies on blockList to restrict which network peers can connect therefore silently fails open once it moves its listening server to a Worker. This vulnerability affects Node.js 26.x and 24.x.",
+        "cvss": null,
+        "modified": "2026-12-15",
+        "targets": [
+          "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
+        ]
+      },
+      {
+        "id": "CVE-2026-144283",
+        "severity": "UNKNOWN",
+        "pkg": "nodejs-26",
+        "installed": "26.14.0-r0",
+        "fixed": "26.15.0-r0",
+        "title": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a cli ...",
+        "url": "https://avd.aquasec.com/nvd/cve-2026-144283",
+        "desc": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a client that the application refuses during the TLS handshake still have its requests processed. The server's own 'secureConnection' listener attaches the HTTP parser or the HTTP/2 session to the TLS socket before listeners added by the application run, and socket.destroy() only closes the native handle later, so requests that arrive in the same read as the end of the handshake are still parsed and delivered to the 'request' or 'stream' handler, request bodies included. An application that rejects unauthorized clients by calling socket.destroy() in a 'secureConnection' listener, for example when rejectUnauthorized is false or to refuse a client certificate by name, therefore runs request handlers for clients it intended to block. The same missing check lets a request pipelined in the same read run after a request handler destroys the socket. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+        "cvss": null,
+        "modified": "2026-12-15",
+        "targets": [
+          "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
+        ]
       }
     ],
     "versions": [
@@ -24880,10 +24590,10 @@
         "version": "26.14.0",
         "tag": "ghcr.io/quenchworks/images/node:26.14.0",
         "critical": 0,
-        "high": 31,
-        "medium": 15,
+        "high": 30,
+        "medium": 13,
         "low": 4,
-        "unknown": 0,
+        "unknown": 3,
         "total": 50,
         "fixable": 50,
         "grade": "D",
@@ -25350,25 +25060,6 @@
             ]
           },
           {
-            "id": "CVE-2026-143948",
-            "severity": "HIGH",
-            "pkg": "nodejs-26",
-            "installed": "26.14.0-r0",
-            "fixed": "26.15.0-r0",
-            "title": "nodejs: Node.js: Denial of service via unhandled passphrase prompt during PEM public key parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-143948",
-            "desc": "A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries Proc-Type: 4,ENCRYPTED and DEK-Info headers. When parsing PUBLIC KEY, RSA PUBLIC KEY and CERTIFICATE PEM data, TryParsePublicKeyInner() in deps/ncrypto passed no password callback to OpenSSL, so OpenSSL fell back to PEM_def_callback(), which prints a pass phrase prompt and synchronously reads from the terminal or stdin. Applications that pass untrusted key material to crypto.createPublicKey(), crypto.verify(), Verify#verify(), crypto.publicEncrypt(), crypto.publicDecrypt() or crypto.encapsulate() hang as soon as such a key is parsed whenever stdin is an idle pipe, which is the child_process.spawn() default, or a terminal or console is attached, and try/catch does not help because the read never returns. A single small request is enough to make the whole process unresponsive. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
-            "cvss": {
-              "source": "redhat",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 7.5
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
-            ]
-          },
-          {
             "id": "CVE-2026-140006",
             "severity": "MEDIUM",
             "pkg": "npm-12",
@@ -25555,25 +25246,6 @@
             ]
           },
           {
-            "id": "CVE-2026-143949",
-            "severity": "MEDIUM",
-            "pkg": "nodejs-26",
-            "installed": "26.14.0-r0",
-            "fixed": "26.15.0-r0",
-            "title": "nodejs: nodejs: Authorization bypass via omitted network block list during server transfer to worker threads",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-143949",
-            "desc": "An authorization bypass in Node.js net lets clients from blocked addresses reach a TCP server whose blockList stops being enforced after the server is transferred to a Worker. A net.Server created with the blockList option rejects listed peers in onconnection() before a socket is created or the connection event is emitted, but when a listening server is transferred with worker.postMessage(..., [server]), Server.prototype[kTransfer] copies the other construction-time options without the block list, and the server rebuilt in the receiving Worker has none. Every connection is then accepted, including from addresses the application explicitly blocked, and reaches the application's connection handler without any error or warning. An application that relies on blockList to restrict which network peers can connect therefore silently fails open once it moves its listening server to a Worker. This vulnerability affects Node.js 26.x and 24.x.",
-            "cvss": {
-              "source": "redhat",
-              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
-              "score": 4.8
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
-            ]
-          },
-          {
             "id": "CVE-2026-144275",
             "severity": "MEDIUM",
             "pkg": "nodejs-26",
@@ -25626,25 +25298,6 @@
               "score": 5.9
             },
             "modified": "2026-12-14",
-            "targets": [
-              "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
-            ]
-          },
-          {
-            "id": "CVE-2026-144283",
-            "severity": "MEDIUM",
-            "pkg": "nodejs-26",
-            "installed": "26.14.0-r0",
-            "fixed": "26.15.0-r0",
-            "title": "nodejs: nodejs: Authorization bypass via improper socket handling during TLS connection rejection",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-144283",
-            "desc": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a client that the application refuses during the TLS handshake still have its requests processed. The server's own 'secureConnection' listener attaches the HTTP parser or the HTTP/2 session to the TLS socket before listeners added by the application run, and socket.destroy() only closes the native handle later, so requests that arrive in the same read as the end of the handshake are still parsed and delivered to the 'request' or 'stream' handler, request bodies included. An application that rejects unauthorized clients by calling socket.destroy() in a 'secureConnection' listener, for example when rejectUnauthorized is false or to refuse a client certificate by name, therefore runs request handlers for clients it intended to block. The same missing check lets a request pipelined in the same read run after a request handler destroys the socket. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
-            "cvss": {
-              "source": "redhat",
-              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
-              "score": 5.9
-            },
-            "modified": "2026-12-15",
             "targets": [
               "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
             ]
@@ -25705,6 +25358,51 @@
             "targets": [
               "Node.js"
             ]
+          },
+          {
+            "id": "CVE-2026-143948",
+            "severity": "UNKNOWN",
+            "pkg": "nodejs-26",
+            "installed": "26.14.0-r0",
+            "fixed": "26.15.0-r0",
+            "title": "A denial of service in Node.js crypto lets a remote attacker block the ...",
+            "url": "https://avd.aquasec.com/nvd/cve-2026-143948",
+            "desc": "A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries Proc-Type: 4,ENCRYPTED and DEK-Info headers. When parsing PUBLIC KEY, RSA PUBLIC KEY and CERTIFICATE PEM data, TryParsePublicKeyInner() in deps/ncrypto passed no password callback to OpenSSL, so OpenSSL fell back to PEM_def_callback(), which prints a pass phrase prompt and synchronously reads from the terminal or stdin. Applications that pass untrusted key material to crypto.createPublicKey(), crypto.verify(), Verify#verify(), crypto.publicEncrypt(), crypto.publicDecrypt() or crypto.encapsulate() hang as soon as such a key is parsed whenever stdin is an idle pipe, which is the child_process.spawn() default, or a terminal or console is attached, and try/catch does not help because the read never returns. A single small request is enough to make the whole process unresponsive. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+            "cvss": null,
+            "modified": "2026-12-15",
+            "targets": [
+              "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
+            ]
+          },
+          {
+            "id": "CVE-2026-143949",
+            "severity": "UNKNOWN",
+            "pkg": "nodejs-26",
+            "installed": "26.14.0-r0",
+            "fixed": "26.15.0-r0",
+            "title": "An authorization bypass in Node.js net lets clients from blocked addre ...",
+            "url": "https://avd.aquasec.com/nvd/cve-2026-143949",
+            "desc": "An authorization bypass in Node.js net lets clients from blocked addresses reach a TCP server whose blockList stops being enforced after the server is transferred to a Worker. A net.Server created with the blockList option rejects listed peers in onconnection() before a socket is created or the connection event is emitted, but when a listening server is transferred with worker.postMessage(..., [server]), Server.prototype[kTransfer] copies the other construction-time options without the block list, and the server rebuilt in the receiving Worker has none. Every connection is then accepted, including from addresses the application explicitly blocked, and reaches the application's connection handler without any error or warning. An application that relies on blockList to restrict which network peers can connect therefore silently fails open once it moves its listening server to a Worker. This vulnerability affects Node.js 26.x and 24.x.",
+            "cvss": null,
+            "modified": "2026-12-15",
+            "targets": [
+              "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
+            ]
+          },
+          {
+            "id": "CVE-2026-144283",
+            "severity": "UNKNOWN",
+            "pkg": "nodejs-26",
+            "installed": "26.14.0-r0",
+            "fixed": "26.15.0-r0",
+            "title": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a cli ...",
+            "url": "https://avd.aquasec.com/nvd/cve-2026-144283",
+            "desc": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a client that the application refuses during the TLS handshake still have its requests processed. The server's own 'secureConnection' listener attaches the HTTP parser or the HTTP/2 session to the TLS socket before listeners added by the application run, and socket.destroy() only closes the native handle later, so requests that arrive in the same read as the end of the handshake are still parsed and delivered to the 'request' or 'stream' handler, request bodies included. An application that rejects unauthorized clients by calling socket.destroy() in a 'secureConnection' listener, for example when rejectUnauthorized is false or to refuse a client certificate by name, therefore runs request handlers for clients it intended to block. The same missing check lets a request pipelined in the same read run after a request handler destroys the socket. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+            "cvss": null,
+            "modified": "2026-12-15",
+            "targets": [
+              "ghcr.io/quenchworks/images/node@sha256:82b736016229fa953d46df3e99a88f0d1857a92d156ddefde8c6937759c3955a (wolfi 20230201)"
+            ]
           }
         ]
       },
@@ -25712,10 +25410,10 @@
         "version": "24.22.3",
         "tag": "ghcr.io/quenchworks/images/node:24.22.3",
         "critical": 0,
-        "high": 31,
-        "medium": 14,
+        "high": 30,
+        "medium": 12,
         "low": 4,
-        "unknown": 0,
+        "unknown": 3,
         "total": 49,
         "fixable": 49,
         "grade": "D",
@@ -26182,25 +25880,6 @@
             ]
           },
           {
-            "id": "CVE-2026-143948",
-            "severity": "HIGH",
-            "pkg": "nodejs-24",
-            "installed": "24.22.3-r2",
-            "fixed": "24.24.0-r0",
-            "title": "nodejs: Node.js: Denial of service via unhandled passphrase prompt during PEM public key parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-143948",
-            "desc": "A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries Proc-Type: 4,ENCRYPTED and DEK-Info headers. When parsing PUBLIC KEY, RSA PUBLIC KEY and CERTIFICATE PEM data, TryParsePublicKeyInner() in deps/ncrypto passed no password callback to OpenSSL, so OpenSSL fell back to PEM_def_callback(), which prints a pass phrase prompt and synchronously reads from the terminal or stdin. Applications that pass untrusted key material to crypto.createPublicKey(), crypto.verify(), Verify#verify(), crypto.publicEncrypt(), crypto.publicDecrypt() or crypto.encapsulate() hang as soon as such a key is parsed whenever stdin is an idle pipe, which is the child_process.spawn() default, or a terminal or console is attached, and try/catch does not help because the read never returns. A single small request is enough to make the whole process unresponsive. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
-            "cvss": {
-              "source": "redhat",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 7.5
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "ghcr.io/quenchworks/images/node@sha256:a74b9fbffd2c4c0be2b5444c0a397087000fc6c01612f6c45a7424ccce947e9c (wolfi 20230201)"
-            ]
-          },
-          {
             "id": "CVE-2026-140006",
             "severity": "MEDIUM",
             "pkg": "npm-12",
@@ -26368,25 +26047,6 @@
             ]
           },
           {
-            "id": "CVE-2026-143949",
-            "severity": "MEDIUM",
-            "pkg": "nodejs-24",
-            "installed": "24.22.3-r2",
-            "fixed": "24.24.0-r0",
-            "title": "nodejs: nodejs: Authorization bypass via omitted network block list during server transfer to worker threads",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-143949",
-            "desc": "An authorization bypass in Node.js net lets clients from blocked addresses reach a TCP server whose blockList stops being enforced after the server is transferred to a Worker. A net.Server created with the blockList option rejects listed peers in onconnection() before a socket is created or the connection event is emitted, but when a listening server is transferred with worker.postMessage(..., [server]), Server.prototype[kTransfer] copies the other construction-time options without the block list, and the server rebuilt in the receiving Worker has none. Every connection is then accepted, including from addresses the application explicitly blocked, and reaches the application's connection handler without any error or warning. An application that relies on blockList to restrict which network peers can connect therefore silently fails open once it moves its listening server to a Worker. This vulnerability affects Node.js 26.x and 24.x.",
-            "cvss": {
-              "source": "redhat",
-              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
-              "score": 4.8
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "ghcr.io/quenchworks/images/node@sha256:a74b9fbffd2c4c0be2b5444c0a397087000fc6c01612f6c45a7424ccce947e9c (wolfi 20230201)"
-            ]
-          },
-          {
             "id": "CVE-2026-144275",
             "severity": "MEDIUM",
             "pkg": "nodejs-24",
@@ -26439,25 +26099,6 @@
               "score": 5.9
             },
             "modified": "2026-12-14",
-            "targets": [
-              "ghcr.io/quenchworks/images/node@sha256:a74b9fbffd2c4c0be2b5444c0a397087000fc6c01612f6c45a7424ccce947e9c (wolfi 20230201)"
-            ]
-          },
-          {
-            "id": "CVE-2026-144283",
-            "severity": "MEDIUM",
-            "pkg": "nodejs-24",
-            "installed": "24.22.3-r2",
-            "fixed": "24.24.0-r0",
-            "title": "nodejs: nodejs: Authorization bypass via improper socket handling during TLS connection rejection",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-144283",
-            "desc": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a client that the application refuses during the TLS handshake still have its requests processed. The server's own 'secureConnection' listener attaches the HTTP parser or the HTTP/2 session to the TLS socket before listeners added by the application run, and socket.destroy() only closes the native handle later, so requests that arrive in the same read as the end of the handshake are still parsed and delivered to the 'request' or 'stream' handler, request bodies included. An application that rejects unauthorized clients by calling socket.destroy() in a 'secureConnection' listener, for example when rejectUnauthorized is false or to refuse a client certificate by name, therefore runs request handlers for clients it intended to block. The same missing check lets a request pipelined in the same read run after a request handler destroys the socket. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
-            "cvss": {
-              "source": "redhat",
-              "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
-              "score": 5.9
-            },
-            "modified": "2026-12-15",
             "targets": [
               "ghcr.io/quenchworks/images/node@sha256:a74b9fbffd2c4c0be2b5444c0a397087000fc6c01612f6c45a7424ccce947e9c (wolfi 20230201)"
             ]
@@ -26517,6 +26158,51 @@
             "modified": "2026-12-01",
             "targets": [
               "Node.js"
+            ]
+          },
+          {
+            "id": "CVE-2026-143948",
+            "severity": "UNKNOWN",
+            "pkg": "nodejs-24",
+            "installed": "24.22.3-r2",
+            "fixed": "24.24.0-r0",
+            "title": "A denial of service in Node.js crypto lets a remote attacker block the ...",
+            "url": "https://avd.aquasec.com/nvd/cve-2026-143948",
+            "desc": "A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries Proc-Type: 4,ENCRYPTED and DEK-Info headers. When parsing PUBLIC KEY, RSA PUBLIC KEY and CERTIFICATE PEM data, TryParsePublicKeyInner() in deps/ncrypto passed no password callback to OpenSSL, so OpenSSL fell back to PEM_def_callback(), which prints a pass phrase prompt and synchronously reads from the terminal or stdin. Applications that pass untrusted key material to crypto.createPublicKey(), crypto.verify(), Verify#verify(), crypto.publicEncrypt(), crypto.publicDecrypt() or crypto.encapsulate() hang as soon as such a key is parsed whenever stdin is an idle pipe, which is the child_process.spawn() default, or a terminal or console is attached, and try/catch does not help because the read never returns. A single small request is enough to make the whole process unresponsive. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+            "cvss": null,
+            "modified": "2026-12-15",
+            "targets": [
+              "ghcr.io/quenchworks/images/node@sha256:a74b9fbffd2c4c0be2b5444c0a397087000fc6c01612f6c45a7424ccce947e9c (wolfi 20230201)"
+            ]
+          },
+          {
+            "id": "CVE-2026-143949",
+            "severity": "UNKNOWN",
+            "pkg": "nodejs-24",
+            "installed": "24.22.3-r2",
+            "fixed": "24.24.0-r0",
+            "title": "An authorization bypass in Node.js net lets clients from blocked addre ...",
+            "url": "https://avd.aquasec.com/nvd/cve-2026-143949",
+            "desc": "An authorization bypass in Node.js net lets clients from blocked addresses reach a TCP server whose blockList stops being enforced after the server is transferred to a Worker. A net.Server created with the blockList option rejects listed peers in onconnection() before a socket is created or the connection event is emitted, but when a listening server is transferred with worker.postMessage(..., [server]), Server.prototype[kTransfer] copies the other construction-time options without the block list, and the server rebuilt in the receiving Worker has none. Every connection is then accepted, including from addresses the application explicitly blocked, and reaches the application's connection handler without any error or warning. An application that relies on blockList to restrict which network peers can connect therefore silently fails open once it moves its listening server to a Worker. This vulnerability affects Node.js 26.x and 24.x.",
+            "cvss": null,
+            "modified": "2026-12-15",
+            "targets": [
+              "ghcr.io/quenchworks/images/node@sha256:a74b9fbffd2c4c0be2b5444c0a397087000fc6c01612f6c45a7424ccce947e9c (wolfi 20230201)"
+            ]
+          },
+          {
+            "id": "CVE-2026-144283",
+            "severity": "UNKNOWN",
+            "pkg": "nodejs-24",
+            "installed": "24.22.3-r2",
+            "fixed": "24.24.0-r0",
+            "title": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a cli ...",
+            "url": "https://avd.aquasec.com/nvd/cve-2026-144283",
+            "desc": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a client that the application refuses during the TLS handshake still have its requests processed. The server's own 'secureConnection' listener attaches the HTTP parser or the HTTP/2 session to the TLS socket before listeners added by the application run, and socket.destroy() only closes the native handle later, so requests that arrive in the same read as the end of the handshake are still parsed and delivered to the 'request' or 'stream' handler, request bodies included. An application that rejects unauthorized clients by calling socket.destroy() in a 'secureConnection' listener, for example when rejectUnauthorized is false or to refuse a client certificate by name, therefore runs request handlers for clients it intended to block. The same missing check lets a request pipelined in the same read run after a request handler destroys the socket. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+            "cvss": null,
+            "modified": "2026-12-15",
+            "targets": [
+              "ghcr.io/quenchworks/images/node@sha256:a74b9fbffd2c4c0be2b5444c0a397087000fc6c01612f6c45a7424ccce947e9c (wolfi 20230201)"
             ]
           }
         ]
@@ -27543,123 +27229,6 @@
             ]
           }
         ]
-      },
-      {
-        "version": "chart:ocis",
-        "tag": "ghcr.io/quenchworks/images/ocis:chart:ocis",
-        "critical": 0,
-        "high": 3,
-        "medium": 2,
-        "low": 0,
-        "unknown": 1,
-        "total": 6,
-        "fixable": 3,
-        "grade": "D",
-        "score": 45,
-        "cves": [
-          {
-            "id": "CVE-2026-97044",
-            "severity": "HIGH",
-            "pkg": "golang.org/x/net",
-            "installed": "v0.62.0",
-            "fixed": "0.64.0",
-            "title": "Conversion of Unicode hostnames to ASCII did not limit the maximum siz ...",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-97044",
-            "desc": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
-            "cvss": null,
-            "modified": "2026-12-15",
-            "targets": [
-              "usr/bin/ocis"
-            ]
-          },
-          {
-            "id": "CVE-2026-97047",
-            "severity": "HIGH",
-            "pkg": "golang.org/x/net",
-            "installed": "v0.62.0",
-            "fixed": "0.64.0",
-            "title": "A malicious backend returning a very large number of trailers could ca ...",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-97047",
-            "desc": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
-            "cvss": null,
-            "modified": "2026-12-15",
-            "targets": [
-              "usr/bin/ocis"
-            ]
-          },
-          {
-            "id": "CVE-2026-116587",
-            "severity": "HIGH",
-            "pkg": "github.com/go-jose/go-jose/v3",
-            "installed": "v3.0.5",
-            "fixed": null,
-            "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-116587",
-            "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 7.5
-            },
-            "modified": "2026-10-27",
-            "targets": [
-              "usr/bin/ocis"
-            ]
-          },
-          {
-            "id": "CVE-2026-116585",
-            "severity": "MEDIUM",
-            "pkg": "github.com/go-jose/go-jose/v3",
-            "installed": "v3.0.5",
-            "fixed": null,
-            "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via empty ciphertext buffer during JWE decryption",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-116585",
-            "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, decrypting untrusted JWE ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can pass an empty ciphertext buffer to CBC-HMAC unpadding. Insufficient validation allows the empty buffer to be indexed, causing a panic and denial of service. Applications that decrypt attacker-controlled ciphertext with one of these content-encryption algorithms are affected. This issue is fixed in version 4.1.5.",
-            "cvss": {
-              "source": "redhat",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 7.5
-            },
-            "modified": "2026-10-31",
-            "targets": [
-              "usr/bin/ocis"
-            ]
-          },
-          {
-            "id": "CVE-2026-116586",
-            "severity": "MEDIUM",
-            "pkg": "github.com/go-jose/go-jose/v3",
-            "installed": "v3.0.5",
-            "fixed": null,
-            "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via deeply nested JSON parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-116586",
-            "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, parsing attacker-controlled JSON through go-jose allows deeply nested arrays or objects to exceed Go's stack limit. The resulting stack overflow crashes the application and permits denial of service in applications that parse untrusted JSON through go-jose. This issue is fixed in version 4.1.5.",
-            "cvss": {
-              "source": "redhat",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 7.5
-            },
-            "modified": "2026-10-30",
-            "targets": [
-              "usr/bin/ocis"
-            ]
-          },
-          {
-            "id": "GO-2026-5932",
-            "severity": "UNKNOWN",
-            "pkg": "golang.org/x/crypto",
-            "installed": "v0.58.0",
-            "fixed": "0.58.1-0.20261009181718-2f1f834330b2",
-            "title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
-            "url": "https://go.dev/issue/44226",
-            "desc": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
-            "cvss": null,
-            "modified": null,
-            "targets": [
-              "usr/bin/ocis"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -28290,59 +27859,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:opensearch-dashboards",
-        "tag": "ghcr.io/quenchworks/images/opensearch-dashboards:chart:opensearch-dashboards",
-        "critical": 0,
-        "high": 0,
-        "medium": 3,
-        "low": 0,
-        "unknown": 0,
-        "total": 3,
-        "fixable": 3,
-        "grade": "C",
-        "score": 73,
-        "cves": [
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.5.3",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          },
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.8.5",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -31945,59 +31461,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:rallly",
-        "tag": "ghcr.io/quenchworks/images/rallly:chart:rallly",
-        "critical": 0,
-        "high": 0,
-        "medium": 2,
-        "low": 0,
-        "unknown": 0,
-        "total": 2,
-        "fixable": 2,
-        "grade": "C",
-        "score": 82,
-        "cves": [
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "6.3.1",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          },
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.8.5",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -33386,78 +32849,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:seerr",
-        "tag": "ghcr.io/quenchworks/images/seerr:chart:seerr",
-        "critical": 0,
-        "high": 0,
-        "medium": 3,
-        "low": 0,
-        "unknown": 0,
-        "total": 3,
-        "fixable": 3,
-        "grade": "C",
-        "score": 73,
-        "cves": [
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "6.3.1",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          },
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.7.4",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          },
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.8.5",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -36534,40 +35925,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:thelounge",
-        "tag": "ghcr.io/quenchworks/images/thelounge:chart:thelounge",
-        "critical": 0,
-        "high": 0,
-        "medium": 1,
-        "low": 0,
-        "unknown": 0,
-        "total": 1,
-        "fixable": 1,
-        "grade": "C",
-        "score": 91,
-        "cves": [
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.5.2",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -38436,40 +37793,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:feature-flags-stack",
-        "tag": "ghcr.io/quenchworks/images/unleash:chart:feature-flags-stack",
-        "critical": 0,
-        "high": 0,
-        "medium": 1,
-        "low": 0,
-        "unknown": 0,
-        "total": 1,
-        "fixable": 1,
-        "grade": "C",
-        "score": 91,
-        "cves": [
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.7.4",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -38698,40 +38021,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:status-stack",
-        "tag": "ghcr.io/quenchworks/images/uptime-kuma:chart:status-stack",
-        "critical": 0,
-        "high": 0,
-        "medium": 1,
-        "low": 0,
-        "unknown": 0,
-        "total": 1,
-        "fixable": 1,
-        "grade": "C",
-        "score": 91,
-        "cves": [
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.5.4",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -40362,20 +39651,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:wekan",
-        "tag": "ghcr.io/quenchworks/images/wekan:chart:wekan",
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0,
-        "unknown": 0,
-        "total": 0,
-        "fixable": 0,
-        "grade": "A+",
-        "score": 100,
-        "cves": []
       }
     ]
   },
@@ -41497,59 +40772,6 @@
         "grade": "A+",
         "score": 100,
         "cves": []
-      },
-      {
-        "version": "chart:zipline",
-        "tag": "ghcr.io/quenchworks/images/zipline:chart:zipline",
-        "critical": 1,
-        "high": 0,
-        "medium": 1,
-        "low": 0,
-        "unknown": 0,
-        "total": 2,
-        "fixable": 2,
-        "grade": "F",
-        "score": 61,
-        "cves": [
-          {
-            "id": "CVE-2026-140097",
-            "severity": "CRITICAL",
-            "pkg": "vite",
-            "installed": "8.3.6",
-            "fixed": "8.3.7, 8.2.5, 8.1.7, 7.3.8, 6.4.6",
-            "title": "vite: vite-plus: Vite: Remote code execution using `__vite-browser-external` virtual module",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-140097",
-            "desc": "Vite is a frontend tooling framework for JavaScript. From 4.0.0 until 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7 in Vite, and prior to 1.5.1 in vite-plus, a network-exposed development server embeds request-derived module identifiers from the __vite-browser-external:<suffix> and __vite-optional-peer-dep:<suffix> virtual modules into trusted generated JavaScript without escaping. A remote unauthenticated attacker can inject an import that adds an outside file to the server.fs module allow list and can reach server-side evaluation through new Worker or import.meta.glob processing, allowing disclosure of local files and arbitrary code execution in the development-server process. This issue is fixed in Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7, and in vite-plus 1.5.1.",
-            "cvss": {
-              "source": "nvd",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-              "score": 9.8
-            },
-            "modified": "2026-12-14",
-            "targets": [
-              "Node.js"
-            ]
-          },
-          {
-            "id": "CVE-2026-137201",
-            "severity": "MEDIUM",
-            "pkg": "semver",
-            "installed": "7.8.5",
-            "fixed": "5.7.3, 6.3.2, 7.8.6",
-            "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-            "url": "https://avd.aquasec.com/nvd/cve-2026-137201",
-            "desc": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,…",
-            "cvss": {
-              "source": "ghsa",
-              "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-              "score": 6.2
-            },
-            "modified": "2026-12-15",
-            "targets": [
-              "Node.js"
-            ]
-          }
-        ]
       }
     ]
   },
