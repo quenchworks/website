@@ -20,6 +20,12 @@ const copy = {
       meta: 'MIT · Go · amd64 + arm64',
       summary: 'Finds the Kubernetes pods that memory limits are OOM killing, or are about to, reports them per workload, raises alerts, and raises the limit where you opt in.',
     },
+    {
+      slug: 'unevict',
+      name: 'unevict',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'Finds the Kubernetes pods the kubelet evicts for ephemeral storage, or is about to, names the check that tripped, reports them per workload, and raises the limit where you opt in.',
+    },
   ],
 };
 

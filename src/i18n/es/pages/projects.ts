@@ -22,6 +22,12 @@ const copy: Copy = {
       meta: 'MIT · Go · amd64 + arm64',
       summary: 'Encuentra los pods de Kubernetes que sus límites de memoria matan por OOM, o están a punto de matar, los reporta por carga, alerta y sube el límite donde tú lo autorizas.',
     },
+    {
+      slug: 'unevict',
+      name: 'unevict',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'Encuentra los pods de Kubernetes que el kubelet desaloja por almacenamiento efímero, o está a punto de desalojar, nombra la comprobación que saltó, los reporta por carga y sube el límite donde tú lo autorizas.',
+    },
   ],
 };
 
