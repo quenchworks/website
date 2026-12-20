@@ -1,41 +1,77 @@
 {
   "image": "ghcr.io/quenchworks/images/ghost",
-  "version": "6.84.1",
-  "tag": "ghcr.io/quenchworks/images/ghost:6.84.1",
+  "version": "6.85.0",
+  "tag": "ghcr.io/quenchworks/images/ghost:6.85.0",
   "critical": 0,
-  "high": 1,
+  "high": 0,
   "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 1,
-  "fixable": 1,
-  "grade": "D",
-  "score": 85,
-  "cves": [
-    {
-      "id": "CVE-2026-143945",
-      "severity": "HIGH",
-      "pkg": "nodejs-26",
-      "installed": "26.15.0-r1",
-      "fixed": "26.15.1-r0",
-      "title": "nodejs: Node.js: Arbitrary code execution via malformed JSON parsing",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-143945",
-      "desc": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "score": 9.8
-      },
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/ghost@sha256:904f4f79605424adcd21bccb85b1ad7882c0e1dc3bb97dc430d570375b250fa0 (wolfi 20230201)"
-      ]
-    }
-  ],
+  "total": 0,
+  "fixable": 0,
+  "grade": "A+",
+  "score": 100,
+  "cves": [],
   "versions": [
     {
-      "version": "6.84.1",
-      "tag": "ghcr.io/quenchworks/images/ghost:6.84.1",
+      "version": "6.85.0",
+      "tag": "ghcr.io/quenchworks/images/ghost:6.85.0",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "6.84.2",
+      "tag": "ghcr.io/quenchworks/images/ghost:6.84.2",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "6.83.0",
+      "tag": "ghcr.io/quenchworks/images/ghost:6.83.0",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "6.82.0",
+      "tag": "ghcr.io/quenchworks/images/ghost:6.82.0",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "chart:ghost",
+      "tag": "ghcr.io/quenchworks/images/ghost:chart:ghost",
       "critical": 0,
       "high": 1,
       "medium": 0,
@@ -63,127 +99,6 @@
           "modified": "2026-12-18",
           "targets": [
             "ghcr.io/quenchworks/images/ghost@sha256:904f4f79605424adcd21bccb85b1ad7882c0e1dc3bb97dc430d570375b250fa0 (wolfi 20230201)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "6.83.0",
-      "tag": "ghcr.io/quenchworks/images/ghost:6.83.0",
-      "critical": 0,
-      "high": 1,
-      "medium": 0,
-      "low": 0,
-      "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "D",
-      "score": 85,
-      "cves": [
-        {
-          "id": "CVE-2026-143945",
-          "severity": "HIGH",
-          "pkg": "nodejs-26",
-          "installed": "26.15.0-r1",
-          "fixed": "26.15.1-r0",
-          "title": "nodejs: Node.js: Arbitrary code execution via malformed JSON parsing",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-143945",
-          "desc": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "score": 9.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/ghost@sha256:c46ea6a460d54c5647fb6e79536c2cea7e4ea5461f3ede566b6bf2d08170cbce (wolfi 20230201)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "6.82.0",
-      "tag": "ghcr.io/quenchworks/images/ghost:6.82.0",
-      "critical": 0,
-      "high": 1,
-      "medium": 0,
-      "low": 0,
-      "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "D",
-      "score": 85,
-      "cves": [
-        {
-          "id": "CVE-2026-143945",
-          "severity": "HIGH",
-          "pkg": "nodejs-26",
-          "installed": "26.15.0-r1",
-          "fixed": "26.15.1-r0",
-          "title": "nodejs: Node.js: Arbitrary code execution via malformed JSON parsing",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-143945",
-          "desc": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "score": 9.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/ghost@sha256:a927791dff92e80ed0ffc96ea8f9cee878ce584889f8d0141f160113f8c51e1b (wolfi 20230201)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "6.67.0",
-      "tag": "ghcr.io/quenchworks/images/ghost:6.67.0",
-      "critical": 0,
-      "high": 1,
-      "medium": 1,
-      "low": 0,
-      "unknown": 0,
-      "total": 2,
-      "fixable": 1,
-      "grade": "D",
-      "score": 81,
-      "cves": [
-        {
-          "id": "CVE-2026-143945",
-          "severity": "HIGH",
-          "pkg": "nodejs-26",
-          "installed": "26.15.0-r1",
-          "fixed": "26.15.1-r0",
-          "title": "nodejs: Node.js: Arbitrary code execution via malformed JSON parsing",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-143945",
-          "desc": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "score": 9.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/ghost@sha256:e2f92e6c4866258fa04b99e673441342d5a61421694848a9b4fcfe849a7cde26 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "GHSA-984p-xq9m-4rjw",
-          "severity": "MEDIUM",
-          "pkg": "express-brute",
-          "installed": "1.0.1",
-          "fixed": null,
-          "title": "Rate Limiting Bypass in express-brute",
-          "url": "https://github.com/advisories/GHSA-984p-xq9m-4rjw",
-          "desc": "All versions of `express-brute` are vulnerable to Rate Limiting Bypass. Concurrent requests may lead to race conditions that cause the package to incorrectly count requests. This may allow an attacker to bypass the rate limiting provided by the package and execute requests without limiting.\n\n\n## Recommendation\n\nNo fix is currently available. Consider using an alternative module until a fix is made available.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L",
-            "score": 5.6
-          },
-          "modified": "2021-08-04",
-          "targets": [
-            "Node.js"
           ]
         }
       ]

@@ -3,39 +3,61 @@
   "version": "8.3.1",
   "tag": "ghcr.io/quenchworks/images/unleash:8.3.1",
   "critical": 0,
-  "high": 1,
+  "high": 0,
   "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 1,
-  "fixable": 1,
-  "grade": "D",
-  "score": 85,
-  "cves": [
-    {
-      "id": "CVE-2026-143945",
-      "severity": "HIGH",
-      "pkg": "nodejs-26",
-      "installed": "26.15.0-r1",
-      "fixed": "26.15.1-r0",
-      "title": "nodejs: Node.js: Arbitrary code execution via malformed JSON parsing",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-143945",
-      "desc": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "score": 9.8
-      },
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/unleash@sha256:a8adcdcba0e23276cd0f6416180328ac40e2f86989a1fd2ea9f4d2c54496592b (wolfi 20230201)"
-      ]
-    }
-  ],
+  "total": 0,
+  "fixable": 0,
+  "grade": "A+",
+  "score": 100,
+  "cves": [],
   "versions": [
     {
       "version": "8.3.1",
       "tag": "ghcr.io/quenchworks/images/unleash:8.3.1",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "8.2.1",
+      "tag": "ghcr.io/quenchworks/images/unleash:8.2.1",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "8.1.0",
+      "tag": "ghcr.io/quenchworks/images/unleash:8.1.0",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "chart:feature-flags-stack",
+      "tag": "ghcr.io/quenchworks/images/unleash:chart:feature-flags-stack",
       "critical": 0,
       "high": 1,
       "medium": 0,
@@ -63,74 +85,6 @@
           "modified": "2026-12-18",
           "targets": [
             "ghcr.io/quenchworks/images/unleash@sha256:a8adcdcba0e23276cd0f6416180328ac40e2f86989a1fd2ea9f4d2c54496592b (wolfi 20230201)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "8.2.1",
-      "tag": "ghcr.io/quenchworks/images/unleash:8.2.1",
-      "critical": 0,
-      "high": 1,
-      "medium": 0,
-      "low": 0,
-      "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "D",
-      "score": 85,
-      "cves": [
-        {
-          "id": "CVE-2026-143945",
-          "severity": "HIGH",
-          "pkg": "nodejs-26",
-          "installed": "26.15.0-r1",
-          "fixed": "26.15.1-r0",
-          "title": "nodejs: Node.js: Arbitrary code execution via malformed JSON parsing",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-143945",
-          "desc": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "score": 9.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/unleash@sha256:7d1a477ab6ad0aa83c6de13e3a10969b82a56e73c9956156f9acde24ce78d1eb (wolfi 20230201)"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "8.1.0",
-      "tag": "ghcr.io/quenchworks/images/unleash:8.1.0",
-      "critical": 0,
-      "high": 1,
-      "medium": 0,
-      "low": 0,
-      "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "D",
-      "score": 85,
-      "cves": [
-        {
-          "id": "CVE-2026-143945",
-          "severity": "HIGH",
-          "pkg": "nodejs-26",
-          "installed": "26.15.0-r1",
-          "fixed": "26.15.1-r0",
-          "title": "nodejs: Node.js: Arbitrary code execution via malformed JSON parsing",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-143945",
-          "desc": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "score": 9.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/unleash@sha256:99243ff964eb200fb53868be14c0ee8ffe26251dba9794cc97a182ed6171f4e6 (wolfi 20230201)"
           ]
         }
       ]

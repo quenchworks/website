@@ -3,458 +3,61 @@
   "version": "3.5.4",
   "tag": "ghcr.io/quenchworks/images/couchdb:3.5.4",
   "critical": 0,
-  "high": 4,
-  "medium": 4,
+  "high": 0,
+  "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 8,
-  "fixable": 8,
-  "grade": "D",
-  "score": 4,
-  "cves": [
-    {
-      "id": "CVE-2026-136270",
-      "severity": "HIGH",
-      "pkg": "glibc-2.44",
-      "installed": "2.44-r32",
-      "fixed": "2.44-r34",
-      "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-      "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-      "cvss": {
-        "source": "redhat",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "score": 7.8
-      },
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-136270",
-      "severity": "HIGH",
-      "pkg": "glibc-2.44-locale-posix",
-      "installed": "2.44-r32",
-      "fixed": "2.44-r34",
-      "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-      "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-      "cvss": {
-        "source": "redhat",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "score": 7.8
-      },
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-136270",
-      "severity": "HIGH",
-      "pkg": "ld-linux-2.44",
-      "installed": "2.44-r32",
-      "fixed": "2.44-r34",
-      "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-      "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-      "cvss": {
-        "source": "redhat",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "score": 7.8
-      },
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-136270",
-      "severity": "HIGH",
-      "pkg": "libcrypt1-2.44",
-      "installed": "2.44-r32",
-      "fixed": "2.44-r34",
-      "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-      "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-      "cvss": {
-        "source": "redhat",
-        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "score": 7.8
-      },
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146838",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44",
-      "installed": "2.44-r32",
-      "fixed": "2.44-r34",
-      "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146838",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44-locale-posix",
-      "installed": "2.44-r32",
-      "fixed": "2.44-r34",
-      "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146838",
-      "severity": "MEDIUM",
-      "pkg": "ld-linux-2.44",
-      "installed": "2.44-r32",
-      "fixed": "2.44-r34",
-      "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146838",
-      "severity": "MEDIUM",
-      "pkg": "libcrypt1-2.44",
-      "installed": "2.44-r32",
-      "fixed": "2.44-r34",
-      "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-      ]
-    }
-  ],
+  "total": 0,
+  "fixable": 0,
+  "grade": "A+",
+  "score": 100,
+  "cves": [],
   "versions": [
     {
       "version": "3.5.4",
       "tag": "ghcr.io/quenchworks/images/couchdb:3.5.4",
       "critical": 0,
-      "high": 4,
-      "medium": 4,
+      "high": 0,
+      "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 8,
-      "fixable": 8,
-      "grade": "D",
-      "score": 4,
-      "cves": [
-        {
-          "id": "CVE-2026-136270",
-          "severity": "HIGH",
-          "pkg": "glibc-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-          "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "score": 7.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-136270",
-          "severity": "HIGH",
-          "pkg": "glibc-2.44-locale-posix",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-          "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "score": 7.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-136270",
-          "severity": "HIGH",
-          "pkg": "ld-linux-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-          "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "score": 7.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-136270",
-          "severity": "HIGH",
-          "pkg": "libcrypt1-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-          "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "score": 7.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-locale-posix",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "ld-linux-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "libcrypt1-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
-          ]
-        }
-      ]
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     },
     {
       "version": "3.5.3",
       "tag": "ghcr.io/quenchworks/images/couchdb:3.5.3",
       "critical": 0,
-      "high": 4,
-      "medium": 4,
+      "high": 0,
+      "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 8,
-      "fixable": 8,
-      "grade": "D",
-      "score": 4,
-      "cves": [
-        {
-          "id": "CVE-2026-136270",
-          "severity": "HIGH",
-          "pkg": "glibc-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-          "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "score": 7.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:fd113c20e4a03f816c115562da35b1b622f99d2ec2ce74f326e47e63f39a837c (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-136270",
-          "severity": "HIGH",
-          "pkg": "glibc-2.44-locale-posix",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-          "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "score": 7.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:fd113c20e4a03f816c115562da35b1b622f99d2ec2ce74f326e47e63f39a837c (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-136270",
-          "severity": "HIGH",
-          "pkg": "ld-linux-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-          "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "score": 7.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:fd113c20e4a03f816c115562da35b1b622f99d2ec2ce74f326e47e63f39a837c (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-136270",
-          "severity": "HIGH",
-          "pkg": "libcrypt1-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-136270",
-          "desc": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "score": 7.8
-          },
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:fd113c20e4a03f816c115562da35b1b622f99d2ec2ce74f326e47e63f39a837c (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:fd113c20e4a03f816c115562da35b1b622f99d2ec2ce74f326e47e63f39a837c (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-locale-posix",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:fd113c20e4a03f816c115562da35b1b622f99d2ec2ce74f326e47e63f39a837c (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "ld-linux-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:fd113c20e4a03f816c115562da35b1b622f99d2ec2ce74f326e47e63f39a837c (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "libcrypt1-2.44",
-          "installed": "2.44-r32",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:fd113c20e4a03f816c115562da35b1b622f99d2ec2ce74f326e47e63f39a837c (wolfi 20230201)"
-          ]
-        }
-      ]
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     },
     {
       "version": "3.4.3",
       "tag": "ghcr.io/quenchworks/images/couchdb:3.4.3",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "chart:couchdb",
+      "tag": "ghcr.io/quenchworks/images/couchdb:chart:couchdb",
       "critical": 0,
       "high": 4,
       "medium": 4,
@@ -481,7 +84,7 @@
           },
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:e311e8019ffbbf37a4a0735334e20c2d8d9a05da9e99414f98f1dbd8dc2612f5 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
           ]
         },
         {
@@ -500,7 +103,7 @@
           },
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:e311e8019ffbbf37a4a0735334e20c2d8d9a05da9e99414f98f1dbd8dc2612f5 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
           ]
         },
         {
@@ -519,7 +122,7 @@
           },
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:e311e8019ffbbf37a4a0735334e20c2d8d9a05da9e99414f98f1dbd8dc2612f5 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
           ]
         },
         {
@@ -538,7 +141,7 @@
           },
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:e311e8019ffbbf37a4a0735334e20c2d8d9a05da9e99414f98f1dbd8dc2612f5 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
           ]
         },
         {
@@ -553,7 +156,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:e311e8019ffbbf37a4a0735334e20c2d8d9a05da9e99414f98f1dbd8dc2612f5 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
           ]
         },
         {
@@ -568,7 +171,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:e311e8019ffbbf37a4a0735334e20c2d8d9a05da9e99414f98f1dbd8dc2612f5 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
           ]
         },
         {
@@ -583,7 +186,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:e311e8019ffbbf37a4a0735334e20c2d8d9a05da9e99414f98f1dbd8dc2612f5 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
           ]
         },
         {
@@ -598,7 +201,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/couchdb@sha256:e311e8019ffbbf37a4a0735334e20c2d8d9a05da9e99414f98f1dbd8dc2612f5 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/couchdb@sha256:11866c8b8fb03d873102117cf5f362b61643cad72ff34507dd6ceb60358fd27a (wolfi 20230201)"
           ]
         }
       ]
