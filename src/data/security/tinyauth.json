@@ -1,0 +1,147 @@
+{
+  "image": "ghcr.io/quenchworks/images/tinyauth",
+  "version": "5.2.0",
+  "tag": "ghcr.io/quenchworks/images/tinyauth:5.2.0",
+  "critical": 0,
+  "high": 2,
+  "medium": 1,
+  "low": 0,
+  "unknown": 0,
+  "total": 3,
+  "fixable": 0,
+  "grade": "D",
+  "score": 76,
+  "cves": [
+    {
+      "id": "CVE-2026-41567",
+      "severity": "HIGH",
+      "pkg": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "fixed": null,
+      "title": "docker: Moby/Docker Engine: Arbitrary Code Execution via malicious container image and compressed archive upload",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-41567",
+      "desc": "Moby is an open source container framework. In versions prior to 29.5.1 and in moby/moby v2 prior to v2.0.0-beta.14, when a compressed archive is uploaded to a container via `PUT /containers/{id}/archive` or piped through `docker cp -`, the daemon resolves decompression binaries (such as `xz` or `unpigz`) from the container's filesystem rather than the host's due to incorrect ordering of operations. A malicious container image containing a trojanized decompression binary can achieve arbitrary code execution with full daemon privileges, including host root UID and unrestricted capabilities, when a user uploads a compressed (xz or gzip) archive into that container. This issue is fixed in Docker Engine 29.5.1 and moby/moby v2.0.0-beta.14. Workarounds include only running containers from trusted images, using authorization plugins to restrict access to the `PUT /containers/{id}/archive` endpoint, and avoiding piping compressed archives into containers created from untrusted images",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+        "score": 7.2
+      },
+      "modified": "2026-09-09",
+      "targets": [
+        "usr/bin/tinyauth"
+      ]
+    },
+    {
+      "id": "CVE-2026-42306",
+      "severity": "HIGH",
+      "pkg": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "fixed": null,
+      "title": "github.com/docker/docker: github.com/moby/moby: Moby container framework: Host file overwrite via race condition in docker cp mount setup",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42306",
+      "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to redirect a bind mount target to an arbitrary host path, potentially overwriting host files or causing denial of service. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+      "cvss": {
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "score": 7.2
+      },
+      "modified": "2026-06-17",
+      "targets": [
+        "usr/bin/tinyauth"
+      ]
+    },
+    {
+      "id": "CVE-2026-41568",
+      "severity": "MEDIUM",
+      "pkg": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "fixed": null,
+      "title": "github.com/docker/docker: github.com/moby/moby: Moby: Denial of Service via race condition in docker cp mount setup",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-41568",
+      "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to create empty files or directories at arbitrary absolute paths on the host filesystem. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:H",
+        "score": 6
+      },
+      "modified": "2026-06-17",
+      "targets": [
+        "usr/bin/tinyauth"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "version": "5.2.0",
+      "tag": "ghcr.io/quenchworks/images/tinyauth:5.2.0",
+      "critical": 0,
+      "high": 2,
+      "medium": 1,
+      "low": 0,
+      "unknown": 0,
+      "total": 3,
+      "fixable": 0,
+      "grade": "D",
+      "score": 76,
+      "cves": [
+        {
+          "id": "CVE-2026-41567",
+          "severity": "HIGH",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "docker: Moby/Docker Engine: Arbitrary Code Execution via malicious container image and compressed archive upload",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-41567",
+          "desc": "Moby is an open source container framework. In versions prior to 29.5.1 and in moby/moby v2 prior to v2.0.0-beta.14, when a compressed archive is uploaded to a container via `PUT /containers/{id}/archive` or piped through `docker cp -`, the daemon resolves decompression binaries (such as `xz` or `unpigz`) from the container's filesystem rather than the host's due to incorrect ordering of operations. A malicious container image containing a trojanized decompression binary can achieve arbitrary code execution with full daemon privileges, including host root UID and unrestricted capabilities, when a user uploads a compressed (xz or gzip) archive into that container. This issue is fixed in Docker Engine 29.5.1 and moby/moby v2.0.0-beta.14. Workarounds include only running containers from trusted images, using authorization plugins to restrict access to the `PUT /containers/{id}/archive` endpoint, and avoiding piping compressed archives into containers created from untrusted images",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+            "score": 7.2
+          },
+          "modified": "2026-09-09",
+          "targets": [
+            "usr/bin/tinyauth"
+          ]
+        },
+        {
+          "id": "CVE-2026-42306",
+          "severity": "HIGH",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "github.com/docker/docker: github.com/moby/moby: Moby container framework: Host file overwrite via race condition in docker cp mount setup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-42306",
+          "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to redirect a bind mount target to an arbitrary host path, potentially overwriting host files or causing denial of service. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:H",
+            "score": 7.2
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "usr/bin/tinyauth"
+          ]
+        },
+        {
+          "id": "CVE-2026-41568",
+          "severity": "MEDIUM",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "github.com/docker/docker: github.com/moby/moby: Moby: Denial of Service via race condition in docker cp mount setup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-41568",
+          "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to create empty files or directories at arbitrary absolute paths on the host filesystem. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:H",
+            "score": 6
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "usr/bin/tinyauth"
+          ]
+        }
+      ]
+    }
+  ]
+}

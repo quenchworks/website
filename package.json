@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "sync": "node scripts/sync-catalog.mjs && node scripts/gen-dockerfiles.mjs && node scripts/gen-og.mjs && node scripts/gen-chart-versions.mjs",
+    "sync": "node scripts/merge-security.mjs && node scripts/sync-catalog.mjs && node scripts/gen-dockerfiles.mjs && node scripts/gen-og.mjs && node scripts/gen-chart-versions.mjs",
     "predev": "npm run sync",
     "dev": "astro dev",
-    "build": "astro build && node scripts/seal-redirects.mjs && pagefind && node scripts/check-dist-files.mjs",
+    "build": "node scripts/merge-security.mjs && astro build && node scripts/seal-redirects.mjs && pagefind && node scripts/check-dist-files.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",

@@ -1,0 +1,503 @@
+{
+  "image": "ghcr.io/quenchworks/images/gitlab-rails",
+  "version": "19.7.0",
+  "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
+  "critical": 0,
+  "high": 2,
+  "medium": 2,
+  "low": 2,
+  "unknown": 0,
+  "total": 6,
+  "fixable": 0,
+  "grade": "D",
+  "score": 70,
+  "cves": [
+    {
+      "id": "CVE-2026-41567",
+      "severity": "HIGH",
+      "pkg": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "fixed": null,
+      "title": "docker: Moby/Docker Engine: Arbitrary Code Execution via malicious container image and compressed archive upload",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-41567",
+      "desc": "Moby is an open source container framework. In versions prior to 29.5.1 and in moby/moby v2 prior to v2.0.0-beta.14, when a compressed archive is uploaded to a container via `PUT /containers/{id}/archive` or piped through `docker cp -`, the daemon resolves decompression binaries (such as `xz` or `unpigz`) from the container's filesystem rather than the host's due to incorrect ordering of operations. A malicious container image containing a trojanized decompression binary can achieve arbitrary code execution with full daemon privileges, including host root UID and unrestricted capabilities, when a user uploads a compressed (xz or gzip) archive into that container. This issue is fixed in Docker Engine 29.5.1 and moby/moby v2.0.0-beta.14. Workarounds include only running containers from trusted images, using authorization plugins to restrict access to the `PUT /containers/{id}/archive` endpoint, and avoiding piping compressed archives into containers created from untrusted images",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+        "score": 7.2
+      },
+      "modified": "2026-09-09",
+      "targets": [
+        "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+      ]
+    },
+    {
+      "id": "CVE-2026-42306",
+      "severity": "HIGH",
+      "pkg": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "fixed": null,
+      "title": "github.com/docker/docker: github.com/moby/moby: Moby container framework: Host file overwrite via race condition in docker cp mount setup",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-42306",
+      "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to redirect a bind mount target to an arbitrary host path, potentially overwriting host files or causing denial of service. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+      "cvss": {
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:H",
+        "score": 7.2
+      },
+      "modified": "2026-06-17",
+      "targets": [
+        "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+      ]
+    },
+    {
+      "id": "CVE-2026-41568",
+      "severity": "MEDIUM",
+      "pkg": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "fixed": null,
+      "title": "github.com/docker/docker: github.com/moby/moby: Moby: Denial of Service via race condition in docker cp mount setup",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-41568",
+      "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to create empty files or directories at arbitrary absolute paths on the host filesystem. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:H",
+        "score": 6
+      },
+      "modified": "2026-06-17",
+      "targets": [
+        "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+      ]
+    },
+    {
+      "id": "CVE-2026-85747",
+      "severity": "MEDIUM",
+      "pkg": "github.com/docker/distribution",
+      "installed": "v2.8.3+incompatible",
+      "fixed": null,
+      "title": "github.com/distribution/distribution: distribution: Arbitrary container manifest substitution via missing digest verification",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-85747",
+      "desc": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.2, registry/client.(*manifests).Get() reads a manifest returned for a digest-pinned request and passes it to distribution.UnmarshalManifest without hashing the body against the requested digest, allowing a malicious or intercepted registry response to substitute attacker-chosen manifest content even when Docker-Content-Digest claims the requested value. The bundled pull-through proxy in registry/proxy/proxymanifeststore.go can cache and re-serve the substituted manifest. This issue is fixed in version 3.1.2.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
+        "score": 6.8
+      },
+      "modified": "2026-10-18",
+      "targets": [
+        "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+      ]
+    },
+    {
+      "id": "CVE-2026-48978",
+      "severity": "LOW",
+      "pkg": "oras.land/oras-go",
+      "installed": "v1.2.5",
+      "fixed": null,
+      "title": "oras-go: oras-go: Information disclosure and TLS downgrade via malicious registry realm",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-48978",
+      "desc": "oras-go is a Go library for managing OCI artifacts. Prior to 2.6.1, auth.Client follows the realm URL from a registry's WWW-Authenticate: Bearer challenge without validating the scheme or host, allowing a malicious or compromised registry to cause SSRF to internal networks such as http://169.254.169.254/, http://10.0.0.x/, and http://127.0.0.1/, or to downgrade a registry contacted over https:// to an http:// token endpoint in registry/remote/auth/client.go through Client.Do(), Client.fetchBearerToken(), fetchDistributionToken, and fetchOAuth2Token. This issue is fixed in version 2.6.1.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "score": 3.1
+      },
+      "modified": "2026-10-24",
+      "targets": [
+        "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+      ]
+    },
+    {
+      "id": "GHSA-wx77-rp39-c6vg",
+      "severity": "LOW",
+      "pkg": "markdown",
+      "installed": "1.0.0",
+      "fixed": null,
+      "title": "Regular Expression Denial of Service in markdown",
+      "url": "https://github.com/advisories/GHSA-wx77-rp39-c6vg",
+      "desc": "All versions of `markdown` are vulnerable to Regular Expression Denial of Service (ReDoS). The `markdown.toHTML()` function has significantly degraded performance when parsing long strings containing underscores. This may lead to Denial of Service if the parser accepts user input.\n\n\n## Recommendation\n\nNo fix is currently available. Consider using an alternative package until a fix is made available.",
+      "cvss": null,
+      "modified": "2022-03-24",
+      "targets": [
+        "Node.js"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "version": "19.7.0",
+      "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
+      "critical": 0,
+      "high": 2,
+      "medium": 2,
+      "low": 2,
+      "unknown": 0,
+      "total": 6,
+      "fixable": 0,
+      "grade": "D",
+      "score": 70,
+      "cves": [
+        {
+          "id": "CVE-2026-41567",
+          "severity": "HIGH",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "docker: Moby/Docker Engine: Arbitrary Code Execution via malicious container image and compressed archive upload",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-41567",
+          "desc": "Moby is an open source container framework. In versions prior to 29.5.1 and in moby/moby v2 prior to v2.0.0-beta.14, when a compressed archive is uploaded to a container via `PUT /containers/{id}/archive` or piped through `docker cp -`, the daemon resolves decompression binaries (such as `xz` or `unpigz`) from the container's filesystem rather than the host's due to incorrect ordering of operations. A malicious container image containing a trojanized decompression binary can achieve arbitrary code execution with full daemon privileges, including host root UID and unrestricted capabilities, when a user uploads a compressed (xz or gzip) archive into that container. This issue is fixed in Docker Engine 29.5.1 and moby/moby v2.0.0-beta.14. Workarounds include only running containers from trusted images, using authorization plugins to restrict access to the `PUT /containers/{id}/archive` endpoint, and avoiding piping compressed archives into containers created from untrusted images",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+            "score": 7.2
+          },
+          "modified": "2026-09-09",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-42306",
+          "severity": "HIGH",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "github.com/docker/docker: github.com/moby/moby: Moby container framework: Host file overwrite via race condition in docker cp mount setup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-42306",
+          "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to redirect a bind mount target to an arbitrary host path, potentially overwriting host files or causing denial of service. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:H",
+            "score": 7.2
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-41568",
+          "severity": "MEDIUM",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "github.com/docker/docker: github.com/moby/moby: Moby: Denial of Service via race condition in docker cp mount setup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-41568",
+          "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to create empty files or directories at arbitrary absolute paths on the host filesystem. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:H",
+            "score": 6
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-85747",
+          "severity": "MEDIUM",
+          "pkg": "github.com/docker/distribution",
+          "installed": "v2.8.3+incompatible",
+          "fixed": null,
+          "title": "github.com/distribution/distribution: distribution: Arbitrary container manifest substitution via missing digest verification",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-85747",
+          "desc": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.2, registry/client.(*manifests).Get() reads a manifest returned for a digest-pinned request and passes it to distribution.UnmarshalManifest without hashing the body against the requested digest, allowing a malicious or intercepted registry response to substitute attacker-chosen manifest content even when Docker-Content-Digest claims the requested value. The bundled pull-through proxy in registry/proxy/proxymanifeststore.go can cache and re-serve the substituted manifest. This issue is fixed in version 3.1.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
+            "score": 6.8
+          },
+          "modified": "2026-10-18",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-48978",
+          "severity": "LOW",
+          "pkg": "oras.land/oras-go",
+          "installed": "v1.2.5",
+          "fixed": null,
+          "title": "oras-go: oras-go: Information disclosure and TLS downgrade via malicious registry realm",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-48978",
+          "desc": "oras-go is a Go library for managing OCI artifacts. Prior to 2.6.1, auth.Client follows the realm URL from a registry's WWW-Authenticate: Bearer challenge without validating the scheme or host, allowing a malicious or compromised registry to cause SSRF to internal networks such as http://169.254.169.254/, http://10.0.0.x/, and http://127.0.0.1/, or to downgrade a registry contacted over https:// to an http:// token endpoint in registry/remote/auth/client.go through Client.Do(), Client.fetchBearerToken(), fetchDistributionToken, and fetchOAuth2Token. This issue is fixed in version 2.6.1.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+            "score": 3.1
+          },
+          "modified": "2026-10-24",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "GHSA-wx77-rp39-c6vg",
+          "severity": "LOW",
+          "pkg": "markdown",
+          "installed": "1.0.0",
+          "fixed": null,
+          "title": "Regular Expression Denial of Service in markdown",
+          "url": "https://github.com/advisories/GHSA-wx77-rp39-c6vg",
+          "desc": "All versions of `markdown` are vulnerable to Regular Expression Denial of Service (ReDoS). The `markdown.toHTML()` function has significantly degraded performance when parsing long strings containing underscores. This may lead to Denial of Service if the parser accepts user input.\n\n\n## Recommendation\n\nNo fix is currently available. Consider using an alternative package until a fix is made available.",
+          "cvss": null,
+          "modified": "2022-03-24",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "19.6.4",
+      "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.6.4",
+      "critical": 0,
+      "high": 2,
+      "medium": 2,
+      "low": 2,
+      "unknown": 0,
+      "total": 6,
+      "fixable": 0,
+      "grade": "D",
+      "score": 70,
+      "cves": [
+        {
+          "id": "CVE-2026-41567",
+          "severity": "HIGH",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "docker: Moby/Docker Engine: Arbitrary Code Execution via malicious container image and compressed archive upload",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-41567",
+          "desc": "Moby is an open source container framework. In versions prior to 29.5.1 and in moby/moby v2 prior to v2.0.0-beta.14, when a compressed archive is uploaded to a container via `PUT /containers/{id}/archive` or piped through `docker cp -`, the daemon resolves decompression binaries (such as `xz` or `unpigz`) from the container's filesystem rather than the host's due to incorrect ordering of operations. A malicious container image containing a trojanized decompression binary can achieve arbitrary code execution with full daemon privileges, including host root UID and unrestricted capabilities, when a user uploads a compressed (xz or gzip) archive into that container. This issue is fixed in Docker Engine 29.5.1 and moby/moby v2.0.0-beta.14. Workarounds include only running containers from trusted images, using authorization plugins to restrict access to the `PUT /containers/{id}/archive` endpoint, and avoiding piping compressed archives into containers created from untrusted images",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+            "score": 7.2
+          },
+          "modified": "2026-09-09",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.5/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-42306",
+          "severity": "HIGH",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "github.com/docker/docker: github.com/moby/moby: Moby container framework: Host file overwrite via race condition in docker cp mount setup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-42306",
+          "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to redirect a bind mount target to an arbitrary host path, potentially overwriting host files or causing denial of service. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:H",
+            "score": 7.2
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.5/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-41568",
+          "severity": "MEDIUM",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "github.com/docker/docker: github.com/moby/moby: Moby: Denial of Service via race condition in docker cp mount setup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-41568",
+          "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to create empty files or directories at arbitrary absolute paths on the host filesystem. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:H",
+            "score": 6
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.5/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-85747",
+          "severity": "MEDIUM",
+          "pkg": "github.com/docker/distribution",
+          "installed": "v2.8.3+incompatible",
+          "fixed": null,
+          "title": "github.com/distribution/distribution: distribution: Arbitrary container manifest substitution via missing digest verification",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-85747",
+          "desc": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.2, registry/client.(*manifests).Get() reads a manifest returned for a digest-pinned request and passes it to distribution.UnmarshalManifest without hashing the body against the requested digest, allowing a malicious or intercepted registry response to substitute attacker-chosen manifest content even when Docker-Content-Digest claims the requested value. The bundled pull-through proxy in registry/proxy/proxymanifeststore.go can cache and re-serve the substituted manifest. This issue is fixed in version 3.1.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
+            "score": 6.8
+          },
+          "modified": "2026-10-18",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.5/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-48978",
+          "severity": "LOW",
+          "pkg": "oras.land/oras-go",
+          "installed": "v1.2.5",
+          "fixed": null,
+          "title": "oras-go: oras-go: Information disclosure and TLS downgrade via malicious registry realm",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-48978",
+          "desc": "oras-go is a Go library for managing OCI artifacts. Prior to 2.6.1, auth.Client follows the realm URL from a registry's WWW-Authenticate: Bearer challenge without validating the scheme or host, allowing a malicious or compromised registry to cause SSRF to internal networks such as http://169.254.169.254/, http://10.0.0.x/, and http://127.0.0.1/, or to downgrade a registry contacted over https:// to an http:// token endpoint in registry/remote/auth/client.go through Client.Do(), Client.fetchBearerToken(), fetchDistributionToken, and fetchOAuth2Token. This issue is fixed in version 2.6.1.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+            "score": 3.1
+          },
+          "modified": "2026-10-24",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.5/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "GHSA-wx77-rp39-c6vg",
+          "severity": "LOW",
+          "pkg": "markdown",
+          "installed": "1.0.0",
+          "fixed": null,
+          "title": "Regular Expression Denial of Service in markdown",
+          "url": "https://github.com/advisories/GHSA-wx77-rp39-c6vg",
+          "desc": "All versions of `markdown` are vulnerable to Regular Expression Denial of Service (ReDoS). The `markdown.toHTML()` function has significantly degraded performance when parsing long strings containing underscores. This may lead to Denial of Service if the parser accepts user input.\n\n\n## Recommendation\n\nNo fix is currently available. Consider using an alternative package until a fix is made available.",
+          "cvss": null,
+          "modified": "2022-03-24",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "chart:gitlab",
+      "tag": "ghcr.io/quenchworks/images/gitlab-rails:chart:gitlab",
+      "critical": 0,
+      "high": 2,
+      "medium": 2,
+      "low": 2,
+      "unknown": 0,
+      "total": 6,
+      "fixable": 0,
+      "grade": "D",
+      "score": 70,
+      "cves": [
+        {
+          "id": "CVE-2026-41567",
+          "severity": "HIGH",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "docker: Moby/Docker Engine: Arbitrary Code Execution via malicious container image and compressed archive upload",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-41567",
+          "desc": "Moby is an open source container framework. In versions prior to 29.5.1 and in moby/moby v2 prior to v2.0.0-beta.14, when a compressed archive is uploaded to a container via `PUT /containers/{id}/archive` or piped through `docker cp -`, the daemon resolves decompression binaries (such as `xz` or `unpigz`) from the container's filesystem rather than the host's due to incorrect ordering of operations. A malicious container image containing a trojanized decompression binary can achieve arbitrary code execution with full daemon privileges, including host root UID and unrestricted capabilities, when a user uploads a compressed (xz or gzip) archive into that container. This issue is fixed in Docker Engine 29.5.1 and moby/moby v2.0.0-beta.14. Workarounds include only running containers from trusted images, using authorization plugins to restrict access to the `PUT /containers/{id}/archive` endpoint, and avoiding piping compressed archives into containers created from untrusted images",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+            "score": 7.2
+          },
+          "modified": "2026-09-09",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-42306",
+          "severity": "HIGH",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "github.com/docker/docker: github.com/moby/moby: Moby container framework: Host file overwrite via race condition in docker cp mount setup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-42306",
+          "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to redirect a bind mount target to an arbitrary host path, potentially overwriting host files or causing denial of service. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:H/A:H",
+            "score": 7.2
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-41568",
+          "severity": "MEDIUM",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "github.com/docker/docker: github.com/moby/moby: Moby: Denial of Service via race condition in docker cp mount setup",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-41568",
+          "desc": "Moby is an open source container framework. In Docker Engine prior to version 29.5.1, Docker Daemon versions 28.5.2 and prior, and Moby Daemon prior to version 2.0.0-beta.14, a race condition during docker cp mount setup allows a malicious container to create empty files or directories at arbitrary absolute paths on the host filesystem. This issue has been patched in Docker Engine version 29.5.1 and Moby Daemon version 2.0.0-beta.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:H",
+            "score": 6
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-85747",
+          "severity": "MEDIUM",
+          "pkg": "github.com/docker/distribution",
+          "installed": "v2.8.3+incompatible",
+          "fixed": null,
+          "title": "github.com/distribution/distribution: distribution: Arbitrary container manifest substitution via missing digest verification",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-85747",
+          "desc": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.2, registry/client.(*manifests).Get() reads a manifest returned for a digest-pinned request and passes it to distribution.UnmarshalManifest without hashing the body against the requested digest, allowing a malicious or intercepted registry response to substitute attacker-chosen manifest content even when Docker-Content-Digest claims the requested value. The bundled pull-through proxy in registry/proxy/proxymanifeststore.go can cache and re-serve the substituted manifest. This issue is fixed in version 3.1.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
+            "score": 6.8
+          },
+          "modified": "2026-10-18",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "CVE-2026-48978",
+          "severity": "LOW",
+          "pkg": "oras.land/oras-go",
+          "installed": "v1.2.5",
+          "fixed": null,
+          "title": "oras-go: oras-go: Information disclosure and TLS downgrade via malicious registry realm",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-48978",
+          "desc": "oras-go is a Go library for managing OCI artifacts. Prior to 2.6.1, auth.Client follows the realm URL from a registry's WWW-Authenticate: Bearer challenge without validating the scheme or host, allowing a malicious or compromised registry to cause SSRF to internal networks such as http://169.254.169.254/, http://10.0.0.x/, and http://127.0.0.1/, or to downgrade a registry contacted over https:// to an http:// token endpoint in registry/remote/auth/client.go through Client.Do(), Client.fetchBearerToken(), fetchDistributionToken, and fetchOAuth2Token. This issue is fixed in version 2.6.1.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+            "score": 3.1
+          },
+          "modified": "2026-10-24",
+          "targets": [
+            "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "GHSA-wx77-rp39-c6vg",
+          "severity": "LOW",
+          "pkg": "markdown",
+          "installed": "1.0.0",
+          "fixed": null,
+          "title": "Regular Expression Denial of Service in markdown",
+          "url": "https://github.com/advisories/GHSA-wx77-rp39-c6vg",
+          "desc": "All versions of `markdown` are vulnerable to Regular Expression Denial of Service (ReDoS). The `markdown.toHTML()` function has significantly degraded performance when parsing long strings containing underscores. This may lead to Denial of Service if the parser accepts user input.\n\n\n## Recommendation\n\nNo fix is currently available. Consider using an alternative package until a fix is made available.",
+          "cvss": null,
+          "modified": "2022-03-24",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
+    }
+  ]
+}

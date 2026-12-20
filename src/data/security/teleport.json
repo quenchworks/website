@@ -1,0 +1,159 @@
+{
+  "image": "ghcr.io/quenchworks/images/teleport",
+  "version": "18.11.10",
+  "tag": "ghcr.io/quenchworks/images/teleport:18.11.10",
+  "critical": 0,
+  "high": 0,
+  "medium": 0,
+  "low": 0,
+  "unknown": 1,
+  "total": 1,
+  "fixable": 0,
+  "grade": "A",
+  "score": 98,
+  "cves": [
+    {
+      "id": "GO-2026-5932",
+      "severity": "UNKNOWN",
+      "pkg": "golang.org/x/crypto/openpgp",
+      "installed": "v0.1.0-deprecated",
+      "fixed": null,
+      "title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+      "url": "https://go.dev/issue/44226",
+      "desc": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "usr/bin/teleport"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "version": "18.11.10",
+      "tag": "ghcr.io/quenchworks/images/teleport:18.11.10",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 1,
+      "total": 1,
+      "fixable": 0,
+      "grade": "A",
+      "score": 98,
+      "cves": [
+        {
+          "id": "GO-2026-5932",
+          "severity": "UNKNOWN",
+          "pkg": "golang.org/x/crypto/openpgp",
+          "installed": "v0.1.0-deprecated",
+          "fixed": null,
+          "title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+          "url": "https://go.dev/issue/44226",
+          "desc": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "usr/bin/teleport"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "18.10.0",
+      "tag": "ghcr.io/quenchworks/images/teleport:18.10.0",
+      "critical": 0,
+      "high": 4,
+      "medium": 8,
+      "low": 0,
+      "unknown": 1,
+      "total": 13,
+      "fixable": 0,
+      "grade": "D",
+      "score": 26,
+      "cves": [
+        {
+          "id": "CVE-2026-116587",
+          "severity": "HIGH",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116587",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-27",
+          "targets": [
+            "usr/bin/tbot",
+            "usr/bin/tctl",
+            "usr/bin/teleport",
+            "usr/bin/tsh"
+          ]
+        },
+        {
+          "id": "CVE-2026-116585",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via empty ciphertext buffer during JWE decryption",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116585",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, decrypting untrusted JWE ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can pass an empty ciphertext buffer to CBC-HMAC unpadding. Insufficient validation allows the empty buffer to be indexed, causing a panic and denial of service. Applications that decrypt attacker-controlled ciphertext with one of these content-encryption algorithms are affected. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-31",
+          "targets": [
+            "usr/bin/tbot",
+            "usr/bin/tctl",
+            "usr/bin/teleport",
+            "usr/bin/tsh"
+          ]
+        },
+        {
+          "id": "CVE-2026-116586",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via deeply nested JSON parsing",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116586",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, parsing attacker-controlled JSON through go-jose allows deeply nested arrays or objects to exceed Go's stack limit. The resulting stack overflow crashes the application and permits denial of service in applications that parse untrusted JSON through go-jose. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-30",
+          "targets": [
+            "usr/bin/tbot",
+            "usr/bin/tctl",
+            "usr/bin/teleport",
+            "usr/bin/tsh"
+          ]
+        },
+        {
+          "id": "GO-2026-5932",
+          "severity": "UNKNOWN",
+          "pkg": "golang.org/x/crypto/openpgp",
+          "installed": "v0.1.0-deprecated",
+          "fixed": null,
+          "title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+          "url": "https://go.dev/issue/44226",
+          "desc": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "usr/bin/teleport"
+          ]
+        }
+      ]
+    }
+  ]
+}

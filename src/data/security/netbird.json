@@ -1,0 +1,194 @@
+{
+  "image": "ghcr.io/quenchworks/images/netbird",
+  "version": "0.85.1",
+  "tag": "ghcr.io/quenchworks/images/netbird:0.85.1",
+  "critical": 0,
+  "high": 0,
+  "medium": 0,
+  "low": 0,
+  "unknown": 0,
+  "total": 0,
+  "fixable": 0,
+  "grade": "A+",
+  "score": 100,
+  "cves": [],
+  "versions": [
+    {
+      "version": "0.85.1",
+      "tag": "ghcr.io/quenchworks/images/netbird:0.85.1",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "0.83.2",
+      "tag": "ghcr.io/quenchworks/images/netbird:0.83.2",
+      "critical": 2,
+      "high": 2,
+      "medium": 4,
+      "low": 0,
+      "unknown": 0,
+      "total": 8,
+      "fixable": 0,
+      "grade": "F",
+      "score": 14,
+      "cves": [
+        {
+          "id": "CVE-2026-135388",
+          "severity": "CRITICAL",
+          "pkg": "github.com/pion/dtls/v2",
+          "installed": "v2.2.10",
+          "fixed": null,
+          "title": "github.com/pion/dtls: golang-github-pion-dtls: DTLS handshake signature scheme confusion allows peer impersonation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-135388",
+          "desc": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.0.0 until 3.1.13, the implementation selected signature verification based on the certificate public key while deriving the digest from the peer-controlled signature scheme without validating that the scheme, key type, and hash requirements were consistent. The affected verification functions are verifyKeySignature for ServerKeyExchange and verifyCertificateVerify for CertificateVerify. An unauthenticated network attacker who can redirect a DTLS handshake and obtain the genuine peer certificate can submit crafted handshake signatures that are accepted without possession of the certificate private key. This can let the attacker impersonate the peer and compromise the confidentiality and integrity of protected traffic; checking a WebRTC SDP certificate fingerprint does not prevent the attack because the genuine certificate is presented. The issue is fixed in version 3.1.13.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "score": 9.1
+          },
+          "modified": "2026-11-24",
+          "targets": [
+            "usr/bin/netbird"
+          ]
+        },
+        {
+          "id": "CVE-2026-135389",
+          "severity": "CRITICAL",
+          "pkg": "github.com/pion/dtls/v2",
+          "installed": "v2.2.10",
+          "fixed": null,
+          "title": "github.com/pion/dtls/v2: github.com/pion/dtls/v3: Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-135389",
+          "desc": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.1.0 until 3.1.14, a server with a SessionStore saved the session ID and master secret after ClientKeyExchange, before receiving a valid Finished message and before enforcing the configured client-authentication checks. A remote client can omit its Certificate message, send ClientKeyExchange, leave the first handshake unfinished, and then resume the cached session using the master secret it learned during key exchange. The server must use a SessionStore and negotiate a certificate-based cipher suite. The attack can bypass client certificates required through RequireAnyClientCert or RequireAndVerifyClientCert, or a rejecting VerifyConnection callback. WebRTC users are not affected. The abbreviated handshake can allow unauthorized access to application data. The issue is fixed in version 3.1.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "score": 9.1
+          },
+          "modified": "2026-11-28",
+          "targets": [
+            "usr/bin/netbird"
+          ]
+        },
+        {
+          "id": "CVE-2026-135390",
+          "severity": "HIGH",
+          "pkg": "github.com/pion/dtls/v2",
+          "installed": "v2.2.10",
+          "fixed": null,
+          "title": "github.com/pion/dtls/v2: github.com/pion/dtls/v3: pion/dtls: Authentication bypass via improper session role validation during DTLS resumption",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-135390",
+          "desc": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.1.0 until 3.1.14, a listener performing DTLS 1.2 resumption accepted a session created by an outbound client connection without checking which role created it. A malicious server previously contacted by the application can retain the outbound session secret, select the client-side cached session through its session key, and present it to the application's reachable listener when both connections share a SessionStore. The attacker must first complete an outbound connection. WebRTC users are not affected. The listener can accept application data without running its normal PSK callback or client-certificate authentication checks, allowing a peer trusted only for an outbound connection to gain unauthorized listener access. The issue is fixed in version 3.1.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "score": 7.4
+          },
+          "modified": "2026-11-24",
+          "targets": [
+            "usr/bin/netbird"
+          ]
+        },
+        {
+          "id": "CVE-2026-135392",
+          "severity": "HIGH",
+          "pkg": "github.com/pion/dtls/v2",
+          "installed": "v2.2.10",
+          "fixed": null,
+          "title": "github.com/pion/dtls/v2: github.com/pion/dtls/v3: pion/dtls: Denial of Service via unbounded handshake cache growth",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-135392",
+          "desc": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.1.4 until 3.1.13, the handshake cache copied and retained submitted messages without deduplicating entries, limiting the entry count, limiting total payload bytes, or stopping new insertions after handshake completion. A remote peer able to deliver suitable DTLS traffic can grow the cache through incoming handshake messages and repeated caching of outgoing retransmissions for the lifetime of the connection. The fragment reassembly buffer's separate size limit does not prevent this issue because completed messages are retained in the append-only handshake cache. Unbounded cache growth can exhaust application memory and cause a denial of service. The issue is fixed in version 3.1.13.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-11-24",
+          "targets": [
+            "usr/bin/netbird"
+          ]
+        },
+        {
+          "id": "CVE-2026-135391",
+          "severity": "MEDIUM",
+          "pkg": "github.com/pion/dtls/v2",
+          "installed": "v2.2.10",
+          "fixed": null,
+          "title": "github.com/pion/dtls/v2: github.com/pion/dtls/v3: Pion DTLS: Denial of Service via excessively large RSA certificate modulus",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-135391",
+          "desc": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.0.0 until 3.1.13, peer certificates were parsed and their RSA public keys were passed to handshake signature and certificate-chain verification without an explicit modulus-size limit. A remote peer can provide a certificate with an unusually large attacker-chosen RSA modulus and an invalid signature; no corresponding private key or valid handshake signature is required to trigger the expensive operation. An RSA verification path must execute. A local ECDSA certificate does not prevent the peer from presenting an RSA certificate, and WebRTC deployments can be affected. Repeated or concurrent malicious handshakes can consume substantial CPU resources, delay legitimate connections, and reduce service availability. The issue is fixed in version 3.1.13.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "score": 5.3
+          },
+          "modified": "2026-11-25",
+          "targets": [
+            "usr/bin/netbird"
+          ]
+        },
+        {
+          "id": "CVE-2026-135393",
+          "severity": "MEDIUM",
+          "pkg": "github.com/pion/dtls/v2",
+          "installed": "v2.2.10",
+          "fixed": null,
+          "title": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-135393",
+          "desc": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 1.2.2 until 3.1.13, the server state machine did not distinguish successful processing of the client certificate flight from completion of the handshake, so later traffic could revisit the same cached Certificate, ClientKeyExchange, and CertificateVerify messages. A malicious client can withhold Finished and send additional handshake traffic. Depending on the configured authentication policy, repeated work can include certificate parsing, handshake signature verification, and certificate-chain verification. The vulnerable endpoint must act as the DTLS server. Pion WebRTC applications are affected when they operate in that role. Repeated or concurrent attempts can consume excessive CPU resources, delay legitimate connections, and reduce service availability. The issue is fixed in version 3.1.13.",
+          "cvss": null,
+          "modified": "2026-11-28",
+          "targets": [
+            "usr/bin/netbird"
+          ]
+        },
+        {
+          "id": "CVE-2026-26014",
+          "severity": "MEDIUM",
+          "pkg": "github.com/pion/dtls/v2",
+          "installed": "v2.2.10",
+          "fixed": null,
+          "title": "github.com/pion/dtls: Pion DTLS uses random nonce generation with AES GCM ciphers risks leaking the authentication key",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-26014",
+          "desc": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. Pion DTLS versions v1.0.0 through v3.0.10 and 3.1.0 use random nonce generation with AES GCM ciphers, which makes it easier for remote attackers to obtain the authentication key and spoof data by leveraging the reuse of a nonce in a session and a \"forbidden attack\". Upgrade to v3.0.11, v3.1.1, or later.",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "usr/bin/netbird"
+          ]
+        },
+        {
+          "id": "CVE-2026-54909",
+          "severity": "MEDIUM",
+          "pkg": "github.com/pion/stun/v2",
+          "installed": "v2.0.0",
+          "fixed": null,
+          "title": "pion/stun is a Go implementation of STUN. Prior to 3.1.3, XORMappedAdd ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-54909",
+          "desc": "pion/stun is a Go implementation of STUN. Prior to 3.1.3, XORMappedAddress.GetFromAs can panic while parsing a malformed short XOR-MAPPED-ADDRESS attribute in STUN or ICE Binding-response parsing paths, allowing remote denial of service. This issue is fixed in version 3.1.3.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "score": 5.3
+          },
+          "modified": "2026-10-23",
+          "targets": [
+            "usr/bin/netbird"
+          ]
+        }
+      ]
+    }
+  ]
+}

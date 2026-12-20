@@ -29,6 +29,7 @@
 //   node scripts/scan-images.mjs              # all images (the nightly job)
 //   node scripts/scan-images.mjs neo4j redis  # a subset, merged into existing
 import assert from 'node:assert/strict';
+import { readShards, writeShards, writeMerged } from './merge-security.mjs';
 import { execFile } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { promisify } from 'node:util';
@@ -310,11 +311,13 @@ for (const [slug, vers] of Object.entries(perImage)) {
   result[slug] = { image: e?.image ?? imageOf[slug], ...latest, versions: sorted };
 }
 
-let prev = {};
-try { prev = JSON.parse(readFileSync(ROOT + 'src/data/security.json', 'utf8')); } catch { /* first run */ }
+// One file per image (src/data/security/<slug>.json): the single file passed GitHub's 100 MB
+// limit. security.json is the gitignored merge of them that the site imports.
+const prev = readShards();
 const merged = only.length ? { ...prev, ...result } : result;
 const sorted = Object.fromEntries(Object.keys(merged).sort().map((k) => [k, merged[k]]));
-writeFileSync(ROOT + 'src/data/security.json', JSON.stringify(sorted, null, 2) + '\n');
+writeShards(sorted);
+writeMerged(sorted);
 
 const totalCves = Object.values(sorted).reduce((a, r) => a + (r.total || 0), 0);
 const needFix = Object.values(sorted).filter((r) => (r.fixable || 0) > 0).length;

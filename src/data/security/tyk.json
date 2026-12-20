@@ -1,0 +1,367 @@
+{
+  "image": "ghcr.io/quenchworks/images/tyk",
+  "version": "5.16.0",
+  "tag": "ghcr.io/quenchworks/images/tyk:5.16.0",
+  "critical": 0,
+  "high": 1,
+  "medium": 3,
+  "low": 0,
+  "unknown": 0,
+  "total": 4,
+  "fixable": 0,
+  "grade": "D",
+  "score": 78,
+  "cves": [
+    {
+      "id": "CVE-2026-116587",
+      "severity": "HIGH",
+      "pkg": "github.com/go-jose/go-jose/v3",
+      "installed": "v3.0.5",
+      "fixed": null,
+      "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-116587",
+      "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-10-27",
+      "targets": [
+        "usr/bin/tyk"
+      ]
+    },
+    {
+      "id": "CVE-2026-116585",
+      "severity": "MEDIUM",
+      "pkg": "github.com/go-jose/go-jose/v3",
+      "installed": "v3.0.5",
+      "fixed": null,
+      "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via empty ciphertext buffer during JWE decryption",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-116585",
+      "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, decrypting untrusted JWE ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can pass an empty ciphertext buffer to CBC-HMAC unpadding. Insufficient validation allows the empty buffer to be indexed, causing a panic and denial of service. Applications that decrypt attacker-controlled ciphertext with one of these content-encryption algorithms are affected. This issue is fixed in version 4.1.5.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-10-31",
+      "targets": [
+        "usr/bin/tyk"
+      ]
+    },
+    {
+      "id": "CVE-2026-116586",
+      "severity": "MEDIUM",
+      "pkg": "github.com/go-jose/go-jose/v3",
+      "installed": "v3.0.5",
+      "fixed": null,
+      "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via deeply nested JSON parsing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-116586",
+      "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, parsing attacker-controlled JSON through go-jose allows deeply nested arrays or objects to exceed Go's stack limit. The resulting stack overflow crashes the application and permits denial of service in applications that parse untrusted JSON through go-jose. This issue is fixed in version 4.1.5.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-10-30",
+      "targets": [
+        "usr/bin/tyk"
+      ]
+    },
+    {
+      "id": "CVE-2026-86597",
+      "severity": "MEDIUM",
+      "pkg": "github.com/snowflakedb/gosnowflake",
+      "installed": "v1.18.1",
+      "fixed": null,
+      "title": "Snowflake drivers writes sensitive information to logs",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-86597",
+      "desc": "Insertion of sensitive information into log files in the Snowflake Python, Go, JDBC, Node.js, PHP PDO, and ODBC drivers allowed authentication tokens, query-result encryption keys, pre-signed cloud-storage URLs, and SAML assertions to be written to diagnostic logs in circumstances where the available log redaction did not cover all affected log paths and data types. An attacker with read access to the log destination, whether the local filesystem, a log aggregation service, or a CI/CD artifact store, could obtain credentials and decryption keys that, if still valid at the time of access, could be used to authenticate to the corresponding Snowflake account or cloud-storage object. Successful exploitation requires read access to the log destination, and impact is bounded by credential lifetime and object scope. The fix is available in Snowflake Connector for Python v4.7.3, Snowflake Go Driver v2.2.0, Snowflake JDBC Driver v4.3.4 (including the snowflake-jdbc-fips and snowflake-jdbc-thin)…",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+        "score": 6.5
+      },
+      "modified": "2026-09-10",
+      "targets": [
+        "usr/bin/tyk"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "version": "5.16.0",
+      "tag": "ghcr.io/quenchworks/images/tyk:5.16.0",
+      "critical": 0,
+      "high": 1,
+      "medium": 3,
+      "low": 0,
+      "unknown": 0,
+      "total": 4,
+      "fixable": 0,
+      "grade": "D",
+      "score": 78,
+      "cves": [
+        {
+          "id": "CVE-2026-116587",
+          "severity": "HIGH",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116587",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-27",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        },
+        {
+          "id": "CVE-2026-116585",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via empty ciphertext buffer during JWE decryption",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116585",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, decrypting untrusted JWE ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can pass an empty ciphertext buffer to CBC-HMAC unpadding. Insufficient validation allows the empty buffer to be indexed, causing a panic and denial of service. Applications that decrypt attacker-controlled ciphertext with one of these content-encryption algorithms are affected. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-31",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        },
+        {
+          "id": "CVE-2026-116586",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via deeply nested JSON parsing",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116586",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, parsing attacker-controlled JSON through go-jose allows deeply nested arrays or objects to exceed Go's stack limit. The resulting stack overflow crashes the application and permits denial of service in applications that parse untrusted JSON through go-jose. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-30",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        },
+        {
+          "id": "CVE-2026-86597",
+          "severity": "MEDIUM",
+          "pkg": "github.com/snowflakedb/gosnowflake",
+          "installed": "v1.18.1",
+          "fixed": null,
+          "title": "Snowflake drivers writes sensitive information to logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-86597",
+          "desc": "Insertion of sensitive information into log files in the Snowflake Python, Go, JDBC, Node.js, PHP PDO, and ODBC drivers allowed authentication tokens, query-result encryption keys, pre-signed cloud-storage URLs, and SAML assertions to be written to diagnostic logs in circumstances where the available log redaction did not cover all affected log paths and data types. An attacker with read access to the log destination, whether the local filesystem, a log aggregation service, or a CI/CD artifact store, could obtain credentials and decryption keys that, if still valid at the time of access, could be used to authenticate to the corresponding Snowflake account or cloud-storage object. Successful exploitation requires read access to the log destination, and impact is bounded by credential lifetime and object scope. The fix is available in Snowflake Connector for Python v4.7.3, Snowflake Go Driver v2.2.0, Snowflake JDBC Driver v4.3.4 (including the snowflake-jdbc-fips and snowflake-jdbc-thin)…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+            "score": 6.5
+          },
+          "modified": "2026-09-10",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "5.15.1",
+      "tag": "ghcr.io/quenchworks/images/tyk:5.15.1",
+      "critical": 0,
+      "high": 1,
+      "medium": 3,
+      "low": 0,
+      "unknown": 0,
+      "total": 4,
+      "fixable": 0,
+      "grade": "D",
+      "score": 78,
+      "cves": [
+        {
+          "id": "CVE-2026-116587",
+          "severity": "HIGH",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116587",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-27",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        },
+        {
+          "id": "CVE-2026-116585",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via empty ciphertext buffer during JWE decryption",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116585",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, decrypting untrusted JWE ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can pass an empty ciphertext buffer to CBC-HMAC unpadding. Insufficient validation allows the empty buffer to be indexed, causing a panic and denial of service. Applications that decrypt attacker-controlled ciphertext with one of these content-encryption algorithms are affected. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-31",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        },
+        {
+          "id": "CVE-2026-116586",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via deeply nested JSON parsing",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116586",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, parsing attacker-controlled JSON through go-jose allows deeply nested arrays or objects to exceed Go's stack limit. The resulting stack overflow crashes the application and permits denial of service in applications that parse untrusted JSON through go-jose. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-30",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        },
+        {
+          "id": "CVE-2026-86597",
+          "severity": "MEDIUM",
+          "pkg": "github.com/snowflakedb/gosnowflake",
+          "installed": "v1.18.1",
+          "fixed": null,
+          "title": "Snowflake drivers writes sensitive information to logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-86597",
+          "desc": "Insertion of sensitive information into log files in the Snowflake Python, Go, JDBC, Node.js, PHP PDO, and ODBC drivers allowed authentication tokens, query-result encryption keys, pre-signed cloud-storage URLs, and SAML assertions to be written to diagnostic logs in circumstances where the available log redaction did not cover all affected log paths and data types. An attacker with read access to the log destination, whether the local filesystem, a log aggregation service, or a CI/CD artifact store, could obtain credentials and decryption keys that, if still valid at the time of access, could be used to authenticate to the corresponding Snowflake account or cloud-storage object. Successful exploitation requires read access to the log destination, and impact is bounded by credential lifetime and object scope. The fix is available in Snowflake Connector for Python v4.7.3, Snowflake Go Driver v2.2.0, Snowflake JDBC Driver v4.3.4 (including the snowflake-jdbc-fips and snowflake-jdbc-thin)…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+            "score": 6.5
+          },
+          "modified": "2026-09-10",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "5.14.0",
+      "tag": "ghcr.io/quenchworks/images/tyk:5.14.0",
+      "critical": 0,
+      "high": 1,
+      "medium": 3,
+      "low": 0,
+      "unknown": 0,
+      "total": 4,
+      "fixable": 0,
+      "grade": "D",
+      "score": 78,
+      "cves": [
+        {
+          "id": "CVE-2026-116587",
+          "severity": "HIGH",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116587",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-27",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        },
+        {
+          "id": "CVE-2026-116585",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via empty ciphertext buffer during JWE decryption",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116585",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, decrypting untrusted JWE ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can pass an empty ciphertext buffer to CBC-HMAC unpadding. Insufficient validation allows the empty buffer to be indexed, causing a panic and denial of service. Applications that decrypt attacker-controlled ciphertext with one of these content-encryption algorithms are affected. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-31",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        },
+        {
+          "id": "CVE-2026-116586",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via deeply nested JSON parsing",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116586",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, parsing attacker-controlled JSON through go-jose allows deeply nested arrays or objects to exceed Go's stack limit. The resulting stack overflow crashes the application and permits denial of service in applications that parse untrusted JSON through go-jose. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-30",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        },
+        {
+          "id": "CVE-2026-86597",
+          "severity": "MEDIUM",
+          "pkg": "github.com/snowflakedb/gosnowflake",
+          "installed": "v1.18.1",
+          "fixed": null,
+          "title": "Snowflake drivers writes sensitive information to logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-86597",
+          "desc": "Insertion of sensitive information into log files in the Snowflake Python, Go, JDBC, Node.js, PHP PDO, and ODBC drivers allowed authentication tokens, query-result encryption keys, pre-signed cloud-storage URLs, and SAML assertions to be written to diagnostic logs in circumstances where the available log redaction did not cover all affected log paths and data types. An attacker with read access to the log destination, whether the local filesystem, a log aggregation service, or a CI/CD artifact store, could obtain credentials and decryption keys that, if still valid at the time of access, could be used to authenticate to the corresponding Snowflake account or cloud-storage object. Successful exploitation requires read access to the log destination, and impact is bounded by credential lifetime and object scope. The fix is available in Snowflake Connector for Python v4.7.3, Snowflake Go Driver v2.2.0, Snowflake JDBC Driver v4.3.4 (including the snowflake-jdbc-fips and snowflake-jdbc-thin)…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+            "score": 6.5
+          },
+          "modified": "2026-09-10",
+          "targets": [
+            "usr/bin/tyk"
+          ]
+        }
+      ]
+    }
+  ]
+}

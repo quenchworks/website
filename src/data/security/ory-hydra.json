@@ -1,0 +1,185 @@
+{
+  "image": "ghcr.io/quenchworks/images/ory-hydra",
+  "version": "26.2.0",
+  "tag": "ghcr.io/quenchworks/images/ory-hydra:26.2.0",
+  "critical": 0,
+  "high": 2,
+  "medium": 2,
+  "low": 0,
+  "unknown": 0,
+  "total": 4,
+  "fixable": 0,
+  "grade": "D",
+  "score": 72,
+  "cves": [
+    {
+      "id": "CVE-2026-116587",
+      "severity": "HIGH",
+      "pkg": "github.com/go-jose/go-jose/v3",
+      "installed": "v3.0.5",
+      "fixed": null,
+      "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-116587",
+      "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-10-27",
+      "targets": [
+        "usr/bin/hydra"
+      ]
+    },
+    {
+      "id": "CVE-2026-32286",
+      "severity": "HIGH",
+      "pkg": "github.com/jackc/pgproto3/v2",
+      "installed": "v2.3.3",
+      "fixed": null,
+      "title": "github.com/jackc/pgproto3/v2: github.com/jackc/pgproto3/v2: Denial of Service via malicious PostgreSQL server",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-32286",
+      "desc": "The DataRow.Decode function fails to properly validate field lengths. A malicious or compromised PostgreSQL server can send a DataRow message with a negative field length, causing a slice bounds out of range panic.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-09-10",
+      "targets": [
+        "usr/bin/hydra"
+      ]
+    },
+    {
+      "id": "CVE-2026-116585",
+      "severity": "MEDIUM",
+      "pkg": "github.com/go-jose/go-jose/v3",
+      "installed": "v3.0.5",
+      "fixed": null,
+      "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via empty ciphertext buffer during JWE decryption",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-116585",
+      "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, decrypting untrusted JWE ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can pass an empty ciphertext buffer to CBC-HMAC unpadding. Insufficient validation allows the empty buffer to be indexed, causing a panic and denial of service. Applications that decrypt attacker-controlled ciphertext with one of these content-encryption algorithms are affected. This issue is fixed in version 4.1.5.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-10-31",
+      "targets": [
+        "usr/bin/hydra"
+      ]
+    },
+    {
+      "id": "CVE-2026-116586",
+      "severity": "MEDIUM",
+      "pkg": "github.com/go-jose/go-jose/v3",
+      "installed": "v3.0.5",
+      "fixed": null,
+      "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via deeply nested JSON parsing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-116586",
+      "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, parsing attacker-controlled JSON through go-jose allows deeply nested arrays or objects to exceed Go's stack limit. The resulting stack overflow crashes the application and permits denial of service in applications that parse untrusted JSON through go-jose. This issue is fixed in version 4.1.5.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-10-30",
+      "targets": [
+        "usr/bin/hydra"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "version": "26.2.0",
+      "tag": "ghcr.io/quenchworks/images/ory-hydra:26.2.0",
+      "critical": 0,
+      "high": 2,
+      "medium": 2,
+      "low": 0,
+      "unknown": 0,
+      "total": 4,
+      "fixable": 0,
+      "grade": "D",
+      "score": 72,
+      "cves": [
+        {
+          "id": "CVE-2026-116587",
+          "severity": "HIGH",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via crafted RSA parameters in JWKs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116587",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-27",
+          "targets": [
+            "usr/bin/hydra"
+          ]
+        },
+        {
+          "id": "CVE-2026-32286",
+          "severity": "HIGH",
+          "pkg": "github.com/jackc/pgproto3/v2",
+          "installed": "v2.3.3",
+          "fixed": null,
+          "title": "github.com/jackc/pgproto3/v2: github.com/jackc/pgproto3/v2: Denial of Service via malicious PostgreSQL server",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-32286",
+          "desc": "The DataRow.Decode function fails to properly validate field lengths. A malicious or compromised PostgreSQL server can send a DataRow message with a negative field length, causing a slice bounds out of range panic.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-09-10",
+          "targets": [
+            "usr/bin/hydra"
+          ]
+        },
+        {
+          "id": "CVE-2026-116585",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via empty ciphertext buffer during JWE decryption",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116585",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, decrypting untrusted JWE ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can pass an empty ciphertext buffer to CBC-HMAC unpadding. Insufficient validation allows the empty buffer to be indexed, causing a panic and denial of service. Applications that decrypt attacker-controlled ciphertext with one of these content-encryption algorithms are affected. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-31",
+          "targets": [
+            "usr/bin/hydra"
+          ]
+        },
+        {
+          "id": "CVE-2026-116586",
+          "severity": "MEDIUM",
+          "pkg": "github.com/go-jose/go-jose/v3",
+          "installed": "v3.0.5",
+          "fixed": null,
+          "title": "github.com/go-jose/go-jose: go-jose: Denial of Service via deeply nested JSON parsing",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-116586",
+          "desc": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, parsing attacker-controlled JSON through go-jose allows deeply nested arrays or objects to exceed Go's stack limit. The resulting stack overflow crashes the application and permits denial of service in applications that parse untrusted JSON through go-jose. This issue is fixed in version 4.1.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-30",
+          "targets": [
+            "usr/bin/hydra"
+          ]
+        }
+      ]
+    }
+  ]
+}

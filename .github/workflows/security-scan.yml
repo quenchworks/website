@@ -1,7 +1,7 @@
 name: security-scan
 
 # Nightly Trivy scan of every catalog image, straight from the published GHCR digests
-# (the image packages are public). Writes src/data/security.json, the authoritative,
+# (the image packages are public). Writes src/data/security/<slug>.json (merged into security.json at build), the authoritative,
 # ArtifactHub-independent source of the catalog's CVE numbers and per-image grades.
 # Pushing the refreshed file triggers the normal site redeploy.
 on:
@@ -107,16 +107,21 @@ jobs:
             require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, out);
           '
 
-      - name: Commit security.json if it changed
+      # one file per image under src/data/security/ (a single security.json passed GitHub's
+      # 100 MB file limit); security.json itself is the gitignored merge the build makes
+      - name: Commit the scan shards if they changed
         run: |
           set -euo pipefail
-          if git diff --quiet src/data/security.json; then
-            echo "security.json unchanged, nothing to commit."
+          git add -A src/data/security/
+          if git diff --cached --quiet; then
+            echo "scan shards unchanged, nothing to commit."
             exit 0
           fi
+          # no single shard may reach GitHub's limit either
+          big="$(find src/data/security -name '*.json' -size +95M)"
+          if [ -n "$big" ]; then echo "shard over 95 MB: $big"; exit 1; fi
           git config user.name "QuenchWorks"
           git config user.email "info@quench-works.com"
-          git add src/data/security.json
           git commit -m "chore(security): nightly Trivy scan of all catalog images" \
                      -m "Per-version severity counts, grade/score, and the deduped per-CVE detail (id, severity, package, installed/fixed version, title, advisory URL, affected targets) the detail pages and the /api/v1/security endpoints serve." \
                      -m "Co-Authored-By: QuenchWorks <info@quench-works.com>"
@@ -130,4 +135,4 @@ jobs:
             git pull --rebase -q origin main && git push && exit 0
             sleep 5
           done
-          echo "could not push security.json after 3 attempts"; exit 1
+          echo "could not push the scan shards after 3 attempts"; exit 1

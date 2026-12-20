@@ -1,0 +1,65 @@
+{
+  "image": "ghcr.io/quenchworks/images/solr",
+  "version": "10.1.0",
+  "tag": "ghcr.io/quenchworks/images/solr:10.1.0",
+  "critical": 0,
+  "high": 0,
+  "medium": 0,
+  "low": 0,
+  "unknown": 0,
+  "total": 0,
+  "fixable": 0,
+  "grade": "A+",
+  "score": 100,
+  "cves": [],
+  "versions": [
+    {
+      "version": "10.1.0",
+      "tag": "ghcr.io/quenchworks/images/solr:10.1.0",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
+    {
+      "version": "10.0.0",
+      "tag": "ghcr.io/quenchworks/images/solr:10.0.0",
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 1,
+      "fixable": 0,
+      "grade": "D",
+      "score": 90,
+      "cves": [
+        {
+          "id": "CVE-2026-44825",
+          "severity": "HIGH",
+          "pkg": "org.apache.solr:solr-core",
+          "installed": "10.0.0",
+          "fixed": null,
+          "title": "solr: Apache Solr: Remote attacker gains administrative access via hardcoded credentials in Basic Authentication setup.",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-44825",
+          "desc": "Hardcoded credentials in the Basic Authentication setup tool (bin/solr auth enable) in Apache Solr versions 9.4.0 through 9.10.1 and 10.0.0 allows a remote attacker to gain full administrative access to the cluster via publicly known default credentials installed silently alongside the user-specified account. \n\nAs an immediate workaround without upgrading, delete the template users (superadmin, admin, search, index) from security.json or change their passwords.\nThe future, not yet released, versions 9.11.0 and 10.1.0 will not be vulnerable, and it will be enough to upgrade to solve the issue.\n\nNot affected:\n  *  Clusters where bin/solr auth enable was not used to bootstrap BasicAuth\n  *  Clusters where template users have been assigned strong passwords after bootstrap",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "score": 9.8
+          },
+          "modified": "2026-07-22",
+          "targets": [
+            "Java"
+          ]
+        }
+      ]
+    }
+  ]
+}
