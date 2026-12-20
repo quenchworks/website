@@ -3,29 +3,241 @@
   "version": "7.3.1",
   "tag": "ghcr.io/quenchworks/images/zammad:7.3.1",
   "critical": 0,
-  "high": 0,
-  "medium": 0,
-  "low": 0,
-  "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "high": 1,
+  "medium": 3,
+  "low": 1,
+  "unknown": 2,
+  "total": 7,
+  "fixable": 7,
+  "grade": "D",
+  "score": 38,
+  "cves": [
+    {
+      "id": "GHSA-gvfx-pgvh-w672",
+      "severity": "HIGH",
+      "pkg": "action_text-trix",
+      "installed": "2.1.19",
+      "fixed": ">= 2.1.20",
+      "title": "Trix HTMLSanitizer does not sanitize content inside template elements",
+      "url": "https://github.com/advisories/GHSA-gvfx-pgvh-w672",
+      "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, does not sanitize the\ncontent of template elements. Its sanitizer does not enter template\ncontent, so its forbidden-element list and its attribute allowlist do\nnot apply there. DOMPurify, which runs next, allows form elements and\nattributes such as action, method, name, and autocomplete, so these\nsurvive inside a template.\n\nAn application that stores attacker-influenced HTML and loads it into\na Trix editor can place an attacker's form in its own page. A\nform-action 'self' Content Security Policy does not block this\nsame-origin form, and forgery protection that trusts same-origin\nrequests does not stop its submissions. Browsers may also offer saved\ncredentials to its fields.\n\n### Patches\n\nUsers should upgrade to Trix editor version 2.1.20 or later.\n\n### References\n\nThe vulnerability was reported by HackerOne researcher lagon60.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "CVE-2026-155643",
+      "severity": "MEDIUM",
+      "pkg": "graphql-fragment_cache",
+      "installed": "1.22.2",
+      "fixed": ">= 1.22.4",
+      "title": "graphql-ruby-fragment_cache - Cache Poisoning Vulnerability",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-155643",
+      "desc": "graphql-ruby-fragment_cache before 1.22.4 contains a cache poisoning vulnerability that builds fragment cache keys from an aliased sibling field's arguments when an unaliased field of the same name follows it. Any GraphQL API client can send queries pairing aliased and unaliased fields with different arguments to poison cache entries served to other users or read data cached under other keys.",
+      "cvss": null,
+      "modified": "2026-12-18",
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-9r93-g3mq-3hqw",
+      "severity": "MEDIUM",
+      "pkg": "action_text-trix",
+      "installed": "2.1.19",
+      "fixed": ">= 2.1.20",
+      "title": "Trix is vulnerable to stored XSS through pasted HTML and serialized attributes",
+      "url": "https://github.com/advisories/GHSA-9r93-g3mq-3hqw",
+      "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, is vulnerable to XSS when\ncrafted clipboard content is pasted into the editor. Three weaknesses\ncombine.\n\nThe default paste was not canceled on a file paste. When a paste carried\na file alongside HTML, Trix inserted the file but left the browser's\ndefault paste in place, so the browser also inserted the clipboard HTML\ndirectly into the editor's live DOM, unsanitized, until Trix's next\nredraw replaced it.\n\nPage markup could break that redraw. Trix looked up methods and\nproperties such as createElement, createRange, createTreeWalker, and\nbody on the document instance. An element with a matching name attribute\nshadows the document property, so markup in the page made Trix's render\npath throw partway through, and the browser-inserted markup survived.\n\nSerialized attribute overrides were copied without checks. When\nserializing to text/html, Trix copied every key in an element's\ndata-trix-serialized-attributes onto the output element,…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-hrv3-7rwv-g99h",
+      "severity": "MEDIUM",
+      "pkg": "omniauth",
+      "installed": "2.3.1",
+      "fixed": ">= 2.4.3",
+      "title": "O(n^2) building OmniAuth::AuthHash from provider data with nested info keys (DoS)",
+      "url": "https://github.com/advisories/GHSA-hrv3-7rwv-g99h",
+      "desc": "## Summary\n\nOmniAuth::AuthHash.new uses O(n^2) time and memory on provider data\nthat nests \"info\" keys. AuthHash wraps the \"info\" value in an\nInfoHash, which deep-copies the whole subtree, and this runs at\nevery nested level. A program that builds an auth hash from an\nattacker-influenced provider response stalls.\n\n## Affected versions\n\nTested on v2.4.2 (2045f32), the latest release.\nIssue #848 added the regular_writer override that causes this.\nI did not bisect the first affected version.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-gp6v-qjfx-hrxc",
+      "severity": "LOW",
+      "pkg": "jwt",
+      "installed": "3.3.0",
+      "fixed": ">= 3.3.1",
+      "title": "ruby-jwt (jwt gem) - a present-but-non-numeric `nbf` bypasses the Not Before check (type confusion)",
+      "url": "https://github.com/advisories/GHSA-gp6v-qjfx-hrxc",
+      "desc": "### Summary\n\nruby-jwt validates the `nbf` (Not Before) claim with Ruby's `String#to_i`.\nA present-but-non-numeric `nbf` (e.g. `\"never\"`) coerces to `0`, so the\ncomparison passes silently and the token is accepted immediately — the Not\nBefore restriction is bypassed.\n\nThis is a type-confusion flaw (CWE-843), the same class Rust\n`jsonwebtoken` fixed as CVE-2026-25537 / GHSA-h395-gr6q-cpjc.\n\n`exp` is unaffected (it fails closed). ruby-jwt already rejects a\nnon-numeric `nbf` on the encode side; only the decode path omits\nthe check, and every peer library we compared (PyJWT, php-jwt,\ngolang-jwt, node jsonwebtoken, …) rejects it.\n\nVerified on 3.3.0 and current `master` (3.3.1). Severity: Low (CVSS 3.7).\n\n## Affected\n\n- Package `jwt` (ruby-jwt), RubyGems; https://github.com/jwt/ruby-jwt\n- Verified on **3.3.0** (released gem) and current **`master` (3.3.1)**.\n  The `.to_i` pattern is long-standing; earliest affected version not bisected.\n- No existing GHSA/CVE for this class in ruby-jwt.\n\n###…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-cpc4-vxpc-8mf7",
+      "severity": "UNKNOWN",
+      "pkg": "crass",
+      "installed": "1.0.8",
+      "fixed": ">= 1.0.9",
+      "title": "`preserve_hacks` incorrectly tokenizes `*` within names, enabling CSS sanitizer bypass",
+      "url": "https://github.com/advisories/GHSA-cpc4-vxpc-8mf7",
+      "desc": "## Summary\n\nWhen the non-default `:preserve_hacks` option is enabled, Crass tokenizes\nCSS differently than browsers do whenever a `*` character appears within a\nname. An attacker can exploit this to hide CSS from a sanitizer that relies\non Crass, such as [Sanitize](https://github.com/rgrove/sanitize), so that\nthe sanitizer allows CSS that should have been removed.\n\n## Details\n\nTo preserve the legacy IE \"star hack\" (e.g. `*zoom: 1`), Crass's tokenizer\nincluded a code path that, when it encountered a `*` inside any name,\nappended the following character to the name without checking it. This\naffected idents, hash tokens, at-keywords, and dimension units, and allowed\ncharacters such as `;`, `{`, `}`, and quotes to be swallowed into a name\ninstead of being tokenized as delimiters.\n\nFor example, with `preserve_hacks: true`, Crass parses\n`color:red*;position:fixed` as a single `color` declaration, while a browser\nsees two declarations and applies `position:fixed`. Swallowing a quote\ncharacter…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-r354-rvfx-wqvc",
+      "severity": "UNKNOWN",
+      "pkg": "crass",
+      "installed": "1.0.8",
+      "fixed": ">= 1.0.10",
+      "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
+      "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
+      "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "7.3.1",
       "tag": "ghcr.io/quenchworks/images/zammad:7.3.1",
       "critical": 0,
-      "high": 0,
-      "medium": 0,
-      "low": 0,
-      "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "high": 1,
+      "medium": 3,
+      "low": 1,
+      "unknown": 2,
+      "total": 7,
+      "fixable": 7,
+      "grade": "D",
+      "score": 38,
+      "cves": [
+        {
+          "id": "GHSA-gvfx-pgvh-w672",
+          "severity": "HIGH",
+          "pkg": "action_text-trix",
+          "installed": "2.1.19",
+          "fixed": ">= 2.1.20",
+          "title": "Trix HTMLSanitizer does not sanitize content inside template elements",
+          "url": "https://github.com/advisories/GHSA-gvfx-pgvh-w672",
+          "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, does not sanitize the\ncontent of template elements. Its sanitizer does not enter template\ncontent, so its forbidden-element list and its attribute allowlist do\nnot apply there. DOMPurify, which runs next, allows form elements and\nattributes such as action, method, name, and autocomplete, so these\nsurvive inside a template.\n\nAn application that stores attacker-influenced HTML and loads it into\na Trix editor can place an attacker's form in its own page. A\nform-action 'self' Content Security Policy does not block this\nsame-origin form, and forgery protection that trusts same-origin\nrequests does not stop its submissions. Browsers may also offer saved\ncredentials to its fields.\n\n### Patches\n\nUsers should upgrade to Trix editor version 2.1.20 or later.\n\n### References\n\nThe vulnerability was reported by HackerOne researcher lagon60.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "CVE-2026-155643",
+          "severity": "MEDIUM",
+          "pkg": "graphql-fragment_cache",
+          "installed": "1.22.2",
+          "fixed": ">= 1.22.4",
+          "title": "graphql-ruby-fragment_cache - Cache Poisoning Vulnerability",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-155643",
+          "desc": "graphql-ruby-fragment_cache before 1.22.4 contains a cache poisoning vulnerability that builds fragment cache keys from an aliased sibling field's arguments when an unaliased field of the same name follows it. Any GraphQL API client can send queries pairing aliased and unaliased fields with different arguments to poison cache entries served to other users or read data cached under other keys.",
+          "cvss": null,
+          "modified": "2026-12-18",
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-9r93-g3mq-3hqw",
+          "severity": "MEDIUM",
+          "pkg": "action_text-trix",
+          "installed": "2.1.19",
+          "fixed": ">= 2.1.20",
+          "title": "Trix is vulnerable to stored XSS through pasted HTML and serialized attributes",
+          "url": "https://github.com/advisories/GHSA-9r93-g3mq-3hqw",
+          "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, is vulnerable to XSS when\ncrafted clipboard content is pasted into the editor. Three weaknesses\ncombine.\n\nThe default paste was not canceled on a file paste. When a paste carried\na file alongside HTML, Trix inserted the file but left the browser's\ndefault paste in place, so the browser also inserted the clipboard HTML\ndirectly into the editor's live DOM, unsanitized, until Trix's next\nredraw replaced it.\n\nPage markup could break that redraw. Trix looked up methods and\nproperties such as createElement, createRange, createTreeWalker, and\nbody on the document instance. An element with a matching name attribute\nshadows the document property, so markup in the page made Trix's render\npath throw partway through, and the browser-inserted markup survived.\n\nSerialized attribute overrides were copied without checks. When\nserializing to text/html, Trix copied every key in an element's\ndata-trix-serialized-attributes onto the output element,…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-hrv3-7rwv-g99h",
+          "severity": "MEDIUM",
+          "pkg": "omniauth",
+          "installed": "2.3.1",
+          "fixed": ">= 2.4.3",
+          "title": "O(n^2) building OmniAuth::AuthHash from provider data with nested info keys (DoS)",
+          "url": "https://github.com/advisories/GHSA-hrv3-7rwv-g99h",
+          "desc": "## Summary\n\nOmniAuth::AuthHash.new uses O(n^2) time and memory on provider data\nthat nests \"info\" keys. AuthHash wraps the \"info\" value in an\nInfoHash, which deep-copies the whole subtree, and this runs at\nevery nested level. A program that builds an auth hash from an\nattacker-influenced provider response stalls.\n\n## Affected versions\n\nTested on v2.4.2 (2045f32), the latest release.\nIssue #848 added the regular_writer override that causes this.\nI did not bisect the first affected version.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-gp6v-qjfx-hrxc",
+          "severity": "LOW",
+          "pkg": "jwt",
+          "installed": "3.3.0",
+          "fixed": ">= 3.3.1",
+          "title": "ruby-jwt (jwt gem) - a present-but-non-numeric `nbf` bypasses the Not Before check (type confusion)",
+          "url": "https://github.com/advisories/GHSA-gp6v-qjfx-hrxc",
+          "desc": "### Summary\n\nruby-jwt validates the `nbf` (Not Before) claim with Ruby's `String#to_i`.\nA present-but-non-numeric `nbf` (e.g. `\"never\"`) coerces to `0`, so the\ncomparison passes silently and the token is accepted immediately — the Not\nBefore restriction is bypassed.\n\nThis is a type-confusion flaw (CWE-843), the same class Rust\n`jsonwebtoken` fixed as CVE-2026-25537 / GHSA-h395-gr6q-cpjc.\n\n`exp` is unaffected (it fails closed). ruby-jwt already rejects a\nnon-numeric `nbf` on the encode side; only the decode path omits\nthe check, and every peer library we compared (PyJWT, php-jwt,\ngolang-jwt, node jsonwebtoken, …) rejects it.\n\nVerified on 3.3.0 and current `master` (3.3.1). Severity: Low (CVSS 3.7).\n\n## Affected\n\n- Package `jwt` (ruby-jwt), RubyGems; https://github.com/jwt/ruby-jwt\n- Verified on **3.3.0** (released gem) and current **`master` (3.3.1)**.\n  The `.to_i` pattern is long-standing; earliest affected version not bisected.\n- No existing GHSA/CVE for this class in ruby-jwt.\n\n###…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-cpc4-vxpc-8mf7",
+          "severity": "UNKNOWN",
+          "pkg": "crass",
+          "installed": "1.0.8",
+          "fixed": ">= 1.0.9",
+          "title": "`preserve_hacks` incorrectly tokenizes `*` within names, enabling CSS sanitizer bypass",
+          "url": "https://github.com/advisories/GHSA-cpc4-vxpc-8mf7",
+          "desc": "## Summary\n\nWhen the non-default `:preserve_hacks` option is enabled, Crass tokenizes\nCSS differently than browsers do whenever a `*` character appears within a\nname. An attacker can exploit this to hide CSS from a sanitizer that relies\non Crass, such as [Sanitize](https://github.com/rgrove/sanitize), so that\nthe sanitizer allows CSS that should have been removed.\n\n## Details\n\nTo preserve the legacy IE \"star hack\" (e.g. `*zoom: 1`), Crass's tokenizer\nincluded a code path that, when it encountered a `*` inside any name,\nappended the following character to the name without checking it. This\naffected idents, hash tokens, at-keywords, and dimension units, and allowed\ncharacters such as `;`, `{`, `}`, and quotes to be swallowed into a name\ninstead of being tokenized as delimiters.\n\nFor example, with `preserve_hacks: true`, Crass parses\n`color:red*;position:fixed` as a single `color` declaration, while a browser\nsees two declarations and applies `position:fixed`. Swallowing a quote\ncharacter…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r354-rvfx-wqvc",
+          "severity": "UNKNOWN",
+          "pkg": "crass",
+          "installed": "1.0.8",
+          "fixed": ">= 1.0.10",
+          "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
+          "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
+          "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        }
+      ]
     }
   ]
 }

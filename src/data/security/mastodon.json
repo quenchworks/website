@@ -3,43 +3,316 @@
   "version": "5.0.2",
   "tag": "ghcr.io/quenchworks/images/mastodon:5.0.2",
   "critical": 0,
-  "high": 0,
-  "medium": 0,
-  "low": 0,
-  "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "high": 3,
+  "medium": 1,
+  "low": 1,
+  "unknown": 1,
+  "total": 6,
+  "fixable": 6,
+  "grade": "D",
+  "score": 33,
+  "cves": [
+    {
+      "id": "GHSA-gvfx-pgvh-w672",
+      "severity": "HIGH",
+      "pkg": "action_text-trix",
+      "installed": "2.1.19",
+      "fixed": ">= 2.1.20",
+      "title": "Trix HTMLSanitizer does not sanitize content inside template elements",
+      "url": "https://github.com/advisories/GHSA-gvfx-pgvh-w672",
+      "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, does not sanitize the\ncontent of template elements. Its sanitizer does not enter template\ncontent, so its forbidden-element list and its attribute allowlist do\nnot apply there. DOMPurify, which runs next, allows form elements and\nattributes such as action, method, name, and autocomplete, so these\nsurvive inside a template.\n\nAn application that stores attacker-influenced HTML and loads it into\na Trix editor can place an attacker's form in its own page. A\nform-action 'self' Content Security Policy does not block this\nsame-origin form, and forgery protection that trusts same-origin\nrequests does not stop its submissions. Browsers may also offer saved\ncredentials to its fields.\n\n### Patches\n\nUsers should upgrade to Trix editor version 2.1.20 or later.\n\n### References\n\nThe vulnerability was reported by HackerOne researcher lagon60.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-mj3g-jh7r-qcp4",
+      "severity": "HIGH",
+      "pkg": "premailer",
+      "installed": "1.33.0",
+      "fixed": ">= 1.35.0",
+      "title": "Premailer reads local files named by stylesheet links in input HTML",
+      "url": "https://github.com/advisories/GHSA-mj3g-jh7r-qcp4",
+      "desc": "### Impact\n\nPremailer#load_css_from_html! treats the href of every stylesheet link\nthat is not http, https, or ftp as a local path and reads it until\nEOF. There is no base directory, no containment, and no size limit.\nfile hrefs are handled by Premailer itself, so this path does not go\nthrough the allow_file_uris gate that css_parser added.\n\nAn application that runs Premailer on HTML it does not fully control\ncan have a worker read a local path named by that HTML. A device file\ncan grow without bound. A CSS-shaped local file can be inlined into\nthe returned HTML. Versions through 1.34.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.35.0 or later. 1.35.0 reads local\nstylesheets only when the HTML is a file path or allow_local_files is\nset, and then only regular files below the HTML file's directory, at\nmost 5 MiB.\n\n### References\n\nReported by hgrgr.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-mx8m-qwmr-784p",
+      "severity": "HIGH",
+      "pkg": "premailer",
+      "installed": "1.33.0",
+      "fixed": ">= 1.34.0",
+      "title": "Premailer CSS inlining has quadratic CPU cost on non-matching selectors",
+      "url": "https://github.com/advisories/GHSA-mx8m-qwmr-784p",
+      "desc": "### Impact\n\nPremailer#to_inline_css does a document-wide search for every CSS\nselector. With many selectors that match nothing and a document with\nmany elements, one email can stall a worker. The stylesheet and the\nHTML come from the same input.\n\nVersion 1.33.0 skips that search when a selector names a class that no\nelement has. The guard checks only class tokens. An id selector, an\nelement selector, or an attribute selector still searches the whole\ndocument. Versions through 1.33.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.34.0 or later. 1.34.0 skips the\nsearch when any class, id, attribute, or element type the selector\nnames is absent, unless the selector has a functional pseudo-class or\nan escape.\n\n### References\n\nReported by g4lb.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-9r93-g3mq-3hqw",
+      "severity": "MEDIUM",
+      "pkg": "action_text-trix",
+      "installed": "2.1.19",
+      "fixed": ">= 2.1.20",
+      "title": "Trix is vulnerable to stored XSS through pasted HTML and serialized attributes",
+      "url": "https://github.com/advisories/GHSA-9r93-g3mq-3hqw",
+      "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, is vulnerable to XSS when\ncrafted clipboard content is pasted into the editor. Three weaknesses\ncombine.\n\nThe default paste was not canceled on a file paste. When a paste carried\na file alongside HTML, Trix inserted the file but left the browser's\ndefault paste in place, so the browser also inserted the clipboard HTML\ndirectly into the editor's live DOM, unsanitized, until Trix's next\nredraw replaced it.\n\nPage markup could break that redraw. Trix looked up methods and\nproperties such as createElement, createRange, createTreeWalker, and\nbody on the document instance. An element with a matching name attribute\nshadows the document property, so markup in the page made Trix's render\npath throw partway through, and the browser-inserted markup survived.\n\nSerialized attribute overrides were copied without checks. When\nserializing to text/html, Trix copied every key in an element's\ndata-trix-serialized-attributes onto the output element,…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-gp6v-qjfx-hrxc",
+      "severity": "LOW",
+      "pkg": "jwt",
+      "installed": "2.10.3",
+      "fixed": ">= 3.3.1",
+      "title": "ruby-jwt (jwt gem) - a present-but-non-numeric `nbf` bypasses the Not Before check (type confusion)",
+      "url": "https://github.com/advisories/GHSA-gp6v-qjfx-hrxc",
+      "desc": "### Summary\n\nruby-jwt validates the `nbf` (Not Before) claim with Ruby's `String#to_i`.\nA present-but-non-numeric `nbf` (e.g. `\"never\"`) coerces to `0`, so the\ncomparison passes silently and the token is accepted immediately — the Not\nBefore restriction is bypassed.\n\nThis is a type-confusion flaw (CWE-843), the same class Rust\n`jsonwebtoken` fixed as CVE-2026-25537 / GHSA-h395-gr6q-cpjc.\n\n`exp` is unaffected (it fails closed). ruby-jwt already rejects a\nnon-numeric `nbf` on the encode side; only the decode path omits\nthe check, and every peer library we compared (PyJWT, php-jwt,\ngolang-jwt, node jsonwebtoken, …) rejects it.\n\nVerified on 3.3.0 and current `master` (3.3.1). Severity: Low (CVSS 3.7).\n\n## Affected\n\n- Package `jwt` (ruby-jwt), RubyGems; https://github.com/jwt/ruby-jwt\n- Verified on **3.3.0** (released gem) and current **`master` (3.3.1)**.\n  The `.to_i` pattern is long-standing; earliest affected version not bisected.\n- No existing GHSA/CVE for this class in ruby-jwt.\n\n###…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-r354-rvfx-wqvc",
+      "severity": "UNKNOWN",
+      "pkg": "crass",
+      "installed": "1.0.9",
+      "fixed": ">= 1.0.10",
+      "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
+      "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
+      "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "5.0.2",
       "tag": "ghcr.io/quenchworks/images/mastodon:5.0.2",
       "critical": 0,
-      "high": 0,
-      "medium": 0,
-      "low": 0,
-      "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "high": 3,
+      "medium": 1,
+      "low": 1,
+      "unknown": 1,
+      "total": 6,
+      "fixable": 6,
+      "grade": "D",
+      "score": 33,
+      "cves": [
+        {
+          "id": "GHSA-gvfx-pgvh-w672",
+          "severity": "HIGH",
+          "pkg": "action_text-trix",
+          "installed": "2.1.19",
+          "fixed": ">= 2.1.20",
+          "title": "Trix HTMLSanitizer does not sanitize content inside template elements",
+          "url": "https://github.com/advisories/GHSA-gvfx-pgvh-w672",
+          "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, does not sanitize the\ncontent of template elements. Its sanitizer does not enter template\ncontent, so its forbidden-element list and its attribute allowlist do\nnot apply there. DOMPurify, which runs next, allows form elements and\nattributes such as action, method, name, and autocomplete, so these\nsurvive inside a template.\n\nAn application that stores attacker-influenced HTML and loads it into\na Trix editor can place an attacker's form in its own page. A\nform-action 'self' Content Security Policy does not block this\nsame-origin form, and forgery protection that trusts same-origin\nrequests does not stop its submissions. Browsers may also offer saved\ncredentials to its fields.\n\n### Patches\n\nUsers should upgrade to Trix editor version 2.1.20 or later.\n\n### References\n\nThe vulnerability was reported by HackerOne researcher lagon60.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-mj3g-jh7r-qcp4",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.33.0",
+          "fixed": ">= 1.35.0",
+          "title": "Premailer reads local files named by stylesheet links in input HTML",
+          "url": "https://github.com/advisories/GHSA-mj3g-jh7r-qcp4",
+          "desc": "### Impact\n\nPremailer#load_css_from_html! treats the href of every stylesheet link\nthat is not http, https, or ftp as a local path and reads it until\nEOF. There is no base directory, no containment, and no size limit.\nfile hrefs are handled by Premailer itself, so this path does not go\nthrough the allow_file_uris gate that css_parser added.\n\nAn application that runs Premailer on HTML it does not fully control\ncan have a worker read a local path named by that HTML. A device file\ncan grow without bound. A CSS-shaped local file can be inlined into\nthe returned HTML. Versions through 1.34.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.35.0 or later. 1.35.0 reads local\nstylesheets only when the HTML is a file path or allow_local_files is\nset, and then only regular files below the HTML file's directory, at\nmost 5 MiB.\n\n### References\n\nReported by hgrgr.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-mx8m-qwmr-784p",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.33.0",
+          "fixed": ">= 1.34.0",
+          "title": "Premailer CSS inlining has quadratic CPU cost on non-matching selectors",
+          "url": "https://github.com/advisories/GHSA-mx8m-qwmr-784p",
+          "desc": "### Impact\n\nPremailer#to_inline_css does a document-wide search for every CSS\nselector. With many selectors that match nothing and a document with\nmany elements, one email can stall a worker. The stylesheet and the\nHTML come from the same input.\n\nVersion 1.33.0 skips that search when a selector names a class that no\nelement has. The guard checks only class tokens. An id selector, an\nelement selector, or an attribute selector still searches the whole\ndocument. Versions through 1.33.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.34.0 or later. 1.34.0 skips the\nsearch when any class, id, attribute, or element type the selector\nnames is absent, unless the selector has a functional pseudo-class or\nan escape.\n\n### References\n\nReported by g4lb.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-9r93-g3mq-3hqw",
+          "severity": "MEDIUM",
+          "pkg": "action_text-trix",
+          "installed": "2.1.19",
+          "fixed": ">= 2.1.20",
+          "title": "Trix is vulnerable to stored XSS through pasted HTML and serialized attributes",
+          "url": "https://github.com/advisories/GHSA-9r93-g3mq-3hqw",
+          "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, is vulnerable to XSS when\ncrafted clipboard content is pasted into the editor. Three weaknesses\ncombine.\n\nThe default paste was not canceled on a file paste. When a paste carried\na file alongside HTML, Trix inserted the file but left the browser's\ndefault paste in place, so the browser also inserted the clipboard HTML\ndirectly into the editor's live DOM, unsanitized, until Trix's next\nredraw replaced it.\n\nPage markup could break that redraw. Trix looked up methods and\nproperties such as createElement, createRange, createTreeWalker, and\nbody on the document instance. An element with a matching name attribute\nshadows the document property, so markup in the page made Trix's render\npath throw partway through, and the browser-inserted markup survived.\n\nSerialized attribute overrides were copied without checks. When\nserializing to text/html, Trix copied every key in an element's\ndata-trix-serialized-attributes onto the output element,…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-gp6v-qjfx-hrxc",
+          "severity": "LOW",
+          "pkg": "jwt",
+          "installed": "2.10.3",
+          "fixed": ">= 3.3.1",
+          "title": "ruby-jwt (jwt gem) - a present-but-non-numeric `nbf` bypasses the Not Before check (type confusion)",
+          "url": "https://github.com/advisories/GHSA-gp6v-qjfx-hrxc",
+          "desc": "### Summary\n\nruby-jwt validates the `nbf` (Not Before) claim with Ruby's `String#to_i`.\nA present-but-non-numeric `nbf` (e.g. `\"never\"`) coerces to `0`, so the\ncomparison passes silently and the token is accepted immediately — the Not\nBefore restriction is bypassed.\n\nThis is a type-confusion flaw (CWE-843), the same class Rust\n`jsonwebtoken` fixed as CVE-2026-25537 / GHSA-h395-gr6q-cpjc.\n\n`exp` is unaffected (it fails closed). ruby-jwt already rejects a\nnon-numeric `nbf` on the encode side; only the decode path omits\nthe check, and every peer library we compared (PyJWT, php-jwt,\ngolang-jwt, node jsonwebtoken, …) rejects it.\n\nVerified on 3.3.0 and current `master` (3.3.1). Severity: Low (CVSS 3.7).\n\n## Affected\n\n- Package `jwt` (ruby-jwt), RubyGems; https://github.com/jwt/ruby-jwt\n- Verified on **3.3.0** (released gem) and current **`master` (3.3.1)**.\n  The `.to_i` pattern is long-standing; earliest affected version not bisected.\n- No existing GHSA/CVE for this class in ruby-jwt.\n\n###…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r354-rvfx-wqvc",
+          "severity": "UNKNOWN",
+          "pkg": "crass",
+          "installed": "1.0.9",
+          "fixed": ">= 1.0.10",
+          "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
+          "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
+          "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        }
+      ]
     },
     {
       "version": "4.7.9",
       "tag": "ghcr.io/quenchworks/images/mastodon:4.7.9",
       "critical": 0,
-      "high": 0,
-      "medium": 0,
-      "low": 0,
-      "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "high": 3,
+      "medium": 1,
+      "low": 1,
+      "unknown": 1,
+      "total": 6,
+      "fixable": 6,
+      "grade": "D",
+      "score": 33,
+      "cves": [
+        {
+          "id": "GHSA-gvfx-pgvh-w672",
+          "severity": "HIGH",
+          "pkg": "action_text-trix",
+          "installed": "2.1.19",
+          "fixed": ">= 2.1.20",
+          "title": "Trix HTMLSanitizer does not sanitize content inside template elements",
+          "url": "https://github.com/advisories/GHSA-gvfx-pgvh-w672",
+          "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, does not sanitize the\ncontent of template elements. Its sanitizer does not enter template\ncontent, so its forbidden-element list and its attribute allowlist do\nnot apply there. DOMPurify, which runs next, allows form elements and\nattributes such as action, method, name, and autocomplete, so these\nsurvive inside a template.\n\nAn application that stores attacker-influenced HTML and loads it into\na Trix editor can place an attacker's form in its own page. A\nform-action 'self' Content Security Policy does not block this\nsame-origin form, and forgery protection that trusts same-origin\nrequests does not stop its submissions. Browsers may also offer saved\ncredentials to its fields.\n\n### Patches\n\nUsers should upgrade to Trix editor version 2.1.20 or later.\n\n### References\n\nThe vulnerability was reported by HackerOne researcher lagon60.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-mj3g-jh7r-qcp4",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.29.0",
+          "fixed": ">= 1.35.0",
+          "title": "Premailer reads local files named by stylesheet links in input HTML",
+          "url": "https://github.com/advisories/GHSA-mj3g-jh7r-qcp4",
+          "desc": "### Impact\n\nPremailer#load_css_from_html! treats the href of every stylesheet link\nthat is not http, https, or ftp as a local path and reads it until\nEOF. There is no base directory, no containment, and no size limit.\nfile hrefs are handled by Premailer itself, so this path does not go\nthrough the allow_file_uris gate that css_parser added.\n\nAn application that runs Premailer on HTML it does not fully control\ncan have a worker read a local path named by that HTML. A device file\ncan grow without bound. A CSS-shaped local file can be inlined into\nthe returned HTML. Versions through 1.34.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.35.0 or later. 1.35.0 reads local\nstylesheets only when the HTML is a file path or allow_local_files is\nset, and then only regular files below the HTML file's directory, at\nmost 5 MiB.\n\n### References\n\nReported by hgrgr.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-mx8m-qwmr-784p",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.29.0",
+          "fixed": ">= 1.34.0",
+          "title": "Premailer CSS inlining has quadratic CPU cost on non-matching selectors",
+          "url": "https://github.com/advisories/GHSA-mx8m-qwmr-784p",
+          "desc": "### Impact\n\nPremailer#to_inline_css does a document-wide search for every CSS\nselector. With many selectors that match nothing and a document with\nmany elements, one email can stall a worker. The stylesheet and the\nHTML come from the same input.\n\nVersion 1.33.0 skips that search when a selector names a class that no\nelement has. The guard checks only class tokens. An id selector, an\nelement selector, or an attribute selector still searches the whole\ndocument. Versions through 1.33.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.34.0 or later. 1.34.0 skips the\nsearch when any class, id, attribute, or element type the selector\nnames is absent, unless the selector has a functional pseudo-class or\nan escape.\n\n### References\n\nReported by g4lb.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-9r93-g3mq-3hqw",
+          "severity": "MEDIUM",
+          "pkg": "action_text-trix",
+          "installed": "2.1.19",
+          "fixed": ">= 2.1.20",
+          "title": "Trix is vulnerable to stored XSS through pasted HTML and serialized attributes",
+          "url": "https://github.com/advisories/GHSA-9r93-g3mq-3hqw",
+          "desc": "### Impact\n\nThe Trix editor, in versions prior to 2.1.20, is vulnerable to XSS when\ncrafted clipboard content is pasted into the editor. Three weaknesses\ncombine.\n\nThe default paste was not canceled on a file paste. When a paste carried\na file alongside HTML, Trix inserted the file but left the browser's\ndefault paste in place, so the browser also inserted the clipboard HTML\ndirectly into the editor's live DOM, unsanitized, until Trix's next\nredraw replaced it.\n\nPage markup could break that redraw. Trix looked up methods and\nproperties such as createElement, createRange, createTreeWalker, and\nbody on the document instance. An element with a matching name attribute\nshadows the document property, so markup in the page made Trix's render\npath throw partway through, and the browser-inserted markup survived.\n\nSerialized attribute overrides were copied without checks. When\nserializing to text/html, Trix copied every key in an element's\ndata-trix-serialized-attributes onto the output element,…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-gp6v-qjfx-hrxc",
+          "severity": "LOW",
+          "pkg": "jwt",
+          "installed": "2.10.3",
+          "fixed": ">= 3.3.1",
+          "title": "ruby-jwt (jwt gem) - a present-but-non-numeric `nbf` bypasses the Not Before check (type confusion)",
+          "url": "https://github.com/advisories/GHSA-gp6v-qjfx-hrxc",
+          "desc": "### Summary\n\nruby-jwt validates the `nbf` (Not Before) claim with Ruby's `String#to_i`.\nA present-but-non-numeric `nbf` (e.g. `\"never\"`) coerces to `0`, so the\ncomparison passes silently and the token is accepted immediately — the Not\nBefore restriction is bypassed.\n\nThis is a type-confusion flaw (CWE-843), the same class Rust\n`jsonwebtoken` fixed as CVE-2026-25537 / GHSA-h395-gr6q-cpjc.\n\n`exp` is unaffected (it fails closed). ruby-jwt already rejects a\nnon-numeric `nbf` on the encode side; only the decode path omits\nthe check, and every peer library we compared (PyJWT, php-jwt,\ngolang-jwt, node jsonwebtoken, …) rejects it.\n\nVerified on 3.3.0 and current `master` (3.3.1). Severity: Low (CVSS 3.7).\n\n## Affected\n\n- Package `jwt` (ruby-jwt), RubyGems; https://github.com/jwt/ruby-jwt\n- Verified on **3.3.0** (released gem) and current **`master` (3.3.1)**.\n  The `.to_i` pattern is long-standing; earliest affected version not bisected.\n- No existing GHSA/CVE for this class in ruby-jwt.\n\n###…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r354-rvfx-wqvc",
+          "severity": "UNKNOWN",
+          "pkg": "crass",
+          "installed": "1.0.9",
+          "fixed": ">= 1.0.10",
+          "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
+          "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
+          "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -3,15 +3,45 @@
   "version": "19.7.0",
   "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
   "critical": 0,
-  "high": 2,
-  "medium": 2,
-  "low": 2,
-  "unknown": 0,
-  "total": 6,
-  "fixable": 0,
+  "high": 4,
+  "medium": 3,
+  "low": 3,
+  "unknown": 1,
+  "total": 11,
+  "fixable": 5,
   "grade": "D",
-  "score": 70,
+  "score": 18,
   "cves": [
+    {
+      "id": "GHSA-mj3g-jh7r-qcp4",
+      "severity": "HIGH",
+      "pkg": "premailer",
+      "installed": "1.27.0",
+      "fixed": ">= 1.35.0",
+      "title": "Premailer reads local files named by stylesheet links in input HTML",
+      "url": "https://github.com/advisories/GHSA-mj3g-jh7r-qcp4",
+      "desc": "### Impact\n\nPremailer#load_css_from_html! treats the href of every stylesheet link\nthat is not http, https, or ftp as a local path and reads it until\nEOF. There is no base directory, no containment, and no size limit.\nfile hrefs are handled by Premailer itself, so this path does not go\nthrough the allow_file_uris gate that css_parser added.\n\nAn application that runs Premailer on HTML it does not fully control\ncan have a worker read a local path named by that HTML. A device file\ncan grow without bound. A CSS-shaped local file can be inlined into\nthe returned HTML. Versions through 1.34.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.35.0 or later. 1.35.0 reads local\nstylesheets only when the HTML is a file path or allow_local_files is\nset, and then only regular files below the HTML file's directory, at\nmost 5 MiB.\n\n### References\n\nReported by hgrgr.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-mx8m-qwmr-784p",
+      "severity": "HIGH",
+      "pkg": "premailer",
+      "installed": "1.27.0",
+      "fixed": ">= 1.34.0",
+      "title": "Premailer CSS inlining has quadratic CPU cost on non-matching selectors",
+      "url": "https://github.com/advisories/GHSA-mx8m-qwmr-784p",
+      "desc": "### Impact\n\nPremailer#to_inline_css does a document-wide search for every CSS\nselector. With many selectors that match nothing and a document with\nmany elements, one email can stall a worker. The stylesheet and the\nHTML come from the same input.\n\nVersion 1.33.0 skips that search when a selector names a class that no\nelement has. The guard checks only class tokens. An id selector, an\nelement selector, or an attribute selector still searches the whole\ndocument. Versions through 1.33.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.34.0 or later. 1.34.0 skips the\nsearch when any class, id, attribute, or element type the selector\nnames is absent, unless the selector has a functional pseudo-class or\nan escape.\n\n### References\n\nReported by g4lb.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
     {
       "id": "CVE-2026-41567",
       "severity": "HIGH",
@@ -48,6 +78,21 @@
       "modified": "2026-06-17",
       "targets": [
         "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+      ]
+    },
+    {
+      "id": "GHSA-hrv3-7rwv-g99h",
+      "severity": "MEDIUM",
+      "pkg": "omniauth",
+      "installed": "2.2.0",
+      "fixed": ">= 2.4.3",
+      "title": "O(n^2) building OmniAuth::AuthHash from provider data with nested info keys (DoS)",
+      "url": "https://github.com/advisories/GHSA-hrv3-7rwv-g99h",
+      "desc": "## Summary\n\nOmniAuth::AuthHash.new uses O(n^2) time and memory on provider data\nthat nests \"info\" keys. AuthHash wraps the \"info\" value in an\nInfoHash, which deep-copies the whole subtree, and this runs at\nevery nested level. A program that builds an auth hash from an\nattacker-influenced provider response stalls.\n\n## Affected versions\n\nTested on v2.4.2 (2045f32), the latest release.\nIssue #848 added the regular_writer override that causes this.\nI did not bisect the first affected version.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
       ]
     },
     {
@@ -89,6 +134,21 @@
       ]
     },
     {
+      "id": "GHSA-gp6v-qjfx-hrxc",
+      "severity": "LOW",
+      "pkg": "jwt",
+      "installed": "2.10.3",
+      "fixed": ">= 3.3.1",
+      "title": "ruby-jwt (jwt gem) - a present-but-non-numeric `nbf` bypasses the Not Before check (type confusion)",
+      "url": "https://github.com/advisories/GHSA-gp6v-qjfx-hrxc",
+      "desc": "### Summary\n\nruby-jwt validates the `nbf` (Not Before) claim with Ruby's `String#to_i`.\nA present-but-non-numeric `nbf` (e.g. `\"never\"`) coerces to `0`, so the\ncomparison passes silently and the token is accepted immediately — the Not\nBefore restriction is bypassed.\n\nThis is a type-confusion flaw (CWE-843), the same class Rust\n`jsonwebtoken` fixed as CVE-2026-25537 / GHSA-h395-gr6q-cpjc.\n\n`exp` is unaffected (it fails closed). ruby-jwt already rejects a\nnon-numeric `nbf` on the encode side; only the decode path omits\nthe check, and every peer library we compared (PyJWT, php-jwt,\ngolang-jwt, node jsonwebtoken, …) rejects it.\n\nVerified on 3.3.0 and current `master` (3.3.1). Severity: Low (CVSS 3.7).\n\n## Affected\n\n- Package `jwt` (ruby-jwt), RubyGems; https://github.com/jwt/ruby-jwt\n- Verified on **3.3.0** (released gem) and current **`master` (3.3.1)**.\n  The `.to_i` pattern is long-standing; earliest affected version not bisected.\n- No existing GHSA/CVE for this class in ruby-jwt.\n\n###…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
       "id": "CVE-2026-48978",
       "severity": "LOW",
       "pkg": "oras.land/oras-go",
@@ -121,6 +181,21 @@
       "targets": [
         "Node.js"
       ]
+    },
+    {
+      "id": "GHSA-r354-rvfx-wqvc",
+      "severity": "UNKNOWN",
+      "pkg": "crass",
+      "installed": "1.0.9",
+      "fixed": ">= 1.0.10",
+      "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
+      "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
+      "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
     }
   ],
   "versions": [
@@ -128,15 +203,45 @@
       "version": "19.7.0",
       "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
       "critical": 0,
-      "high": 2,
-      "medium": 2,
-      "low": 2,
-      "unknown": 0,
-      "total": 6,
-      "fixable": 0,
+      "high": 4,
+      "medium": 3,
+      "low": 3,
+      "unknown": 1,
+      "total": 11,
+      "fixable": 5,
       "grade": "D",
-      "score": 70,
+      "score": 18,
       "cves": [
+        {
+          "id": "GHSA-mj3g-jh7r-qcp4",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.27.0",
+          "fixed": ">= 1.35.0",
+          "title": "Premailer reads local files named by stylesheet links in input HTML",
+          "url": "https://github.com/advisories/GHSA-mj3g-jh7r-qcp4",
+          "desc": "### Impact\n\nPremailer#load_css_from_html! treats the href of every stylesheet link\nthat is not http, https, or ftp as a local path and reads it until\nEOF. There is no base directory, no containment, and no size limit.\nfile hrefs are handled by Premailer itself, so this path does not go\nthrough the allow_file_uris gate that css_parser added.\n\nAn application that runs Premailer on HTML it does not fully control\ncan have a worker read a local path named by that HTML. A device file\ncan grow without bound. A CSS-shaped local file can be inlined into\nthe returned HTML. Versions through 1.34.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.35.0 or later. 1.35.0 reads local\nstylesheets only when the HTML is a file path or allow_local_files is\nset, and then only regular files below the HTML file's directory, at\nmost 5 MiB.\n\n### References\n\nReported by hgrgr.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-mx8m-qwmr-784p",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.27.0",
+          "fixed": ">= 1.34.0",
+          "title": "Premailer CSS inlining has quadratic CPU cost on non-matching selectors",
+          "url": "https://github.com/advisories/GHSA-mx8m-qwmr-784p",
+          "desc": "### Impact\n\nPremailer#to_inline_css does a document-wide search for every CSS\nselector. With many selectors that match nothing and a document with\nmany elements, one email can stall a worker. The stylesheet and the\nHTML come from the same input.\n\nVersion 1.33.0 skips that search when a selector names a class that no\nelement has. The guard checks only class tokens. An id selector, an\nelement selector, or an attribute selector still searches the whole\ndocument. Versions through 1.33.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.34.0 or later. 1.34.0 skips the\nsearch when any class, id, attribute, or element type the selector\nnames is absent, unless the selector has a functional pseudo-class or\nan escape.\n\n### References\n\nReported by g4lb.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
         {
           "id": "CVE-2026-41567",
           "severity": "HIGH",
@@ -173,6 +278,21 @@
           "modified": "2026-06-17",
           "targets": [
             "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "GHSA-hrv3-7rwv-g99h",
+          "severity": "MEDIUM",
+          "pkg": "omniauth",
+          "installed": "2.2.0",
+          "fixed": ">= 2.4.3",
+          "title": "O(n^2) building OmniAuth::AuthHash from provider data with nested info keys (DoS)",
+          "url": "https://github.com/advisories/GHSA-hrv3-7rwv-g99h",
+          "desc": "## Summary\n\nOmniAuth::AuthHash.new uses O(n^2) time and memory on provider data\nthat nests \"info\" keys. AuthHash wraps the \"info\" value in an\nInfoHash, which deep-copies the whole subtree, and this runs at\nevery nested level. A program that builds an auth hash from an\nattacker-influenced provider response stalls.\n\n## Affected versions\n\nTested on v2.4.2 (2045f32), the latest release.\nIssue #848 added the regular_writer override that causes this.\nI did not bisect the first affected version.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
           ]
         },
         {
@@ -214,6 +334,21 @@
           ]
         },
         {
+          "id": "GHSA-gp6v-qjfx-hrxc",
+          "severity": "LOW",
+          "pkg": "jwt",
+          "installed": "2.10.3",
+          "fixed": ">= 3.3.1",
+          "title": "ruby-jwt (jwt gem) - a present-but-non-numeric `nbf` bypasses the Not Before check (type confusion)",
+          "url": "https://github.com/advisories/GHSA-gp6v-qjfx-hrxc",
+          "desc": "### Summary\n\nruby-jwt validates the `nbf` (Not Before) claim with Ruby's `String#to_i`.\nA present-but-non-numeric `nbf` (e.g. `\"never\"`) coerces to `0`, so the\ncomparison passes silently and the token is accepted immediately — the Not\nBefore restriction is bypassed.\n\nThis is a type-confusion flaw (CWE-843), the same class Rust\n`jsonwebtoken` fixed as CVE-2026-25537 / GHSA-h395-gr6q-cpjc.\n\n`exp` is unaffected (it fails closed). ruby-jwt already rejects a\nnon-numeric `nbf` on the encode side; only the decode path omits\nthe check, and every peer library we compared (PyJWT, php-jwt,\ngolang-jwt, node jsonwebtoken, …) rejects it.\n\nVerified on 3.3.0 and current `master` (3.3.1). Severity: Low (CVSS 3.7).\n\n## Affected\n\n- Package `jwt` (ruby-jwt), RubyGems; https://github.com/jwt/ruby-jwt\n- Verified on **3.3.0** (released gem) and current **`master` (3.3.1)**.\n  The `.to_i` pattern is long-standing; earliest affected version not bisected.\n- No existing GHSA/CVE for this class in ruby-jwt.\n\n###…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
           "id": "CVE-2026-48978",
           "severity": "LOW",
           "pkg": "oras.land/oras-go",
@@ -245,6 +380,21 @@
           "modified": "2022-03-24",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "GHSA-r354-rvfx-wqvc",
+          "severity": "UNKNOWN",
+          "pkg": "crass",
+          "installed": "1.0.9",
+          "fixed": ">= 1.0.10",
+          "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
+          "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
+          "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
           ]
         }
       ]
@@ -253,15 +403,45 @@
       "version": "19.6.4",
       "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.6.4",
       "critical": 0,
-      "high": 2,
-      "medium": 2,
-      "low": 2,
-      "unknown": 0,
-      "total": 6,
-      "fixable": 0,
+      "high": 4,
+      "medium": 3,
+      "low": 3,
+      "unknown": 1,
+      "total": 11,
+      "fixable": 5,
       "grade": "D",
-      "score": 70,
+      "score": 18,
       "cves": [
+        {
+          "id": "GHSA-mj3g-jh7r-qcp4",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.27.0",
+          "fixed": ">= 1.35.0",
+          "title": "Premailer reads local files named by stylesheet links in input HTML",
+          "url": "https://github.com/advisories/GHSA-mj3g-jh7r-qcp4",
+          "desc": "### Impact\n\nPremailer#load_css_from_html! treats the href of every stylesheet link\nthat is not http, https, or ftp as a local path and reads it until\nEOF. There is no base directory, no containment, and no size limit.\nfile hrefs are handled by Premailer itself, so this path does not go\nthrough the allow_file_uris gate that css_parser added.\n\nAn application that runs Premailer on HTML it does not fully control\ncan have a worker read a local path named by that HTML. A device file\ncan grow without bound. A CSS-shaped local file can be inlined into\nthe returned HTML. Versions through 1.34.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.35.0 or later. 1.35.0 reads local\nstylesheets only when the HTML is a file path or allow_local_files is\nset, and then only regular files below the HTML file's directory, at\nmost 5 MiB.\n\n### References\n\nReported by hgrgr.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-mx8m-qwmr-784p",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.27.0",
+          "fixed": ">= 1.34.0",
+          "title": "Premailer CSS inlining has quadratic CPU cost on non-matching selectors",
+          "url": "https://github.com/advisories/GHSA-mx8m-qwmr-784p",
+          "desc": "### Impact\n\nPremailer#to_inline_css does a document-wide search for every CSS\nselector. With many selectors that match nothing and a document with\nmany elements, one email can stall a worker. The stylesheet and the\nHTML come from the same input.\n\nVersion 1.33.0 skips that search when a selector names a class that no\nelement has. The guard checks only class tokens. An id selector, an\nelement selector, or an attribute selector still searches the whole\ndocument. Versions through 1.33.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.34.0 or later. 1.34.0 skips the\nsearch when any class, id, attribute, or element type the selector\nnames is absent, unless the selector has a functional pseudo-class or\nan escape.\n\n### References\n\nReported by g4lb.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
         {
           "id": "CVE-2026-41567",
           "severity": "HIGH",
@@ -298,6 +478,21 @@
           "modified": "2026-06-17",
           "targets": [
             "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.5/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "GHSA-hrv3-7rwv-g99h",
+          "severity": "MEDIUM",
+          "pkg": "omniauth",
+          "installed": "2.2.0",
+          "fixed": ">= 2.4.3",
+          "title": "O(n^2) building OmniAuth::AuthHash from provider data with nested info keys (DoS)",
+          "url": "https://github.com/advisories/GHSA-hrv3-7rwv-g99h",
+          "desc": "## Summary\n\nOmniAuth::AuthHash.new uses O(n^2) time and memory on provider data\nthat nests \"info\" keys. AuthHash wraps the \"info\" value in an\nInfoHash, which deep-copies the whole subtree, and this runs at\nevery nested level. A program that builds an auth hash from an\nattacker-influenced provider response stalls.\n\n## Affected versions\n\nTested on v2.4.2 (2045f32), the latest release.\nIssue #848 added the regular_writer override that causes this.\nI did not bisect the first affected version.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
           ]
         },
         {
@@ -339,6 +534,21 @@
           ]
         },
         {
+          "id": "GHSA-gp6v-qjfx-hrxc",
+          "severity": "LOW",
+          "pkg": "jwt",
+          "installed": "2.10.3",
+          "fixed": ">= 3.3.1",
+          "title": "ruby-jwt (jwt gem) - a present-but-non-numeric `nbf` bypasses the Not Before check (type confusion)",
+          "url": "https://github.com/advisories/GHSA-gp6v-qjfx-hrxc",
+          "desc": "### Summary\n\nruby-jwt validates the `nbf` (Not Before) claim with Ruby's `String#to_i`.\nA present-but-non-numeric `nbf` (e.g. `\"never\"`) coerces to `0`, so the\ncomparison passes silently and the token is accepted immediately — the Not\nBefore restriction is bypassed.\n\nThis is a type-confusion flaw (CWE-843), the same class Rust\n`jsonwebtoken` fixed as CVE-2026-25537 / GHSA-h395-gr6q-cpjc.\n\n`exp` is unaffected (it fails closed). ruby-jwt already rejects a\nnon-numeric `nbf` on the encode side; only the decode path omits\nthe check, and every peer library we compared (PyJWT, php-jwt,\ngolang-jwt, node jsonwebtoken, …) rejects it.\n\nVerified on 3.3.0 and current `master` (3.3.1). Severity: Low (CVSS 3.7).\n\n## Affected\n\n- Package `jwt` (ruby-jwt), RubyGems; https://github.com/jwt/ruby-jwt\n- Verified on **3.3.0** (released gem) and current **`master` (3.3.1)**.\n  The `.to_i` pattern is long-standing; earliest affected version not bisected.\n- No existing GHSA/CVE for this class in ruby-jwt.\n\n###…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
           "id": "CVE-2026-48978",
           "severity": "LOW",
           "pkg": "oras.land/oras-go",
@@ -370,6 +580,21 @@
           "modified": "2022-03-24",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "GHSA-r354-rvfx-wqvc",
+          "severity": "UNKNOWN",
+          "pkg": "crass",
+          "installed": "1.0.9",
+          "fixed": ">= 1.0.10",
+          "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
+          "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
+          "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
           ]
         }
       ]
@@ -378,15 +603,45 @@
       "version": "chart:gitlab",
       "tag": "ghcr.io/quenchworks/images/gitlab-rails:chart:gitlab",
       "critical": 0,
-      "high": 2,
-      "medium": 2,
-      "low": 2,
-      "unknown": 0,
-      "total": 6,
-      "fixable": 0,
+      "high": 4,
+      "medium": 3,
+      "low": 3,
+      "unknown": 1,
+      "total": 11,
+      "fixable": 5,
       "grade": "D",
-      "score": 70,
+      "score": 18,
       "cves": [
+        {
+          "id": "GHSA-mj3g-jh7r-qcp4",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.27.0",
+          "fixed": ">= 1.35.0",
+          "title": "Premailer reads local files named by stylesheet links in input HTML",
+          "url": "https://github.com/advisories/GHSA-mj3g-jh7r-qcp4",
+          "desc": "### Impact\n\nPremailer#load_css_from_html! treats the href of every stylesheet link\nthat is not http, https, or ftp as a local path and reads it until\nEOF. There is no base directory, no containment, and no size limit.\nfile hrefs are handled by Premailer itself, so this path does not go\nthrough the allow_file_uris gate that css_parser added.\n\nAn application that runs Premailer on HTML it does not fully control\ncan have a worker read a local path named by that HTML. A device file\ncan grow without bound. A CSS-shaped local file can be inlined into\nthe returned HTML. Versions through 1.34.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.35.0 or later. 1.35.0 reads local\nstylesheets only when the HTML is a file path or allow_local_files is\nset, and then only regular files below the HTML file's directory, at\nmost 5 MiB.\n\n### References\n\nReported by hgrgr.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-mx8m-qwmr-784p",
+          "severity": "HIGH",
+          "pkg": "premailer",
+          "installed": "1.27.0",
+          "fixed": ">= 1.34.0",
+          "title": "Premailer CSS inlining has quadratic CPU cost on non-matching selectors",
+          "url": "https://github.com/advisories/GHSA-mx8m-qwmr-784p",
+          "desc": "### Impact\n\nPremailer#to_inline_css does a document-wide search for every CSS\nselector. With many selectors that match nothing and a document with\nmany elements, one email can stall a worker. The stylesheet and the\nHTML come from the same input.\n\nVersion 1.33.0 skips that search when a selector names a class that no\nelement has. The guard checks only class tokens. An id selector, an\nelement selector, or an attribute selector still searches the whole\ndocument. Versions through 1.33.0 are affected.\n\n### Patches\n\nUsers should upgrade to premailer 1.34.0 or later. 1.34.0 skips the\nsearch when any class, id, attribute, or element type the selector\nnames is absent, unless the selector has a functional pseudo-class or\nan escape.\n\n### References\n\nReported by g4lb.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
         {
           "id": "CVE-2026-41567",
           "severity": "HIGH",
@@ -423,6 +678,21 @@
           "modified": "2026-06-17",
           "targets": [
             "srv/gitlab/vendor/bundle/ruby/3.4.0/gems/devfile-0.5.6/out/devfile-amd64-linux"
+          ]
+        },
+        {
+          "id": "GHSA-hrv3-7rwv-g99h",
+          "severity": "MEDIUM",
+          "pkg": "omniauth",
+          "installed": "2.2.0",
+          "fixed": ">= 2.4.3",
+          "title": "O(n^2) building OmniAuth::AuthHash from provider data with nested info keys (DoS)",
+          "url": "https://github.com/advisories/GHSA-hrv3-7rwv-g99h",
+          "desc": "## Summary\n\nOmniAuth::AuthHash.new uses O(n^2) time and memory on provider data\nthat nests \"info\" keys. AuthHash wraps the \"info\" value in an\nInfoHash, which deep-copies the whole subtree, and this runs at\nevery nested level. A program that builds an auth hash from an\nattacker-influenced provider response stalls.\n\n## Affected versions\n\nTested on v2.4.2 (2045f32), the latest release.\nIssue #848 added the regular_writer override that causes this.\nI did not bisect the first affected version.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
           ]
         },
         {
@@ -464,6 +734,21 @@
           ]
         },
         {
+          "id": "GHSA-gp6v-qjfx-hrxc",
+          "severity": "LOW",
+          "pkg": "jwt",
+          "installed": "2.10.3",
+          "fixed": ">= 3.3.1",
+          "title": "ruby-jwt (jwt gem) - a present-but-non-numeric `nbf` bypasses the Not Before check (type confusion)",
+          "url": "https://github.com/advisories/GHSA-gp6v-qjfx-hrxc",
+          "desc": "### Summary\n\nruby-jwt validates the `nbf` (Not Before) claim with Ruby's `String#to_i`.\nA present-but-non-numeric `nbf` (e.g. `\"never\"`) coerces to `0`, so the\ncomparison passes silently and the token is accepted immediately — the Not\nBefore restriction is bypassed.\n\nThis is a type-confusion flaw (CWE-843), the same class Rust\n`jsonwebtoken` fixed as CVE-2026-25537 / GHSA-h395-gr6q-cpjc.\n\n`exp` is unaffected (it fails closed). ruby-jwt already rejects a\nnon-numeric `nbf` on the encode side; only the decode path omits\nthe check, and every peer library we compared (PyJWT, php-jwt,\ngolang-jwt, node jsonwebtoken, …) rejects it.\n\nVerified on 3.3.0 and current `master` (3.3.1). Severity: Low (CVSS 3.7).\n\n## Affected\n\n- Package `jwt` (ruby-jwt), RubyGems; https://github.com/jwt/ruby-jwt\n- Verified on **3.3.0** (released gem) and current **`master` (3.3.1)**.\n  The `.to_i` pattern is long-standing; earliest affected version not bisected.\n- No existing GHSA/CVE for this class in ruby-jwt.\n\n###…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
           "id": "CVE-2026-48978",
           "severity": "LOW",
           "pkg": "oras.land/oras-go",
@@ -495,6 +780,21 @@
           "modified": "2022-03-24",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "GHSA-r354-rvfx-wqvc",
+          "severity": "UNKNOWN",
+          "pkg": "crass",
+          "installed": "1.0.9",
+          "fixed": ">= 1.0.10",
+          "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
+          "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
+          "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
           ]
         }
       ]
