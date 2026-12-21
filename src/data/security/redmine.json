@@ -4,28 +4,60 @@
   "tag": "ghcr.io/quenchworks/images/redmine:7.0.4",
   "critical": 0,
   "high": 0,
-  "medium": 0,
+  "medium": 1,
   "low": 0,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 1,
+  "fixable": 1,
+  "grade": "C",
+  "score": 91,
+  "cves": [
+    {
+      "id": "GHSA-c4fj-h48v-9fxp",
+      "severity": "MEDIUM",
+      "pkg": "commonmarker",
+      "installed": "2.8.3",
+      "fixed": ">= 2.10.1",
+      "title": "Deeply nested Markdown overflows the native stack in Commonmarker.parse, terminating the Ruby process",
+      "url": "https://github.com/advisories/GHSA-c4fj-h48v-9fxp",
+      "desc": "## Summary\n\nCommonmarker.parse copies comrak's parse tree into the Ruby-visible\ntree with a recursive helper (iter_nodes in ext/commonmarker/src/node.rs,\naround line 607), using one native stack frame per level of nesting\nand no depth limit. A document of about 200 KB consisting of nested\nblockquotes (\"> \" * 100_000) exhausts the native stack, and the Ruby\nprocess terminates. Any application that passes user-supplied Markdown\nto Commonmarker.parse can therefore have its server process killed,\ntogether with every request it is serving at the time.\n\n## Impact\n\nAffected calls:\n\nCommonmarker.parse, and Node#to_html / Node#to_commonmark, which contain\nthe same recursive copy (around node.rs lines 1179 and 1275).\nCommonmarker.to_html is not affected: it renders comrak's tree directly,\nand in our testing it handled the same document, and one 500,000\nlevels deep, without trouble.\n\nHow the failure looks depends on the Ruby version.\n* On Ruby 3.4 the process segfaults immediately.\n* On Ruby 3.2…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "7.0.4",
       "tag": "ghcr.io/quenchworks/images/redmine:7.0.4",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 1,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 1,
+      "fixable": 1,
+      "grade": "C",
+      "score": 91,
+      "cves": [
+        {
+          "id": "GHSA-c4fj-h48v-9fxp",
+          "severity": "MEDIUM",
+          "pkg": "commonmarker",
+          "installed": "2.8.3",
+          "fixed": ">= 2.10.1",
+          "title": "Deeply nested Markdown overflows the native stack in Commonmarker.parse, terminating the Ruby process",
+          "url": "https://github.com/advisories/GHSA-c4fj-h48v-9fxp",
+          "desc": "## Summary\n\nCommonmarker.parse copies comrak's parse tree into the Ruby-visible\ntree with a recursive helper (iter_nodes in ext/commonmarker/src/node.rs,\naround line 607), using one native stack frame per level of nesting\nand no depth limit. A document of about 200 KB consisting of nested\nblockquotes (\"> \" * 100_000) exhausts the native stack, and the Ruby\nprocess terminates. Any application that passes user-supplied Markdown\nto Commonmarker.parse can therefore have its server process killed,\ntogether with every request it is serving at the time.\n\n## Impact\n\nAffected calls:\n\nCommonmarker.parse, and Node#to_html / Node#to_commonmark, which contain\nthe same recursive copy (around node.rs lines 1179 and 1275).\nCommonmarker.to_html is not affected: it renders comrak's tree directly,\nand in our testing it handled the same document, and one 500,000\nlevels deep, without trouble.\n\nHow the failure looks depends on the Ruby version.\n* On Ruby 3.4 the process segfaults immediately.\n* On Ruby 3.2…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        }
+      ]
     }
   ]
 }

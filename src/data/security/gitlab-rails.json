@@ -3,15 +3,64 @@
   "version": "19.7.0",
   "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
   "critical": 0,
-  "high": 4,
-  "medium": 3,
+  "high": 7,
+  "medium": 10,
   "low": 3,
   "unknown": 1,
-  "total": 11,
-  "fixable": 5,
+  "total": 21,
+  "fixable": 15,
   "grade": "D",
-  "score": 18,
+  "score": 0,
   "cves": [
+    {
+      "id": "CVE-2026-33941",
+      "severity": "HIGH",
+      "pkg": "handlebars",
+      "installed": "1.0.0",
+      "fixed": "4.7.9",
+      "title": "handlebars.js: Handlebars: Arbitrary code execution via CLI precompiler input sanitization flaw",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-33941",
+      "desc": "Handlebars provides the power necessary to let users build semantic templates. In versions 4.0.0 through 4.7.8, the Handlebars CLI precompiler (`bin/handlebars` / `lib/precompiler.js`) concatenates user-controlled strings — template file names and several CLI options — directly into the JavaScript it emits, without any escaping or sanitization. An attacker who can influence template filenames or CLI arguments can inject arbitrary JavaScript that executes when the generated bundle is loaded in Node.js or a browser. Version 4.7.9 fixes the issue. Some workarounds are available. First, validate all CLI inputs before invoking the precompiler. Reject filenames and option values  that contain characters with JavaScript string-escaping significance (`\"`, `'`, `;`, etc.). Second, use a fixed, trusted namespace string passed via a configuration file rather than  command-line arguments in automated pipelines. Third, run the precompiler in a sandboxed environment (container with no write access t…",
+      "cvss": {
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H",
+        "score": 8.2
+      },
+      "modified": "2026-10-26",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "GHSA-5gjp-pvwp-m2j4",
+      "severity": "HIGH",
+      "pkg": "carrierwave",
+      "installed": "1.3.4",
+      "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+      "title": "CarrierWave keeps an upload extension that disagrees with its type",
+      "url": "https://github.com/advisories/GHSA-5gjp-pvwp-m2j4",
+      "desc": "SanitizedFile keeps the extension supplied with an upload, and nothing\nchecks that the extension matches the content type the allowlist accepted.\nWhen content sniffing does not recognize the bytes, the type declared by the\nclient is used, so a file can pass an image allowlist while keeping an\nextension an image library may treat specially.\n\n3.1.5 and 4.0.0.rc2 close this together with the other fixes in that\nrelease. A content type list also checks the type the extension names,\nCarrierWave adds an ImageMagick policy that denies the dangerous coders, and\nlibvips blocks its untrusted operations, including the loader that hands a\nfile to ImageMagick. The way CarrierWave names a stored file does not\nchange.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. See\nGHSA-563m-v72w-m489, GHSA-jhqg-hwv8-pgxm and GHSA-m292-2286-jv83.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-jhqg-hwv8-pgxm",
+      "severity": "HIGH",
+      "pkg": "carrierwave",
+      "installed": "1.3.4",
+      "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+      "title": "CarrierWave sends uploads to ImageMagick with no policy of its own",
+      "url": "https://github.com/advisories/GHSA-jhqg-hwv8-pgxm",
+      "desc": "CarrierWave::MiniMagick and CarrierWave::RMagick pass an upload to\nImageMagick with no coder policy of their own. Whether a coder that can read\nor write other files is reachable depends entirely on the ImageMagick policy\nof the host. On a host that does not deny those coders, one upload can reach\nthem. Processing runs while the file is cached, during the upload request.\n\nThis affects applications that include CarrierWave::MiniMagick or\nCarrierWave::RMagick, process uploads or validate dimensions, and accept\nuploads from untrusted users.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later.\nIncluding either module adds CarrierWave's own policy on top of the host\npolicy. It denies MSL, EPHEMERAL, TEXT, URL coders, indirect file reads,\nGhostscript and the formats it reads, and ImageMagick's built-in SVG\nrenderer, and it caps image dimensions and memory. An application that needs\na denied format can set dangerously_trust_image_magick_policy and keep a\npolicy of…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
     {
       "id": "GHSA-mj3g-jh7r-qcp4",
       "severity": "HIGH",
@@ -81,6 +130,100 @@
       ]
     },
     {
+      "id": "CVE-2026-106444",
+      "severity": "MEDIUM",
+      "pkg": "handlebars",
+      "installed": "1.0.0",
+      "fixed": "4.7.10",
+      "title": "handlebars: Handlebars: Cross-Site Scripting via unescaped closing script tags in precompiled templates",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-106444",
+      "desc": "Handlebars provides the power necessary to let users build semantic templates. From 4.0.0 until 4.7.10, Handlebars.precompile() uses quotedString() in lib/handlebars/compiler/code-gen.js to emit static template text into generated JavaScript without escaping sequences that terminate an enclosing HTML script element. When an application precompiles attacker-controlled template text and embeds the generated source directly in an inline script element, a closing script delimiter can end the element and cause following attacker-controlled markup to be parsed and executed. Ordinary server-side rendering and precompiled templates served as external JavaScript files are not affected. This issue is fixed in version 4.7.10.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "score": 4.7
+      },
+      "modified": "2026-10-07",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "GHSA-4vp6-5h6f-wc9h",
+      "severity": "MEDIUM",
+      "pkg": "carrierwave",
+      "installed": "1.3.4",
+      "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+      "title": "CarrierWave ImageMagick processing sets no resource limits of its own",
+      "url": "https://github.com/advisories/GHSA-4vp6-5h6f-wc9h",
+      "desc": "CarrierWave::MiniMagick and CarrierWave::RMagick process an upload with no\nmemory, map, area or time limit of their own, and ship no ImageMagick\npolicy. A small image that declares a very large canvas can make ImageMagick\nallocate gigabytes while the file is cached. Where the host policy sets no\nsuch limit, one upload can exhaust memory. RMagick decodes inside the Ruby\nprocess, so the allocation is in the application worker.\n\nThis affects applications that include CarrierWave::MiniMagick or\nCarrierWave::RMagick, process uploads or validate dimensions, and accept\nuploads from untrusted users. A host policy that already limits resources\nstops the allocation.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. The\npolicy added for GHSA-jhqg-hwv8-pgxm also limits an image to 16000 pixels on\na side, 128 megapixels, 256 MiB of memory, 512 MiB of map and 1 GiB of disk.\nImageMagick applies those limits whether the host limit is looser or\nstricter. An application…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-563m-v72w-m489",
+      "severity": "MEDIUM",
+      "pkg": "carrierwave",
+      "installed": "1.3.4",
+      "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+      "title": "CarrierWave content type allowlist accepts a file served as another type",
+      "url": "https://github.com/advisories/GHSA-563m-v72w-m489",
+      "desc": "An uploader that allows uploads by content type alone accepts a file whose\nextension names a type the list does not allow. File storage keeps that\nextension, and a web server then serves the file as the type the extension\nmaps to, including HTML, SVG, XHTML and XML. A user who can upload can\ntherefore store a script that runs on the application origin.\n\nThe same upload also passes a content type denylist of image/svg+xml.\nGHSA-7g26-2qgj-chfg closed that denylist case for a different channel in\n3.1.3. Uploaders that process the original with MiniMagick refuse these\nfiles. Uploaders that store the original unchanged are affected.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A\ncontent type list now also checks the type the file extension names, and\nrefuses a file with no extension unless the list allows\napplication/octet-stream.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-7892-phcv-mr5w",
+      "severity": "MEDIUM",
+      "pkg": "carrierwave",
+      "installed": "1.3.4",
+      "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+      "title": "CarrierWave cache name \"..\" moves the cache when move_to_store is on",
+      "url": "https://github.com/advisories/GHSA-7892-phcv-mr5w",
+      "desc": "The cache filename check allows a name made only of dots. A cache name whose\nfilename is \"..\" therefore passes. With file storage and move_to_store\nenabled, storing that name moves the shared cache directory and runs chmod\n0644 on the store directory. On a directory, that mode removes the traversal\nbit, so every stored file becomes unreachable. With the default of\nmove_to_store left off, the same name raises before anything is moved. The\ncache name is taken from the documented column_cache field.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A cache\nfilename that is only dots is refused. Through the column_cache field it is\nignored, as any other invalid cache name is.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-cmp2-mjr8-jhxg",
+      "severity": "MEDIUM",
+      "pkg": "carrierwave",
+      "installed": "1.3.4",
+      "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+      "title": "CarrierWave extension lists treat metacharacters as regex syntax",
+      "url": "https://github.com/advisories/GHSA-cmp2-mjr8-jhxg",
+      "desc": "The extension allowlist and denylist insert a String entry into an anchored\nregular expression without Regexp.quote, so a metacharacter in a configured\nextension is regex syntax. An allowlist entry of tar.gz also matches tarXgz.\nThe content type allowlist and denylist already quote String entries, which\nis what the CVE-2026-44587 fix added in 3.1.3 and 2.2.7. The two extension\nmatchers were not given the same treatment. A Regexp entry is still matched\nas a regular expression, which is the documented behavior.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. Both\nmatchers quote an entry that is not a Regexp.\n\nUntil you can upgrade, write an entry that contains a metacharacter as a\nRegexp, for example /tar[.]gz/i instead of the string tar.gz.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-f9qf-x7vh-47jg",
+      "severity": "MEDIUM",
+      "pkg": "carrierwave",
+      "installed": "1.3.4",
+      "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+      "title": "CarrierWave skips upload checks when storing from a cache name",
+      "url": "https://github.com/advisories/GHSA-f9qf-x7vh-47jg",
+      "desc": "Content type, extension, size and dimension checks run only before a file is\ncached. Loading a file back from the cache and then storing it runs none of\nthem. Cache names are not tied to one uploader or one user, and uploaders\nshare a cache directory by default. A cache name taken from a looser\nuploader, including through the documented column_cache field, can make a\nstricter uploader store a file it would refuse on a normal upload.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. The\nsame checks now run when a file is taken from the cache. A refused\ncolumn_cache value is recorded as an integrity error on the model.\n\nUntil you can upgrade, do not permit the column_cache field from untrusted\ninput.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
       "id": "GHSA-hrv3-7rwv-g99h",
       "severity": "MEDIUM",
       "pkg": "omniauth",
@@ -89,6 +232,21 @@
       "title": "O(n^2) building OmniAuth::AuthHash from provider data with nested info keys (DoS)",
       "url": "https://github.com/advisories/GHSA-hrv3-7rwv-g99h",
       "desc": "## Summary\n\nOmniAuth::AuthHash.new uses O(n^2) time and memory on provider data\nthat nests \"info\" keys. AuthHash wraps the \"info\" value in an\nInfoHash, which deep-copies the whole subtree, and this runs at\nevery nested level. A program that builds an auth hash from an\nattacker-influenced provider response stalls.\n\n## Affected versions\n\nTested on v2.4.2 (2045f32), the latest release.\nIssue #848 added the regular_writer override that causes this.\nI did not bisect the first affected version.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-r5h3-w88f-vgwr",
+      "severity": "MEDIUM",
+      "pkg": "carrierwave",
+      "installed": "1.3.4",
+      "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+      "title": "CarrierWave remote download reads the whole body before size checks",
+      "url": "https://github.com/advisories/GHSA-r5h3-w88f-vgwr",
+      "desc": "When an application accepts the remote URL attribute, the download reads the\nwhole response into one String, keeps it in memory, and copies it into the\ncache. The uploader size_range check runs only after that. Nothing on this\npath honors Content-Length, counts bytes, or limits the total time. A short\nrequest can therefore make the worker hold and write a body of any size, or\nhold a thread while a host keeps sending. Extension and content type checks\nrun at the same later point, and the request body limit on the front server\ndoes not apply, because the downloaded body never passes through it.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A\ndownload stops once it passes the maximum of size_range, or 50 MB when\nsize_range sets no maximum. A Content-Length over that limit is refused\nbefore the body is read. The download is allowed 10 seconds plus one second\nper MB, 60 seconds at the 50 MB default. On 3.1.5 a download raises unless\nnet-http 0.10.0 or la…",
       "cvss": null,
       "modified": null,
       "targets": [
@@ -203,15 +361,64 @@
       "version": "19.7.0",
       "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
       "critical": 0,
-      "high": 4,
-      "medium": 3,
+      "high": 7,
+      "medium": 10,
       "low": 3,
       "unknown": 1,
-      "total": 11,
-      "fixable": 5,
+      "total": 21,
+      "fixable": 15,
       "grade": "D",
-      "score": 18,
+      "score": 0,
       "cves": [
+        {
+          "id": "CVE-2026-33941",
+          "severity": "HIGH",
+          "pkg": "handlebars",
+          "installed": "1.0.0",
+          "fixed": "4.7.9",
+          "title": "handlebars.js: Handlebars: Arbitrary code execution via CLI precompiler input sanitization flaw",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-33941",
+          "desc": "Handlebars provides the power necessary to let users build semantic templates. In versions 4.0.0 through 4.7.8, the Handlebars CLI precompiler (`bin/handlebars` / `lib/precompiler.js`) concatenates user-controlled strings — template file names and several CLI options — directly into the JavaScript it emits, without any escaping or sanitization. An attacker who can influence template filenames or CLI arguments can inject arbitrary JavaScript that executes when the generated bundle is loaded in Node.js or a browser. Version 4.7.9 fixes the issue. Some workarounds are available. First, validate all CLI inputs before invoking the precompiler. Reject filenames and option values  that contain characters with JavaScript string-escaping significance (`\"`, `'`, `;`, etc.). Second, use a fixed, trusted namespace string passed via a configuration file rather than  command-line arguments in automated pipelines. Third, run the precompiler in a sandboxed environment (container with no write access t…",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H",
+            "score": 8.2
+          },
+          "modified": "2026-10-26",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "GHSA-5gjp-pvwp-m2j4",
+          "severity": "HIGH",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave keeps an upload extension that disagrees with its type",
+          "url": "https://github.com/advisories/GHSA-5gjp-pvwp-m2j4",
+          "desc": "SanitizedFile keeps the extension supplied with an upload, and nothing\nchecks that the extension matches the content type the allowlist accepted.\nWhen content sniffing does not recognize the bytes, the type declared by the\nclient is used, so a file can pass an image allowlist while keeping an\nextension an image library may treat specially.\n\n3.1.5 and 4.0.0.rc2 close this together with the other fixes in that\nrelease. A content type list also checks the type the extension names,\nCarrierWave adds an ImageMagick policy that denies the dangerous coders, and\nlibvips blocks its untrusted operations, including the loader that hands a\nfile to ImageMagick. The way CarrierWave names a stored file does not\nchange.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. See\nGHSA-563m-v72w-m489, GHSA-jhqg-hwv8-pgxm and GHSA-m292-2286-jv83.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-jhqg-hwv8-pgxm",
+          "severity": "HIGH",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave sends uploads to ImageMagick with no policy of its own",
+          "url": "https://github.com/advisories/GHSA-jhqg-hwv8-pgxm",
+          "desc": "CarrierWave::MiniMagick and CarrierWave::RMagick pass an upload to\nImageMagick with no coder policy of their own. Whether a coder that can read\nor write other files is reachable depends entirely on the ImageMagick policy\nof the host. On a host that does not deny those coders, one upload can reach\nthem. Processing runs while the file is cached, during the upload request.\n\nThis affects applications that include CarrierWave::MiniMagick or\nCarrierWave::RMagick, process uploads or validate dimensions, and accept\nuploads from untrusted users.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later.\nIncluding either module adds CarrierWave's own policy on top of the host\npolicy. It denies MSL, EPHEMERAL, TEXT, URL coders, indirect file reads,\nGhostscript and the formats it reads, and ImageMagick's built-in SVG\nrenderer, and it caps image dimensions and memory. An application that needs\na denied format can set dangerously_trust_image_magick_policy and keep a\npolicy of…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
         {
           "id": "GHSA-mj3g-jh7r-qcp4",
           "severity": "HIGH",
@@ -281,6 +488,100 @@
           ]
         },
         {
+          "id": "CVE-2026-106444",
+          "severity": "MEDIUM",
+          "pkg": "handlebars",
+          "installed": "1.0.0",
+          "fixed": "4.7.10",
+          "title": "handlebars: Handlebars: Cross-Site Scripting via unescaped closing script tags in precompiled templates",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-106444",
+          "desc": "Handlebars provides the power necessary to let users build semantic templates. From 4.0.0 until 4.7.10, Handlebars.precompile() uses quotedString() in lib/handlebars/compiler/code-gen.js to emit static template text into generated JavaScript without escaping sequences that terminate an enclosing HTML script element. When an application precompiles attacker-controlled template text and embeds the generated source directly in an inline script element, a closing script delimiter can end the element and cause following attacker-controlled markup to be parsed and executed. Ordinary server-side rendering and precompiled templates served as external JavaScript files are not affected. This issue is fixed in version 4.7.10.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "score": 4.7
+          },
+          "modified": "2026-10-07",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "GHSA-4vp6-5h6f-wc9h",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave ImageMagick processing sets no resource limits of its own",
+          "url": "https://github.com/advisories/GHSA-4vp6-5h6f-wc9h",
+          "desc": "CarrierWave::MiniMagick and CarrierWave::RMagick process an upload with no\nmemory, map, area or time limit of their own, and ship no ImageMagick\npolicy. A small image that declares a very large canvas can make ImageMagick\nallocate gigabytes while the file is cached. Where the host policy sets no\nsuch limit, one upload can exhaust memory. RMagick decodes inside the Ruby\nprocess, so the allocation is in the application worker.\n\nThis affects applications that include CarrierWave::MiniMagick or\nCarrierWave::RMagick, process uploads or validate dimensions, and accept\nuploads from untrusted users. A host policy that already limits resources\nstops the allocation.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. The\npolicy added for GHSA-jhqg-hwv8-pgxm also limits an image to 16000 pixels on\na side, 128 megapixels, 256 MiB of memory, 512 MiB of map and 1 GiB of disk.\nImageMagick applies those limits whether the host limit is looser or\nstricter. An application…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-563m-v72w-m489",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave content type allowlist accepts a file served as another type",
+          "url": "https://github.com/advisories/GHSA-563m-v72w-m489",
+          "desc": "An uploader that allows uploads by content type alone accepts a file whose\nextension names a type the list does not allow. File storage keeps that\nextension, and a web server then serves the file as the type the extension\nmaps to, including HTML, SVG, XHTML and XML. A user who can upload can\ntherefore store a script that runs on the application origin.\n\nThe same upload also passes a content type denylist of image/svg+xml.\nGHSA-7g26-2qgj-chfg closed that denylist case for a different channel in\n3.1.3. Uploaders that process the original with MiniMagick refuse these\nfiles. Uploaders that store the original unchanged are affected.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A\ncontent type list now also checks the type the file extension names, and\nrefuses a file with no extension unless the list allows\napplication/octet-stream.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-7892-phcv-mr5w",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave cache name \"..\" moves the cache when move_to_store is on",
+          "url": "https://github.com/advisories/GHSA-7892-phcv-mr5w",
+          "desc": "The cache filename check allows a name made only of dots. A cache name whose\nfilename is \"..\" therefore passes. With file storage and move_to_store\nenabled, storing that name moves the shared cache directory and runs chmod\n0644 on the store directory. On a directory, that mode removes the traversal\nbit, so every stored file becomes unreachable. With the default of\nmove_to_store left off, the same name raises before anything is moved. The\ncache name is taken from the documented column_cache field.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A cache\nfilename that is only dots is refused. Through the column_cache field it is\nignored, as any other invalid cache name is.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-cmp2-mjr8-jhxg",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave extension lists treat metacharacters as regex syntax",
+          "url": "https://github.com/advisories/GHSA-cmp2-mjr8-jhxg",
+          "desc": "The extension allowlist and denylist insert a String entry into an anchored\nregular expression without Regexp.quote, so a metacharacter in a configured\nextension is regex syntax. An allowlist entry of tar.gz also matches tarXgz.\nThe content type allowlist and denylist already quote String entries, which\nis what the CVE-2026-44587 fix added in 3.1.3 and 2.2.7. The two extension\nmatchers were not given the same treatment. A Regexp entry is still matched\nas a regular expression, which is the documented behavior.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. Both\nmatchers quote an entry that is not a Regexp.\n\nUntil you can upgrade, write an entry that contains a metacharacter as a\nRegexp, for example /tar[.]gz/i instead of the string tar.gz.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-f9qf-x7vh-47jg",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave skips upload checks when storing from a cache name",
+          "url": "https://github.com/advisories/GHSA-f9qf-x7vh-47jg",
+          "desc": "Content type, extension, size and dimension checks run only before a file is\ncached. Loading a file back from the cache and then storing it runs none of\nthem. Cache names are not tied to one uploader or one user, and uploaders\nshare a cache directory by default. A cache name taken from a looser\nuploader, including through the documented column_cache field, can make a\nstricter uploader store a file it would refuse on a normal upload.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. The\nsame checks now run when a file is taken from the cache. A refused\ncolumn_cache value is recorded as an integrity error on the model.\n\nUntil you can upgrade, do not permit the column_cache field from untrusted\ninput.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
           "id": "GHSA-hrv3-7rwv-g99h",
           "severity": "MEDIUM",
           "pkg": "omniauth",
@@ -289,6 +590,21 @@
           "title": "O(n^2) building OmniAuth::AuthHash from provider data with nested info keys (DoS)",
           "url": "https://github.com/advisories/GHSA-hrv3-7rwv-g99h",
           "desc": "## Summary\n\nOmniAuth::AuthHash.new uses O(n^2) time and memory on provider data\nthat nests \"info\" keys. AuthHash wraps the \"info\" value in an\nInfoHash, which deep-copies the whole subtree, and this runs at\nevery nested level. A program that builds an auth hash from an\nattacker-influenced provider response stalls.\n\n## Affected versions\n\nTested on v2.4.2 (2045f32), the latest release.\nIssue #848 added the regular_writer override that causes this.\nI did not bisect the first affected version.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r5h3-w88f-vgwr",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave remote download reads the whole body before size checks",
+          "url": "https://github.com/advisories/GHSA-r5h3-w88f-vgwr",
+          "desc": "When an application accepts the remote URL attribute, the download reads the\nwhole response into one String, keeps it in memory, and copies it into the\ncache. The uploader size_range check runs only after that. Nothing on this\npath honors Content-Length, counts bytes, or limits the total time. A short\nrequest can therefore make the worker hold and write a body of any size, or\nhold a thread while a host keeps sending. Extension and content type checks\nrun at the same later point, and the request body limit on the front server\ndoes not apply, because the downloaded body never passes through it.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A\ndownload stops once it passes the maximum of size_range, or 50 MB when\nsize_range sets no maximum. A Content-Length over that limit is refused\nbefore the body is read. The download is allowed 10 seconds plus one second\nper MB, 60 seconds at the 50 MB default. On 3.1.5 a download raises unless\nnet-http 0.10.0 or la…",
           "cvss": null,
           "modified": null,
           "targets": [
@@ -403,15 +719,64 @@
       "version": "19.6.4",
       "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.6.4",
       "critical": 0,
-      "high": 4,
-      "medium": 3,
+      "high": 7,
+      "medium": 10,
       "low": 3,
       "unknown": 1,
-      "total": 11,
-      "fixable": 5,
+      "total": 21,
+      "fixable": 15,
       "grade": "D",
-      "score": 18,
+      "score": 0,
       "cves": [
+        {
+          "id": "CVE-2026-33941",
+          "severity": "HIGH",
+          "pkg": "handlebars",
+          "installed": "1.0.0",
+          "fixed": "4.7.9",
+          "title": "handlebars.js: Handlebars: Arbitrary code execution via CLI precompiler input sanitization flaw",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-33941",
+          "desc": "Handlebars provides the power necessary to let users build semantic templates. In versions 4.0.0 through 4.7.8, the Handlebars CLI precompiler (`bin/handlebars` / `lib/precompiler.js`) concatenates user-controlled strings — template file names and several CLI options — directly into the JavaScript it emits, without any escaping or sanitization. An attacker who can influence template filenames or CLI arguments can inject arbitrary JavaScript that executes when the generated bundle is loaded in Node.js or a browser. Version 4.7.9 fixes the issue. Some workarounds are available. First, validate all CLI inputs before invoking the precompiler. Reject filenames and option values  that contain characters with JavaScript string-escaping significance (`\"`, `'`, `;`, etc.). Second, use a fixed, trusted namespace string passed via a configuration file rather than  command-line arguments in automated pipelines. Third, run the precompiler in a sandboxed environment (container with no write access t…",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H",
+            "score": 8.2
+          },
+          "modified": "2026-10-26",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "GHSA-5gjp-pvwp-m2j4",
+          "severity": "HIGH",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave keeps an upload extension that disagrees with its type",
+          "url": "https://github.com/advisories/GHSA-5gjp-pvwp-m2j4",
+          "desc": "SanitizedFile keeps the extension supplied with an upload, and nothing\nchecks that the extension matches the content type the allowlist accepted.\nWhen content sniffing does not recognize the bytes, the type declared by the\nclient is used, so a file can pass an image allowlist while keeping an\nextension an image library may treat specially.\n\n3.1.5 and 4.0.0.rc2 close this together with the other fixes in that\nrelease. A content type list also checks the type the extension names,\nCarrierWave adds an ImageMagick policy that denies the dangerous coders, and\nlibvips blocks its untrusted operations, including the loader that hands a\nfile to ImageMagick. The way CarrierWave names a stored file does not\nchange.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. See\nGHSA-563m-v72w-m489, GHSA-jhqg-hwv8-pgxm and GHSA-m292-2286-jv83.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-jhqg-hwv8-pgxm",
+          "severity": "HIGH",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave sends uploads to ImageMagick with no policy of its own",
+          "url": "https://github.com/advisories/GHSA-jhqg-hwv8-pgxm",
+          "desc": "CarrierWave::MiniMagick and CarrierWave::RMagick pass an upload to\nImageMagick with no coder policy of their own. Whether a coder that can read\nor write other files is reachable depends entirely on the ImageMagick policy\nof the host. On a host that does not deny those coders, one upload can reach\nthem. Processing runs while the file is cached, during the upload request.\n\nThis affects applications that include CarrierWave::MiniMagick or\nCarrierWave::RMagick, process uploads or validate dimensions, and accept\nuploads from untrusted users.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later.\nIncluding either module adds CarrierWave's own policy on top of the host\npolicy. It denies MSL, EPHEMERAL, TEXT, URL coders, indirect file reads,\nGhostscript and the formats it reads, and ImageMagick's built-in SVG\nrenderer, and it caps image dimensions and memory. An application that needs\na denied format can set dangerously_trust_image_magick_policy and keep a\npolicy of…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
         {
           "id": "GHSA-mj3g-jh7r-qcp4",
           "severity": "HIGH",
@@ -481,6 +846,100 @@
           ]
         },
         {
+          "id": "CVE-2026-106444",
+          "severity": "MEDIUM",
+          "pkg": "handlebars",
+          "installed": "1.0.0",
+          "fixed": "4.7.10",
+          "title": "handlebars: Handlebars: Cross-Site Scripting via unescaped closing script tags in precompiled templates",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-106444",
+          "desc": "Handlebars provides the power necessary to let users build semantic templates. From 4.0.0 until 4.7.10, Handlebars.precompile() uses quotedString() in lib/handlebars/compiler/code-gen.js to emit static template text into generated JavaScript without escaping sequences that terminate an enclosing HTML script element. When an application precompiles attacker-controlled template text and embeds the generated source directly in an inline script element, a closing script delimiter can end the element and cause following attacker-controlled markup to be parsed and executed. Ordinary server-side rendering and precompiled templates served as external JavaScript files are not affected. This issue is fixed in version 4.7.10.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "score": 4.7
+          },
+          "modified": "2026-10-07",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "GHSA-4vp6-5h6f-wc9h",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave ImageMagick processing sets no resource limits of its own",
+          "url": "https://github.com/advisories/GHSA-4vp6-5h6f-wc9h",
+          "desc": "CarrierWave::MiniMagick and CarrierWave::RMagick process an upload with no\nmemory, map, area or time limit of their own, and ship no ImageMagick\npolicy. A small image that declares a very large canvas can make ImageMagick\nallocate gigabytes while the file is cached. Where the host policy sets no\nsuch limit, one upload can exhaust memory. RMagick decodes inside the Ruby\nprocess, so the allocation is in the application worker.\n\nThis affects applications that include CarrierWave::MiniMagick or\nCarrierWave::RMagick, process uploads or validate dimensions, and accept\nuploads from untrusted users. A host policy that already limits resources\nstops the allocation.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. The\npolicy added for GHSA-jhqg-hwv8-pgxm also limits an image to 16000 pixels on\na side, 128 megapixels, 256 MiB of memory, 512 MiB of map and 1 GiB of disk.\nImageMagick applies those limits whether the host limit is looser or\nstricter. An application…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-563m-v72w-m489",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave content type allowlist accepts a file served as another type",
+          "url": "https://github.com/advisories/GHSA-563m-v72w-m489",
+          "desc": "An uploader that allows uploads by content type alone accepts a file whose\nextension names a type the list does not allow. File storage keeps that\nextension, and a web server then serves the file as the type the extension\nmaps to, including HTML, SVG, XHTML and XML. A user who can upload can\ntherefore store a script that runs on the application origin.\n\nThe same upload also passes a content type denylist of image/svg+xml.\nGHSA-7g26-2qgj-chfg closed that denylist case for a different channel in\n3.1.3. Uploaders that process the original with MiniMagick refuse these\nfiles. Uploaders that store the original unchanged are affected.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A\ncontent type list now also checks the type the file extension names, and\nrefuses a file with no extension unless the list allows\napplication/octet-stream.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-7892-phcv-mr5w",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave cache name \"..\" moves the cache when move_to_store is on",
+          "url": "https://github.com/advisories/GHSA-7892-phcv-mr5w",
+          "desc": "The cache filename check allows a name made only of dots. A cache name whose\nfilename is \"..\" therefore passes. With file storage and move_to_store\nenabled, storing that name moves the shared cache directory and runs chmod\n0644 on the store directory. On a directory, that mode removes the traversal\nbit, so every stored file becomes unreachable. With the default of\nmove_to_store left off, the same name raises before anything is moved. The\ncache name is taken from the documented column_cache field.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A cache\nfilename that is only dots is refused. Through the column_cache field it is\nignored, as any other invalid cache name is.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-cmp2-mjr8-jhxg",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave extension lists treat metacharacters as regex syntax",
+          "url": "https://github.com/advisories/GHSA-cmp2-mjr8-jhxg",
+          "desc": "The extension allowlist and denylist insert a String entry into an anchored\nregular expression without Regexp.quote, so a metacharacter in a configured\nextension is regex syntax. An allowlist entry of tar.gz also matches tarXgz.\nThe content type allowlist and denylist already quote String entries, which\nis what the CVE-2026-44587 fix added in 3.1.3 and 2.2.7. The two extension\nmatchers were not given the same treatment. A Regexp entry is still matched\nas a regular expression, which is the documented behavior.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. Both\nmatchers quote an entry that is not a Regexp.\n\nUntil you can upgrade, write an entry that contains a metacharacter as a\nRegexp, for example /tar[.]gz/i instead of the string tar.gz.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-f9qf-x7vh-47jg",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave skips upload checks when storing from a cache name",
+          "url": "https://github.com/advisories/GHSA-f9qf-x7vh-47jg",
+          "desc": "Content type, extension, size and dimension checks run only before a file is\ncached. Loading a file back from the cache and then storing it runs none of\nthem. Cache names are not tied to one uploader or one user, and uploaders\nshare a cache directory by default. A cache name taken from a looser\nuploader, including through the documented column_cache field, can make a\nstricter uploader store a file it would refuse on a normal upload.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. The\nsame checks now run when a file is taken from the cache. A refused\ncolumn_cache value is recorded as an integrity error on the model.\n\nUntil you can upgrade, do not permit the column_cache field from untrusted\ninput.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
           "id": "GHSA-hrv3-7rwv-g99h",
           "severity": "MEDIUM",
           "pkg": "omniauth",
@@ -489,6 +948,21 @@
           "title": "O(n^2) building OmniAuth::AuthHash from provider data with nested info keys (DoS)",
           "url": "https://github.com/advisories/GHSA-hrv3-7rwv-g99h",
           "desc": "## Summary\n\nOmniAuth::AuthHash.new uses O(n^2) time and memory on provider data\nthat nests \"info\" keys. AuthHash wraps the \"info\" value in an\nInfoHash, which deep-copies the whole subtree, and this runs at\nevery nested level. A program that builds an auth hash from an\nattacker-influenced provider response stalls.\n\n## Affected versions\n\nTested on v2.4.2 (2045f32), the latest release.\nIssue #848 added the regular_writer override that causes this.\nI did not bisect the first affected version.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r5h3-w88f-vgwr",
+          "severity": "MEDIUM",
+          "pkg": "carrierwave",
+          "installed": "1.3.4",
+          "fixed": ">= 3.1.5, < 4.0.0.beta, >= 4.0.0.rc2",
+          "title": "CarrierWave remote download reads the whole body before size checks",
+          "url": "https://github.com/advisories/GHSA-r5h3-w88f-vgwr",
+          "desc": "When an application accepts the remote URL attribute, the download reads the\nwhole response into one String, keeps it in memory, and copies it into the\ncache. The uploader size_range check runs only after that. Nothing on this\npath honors Content-Length, counts bytes, or limits the total time. A short\nrequest can therefore make the worker hold and write a body of any size, or\nhold a thread while a host keeps sending. Extension and content type checks\nrun at the same later point, and the request body limit on the front server\ndoes not apply, because the downloaded body never passes through it.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A\ndownload stops once it passes the maximum of size_range, or 50 MB when\nsize_range sets no maximum. A Content-Length over that limit is refused\nbefore the body is read. The download is allowed 10 seconds plus one second\nper MB, 60 seconds at the 50 MB default. On 3.1.5 a download raises unless\nnet-http 0.10.0 or la…",
           "cvss": null,
           "modified": null,
           "targets": [
