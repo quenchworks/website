@@ -40,36 +40,6 @@
       "grade": "A+",
       "score": 100,
       "cves": []
-    },
-    {
-      "version": "chart:mastodon",
-      "tag": "ghcr.io/quenchworks/images/mastodon:chart:mastodon",
-      "critical": 0,
-      "high": 0,
-      "medium": 0,
-      "low": 0,
-      "unknown": 1,
-      "total": 1,
-      "fixable": 1,
-      "grade": "A",
-      "score": 93,
-      "cves": [
-        {
-          "id": "GHSA-r354-rvfx-wqvc",
-          "severity": "UNKNOWN",
-          "pkg": "crass",
-          "installed": "1.0.9",
-          "fixed": ">= 1.0.10",
-          "title": "Incorrect serialization of adjacent tokens enables CSS sanitizer bypass",
-          "url": "https://github.com/advisories/GHSA-r354-rvfx-wqvc",
-          "desc": "### Summary\n\nWhen Crass serialized a parse tree with `Crass::Parser.stringify`, tokens\nthat had been separated only by something absent from the output (such as a\ndiscarded comment) were written directly next to each other. A browser could\nthen tokenize the CSS differently than Crass had. For example, `u/**/rl(…)`\nwas serialized as `url(…)`. CSS sanitizers that parse untrusted CSS with\nCrass, inspect or filter the tree, and then serialize it with `stringify`\ncould be tricked into passing through URLs, functions, at-rules, or\ndeclarations that they would otherwise have removed, but that a browser\nwould then parse and apply.\n\n### Details\n\n`stringify` serializes each token from its original raw text. Tokens that\nweren't adjacent in the original CSS could become adjacent in the output\nwhen:\n\n- comments were discarded during parsing (the default unless\n  `:preserve_comments` is enabled)\n- comments were excluded during serialization with `:exclude_comments`\n- a comment was in an at-rule prel…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        }
-      ]
     }
   ]
 }
