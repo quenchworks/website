@@ -3,29 +3,145 @@
   "version": "5.3.0",
   "tag": "ghcr.io/quenchworks/images/caldera:5.3.0",
   "critical": 0,
-  "high": 0,
-  "medium": 0,
+  "high": 1,
+  "medium": 3,
   "low": 0,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 4,
+  "fixable": 2,
+  "grade": "D",
+  "score": 68,
+  "cves": [
+    {
+      "id": "CVE-2026-144963",
+      "severity": "HIGH",
+      "pkg": "docutils",
+      "installed": "0.18.1",
+      "fixed": "0.23.1",
+      "title": "docutils: docutils: Information disclosure via TeX macro injection in LaTeX writer",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-144963",
+      "desc": "Docutils before 0.23.1 contains a TeX injection vulnerability in the LaTeX writer that allows attackers supplying reStructuredText to inject TeX macros via percent-encoded image URIs. Attackers can close the includegraphics argument and inject an input macro, embedding local files into compiled output even with raw_enabled and file_insertion_enabled disabled.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "score": 5.9
+      },
+      "modified": "2026-12-04",
+      "targets": [
+        "Python"
+      ]
+    },
+    {
+      "id": "CVE-2026-144966",
+      "severity": "MEDIUM",
+      "pkg": "docutils",
+      "installed": "0.18.1",
+      "fixed": "0.23.1",
+      "title": "Docutils before 0.23.1 contains a cross-site scripting vulnerability t ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-144966",
+      "desc": "Docutils before 0.23.1 contains a cross-site scripting vulnerability that allows attackers supplying reStructuredText to inject HTML through the image directive's :alt: option. The html4css1 and html5 writers copy unescaped alt text into object or video fallback content, so script elements execute in viewers' browsers even with raw_enabled disabled.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "score": 6.1
+      },
+      "modified": "2026-12-04",
+      "targets": [
+        "Python"
+      ]
+    },
+    {
+      "id": "CVE-2026-137940",
+      "severity": "MEDIUM",
+      "pkg": "pillow",
+      "installed": "13.0.0",
+      "fixed": null,
+      "title": "pillow: pillow: Denial of Service via integer overflow in ImageMath division",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-137940",
+      "desc": "Pillow before 13.1.0 contains an integer overflow in the ImageMath integer divide and modulo operators (DIV_I and MOD_I in src/_imagingmath.c), which guard only against a zero divisor, so dividing INT32_MIN by -1 raises a hardware divide exception. Attackers can supply a crafted TIFF that decodes to a mode I image containing INT32_MIN, crashing applications that run an ImageMath divide or modulo with a -1 operand on it.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H",
+        "score": 4.7
+      },
+      "modified": "2026-12-01",
+      "targets": [
+        "Python"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "5.3.0",
       "tag": "ghcr.io/quenchworks/images/caldera:5.3.0",
       "critical": 0,
-      "high": 0,
-      "medium": 0,
+      "high": 1,
+      "medium": 3,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 4,
+      "fixable": 2,
+      "grade": "D",
+      "score": 68,
+      "cves": [
+        {
+          "id": "CVE-2026-144963",
+          "severity": "HIGH",
+          "pkg": "docutils",
+          "installed": "0.18.1",
+          "fixed": "0.23.1",
+          "title": "docutils: docutils: Information disclosure via TeX macro injection in LaTeX writer",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-144963",
+          "desc": "Docutils before 0.23.1 contains a TeX injection vulnerability in the LaTeX writer that allows attackers supplying reStructuredText to inject TeX macros via percent-encoded image URIs. Attackers can close the includegraphics argument and inject an input macro, embedding local files into compiled output even with raw_enabled and file_insertion_enabled disabled.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9
+          },
+          "modified": "2026-12-04",
+          "targets": [
+            "Python"
+          ]
+        },
+        {
+          "id": "CVE-2026-144966",
+          "severity": "MEDIUM",
+          "pkg": "docutils",
+          "installed": "0.18.1",
+          "fixed": "0.23.1",
+          "title": "Docutils before 0.23.1 contains a cross-site scripting vulnerability t ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-144966",
+          "desc": "Docutils before 0.23.1 contains a cross-site scripting vulnerability that allows attackers supplying reStructuredText to inject HTML through the image directive's :alt: option. The html4css1 and html5 writers copy unescaped alt text into object or video fallback content, so script elements execute in viewers' browsers even with raw_enabled disabled.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "score": 6.1
+          },
+          "modified": "2026-12-04",
+          "targets": [
+            "Python"
+          ]
+        },
+        {
+          "id": "CVE-2026-137940",
+          "severity": "MEDIUM",
+          "pkg": "pillow",
+          "installed": "13.0.0",
+          "fixed": null,
+          "title": "pillow: pillow: Denial of Service via integer overflow in ImageMath division",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-137940",
+          "desc": "Pillow before 13.1.0 contains an integer overflow in the ImageMath integer divide and modulo operators (DIV_I and MOD_I in src/_imagingmath.c), which guard only against a zero divisor, so dividing INT32_MIN by -1 raises a hardware divide exception. Attackers can supply a crafted TIFF that decodes to a mode I image containing INT32_MIN, crashing applications that run an ImageMath divide or modulo with a -1 operand on it.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "score": 4.7
+          },
+          "modified": "2026-12-01",
+          "targets": [
+            "Python"
+          ]
+        }
+      ]
     }
   ]
 }

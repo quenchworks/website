@@ -3,14 +3,14 @@
   "version": "5.30.0",
   "tag": "ghcr.io/quenchworks/images/cosmian-kms:5.30.0",
   "critical": 0,
-  "high": 3,
-  "medium": 4,
+  "high": 6,
+  "medium": 1,
   "low": 0,
   "unknown": 0,
   "total": 7,
   "fixable": 7,
   "grade": "D",
-  "score": 19,
+  "score": 1,
   "cves": [
     {
       "id": "CVE-2026-136270",
@@ -70,6 +70,63 @@
       ]
     },
     {
+      "id": "CVE-2026-146838",
+      "severity": "HIGH",
+      "pkg": "glibc-2.44",
+      "installed": "2.44-r31",
+      "fixed": "2.44-r34",
+      "title": "glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
+      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 7.4
+      },
+      "modified": "2026-12-18",
+      "targets": [
+        "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
+      ]
+    },
+    {
+      "id": "CVE-2026-146838",
+      "severity": "HIGH",
+      "pkg": "glibc-2.44-locale-posix",
+      "installed": "2.44-r31",
+      "fixed": "2.44-r34",
+      "title": "glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
+      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 7.4
+      },
+      "modified": "2026-12-18",
+      "targets": [
+        "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
+      ]
+    },
+    {
+      "id": "CVE-2026-146838",
+      "severity": "HIGH",
+      "pkg": "ld-linux-2.44",
+      "installed": "2.44-r31",
+      "fixed": "2.44-r34",
+      "title": "glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
+      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 7.4
+      },
+      "modified": "2026-12-18",
+      "targets": [
+        "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
+      ]
+    },
+    {
       "id": "CVE-2023-49092",
       "severity": "MEDIUM",
       "pkg": "rsa",
@@ -87,51 +144,6 @@
       "targets": [
         "usr/bin/cosmian_kms"
       ]
-    },
-    {
-      "id": "CVE-2026-146838",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44",
-      "installed": "2.44-r31",
-      "fixed": "2.44-r34",
-      "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146838",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44-locale-posix",
-      "installed": "2.44-r31",
-      "fixed": "2.44-r34",
-      "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146838",
-      "severity": "MEDIUM",
-      "pkg": "ld-linux-2.44",
-      "installed": "2.44-r31",
-      "fixed": "2.44-r34",
-      "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-      "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
-      ]
     }
   ],
   "versions": [
@@ -139,14 +151,14 @@
       "version": "5.30.0",
       "tag": "ghcr.io/quenchworks/images/cosmian-kms:5.30.0",
       "critical": 0,
-      "high": 3,
-      "medium": 4,
+      "high": 6,
+      "medium": 1,
       "low": 0,
       "unknown": 0,
       "total": 7,
       "fixable": 7,
       "grade": "D",
-      "score": 19,
+      "score": 1,
       "cves": [
         {
           "id": "CVE-2026-136270",
@@ -206,6 +218,63 @@
           ]
         },
         {
+          "id": "CVE-2026-146838",
+          "severity": "HIGH",
+          "pkg": "glibc-2.44",
+          "installed": "2.44-r31",
+          "fixed": "2.44-r34",
+          "title": "glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
+          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "score": 7.4
+          },
+          "modified": "2026-12-18",
+          "targets": [
+            "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
+          ]
+        },
+        {
+          "id": "CVE-2026-146838",
+          "severity": "HIGH",
+          "pkg": "glibc-2.44-locale-posix",
+          "installed": "2.44-r31",
+          "fixed": "2.44-r34",
+          "title": "glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
+          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "score": 7.4
+          },
+          "modified": "2026-12-18",
+          "targets": [
+            "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
+          ]
+        },
+        {
+          "id": "CVE-2026-146838",
+          "severity": "HIGH",
+          "pkg": "ld-linux-2.44",
+          "installed": "2.44-r31",
+          "fixed": "2.44-r34",
+          "title": "glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
+          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "score": 7.4
+          },
+          "modified": "2026-12-18",
+          "targets": [
+            "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
+          ]
+        },
+        {
           "id": "CVE-2023-49092",
           "severity": "MEDIUM",
           "pkg": "rsa",
@@ -222,51 +291,6 @@
           "modified": "2026-06-17",
           "targets": [
             "usr/bin/cosmian_kms"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44",
-          "installed": "2.44-r31",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-locale-posix",
-          "installed": "2.44-r31",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146838",
-          "severity": "MEDIUM",
-          "pkg": "ld-linux-2.44",
-          "installed": "2.44-r31",
-          "fixed": "2.44-r34",
-          "title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146838",
-          "desc": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/cosmian-kms@sha256:54d862fd5c8ab2ee56c86a6468b77ba32f6927ae2a8cc2ebd6f0de4dec54f856 (wolfi 20230201)"
           ]
         }
       ]
