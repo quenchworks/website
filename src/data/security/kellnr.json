@@ -100,40 +100,6 @@
           ]
         }
       ]
-    },
-    {
-      "version": "chart:kellnr",
-      "tag": "ghcr.io/quenchworks/images/kellnr:chart:kellnr",
-      "critical": 0,
-      "high": 1,
-      "medium": 0,
-      "low": 0,
-      "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "D",
-      "score": 85,
-      "cves": [
-        {
-          "id": "GHSA-q54r-jf2p-rfr2",
-          "severity": "HIGH",
-          "pkg": "gix",
-          "installed": "0.83.0",
-          "fixed": "0.90.0",
-          "title": "gitoxide gix: untrusted .git/config disables filesystem .git-protection path checks via unfiltered protect_options()",
-          "url": "https://github.com/advisories/GHSA-q54r-jf2p-rfr2",
-          "desc": "## Summary\n\nIn the `gix` crate, `Cache::protect_options()` in `gix/src/config/cache/access.rs` reads the three filesystem path-protection settings (`core.protectHFS`, `core.protectNTFS`, and `gitoxide.core.protectWindows`) with the unfiltered `gix_config::File::boolean()` accessor instead of the trust-aware `boolean_filter()` accessor used by every other security-critical config read in the same file. When a repository is opened with reduced trust (an ownership mismatch, which maps `.git/config` sections to `Trust::Reduced`), these protection settings should not be honored from the untrusted repository-local config. Because the trust filter is skipped, an attacker who controls a repository's `.git/config` on a shared filesystem can set `core.protectNTFS = false` and/or `core.protectHFS = false`, disabling the `.git` path-confusion checks that run during checkout, index creation, merge, and tree editing. On case-insensitive filesystems this lets crafted tree entries resolve to the `.git…",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-            "score": 7.3
-          },
-          "modified": "2026-12-21",
-          "targets": [
-            "usr/bin/kellnr"
-          ]
-        }
-      ]
     }
   ]
 }
