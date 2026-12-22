@@ -49,6 +49,9 @@ export default {
     'متاح المصدر، وليس مفتوح المصدر. نحمله مُحصّنًا، لكننا لا نقدّمه على أنه مفتوح المصدر.',
   'detail.caution.bodyChart':
     'متاح المصدر، وليس مفتوح المصدر. يحمل المخطط هذا التنبيه بوضوح، ولا نقدّمه على أنه مفتوح المصدر.',
+  'detail.caution.bundles': 'ينشر هذا المخطط',
+  'detail.caution.bundlesEnd':
+    '، وهو متاح المصدر وليس مفتوح المصدر. تحتفظ الصور الأخرى بتراخيصها.',
   'detail.caution.cleanAlt': 'بديل نظيف:',
   'detail.security.heading': 'تقرير الأمان (Trivy)',
   'detail.security.zeroFixable': '0 ثغرة قابلة للإصلاح',

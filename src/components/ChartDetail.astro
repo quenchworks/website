@@ -260,9 +260,11 @@ const ld = {
 
     {entry.caution && (
       <aside class="mt-6 rounded-xl border border-amber-500/50 bg-amber-500/5 p-5">
-        <p class="font-mono text-xs uppercase tracking-widest text-amber-400">{t('detail.caution.heading')} {entry.license} {t('detail.caution.notOsi')}</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-amber-400">{t('detail.caution.heading')} {entry.cautionImages?.map((i) => i.license).join(', ') ?? entry.license} {t('detail.caution.notOsi')}</p>
         <p class="mt-2 text-sm leading-relaxed text-paper">
-          {entry.name} {t('detail.caution.bodyChart')}
+          {entry.cautionImages
+            ? <>{t('detail.caution.bundles')} <bdi>{entry.cautionImages.map((i) => `${i.name} (${i.license})`).join(', ')}</bdi>{t('detail.caution.bundlesEnd')}</>
+            : <>{entry.name} {t('detail.caution.bodyChart')}</>}
         </p>
         {entry.cleanAlternative && (
           <p class="mt-2 text-sm leading-relaxed text-ash">

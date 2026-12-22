@@ -49,6 +49,9 @@ export default {
     'is source-available, not open source. We carry it hardened, but do not represent it as open source.',
   'detail.caution.bodyChart':
     'is source-available, not open source. The chart carries this note prominently, and we do not represent it as open source.',
+  'detail.caution.bundles': 'This chart deploys',
+  'detail.caution.bundlesEnd':
+    ', which is source-available, not open source. The other images keep their own licenses.',
   'detail.caution.cleanAlt': 'Clean alternative:',
   'detail.security.heading': 'Security report (Trivy)',
   'detail.security.zeroFixable': '0 fixable CVEs',

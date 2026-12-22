@@ -26,6 +26,8 @@ export interface ChartEntry {
   upstream: string;
   chartRef: string; // oci://ghcr.io/quenchworks/charts/<slug>
   caution?: boolean;
+  /** Bundled images behind the caution, when the chart\'s own software is not the source-available part. */
+  cautionImages?: { name: string; license: string }[];
   cleanAlternative?: string;
   stack?: boolean; // umbrella chart over several component charts
   components?: string[]; // for stacks: the bundled component chart names

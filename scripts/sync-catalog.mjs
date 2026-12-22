@@ -333,6 +333,10 @@ for (const slug of chartDirs.sort()) {
   if (licenseClean === 'caution') {
     entry.caution = true;
     if (a.cleanAlternative) entry.cleanAlternative = a.cleanAlternative;
+    // Say which bundled image is source-available: DataHub is Apache-2.0, its Elasticsearch is not.
+    const bundled = deployed.filter((d) => deriveLicenseClean(normalizeLicense(d.license)) === 'caution')
+      .map((d) => ({ name: d.image.split('/').pop(), license: normalizeLicense(d.license) }));
+    if (bundled.length) entry.cautionImages = bundled;
   }
   const prev = prevCharts.get(slug);
   if (entry.chartVersion !== prev?.chartVersion) {

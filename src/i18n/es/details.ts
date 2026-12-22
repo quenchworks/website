@@ -49,6 +49,9 @@ export default {
     'es de código disponible, no de código abierto. La distribuimos reforzada, pero no la presentamos como código abierto.',
   'detail.caution.bodyChart':
     'es de código disponible, no de código abierto. El chart lleva esta nota de forma destacada y no lo presentamos como código abierto.',
+  'detail.caution.bundles': 'Este chart despliega',
+  'detail.caution.bundlesEnd':
+    ', que es de código disponible, no de código abierto. Las demás imágenes conservan sus propias licencias.',
   'detail.caution.cleanAlt': 'Alternativa limpia:',
   'detail.security.heading': 'Informe de seguridad (Trivy)',
   'detail.security.zeroFixable': '0 CVE corregibles',
