@@ -245,8 +245,6 @@ for (const slug of chartDirs.sort()) {
   const valuesYaml = readYamlSafe(resolve(dir, 'values.yaml'));
   const ahRepo = readYamlSafe(resolve(dir, 'artifacthub-repo.yml'));
   const a = lockApps[slug] || {};
-  const license = a.license ? normalizeLicense(a.license) : 'Unknown';
-  const licenseClean = deriveLicenseClean(license);
   const img = valuesYaml?.image || {};
   const newestVer = a.versions?.[0]?.version;
   const desc = chartYaml?.description ? String(chartYaml.description) : undefined;
@@ -277,6 +275,17 @@ for (const slug of chartDirs.sort()) {
     console.warn(`! ${slug}: could not parse artifacthub.io/images: ${err.message}`);
   }
 
+  // A chart named after no image (cert-manager, harbor, longhorn) has no lock row of its own:
+  // its license and category come from the catalog images it deploys.
+  const deployed = isStack || a.license ? [] : (chartImages || [])
+    .map((i) => lockApps[i.image.split('@')[0].split('/').pop()]).filter(Boolean);
+  const licenses = [...new Set(deployed.map((d) => d.license).filter(Boolean).flatMap((l) => l.split(' AND ').map(normalizeLicense)))];
+  const license = a.license ? normalizeLicense(a.license) : licenses.sort().join(' AND ')
+    || (isStack ? 'Unknown' : normalizeLicense(chartYaml?.annotations?.['artifacthub.io/license']));
+  const licenseClean = deriveLicenseClean(license);
+  const count = (c) => deployed.filter((d) => d.category === c).length;
+  const category = a.category || deployed.map((d) => d.category).filter(Boolean).sort((x, y) => count(y) - count(x))[0];
+
   // Stacks have no single upstream, list the bundled components' upstream
   // projects from Chart.yaml sources (drop the quenchworks self-refs).
   const upstreams = isStack && Array.isArray(chartYaml?.sources)
@@ -286,10 +295,10 @@ for (const slug of chartDirs.sort()) {
   const entry = {
     slug,
     name: prettyName(chartYaml?.name || slug),
-    category: isStack ? 'Stacks' : (a.category || 'Datastore'),
+    category: isStack ? 'Stacks' : (category || (chartYaml?.annotations?.['artifacthub.io/category'] === 'networking' ? 'Networking' : 'Datastore')),
     summary:
       a.summary ||
-      (isStack && desc ? desc.split('. ')[0].replace(/\.$/, '') + '.' : `Hardened ${slug} image, built from source on Wolfi.`),
+      (desc ? desc.split('. ')[0].replace(/\.$/, '') + '.' : `Hardened ${slug} image, built from source on Wolfi.`),
     tier: String(a.tier || 'standard'),
     license,
     licenseClean,

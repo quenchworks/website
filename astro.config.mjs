@@ -39,6 +39,9 @@ export default defineConfig({
   // The combined /catalog section is retired in favour of dedicated /charts + /images.
   // Keep old links alive: /catalog -> /charts, and per-app /catalog/<slug> -> /charts/<slug>.
   redirects: {
+    // "Datastore" was only the fallback category of charts with no image row (2026-12-22).
+    "/charts/category/datastore": "/charts",
+    "/ar/charts/category/datastore": "/ar/charts",
     "/catalog": "/charts",
     "/catalog/[slug]": "/charts/[slug]",
     // The combined /runtimes section is retired in favour of dedicated /images.
