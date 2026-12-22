@@ -1,7 +1,7 @@
 {
   "image": "ghcr.io/quenchworks/images/zitadel",
-  "version": "4.22.1",
-  "tag": "ghcr.io/quenchworks/images/zitadel:4.22.1",
+  "version": "4.23.1",
+  "tag": "ghcr.io/quenchworks/images/zitadel:4.23.1",
   "critical": 1,
   "high": 0,
   "medium": 1,
@@ -48,6 +48,55 @@
     }
   ],
   "versions": [
+    {
+      "version": "4.23.1",
+      "tag": "ghcr.io/quenchworks/images/zitadel:4.23.1",
+      "critical": 1,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "unknown": 0,
+      "total": 2,
+      "fixable": 0,
+      "grade": "F",
+      "score": 71,
+      "cves": [
+        {
+          "id": "CVE-2026-37236",
+          "severity": "CRITICAL",
+          "pkg": "github.com/grpc-ecosystem/grpc-gateway",
+          "installed": "v1.16.0",
+          "fixed": null,
+          "title": "github.com/grpc-ecosystem/grpc-gateway: github.com/grpc-ecosystem/grpc-gateway/v2: grpc-gateway: Access control bypass via X-HTTP-Method-Override header",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-37236",
+          "desc": "grpc-gateway v2.28.0 is vulnerable to Incorrect Access Control. The application processes the X-HTTP-Method-Override header in ServeMux.ServeHTTP without restricting allowed methods. When a POST request with Content-Type application/x-www-form-urlencoded includes this header, the request method is rewritten to an arbitrary attacker-supplied value before routing. This allows bypassing method-based access controls enforced by upstream proxies or WAFs.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "score": 9.8
+          },
+          "modified": "2026-09-08",
+          "targets": [
+            "usr/bin/zitadel"
+          ]
+        },
+        {
+          "id": "CVE-2025-47909",
+          "severity": "MEDIUM",
+          "pkg": "github.com/gorilla/csrf",
+          "installed": "v1.7.3",
+          "fixed": null,
+          "title": "Hosts listed in TrustedOrigins implicitly allow requests from the corr ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2025-47909",
+          "desc": "Hosts listed in TrustedOrigins implicitly allow requests from the corresponding HTTP origins, allowing network MitMs to perform CSRF attacks. After the CVE-2025-24358 fix, a network attacker that places a form at http://example.com can't get it to submit to https://example.com because the Origin header is checked with sameOrigin against a synthetic URL. However, if a host is added to TrustedOrigins, both its HTTP and HTTPS origins will be allowed, because the schema of the synthetic URL is ignored and only the host is checked. For example, if an application is hosted on https://example.com and adds example.net to TrustedOrigins, a network attacker can serve a form at http://example.net to perform the attack. Applications should migrate to net/http.CrossOriginProtection, introduced in Go 1.25. If that is not an option, a backport is available as a module at filippo.io/csrf, and a drop-in replacement for the github.com/gorilla/csrf API is available at filippo.io/csrf/gorilla.",
+          "cvss": null,
+          "modified": "2026-10-19",
+          "targets": [
+            "usr/bin/zitadel"
+          ]
+        }
+      ]
+    },
     {
       "version": "4.22.1",
       "tag": "ghcr.io/quenchworks/images/zitadel:4.22.1",
@@ -149,55 +198,6 @@
     {
       "version": "4.21.0",
       "tag": "ghcr.io/quenchworks/images/zitadel:4.21.0",
-      "critical": 1,
-      "high": 0,
-      "medium": 1,
-      "low": 0,
-      "unknown": 0,
-      "total": 2,
-      "fixable": 0,
-      "grade": "F",
-      "score": 71,
-      "cves": [
-        {
-          "id": "CVE-2026-37236",
-          "severity": "CRITICAL",
-          "pkg": "github.com/grpc-ecosystem/grpc-gateway",
-          "installed": "v1.16.0",
-          "fixed": null,
-          "title": "github.com/grpc-ecosystem/grpc-gateway: github.com/grpc-ecosystem/grpc-gateway/v2: grpc-gateway: Access control bypass via X-HTTP-Method-Override header",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-37236",
-          "desc": "grpc-gateway v2.28.0 is vulnerable to Incorrect Access Control. The application processes the X-HTTP-Method-Override header in ServeMux.ServeHTTP without restricting allowed methods. When a POST request with Content-Type application/x-www-form-urlencoded includes this header, the request method is rewritten to an arbitrary attacker-supplied value before routing. This allows bypassing method-based access controls enforced by upstream proxies or WAFs.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "score": 9.8
-          },
-          "modified": "2026-09-08",
-          "targets": [
-            "usr/bin/zitadel"
-          ]
-        },
-        {
-          "id": "CVE-2025-47909",
-          "severity": "MEDIUM",
-          "pkg": "github.com/gorilla/csrf",
-          "installed": "v1.7.3",
-          "fixed": null,
-          "title": "Hosts listed in TrustedOrigins implicitly allow requests from the corr ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2025-47909",
-          "desc": "Hosts listed in TrustedOrigins implicitly allow requests from the corresponding HTTP origins, allowing network MitMs to perform CSRF attacks. After the CVE-2025-24358 fix, a network attacker that places a form at http://example.com can't get it to submit to https://example.com because the Origin header is checked with sameOrigin against a synthetic URL. However, if a host is added to TrustedOrigins, both its HTTP and HTTPS origins will be allowed, because the schema of the synthetic URL is ignored and only the host is checked. For example, if an application is hosted on https://example.com and adds example.net to TrustedOrigins, a network attacker can serve a form at http://example.net to perform the attack. Applications should migrate to net/http.CrossOriginProtection, introduced in Go 1.25. If that is not an option, a backport is available as a module at filippo.io/csrf, and a drop-in replacement for the github.com/gorilla/csrf API is available at filippo.io/csrf/gorilla.",
-          "cvss": null,
-          "modified": "2026-10-19",
-          "targets": [
-            "usr/bin/zitadel"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "4.19.5",
-      "tag": "ghcr.io/quenchworks/images/zitadel:4.19.5",
       "critical": 1,
       "high": 0,
       "medium": 1,

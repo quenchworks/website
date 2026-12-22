@@ -3,121 +3,43 @@
   "version": "1.26.1",
   "tag": "ghcr.io/quenchworks/images/dawarich:1.26.1",
   "critical": 0,
-  "high": 1,
+  "high": 0,
   "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 1,
-  "fixable": 1,
-  "grade": "D",
-  "score": 85,
-  "cves": [
-    {
-      "id": "GHSA-fmhr-2h97-2qjq",
-      "severity": "HIGH",
-      "pkg": "rubyzip",
-      "installed": "3.7.1",
-      "fixed": ">= 3.9.0",
-      "title": "`Zip::File#read` and `Entry#get_input_stream` ignore `validate_entry_sizes`, so a checked `entry.size` does not bound memory (zip bomb)",
-      "url": "https://github.com/advisories/GHSA-fmhr-2h97-2qjq",
-      "desc": "### Summary\n\nSince 2.0, `Zip.validate_entry_sizes` defaults to `true` so that callers can\ntrust an entry's reported size. However, it is only enforced in\n`Entry#extract`. Reading an entry into memory with `Zip::File#read`,\n`Entry#get_input_stream.read`, or `Zip::FileSystem` `File.read` inflates the\nentire DEFLATE stream regardless of how small the declared size is.\n\nAn application following the README's \"Reading a Zip file\" example (`raise\n'File too large when extracted' if entry.size > MAX_SIZE` followed by\n`entry.get_input_stream.read`) is therefore unprotected: a 64 KiB archive\ndeclaring `size = 10` returns 64 MiB (1026:1), while `extract` rejects the\nsame archive.\n\n### Impact\n\nAny service that opens untrusted ZIP-based uploads and reads entries into\nmemory via `Zip::File#read`, `entry.get_input_stream.read`, or\n`Zip::FileSystem` is exposed—including XLSX/DOCX/ODS/CSV-in-zip importers,\nEPUB/IPA/APK/JAR inspectors, and API/webhook processors—even when the\napplication checks `entry.si…",
-      "cvss": null,
-      "modified": null,
-      "targets": [
-        "Ruby"
-      ]
-    }
-  ],
+  "total": 0,
+  "fixable": 0,
+  "grade": "A+",
+  "score": 100,
+  "cves": [],
   "versions": [
     {
       "version": "1.26.1",
       "tag": "ghcr.io/quenchworks/images/dawarich:1.26.1",
       "critical": 0,
-      "high": 1,
+      "high": 0,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "D",
-      "score": 85,
-      "cves": [
-        {
-          "id": "GHSA-fmhr-2h97-2qjq",
-          "severity": "HIGH",
-          "pkg": "rubyzip",
-          "installed": "3.7.1",
-          "fixed": ">= 3.9.0",
-          "title": "`Zip::File#read` and `Entry#get_input_stream` ignore `validate_entry_sizes`, so a checked `entry.size` does not bound memory (zip bomb)",
-          "url": "https://github.com/advisories/GHSA-fmhr-2h97-2qjq",
-          "desc": "### Summary\n\nSince 2.0, `Zip.validate_entry_sizes` defaults to `true` so that callers can\ntrust an entry's reported size. However, it is only enforced in\n`Entry#extract`. Reading an entry into memory with `Zip::File#read`,\n`Entry#get_input_stream.read`, or `Zip::FileSystem` `File.read` inflates the\nentire DEFLATE stream regardless of how small the declared size is.\n\nAn application following the README's \"Reading a Zip file\" example (`raise\n'File too large when extracted' if entry.size > MAX_SIZE` followed by\n`entry.get_input_stream.read`) is therefore unprotected: a 64 KiB archive\ndeclaring `size = 10` returns 64 MiB (1026:1), while `extract` rejects the\nsame archive.\n\n### Impact\n\nAny service that opens untrusted ZIP-based uploads and reads entries into\nmemory via `Zip::File#read`, `entry.get_input_stream.read`, or\n`Zip::FileSystem` is exposed—including XLSX/DOCX/ODS/CSV-in-zip importers,\nEPUB/IPA/APK/JAR inspectors, and API/webhook processors—even when the\napplication checks `entry.si…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        }
-      ]
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     },
     {
       "version": "1.25.0",
       "tag": "ghcr.io/quenchworks/images/dawarich:1.25.0",
       "critical": 0,
-      "high": 1,
-      "medium": 2,
+      "high": 0,
+      "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 3,
-      "fixable": 3,
-      "grade": "D",
-      "score": 67,
-      "cves": [
-        {
-          "id": "GHSA-fmhr-2h97-2qjq",
-          "severity": "HIGH",
-          "pkg": "rubyzip",
-          "installed": "3.7.0",
-          "fixed": ">= 3.9.0",
-          "title": "`Zip::File#read` and `Entry#get_input_stream` ignore `validate_entry_sizes`, so a checked `entry.size` does not bound memory (zip bomb)",
-          "url": "https://github.com/advisories/GHSA-fmhr-2h97-2qjq",
-          "desc": "### Summary\n\nSince 2.0, `Zip.validate_entry_sizes` defaults to `true` so that callers can\ntrust an entry's reported size. However, it is only enforced in\n`Entry#extract`. Reading an entry into memory with `Zip::File#read`,\n`Entry#get_input_stream.read`, or `Zip::FileSystem` `File.read` inflates the\nentire DEFLATE stream regardless of how small the declared size is.\n\nAn application following the README's \"Reading a Zip file\" example (`raise\n'File too large when extracted' if entry.size > MAX_SIZE` followed by\n`entry.get_input_stream.read`) is therefore unprotected: a 64 KiB archive\ndeclaring `size = 10` returns 64 MiB (1026:1), while `extract` rejects the\nsame archive.\n\n### Impact\n\nAny service that opens untrusted ZIP-based uploads and reads entries into\nmemory via `Zip::File#read`, `entry.get_input_stream.read`, or\n`Zip::FileSystem` is exposed—including XLSX/DOCX/ODS/CSV-in-zip importers,\nEPUB/IPA/APK/JAR inspectors, and API/webhook processors—even when the\napplication checks `entry.si…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "GHSA-52ff-mjh2-chm5",
-          "severity": "MEDIUM",
-          "pkg": "rubyzip",
-          "installed": "3.7.0",
-          "fixed": ">= 3.7.1",
-          "title": "AES-encrypted entries can be modified without detection because the authentication code check is skipped",
-          "url": "https://github.com/advisories/GHSA-52ff-mjh2-chm5",
-          "desc": "### Summary\n\nrubyzip checks the WinZip AES authentication code (HMAC-SHA1-80) only when\nthe decompressor happens to consume the entry's full declared compressed\nsize. An attacker who can modify an AES-encrypted archive, without knowing\nthe password, can enlarge the declared size and append padding. The\ndecompressor then stops before the end of the declared data, the\nauthentication code is never checked, and rubyzip returns tampered plaintext\nwith no error.\n\nAES-CTR provides no integrity on its own, so the authentication code is the\nonly control against modification. Ciphertext bits map directly to plaintext\nbits, so an attacker who knows or guesses part of the plaintext can change\nit in a targeted way.\n\n### Impact\n\nAny application that relies on AES encryption to detect tampering with\narchives it stores or receives is affected. That includes archives in shared\nstorage, backups, or transfer. An attacker with write access to the archive\ncan modify encrypted content without knowing the pa…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "GHSA-8r6w-687c-6m4x",
-          "severity": "MEDIUM",
-          "pkg": "rubyzip",
-          "installed": "3.7.0",
-          "fixed": ">= 3.7.1",
-          "title": "Opening a crafted zip file allocates memory far out of proportion to its size",
-          "url": "https://github.com/advisories/GHSA-8r6w-687c-6m4x",
-          "desc": "## Summary\n\nWhen `Zip::File` opens an archive, it reads the local extra field of every\ncentral directory entry from the local header offset that entry declares.\nNothing checks that these offsets are distinct, and there is no overall\nlimit. A small archive can contain many central directory entries that all\npoint at a single local header carrying a 64 KiB extra field. Each entry\nthen keeps its own copy of that extra field in memory, so memory use grows\nby about 64 KiB per 46-byte central directory entry.\n\nThis happens when the archive is opened, before any entry is read or\nextracted. The existing protections do not apply: `validate_entry_sizes`\nruns only during extraction, and `validate_declared_number_of_entries`\npasses because the entry count is honest.\n\nThis is the same family as CVE-2019-16892 (archive metadata driving resource\nuse), through a different path.\n\n## Impact\n\nAny application that opens untrusted zip files with `Zip::File` is affected:\nupload handlers, and anything that p…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        }
-      ]
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     }
   ]
 }
