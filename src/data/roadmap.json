@@ -51,12 +51,12 @@
     "cleanAlternative": "Kafka or Pulsar (Apache-2.0), both already shipped."
   },
   {
-    "name": "Istio",
+    "name": "Istio gateways and sidecars",
     "category": "Coordination & mesh",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "priority": "planned",
-    "note": "Service mesh built on Envoy. Ambient mode SHIPPED 2026-10-08: istiod, istio-cni and ztunnel charts on 1.30.5, gated on mTLS (HBONE) traffic between two pods. Still held: L7 waypoints and sidecar mode, which need the Istio proxyv2 image, which has no melange-buildable path."
+    "priority": "next",
+    "note": "Service mesh built on Envoy. Shipped: ambient mode (2026-10-08) and L7 waypoints (2026-12-22), as the istiod, istio-cni and ztunnel charts and mesh-stack. Next: ingress and egress gateways (Gateway API class istio), on the istio-proxyv2 image the waypoints already use. After that: sidecar injection, which needs the injection webhook."
   },
   {
     "name": "Consul",
@@ -730,7 +730,7 @@
     "category": "Apps & productivity",
     "license": "MPL-2.0",
     "licenseClean": "clean",
-    "priority": "next",
-    "note": "Open-source design and prototyping tool, an alternative to Figma (Clojure backend, ClojureScript frontend, a Rust render-wasm module, PostgreSQL and Valkey). Added 2026-12-17 at 2.20.0: three images (backend, frontend, exporter); the exporter renders with a headless Chromium, so it waits with the other Chromium-bound apps. Next 2026-12-17: backend and frontend first, with the exporter (PDF and image export) held for Chromium."
+    "priority": "planned",
+    "note": "Open-source design and prototyping tool, an alternative to Figma (Clojure backend, ClojureScript frontend, a Rust render-wasm module, PostgreSQL and Valkey). Added 2026-12-17 at 2.20.0: three images (backend, frontend, exporter); the exporter renders with a headless Chromium, so it waits with the other Chromium-bound apps. The backend image is built. Paused 2026-12-20 while the catalog adds no new images; the frontend is next when that lifts, and the exporter (PDF and image export) waits for Chromium."
   }
 ]
