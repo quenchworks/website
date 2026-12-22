@@ -2,8 +2,8 @@
 // its Chart.yaml carried on the charts repo's main branch, with the appVersion it deployed and the
 // commit date, newest first. This answers "which app does chart version X install" for past
 // releases too (decision 2026-12-13, _plan-artifacts/chart-versioning-proposal.md, option F).
-// Reads git history locally, no API calls. A version on main normally released; a failed release
-// can leave one that never reached GHCR, so the API labels the source.
+// Reads git history locally, then keeps only the versions GHCR serves: a failed release leaves one on
+// main that nobody can install. The chart pages take their version list from this file.
 // Run after sync-catalog:  node scripts/gen-chart-versions.mjs [path/to/charts-repo]
 
 import { execFileSync } from 'node:child_process';
@@ -52,9 +52,46 @@ for (const line of log.split('\n')) {
 }
 flush();
 
+// Every tag of a chart package. No package yet (404/403) means nothing was published.
+async function publishedTags(slug) {
+  const repo = `quenchworks/charts/${slug}`;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const tok = await fetch(`https://ghcr.io/token?scope=repository:${repo}:pull`);
+      if ([401, 403, 404].includes(tok.status)) return new Set();
+      if (!tok.ok) throw new Error(`token ${tok.status}`);
+      const headers = { authorization: `Bearer ${(await tok.json()).token}` };
+      const tags = new Set();
+      let url = `https://ghcr.io/v2/${repo}/tags/list?n=1000`;
+      while (url) {
+        const res = await fetch(url, { headers });
+        if (res.status === 404 || res.status === 403) return tags;
+        if (!res.ok) throw new Error(`tags ${res.status}`);
+        for (const t of (await res.json()).tags ?? []) tags.add(t);
+        const next = res.headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)?.[1];
+        url = next && new URL(next, url).href;
+      }
+      return tags;
+    } catch (err) {
+      if (attempt === 4) throw new Error(`cannot list ${slug} on GHCR (${err.message}); refusing to guess`);
+      await new Promise((r) => setTimeout(r, 1000 * attempt));
+    }
+  }
+}
+
+const slugs = Object.keys(out).sort();
+let dropped = 0;
+for (let i = 0; i < slugs.length; i += 12) {
+  await Promise.all(slugs.slice(i, i + 12).map(async (k) => {
+    const tags = await publishedTags(k);
+    const kept = out[k].filter((v) => tags.has(v.version));
+    dropped += out[k].length - kept.length;
+    out[k] = kept;
+  }));
+}
 const sorted = Object.fromEntries(
-  Object.keys(out).sort().map((k) => [k, out[k].reverse()]),
+  slugs.filter((k) => out[k].length).map((k) => [k, out[k].reverse()]),
 );
 writeFileSync(resolve(root, 'src/data/chart-versions.json'), JSON.stringify(sorted) + '\n');
 const n = Object.values(sorted).reduce((a, l) => a + l.length, 0);
-console.log(`chart-versions.json: ${Object.keys(sorted).length} charts, ${n} versions`);
+console.log(`chart-versions.json: ${Object.keys(sorted).length} charts, ${n} versions (${dropped} never published, left out)`);

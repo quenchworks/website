@@ -4,6 +4,7 @@
 
 import securitySnapshot from './security.json';
 import chartsJson from './charts.json';
+import chartVersions from './chart-versions.json';
 import { compareVersionsDesc } from './versions';
 
 const API = 'https://artifacthub.io/api/v1';
@@ -159,17 +160,26 @@ export function fetchPackageDetail(slug: string): Promise<AhDetail | null> {
   return p;
 }
 
+// A chart's released versions, newest first, from the committed history (gen-chart-versions.mjs).
+// Not from ArtifactHub: it throttles a build this size, and every chart it refused lost its
+// version pages for that deploy.
+const versionsOf = (slug: string): AhDetail['versions'] =>
+  ((chartVersions as Record<string, { version: string; date: string }[]>)[slug] ?? [])
+    .map((v) => ({ version: v.version, ts: Date.parse(v.date) / 1000 }))
+    .sort((a, b) => compareVersionsDesc(a.version, b.version));
+
 async function fetchPackageDetailUncached(slug: string): Promise<AhDetail | null> {
   const repo = repoOf(slug);
   // Always have the Trivy snapshot ready: some images (e.g. coolify-realtime, a
   // sub-image of the coolify chart) have no chart of their own, so the AH call 404s
   //, but we still know their CVE grade from security.json and must surface it.
   const snap = snapshotSecurity(slug);
+  const versions = versionsOf(slug);
   const snapOnly = (): AhDetail | null =>
-    snap.securityTotal !== undefined
+    snap.securityTotal !== undefined || versions.length
       // No answer from ArtifactHub (404 or a rate limit) is not evidence of an unsigned chart:
       // every chart release cosign-signs, so keep the same default as the listing fallback.
-      ? ({ signed: true, signatures: [], versions: [], security: snap.security, securityTotal: snap.securityTotal } as unknown as AhDetail)
+      ? ({ signed: true, signatures: [], versions, ts: versions[0]?.ts, security: snap.security, securityTotal: snap.securityTotal } as unknown as AhDetail)
       : null;
   try {
     const res = await fetch(`${API}/packages/helm/${repo}/${slug}`, {
@@ -199,16 +209,7 @@ async function fetchPackageDetailUncached(slug: string): Promise<AhDetail | null
       security: snap.security ?? sec,
       securityTotal: snap.securityTotal ?? (sec ? sec.critical + sec.high + sec.medium + sec.low + sec.unknown : undefined),
       scannedAt: d.security_report_created_at,
-      // ArtifactHub returns available_versions in no guaranteed order, but every
-      // consumer treats versions[0] as the newest: the switcher puts "· latest"
-      // there, the base /charts/<slug> page renders it as canonical, and the
-      // per-version route does slice(1) to skip it. When AH happened to return
-      // an older release first (adminer came back 0.0.1 before 0.0.2), the
-      // canonical page rendered the OLD chart and its stale digest while
-      // labelling it latest. Sort here, once, so nothing downstream has to.
-      versions: (d.available_versions ?? [])
-        .map((v: any) => ({ version: String(v.version), ts: v.ts }))
-        .sort((a: { version: string }, b: { version: string }) => compareVersionsDesc(a.version, b.version)),
+      versions,
       signKeyUrl: d.sign_key?.url,
       ts: d.ts,
       url: `${API.replace('/api/v1', '')}/packages/helm/${repo}/${slug}`,

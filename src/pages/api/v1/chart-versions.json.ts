@@ -9,7 +9,7 @@ export const GET: APIRoute = () =>
   json({
     apiVersion: 'v1',
     resource: 'chart-versions',
-    source: "Chart.yaml history on the charts repo's main branch (a failed release can leave a version that never reached GHCR)",
+    source: "Chart.yaml history on the charts repo's main branch, limited to versions published on GHCR",
     scheme: 'MAJOR.MINOR follow the app line and breaking chart changes; PATCH is the release date plus a same-day counter (YYYYMMDDNN)',
     charts: versions,
   });

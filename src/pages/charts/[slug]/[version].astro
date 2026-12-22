@@ -2,8 +2,8 @@
 // Per-version chart pages: /charts/<slug>/<version>. Emits the older releases the
 // version switcher lists (CHART_VERSION_PAGES); the newest lives at /charts/<slug>. These show the
 // pinned --version install, the release date, and the standard verify block:
-// no per-version ArtifactHub fetch, so build time stays flat. getStaticPaths
-// calls fetchPackageDetail once per chart to read the version history.
+// no per-version ArtifactHub fetch, so build time stays flat. The version history
+// is the committed chart-versions.json, so every build emits the same pages.
 import ChartDetail from '../../../components/ChartDetail.astro';
 import { charts, CHART_VERSION_PAGES, type ChartEntry } from '../../../data/charts';
 import { fetchPackageDetail, type AhDetail } from '../../../data/artifacthub';
@@ -14,9 +14,7 @@ type VersionPath = {
 };
 
 export async function getStaticPaths() {
-  // Resolve the chart histories in small batches. Firing all of them at once
-  // gets rate-limited by ArtifactHub, which drops the version history and would
-  // leave the switcher's older-version chips pointing at pages we never built.
+  // In small batches, to be polite to ArtifactHub.
   const CONCURRENCY = 6;
   const out: VersionPath[] = [];
   for (let i = 0; i < charts.length; i += CONCURRENCY) {
