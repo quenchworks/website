@@ -1,7 +1,7 @@
 {
   "image": "ghcr.io/quenchworks/images/telegraf",
-  "version": "1.40.4",
-  "tag": "ghcr.io/quenchworks/images/telegraf:1.40.4",
+  "version": "1.41.0",
+  "tag": "ghcr.io/quenchworks/images/telegraf:1.41.0",
   "critical": 0,
   "high": 0,
   "medium": 0,
@@ -13,6 +13,20 @@
   "score": 100,
   "cves": [],
   "versions": [
+    {
+      "version": "1.41.0",
+      "tag": "ghcr.io/quenchworks/images/telegraf:1.41.0",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
+    },
     {
       "version": "1.40.4",
       "tag": "ghcr.io/quenchworks/images/telegraf:1.40.4",
@@ -40,59 +54,6 @@
       "grade": "C",
       "score": 96,
       "cves": [
-        {
-          "id": "CVE-2026-86597",
-          "severity": "MEDIUM",
-          "pkg": "github.com/snowflakedb/gosnowflake",
-          "installed": "v1.19.1",
-          "fixed": null,
-          "title": "Snowflake drivers writes sensitive information to logs",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-86597",
-          "desc": "Insertion of sensitive information into log files in the Snowflake Python, Go, JDBC, Node.js, PHP PDO, and ODBC drivers allowed authentication tokens, query-result encryption keys, pre-signed cloud-storage URLs, and SAML assertions to be written to diagnostic logs in circumstances where the available log redaction did not cover all affected log paths and data types. An attacker with read access to the log destination, whether the local filesystem, a log aggregation service, or a CI/CD artifact store, could obtain credentials and decryption keys that, if still valid at the time of access, could be used to authenticate to the corresponding Snowflake account or cloud-storage object. Successful exploitation requires read access to the log destination, and impact is bounded by credential lifetime and object scope. The fix is available in Snowflake Connector for Python v4.7.3, Snowflake Go Driver v2.2.0, Snowflake JDBC Driver v4.3.4 (including the snowflake-jdbc-fips and snowflake-jdbc-thin)…",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
-            "score": 6.5
-          },
-          "modified": "2026-09-10",
-          "targets": [
-            "usr/bin/telegraf"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.38.4",
-      "tag": "ghcr.io/quenchworks/images/telegraf:1.38.4",
-      "critical": 1,
-      "high": 0,
-      "medium": 1,
-      "low": 0,
-      "unknown": 0,
-      "total": 2,
-      "fixable": 1,
-      "grade": "F",
-      "score": 66,
-      "cves": [
-        {
-          "id": "CVE-2026-37236",
-          "severity": "CRITICAL",
-          "pkg": "github.com/grpc-ecosystem/grpc-gateway/v2",
-          "installed": "v2.28.0",
-          "fixed": "2.29.0",
-          "title": "github.com/grpc-ecosystem/grpc-gateway: github.com/grpc-ecosystem/grpc-gateway/v2: grpc-gateway: Access control bypass via X-HTTP-Method-Override header",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-37236",
-          "desc": "grpc-gateway v2.28.0 is vulnerable to Incorrect Access Control. The application processes the X-HTTP-Method-Override header in ServeMux.ServeHTTP without restricting allowed methods. When a POST request with Content-Type application/x-www-form-urlencoded includes this header, the request method is rewritten to an arbitrary attacker-supplied value before routing. This allows bypassing method-based access controls enforced by upstream proxies or WAFs.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "score": 9.8
-          },
-          "modified": "2026-09-08",
-          "targets": [
-            "usr/bin/telegraf"
-          ]
-        },
         {
           "id": "CVE-2026-86597",
           "severity": "MEDIUM",
