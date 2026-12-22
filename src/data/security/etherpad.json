@@ -3,29 +3,69 @@
   "version": "3.3.30",
   "tag": "ghcr.io/quenchworks/images/etherpad:3.3.30",
   "critical": 0,
-  "high": 0,
+  "high": 1,
   "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 1,
+  "fixable": 1,
+  "grade": "D",
+  "score": 85,
+  "cves": [
+    {
+      "id": "CVE-2026-133245",
+      "severity": "HIGH",
+      "pkg": "parse5",
+      "installed": "7.3.0",
+      "fixed": "8.1.1",
+      "title": "parse5: parse5: Denial of Service via malformed Unicode surrogate input",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-133245",
+      "desc": "parse5 7.0.0 before 8.1.1 contains an uncaught exception vulnerability in Preprocessor#_processSurrogate that allows remote attackers to crash applications by supplying two consecutive low surrogates. Attackers can submit input such as U+DC00 U+DC00, which decodes to out-of-range code point 0x110000 and throws a RangeError from parse, parseFragment, or streaming parsers, crashing Node.js processes.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-11-24",
+      "targets": [
+        "Node.js"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "3.3.30",
       "tag": "ghcr.io/quenchworks/images/etherpad:3.3.30",
       "critical": 0,
-      "high": 0,
+      "high": 1,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 1,
+      "fixable": 1,
+      "grade": "D",
+      "score": 85,
+      "cves": [
+        {
+          "id": "CVE-2026-133245",
+          "severity": "HIGH",
+          "pkg": "parse5",
+          "installed": "7.3.0",
+          "fixed": "8.1.1",
+          "title": "parse5: parse5: Denial of Service via malformed Unicode surrogate input",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-133245",
+          "desc": "parse5 7.0.0 before 8.1.1 contains an uncaught exception vulnerability in Preprocessor#_processSurrogate that allows remote attackers to crash applications by supplying two consecutive low surrogates. Attackers can submit input such as U+DC00 U+DC00, which decodes to out-of-range code point 0x110000 and throws a RangeError from parse, parseFragment, or streaming parsers, crashing Node.js processes.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-11-24",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
     }
   ]
 }

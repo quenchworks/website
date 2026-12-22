@@ -3,15 +3,53 @@
   "version": "3.2.7",
   "tag": "ghcr.io/quenchworks/images/kutt:3.2.7",
   "critical": 0,
-  "high": 0,
-  "medium": 1,
+  "high": 1,
+  "medium": 2,
   "low": 0,
   "unknown": 0,
-  "total": 1,
-  "fixable": 0,
-  "grade": "C",
-  "score": 96,
+  "total": 3,
+  "fixable": 2,
+  "grade": "D",
+  "score": 72,
   "cves": [
+    {
+      "id": "CVE-2026-139877",
+      "severity": "HIGH",
+      "pkg": "mysql2",
+      "installed": "3.24.6",
+      "fixed": "3.25.0",
+      "title": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-139877",
+      "desc": "mysql2 before 3.25.0 contains an sql injection vulnerability in Connection.format() and Connection.escape() because quotes are always backslash-escaped regardless of session SQL mode. When NO_BACKSLASH_ESCAPES is enabled, attackers can pass crafted values through ? placeholders in connection.query() to close string literals and append SQL, disclosing or modifying data.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "score": 7.4
+      },
+      "modified": "2026-12-04",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-137058",
+      "severity": "MEDIUM",
+      "pkg": "cron-parser",
+      "installed": "4.9.0",
+      "fixed": "5.10.1",
+      "title": "cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-137058",
+      "desc": "Cron-parser before 5.10.1 contains an unbounded memory allocation vulnerability in CronExpressionParser.parse() that allows unauthenticated attackers to exhaust memory by supplying oversized cron fields. Attackers can submit a roughly 1.6 MB expression of repeated wildcard tokens that expand into huge arrays, exhausting the V8 heap and crashing the Node.js process.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "score": 5.3
+      },
+      "modified": "2026-12-04",
+      "targets": [
+        "Node.js"
+      ]
+    },
     {
       "id": "CVE-2021-32822",
       "severity": "MEDIUM",
@@ -37,15 +75,53 @@
       "version": "3.2.7",
       "tag": "ghcr.io/quenchworks/images/kutt:3.2.7",
       "critical": 0,
-      "high": 0,
-      "medium": 1,
+      "high": 1,
+      "medium": 2,
       "low": 0,
       "unknown": 0,
-      "total": 1,
-      "fixable": 0,
-      "grade": "C",
-      "score": 96,
+      "total": 3,
+      "fixable": 2,
+      "grade": "D",
+      "score": 72,
       "cves": [
+        {
+          "id": "CVE-2026-139877",
+          "severity": "HIGH",
+          "pkg": "mysql2",
+          "installed": "3.24.6",
+          "fixed": "3.25.0",
+          "title": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-139877",
+          "desc": "mysql2 before 3.25.0 contains an sql injection vulnerability in Connection.format() and Connection.escape() because quotes are always backslash-escaped regardless of session SQL mode. When NO_BACKSLASH_ESCAPES is enabled, attackers can pass crafted values through ? placeholders in connection.query() to close string literals and append SQL, disclosing or modifying data.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "score": 7.4
+          },
+          "modified": "2026-12-04",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-137058",
+          "severity": "MEDIUM",
+          "pkg": "cron-parser",
+          "installed": "4.9.0",
+          "fixed": "5.10.1",
+          "title": "cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-137058",
+          "desc": "Cron-parser before 5.10.1 contains an unbounded memory allocation vulnerability in CronExpressionParser.parse() that allows unauthenticated attackers to exhaust memory by supplying oversized cron fields. Attackers can submit a roughly 1.6 MB expression of repeated wildcard tokens that expand into huge arrays, exhausting the V8 heap and crashing the Node.js process.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "score": 5.3
+          },
+          "modified": "2026-12-04",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2021-32822",
           "severity": "MEDIUM",

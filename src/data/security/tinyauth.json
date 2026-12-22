@@ -3,14 +3,14 @@
   "version": "5.2.0",
   "tag": "ghcr.io/quenchworks/images/tinyauth:5.2.0",
   "critical": 0,
-  "high": 2,
+  "high": 3,
   "medium": 1,
   "low": 0,
   "unknown": 0,
-  "total": 3,
+  "total": 4,
   "fixable": 0,
   "grade": "D",
-  "score": 76,
+  "score": 66,
   "cves": [
     {
       "id": "CVE-2026-41567",
@@ -51,6 +51,25 @@
       ]
     },
     {
+      "id": "CVE-2026-92543",
+      "severity": "HIGH",
+      "pkg": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "fixed": null,
+      "title": "github.com/moby/moby: Docker Engine: Certificate verification bypass via flawed registry DNS check",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-92543",
+      "desc": "Docker Engine classifies a registry hostname as insecure using an any-match DNS check. loadInsecureRegistries() injects 127.0.0.0/8 and ::1/128 as insecure CIDRs by default. isCIDRMatch resolves all of the hostname's addresses and returns true if a single address is in the insecure CIDR list. Because the transport re-dials the hostname rather than the CIDR-matching address, a DNS answer set of one loopback IP plus a non-loopback attacker IP disables certificate verification and enables HTTP fallback for the registry connection.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "score": 7.4
+      },
+      "modified": "2026-10-08",
+      "targets": [
+        "usr/bin/tinyauth"
+      ]
+    },
+    {
       "id": "CVE-2026-41568",
       "severity": "MEDIUM",
       "pkg": "github.com/docker/docker",
@@ -75,14 +94,14 @@
       "version": "5.2.0",
       "tag": "ghcr.io/quenchworks/images/tinyauth:5.2.0",
       "critical": 0,
-      "high": 2,
+      "high": 3,
       "medium": 1,
       "low": 0,
       "unknown": 0,
-      "total": 3,
+      "total": 4,
       "fixable": 0,
       "grade": "D",
-      "score": 76,
+      "score": 66,
       "cves": [
         {
           "id": "CVE-2026-41567",
@@ -118,6 +137,25 @@
             "score": 7.2
           },
           "modified": "2026-06-17",
+          "targets": [
+            "usr/bin/tinyauth"
+          ]
+        },
+        {
+          "id": "CVE-2026-92543",
+          "severity": "HIGH",
+          "pkg": "github.com/docker/docker",
+          "installed": "v28.5.2+incompatible",
+          "fixed": null,
+          "title": "github.com/moby/moby: Docker Engine: Certificate verification bypass via flawed registry DNS check",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-92543",
+          "desc": "Docker Engine classifies a registry hostname as insecure using an any-match DNS check. loadInsecureRegistries() injects 127.0.0.0/8 and ::1/128 as insecure CIDRs by default. isCIDRMatch resolves all of the hostname's addresses and returns true if a single address is in the insecure CIDR list. Because the transport re-dials the hostname rather than the CIDR-matching address, a DNS answer set of one loopback IP plus a non-loopback attacker IP disables certificate verification and enables HTTP fallback for the registry connection.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "score": 7.4
+          },
+          "modified": "2026-10-08",
           "targets": [
             "usr/bin/tinyauth"
           ]
