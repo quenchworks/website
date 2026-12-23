@@ -5,9 +5,22 @@ import { STACKS } from './stacks';
 import { vex } from './vex';
 import { pageCopy } from '../i18n/copy';
 import type { Copy } from '../i18n/en/pages/projects';
-import { localizeUrl, useTranslations } from '../i18n/ui';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { languages, localizeUrl, useTranslations } from '../i18n/ui';
 
 export interface NavLink { label: string; href: string; count?: number }
+
+/** This page in each language. Pages of older chart versions exist in English only, so the others get the chart's page. */
+export function localeLinks(lang: string, pathname: string) {
+  const path = pathname.replace(/^\/(ar|es)(?=\/|$)/, '') || '/';
+  const chart = path.match(/^(\/charts\/(?!page\/|category\/)[^/]+)\/\d/)?.[1];
+  return (Object.keys(languages) as (keyof typeof languages)[]).map((code) => ({
+    code,
+    name: languages[code],
+    href: getRelativeLocaleUrl(code, chart && code !== 'en' ? chart : path),
+    current: code === lang,
+  }));
+}
 
 export function siteNav(lang: Parameters<typeof useTranslations>[0]) {
   const t = useTranslations(lang);

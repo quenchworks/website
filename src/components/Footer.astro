@@ -1,11 +1,10 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { siteNav } from '../data/nav';
+import { localeLinks, siteNav } from '../data/nav';
 import { availableCount } from '../data/images';
 import { chartCount } from '../data/charts';
 import history from '../data/security-history.json';
 import { githubStars } from '../data/github';
-import { getLangFromUrl, useTranslations, localizeUrl, languages } from '../i18n/ui';
+import { getLangFromUrl, useTranslations, localizeUrl } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -13,7 +12,6 @@ const l = (p: string) => localizeUrl(lang, p);
 // The day this page was generated: the site is static, so this is when its numbers were read.
 const built = new Date().toISOString().slice(0, 10);
 const year = built.slice(0, 4);
-const basePath = Astro.url.pathname.replace(/^\/(ar|es)(?=\/|$)/, '') || '/';
 const sheet = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 // Only show the star count once it clears a credibility threshold; a tiny count
@@ -63,8 +61,8 @@ const { groups } = siteNav(lang);
         <a href="mailto:info@quench-works.com" class="py-1.5 text-paper underline-offset-4 hover:text-route hover:underline">info@quench-works.com</a>
       </p>
       <nav class="flex flex-wrap gap-x-6" aria-label={t('lang.label')}>
-        {(Object.keys(languages) as (keyof typeof languages)[]).map((code) => (
-          <a href={getRelativeLocaleUrl(code, basePath)} hreflang={code} lang={code} aria-current={code === lang ? 'true' : undefined} class="py-1.5 text-ash hover:text-route aria-[current]:font-semibold aria-[current]:text-paper">{languages[code]}</a>
+        {localeLinks(lang, Astro.url.pathname).map(({ code, name, href, current }) => (
+          <a href={href} hreflang={code} lang={code} aria-current={current ? 'true' : undefined} class="py-1.5 text-ash hover:text-route aria-[current]:font-semibold aria-[current]:text-paper">{name}</a>
         ))}
       </nav>
     </div>
