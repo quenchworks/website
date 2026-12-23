@@ -10,6 +10,7 @@ const copy: Copy = {
   quenchworksIsFreeWolfi: "QuenchWorks es gratuito, construido en Wolfi y totalmente público:\n        imágenes, charts firmados fijados por digest y flujos de compilación que cualquiera puede leer.\n        La tabla de abajo es conservadora a propósito. Donde no pudimos confirmar un dato de un\n        competidor desde una fuente primaria, lo marcamos \"Varía\" o \"Parcial\" en lugar de adivinar.\n        Verifica cada afirmación tú mismo.",
   whereQuenchworksIsDifferent: 'En qué se diferencia QuenchWorks',
   theProvidersAtA: 'Los proveedores de un vistazo',
+  compareWith: 'Comparar con',
   featureByFeature: 'Característica a característica',
   capability: 'Capacidad',
   bitnamiChainguardDockerRapidfort: "Bitnami, Chainguard, Docker, RapidFort y Minimus representan todos una ingeniería seria, y esta\n      página no es un desprecio a ninguno de ellos. Varios de ellos ofrecen también excelentes opciones\n      gratuitas. QuenchWorks existe para mantener abierto un camino totalmente gratuito, totalmente\n      público y sin cuenta, con todo a la vista: imágenes, charts y flujos de compilación.\n      Verifica cualquier afirmación de aquí frente a las propias fuentes públicas de cada proveedor antes\n      de depender de ella.",
