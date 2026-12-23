@@ -122,11 +122,11 @@ const ld = {
     <DetailHead section="images" label={t('runtime.base.heading')} name={entry.name} suffix={isLatest ? '' : ` ${version}`} category={entry.category} summary={summary} english={!translated(lang, 'images', entry.slug)} command={`FROM ${ref}`}>
       <CveStatus total={total} sec={sec} cleanLabel={t('detail.badge.fixableCves')} />
       <span>{t('detail.badge.nonroot')}</span>
-      <span>{t('detail.badge.cosignSigned')}</span>
-      <span>{t('detail.badge.spdxSbom')}</span>
-      <span>{t('detail.badge.slsaProvenance')}</span>
+      <a href={l('/docs/verify')} class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.cosignSigned')}</a>
+      <a href={l('/docs/sbom')} class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.spdxSbom')}</a>
+      <a href="https://github.com/quenchworks/images/attestations" class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.slsaProvenance')}</a>
       <span dir="ltr">{t('detail.badge.arch')}</span>
-      {fresh && <span>{t('detail.badge.rebuilt')}<bdi>{fresh}</bdi></span>}
+      {fresh && <a href={`https://github.com/quenchworks/images/actions/workflows/build-${entry.slug}.yml`} class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.rebuilt')}<bdi>{fresh}</bdi></a>}
     </DetailHead>
     {entry.knownIssue && (
       <div class="mt-4 flex max-w-2xl items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">

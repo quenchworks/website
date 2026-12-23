@@ -37,6 +37,7 @@ const since = sec.fixable && points.at(-1)?.[1] ? points[points.findLastIndex((p
     )}
     <span class="ms-auto"><CveReport cves={sec.cves} subject={subject} images={images} /></span>
   </div>
+  {sec.rebuilt && <p class="mt-3 font-semibold text-paper">{t('catalog.list.rebuiltNote')}</p>}
   <p class="mt-3 text-ash">{state} <span class="font-mono text-sm" dir="ltr">{slug}{sec.version ? ` ${sec.version}` : ''}</span></p>
   {since && <p class="mt-1 font-semibold text-paper">{t('detail.security.since')} <time datetime={since} class="font-mono text-sm">{since}</time></p>}
   <dl class="mt-4 grid grid-cols-3 border-t border-keyline sm:grid-cols-5">

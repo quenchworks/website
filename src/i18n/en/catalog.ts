@@ -42,6 +42,8 @@ export default {
   'catalog.list.filterCategory': 'All categories',
   'catalog.list.noMatchImages': 'No images match that search.',
   'catalog.list.noMatchCharts': 'No charts match that search.',
+  'catalog.list.rebuilt': 'New build',
+  'catalog.list.rebuiltNote': 'Rebuilt since the last scan. The next nightly scan grades it; the numbers here are for the build before.',
   'catalog.list.badgeCve': 'Not scanned',
   'catalog.list.badgePlanned': 'Planned',
   'catalog.list.badgeOperator': 'Operator',

@@ -15,8 +15,10 @@ interface Props {
   summary: string;
   english?: boolean;
   command: string;
+  /** The same command by digest, shown under it. */
+  pinned?: string;
 }
-const { section, label, name, suffix = '', category, summary, english, command } = Astro.props;
+const { section, label, name, suffix = '', category, summary, english, command, pinned } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
@@ -35,6 +37,12 @@ const l = (p: string) => localizeUrl(lang, p);
   <div class="min-w-0">
     <p class="text-sm font-semibold text-paper">{label}</p>
     <pre class="mt-2 whitespace-pre-wrap break-words border border-keyline bg-graphite p-4 pe-14 font-mono text-sm leading-relaxed text-paper"><code>{command}</code></pre>
+    {pinned && (
+      <details class="mt-2 text-sm text-ash">
+        <summary class="cursor-pointer py-1 font-semibold hover:text-route">{t('detail.pull.pinned')}</summary>
+        <pre class="mt-1 whitespace-pre-wrap break-all border border-line bg-graphite p-4 pe-14 font-mono text-xs leading-relaxed text-paper"><code>{pinned}</code></pre>
+      </details>
+    )}
   </div>
 </header>
 <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-line py-3 text-sm text-ash"><slot /></div>

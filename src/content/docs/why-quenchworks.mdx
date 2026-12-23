@@ -18,10 +18,10 @@ QuenchWorks is the fourth option. It is a maintained, free source of the same ki
 Every image in the catalog is:
 
 - **Built on Wolfi**, so the package set is minimal and current, not inherited from a large base image.
-- **Scanned to zero fixable CVEs** with Trivy on every build. The scan runs against the digest that ships.
+- **Gated on fixable CVEs**: Trivy fails the build on any CVE that has a fix. New ones found later are [published](/security) until the rebuild lands.
 - **Signed with cosign** using GitHub OIDC, so there is no key to distribute and you can prove which workflow built it.
 - **Shipped with an SBOM and SLSA build provenance** as attestations, so you can inventory the contents and trace the build.
-- **Nonroot on a read-only root filesystem** with all Linux capabilities dropped, so it runs under a restricted PodSecurity policy without extra config.
+- **Nonroot** unless the app manages the host or its own users, and its page says which. Nearly every chart also sets a read-only root filesystem and drops all capabilities.
 - **Multi-arch**, built for both amd64 and arm64.
 
 Charts pin the image they deploy by digest, so a fresh install always runs the current, attested build.

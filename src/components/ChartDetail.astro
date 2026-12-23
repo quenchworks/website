@@ -169,11 +169,11 @@ const ld = {
     {isLatest && <span hidden data-pagefind-meta="type:Chart"></span>}
     <DetailHead section="charts" label={isLatest ? t('chart.install.heading') : `${t('chart.install.labelPinnedPre')} ${version})`} name={entry.name} suffix={isLatest ? '' : ` ${version}`} category={entry.category} summary={summary} english={!translated(lang, 'charts', entry.slug)} command={`helm install my-${entry.slug} ${installRef} \\\n  --version ${version}`}>
       <span>{t('detail.badge.digestPinned')}</span>
-      <span>{t('detail.badge.cosignSigned')}</span>
-      <span>{t('detail.badge.spdxSbom')}</span>
-      <span>{t('detail.badge.slsaProvenance')}</span>
+      <a href={l('/docs/verify')} class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.cosignSigned')}</a>
+      <a href={l('/docs/sbom')} class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.spdxSbom')}</a>
+      <a href="https://github.com/quenchworks/charts/attestations" class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.slsaProvenance')}</a>
       <span dir="ltr">{t('detail.badge.arch')}</span>
-      {fresh && <span>{t('detail.badge.rebuilt')}<bdi>{fresh}</bdi></span>}
+      {fresh && <a href={`https://github.com/quenchworks/charts/actions/workflows/release-${entry.slug}.yml`} class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.rebuilt')}<bdi>{fresh}</bdi></a>}
     </DetailHead>
     <SupportNotice slug={entry.slug} />
 

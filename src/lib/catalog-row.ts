@@ -24,10 +24,12 @@ export interface CatalogEntry {
   cveTotal: number | null;
   cveGrade: string | null;
   cveFixable: number | null;
+  /** Rebuilt since the last scan: the old grade says nothing about this build. */
+  rebuilt?: boolean;
   supportLabel: string | null;
   supportNote: string | null;
 }
-export interface RowStrings { planned: string; operator: string; unscanned: string; fixable: string; versions: string; app: string }
+export interface RowStrings { planned: string; operator: string; unscanned: string; rebuilt: string; rebuiltNote: string; fixable: string; versions: string; app: string }
 
 export const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -44,6 +46,7 @@ export function gradeChip(e: CatalogEntry, s: RowStrings): string {
   const total = e.cveTotal;
   if (total === null && !e.cveGrade) return `<span class="${CHIP} border-line text-ash">${esc(s.unscanned)}</span>`;
   const has = (total ?? 0) > 0;
+  if (e.rebuilt && has) return `<span class="${CHIP} border-line text-ash" title="${esc(s.rebuiltNote)}">${esc(s.rebuilt)}</span>`;
   const grade = e.cveGrade ?? (has ? null : 'A+');
   const title = esc(
     `Trivy ${grade ?? '-'} · ${total ?? 0} CVE${e.cveFixable ? ` · ${e.cveFixable} ${s.fixable}` : ''}`,

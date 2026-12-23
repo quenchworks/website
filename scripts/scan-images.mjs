@@ -166,8 +166,8 @@ async function scanOnce(ref, slug) {
   return parseReport(JSON.parse(stdout));
 }
 
-function summarize(version, image, c) {
-  const e = { version, tag: `${image}:${version}` };
+function summarize(version, image, c, digest) {
+  const e = { version, tag: `${image}:${version}`, digest };
   for (const s of SEV) e[s] = c[s];
   e.total = c.total; e.fixable = c.fixable; e.grade = gradeOf(c); e.score = scoreOf(c);
   e.cves = c.cves ?? [];
@@ -279,7 +279,7 @@ async function worker(queue) {
     try { c = await scanOnce(`${t.image}@${t.digest}`, t.slug); }
     catch { try { c = await scanOnce(`${t.image}@${t.digest}`, t.slug); } // one retry
             catch (err) { failed++; const why = String(err.stderr || err.message).trim().split('\n').pop(); console.error(`FAIL ${t.slug} ${t.version}: ${why}`); continue; } }
-    (perImage[t.slug] ||= []).push(summarize(t.version, t.image, c));
+    (perImage[t.slug] ||= []).push(summarize(t.version, t.image, c, t.digest));
     imageOf[t.slug] ??= t.image;
     done++;
     console.error(`[${done}/${tasks.length}] ${t.slug.padEnd(26)} ${String(t.version).padEnd(14)} total=${c.total} fixable=${c.fixable} grade=${gradeOf(c)}`);

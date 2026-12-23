@@ -42,6 +42,8 @@ export default {
   'catalog.list.filterCategory': 'Todas las categorías',
   'catalog.list.noMatchImages': 'Ninguna imagen coincide con esa búsqueda.',
   'catalog.list.noMatchCharts': 'Ningún chart coincide con esa búsqueda.',
+  'catalog.list.rebuilt': 'Nueva',
+  'catalog.list.rebuiltNote': 'Recompilada desde el último análisis. El próximo análisis nocturno la evalúa; estos números son de la versión anterior.',
   'catalog.list.badgeCve': 'Sin analizar',
   'catalog.list.badgePlanned': 'Planificado',
   'catalog.list.badgeOperator': 'Operador',

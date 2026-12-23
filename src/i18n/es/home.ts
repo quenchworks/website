@@ -5,6 +5,8 @@ export default {
   'cta.github': 'Ver en GitHub',
   'hero.title':
     'Imágenes y charts reforzados para la infraestructura que ejecutas, con cada CVE abierto publicado.',
+  'home.relief.label': 'Categorías de charts, dibujadas como mapa de relieve',
+  'home.relief.note': 'Cada colina es una categoría. Una curva de nivel son cinco charts. Señala una colina para ver qué contiene.',
   'home.categories.all': 'Todas las categorías',
   'hero.subtitle':
     'apps entregadas de extremo a extremo como pequeñas imágenes de contenedor sin root y charts de Helm firmados. Construidas en Wolfi desde el código fuente o desde la versión oficial del proyecto, ninguna compilación pasa con un CVE corregible, reanalizadas cada noche, firmadas con cosign, fijadas por digest y multiarquitectura. Libre e independiente.',

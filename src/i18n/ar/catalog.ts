@@ -42,6 +42,8 @@ export default {
   'catalog.list.filterCategory': 'جميع الفئات',
   'catalog.list.noMatchImages': 'لا توجد صور تطابق هذا البحث.',
   'catalog.list.noMatchCharts': 'لا توجد مخططات تطابق هذا البحث.',
+  'catalog.list.rebuilt': 'بناء جديد',
+  'catalog.list.rebuiltNote': 'أُعيد بناؤها بعد آخر فحص. الفحص الليلي القادم يقيّمها، والأرقام هنا للبناء السابق.',
   'catalog.list.badgeCve': 'لم تُفحص',
   'catalog.list.badgePlanned': 'مخطّط له',
   'catalog.list.badgeOperator': 'مشغّل',

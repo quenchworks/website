@@ -5,6 +5,8 @@ export default {
   'cta.github': 'View on GitHub',
   'hero.title':
     'Hardened images and charts for the infrastructure you run, with every open CVE published.',
+  'home.relief.label': 'Chart categories, drawn as a relief map',
+  'home.relief.note': 'Each hill is a category. One contour line is five charts. Point at a hill to see what is in it.',
   'home.categories.all': 'All categories',
   'hero.subtitle':
     'apps shipped end-to-end as small nonroot container images and signed Helm charts. Built on Wolfi from source or from the project\'s own official release, gated on fixable CVEs at build, rescanned nightly, cosign-signed, digest-pinned, and multi-arch. Free and independent.',

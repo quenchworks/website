@@ -229,11 +229,15 @@
      browser lacks scroll-driven animations the rule never applies, so content
      simply shows: it is decoration, so there is no JS fallback. */
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    [data-reveal] {
-      animation: qw-rise linear both;
+    @media screen { [data-reveal] {
+      /* longhands: the minifier folds a shorthand and its timeline into a value browsers reject */
+      animation-name: qw-rise;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
-    }
+    } }
   }
 }
 
@@ -250,7 +254,7 @@ h3, h4 { font-weight: 800; letter-spacing: -0.015em; }
 :lang(ar) :is(h1, h2, h3, h4, .btn-cta, .uppercase, [class*="tracking-"]) { letter-spacing: 0; }
 
 /* No radius anywhere, dots and pills included: ticks on a plate are square. */
-.rounded-full { border-radius: 0; }
+.rounded, .rounded-full { border-radius: 0; }
 
 /* The stamp: the one primary action per view. Filled route ink, a mono tracked
    label and a hard 3px offset that collapses as the block travels to meet it. */

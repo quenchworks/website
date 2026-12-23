@@ -36,6 +36,7 @@ export function toEntry(e: any, kind: 'charts' | 'images', live: AhFacts | undef
     cveTotal: live?.securityTotal ?? null,
     cveGrade: live?.security?.grade ?? null,
     cveFixable: live?.security?.fixable ?? null,
+    rebuilt: (isImages && live?.security?.rebuilt) || undefined,
     supportLabel: support ? t(supportKey(support.state).label) : null,
     supportNote: support ? t(supportKey(support.state).note) : null,
   };
@@ -47,6 +48,8 @@ export function rowStrings(lang: Lang): RowStrings {
     planned: t('catalog.list.badgePlanned'),
     operator: t('catalog.list.badgeOperator'),
     unscanned: t('catalog.list.badgeCve'),
+    rebuilt: t('catalog.list.rebuilt'),
+    rebuiltNote: t('catalog.list.rebuiltNote'),
     versions: t('catalog.list.versions'),
     fixable: t('catalog.fixable'),
     app: t('catalog.list.appV'),

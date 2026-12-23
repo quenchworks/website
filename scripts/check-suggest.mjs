@@ -47,6 +47,8 @@ assert.equal(suggestScore(rows[3], 'cache'), 3, 'category');
 assert.equal(suggestScore(rows[3], 'bsd'), 4, 'summary');
 assert.equal(suggestScore(rows[4], 'zzz'), -1, 'no match');
 
+assert.equal(rankSuggestions([[IMG, 'postgrest', 'PostgREST', 'Gateway', ''], [IMG, 'postgresql', 'PostgreSQL', 'Relational', '']], 'postgre', IMG)[0][1], 'postgresql', 'the well-known name first');
+
 // --- rankSuggestions --------------------------------------------------------
 // Name matches outrank the summary match on valkey ("Fork of Redis 7.2").
 const onImages = rankSuggestions(rows, 'redis', IMG);

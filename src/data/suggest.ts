@@ -60,9 +60,13 @@ export function suggestScore(r: SuggestRow, q: string): number {
   return each.includes(-1) ? -1 : Math.max(...each);
 }
 
-/** Best match first; then the shorter name, the one closest to what was typed; then A to Z, so nothing reshuffles. */
+/** Names common enough to have a nickname: "postgre" means PostgreSQL, not PostgREST. */
+const KNOWN = new Set(Object.values(ALIAS));
+const known = (n: string) => (KNOWN.has(n.toLowerCase()) ? 0 : 1);
+
+/** Best match first; then a well-known name; then the shorter one, closest to what was typed; then A to Z, so nothing reshuffles. */
 export const byMatch = (a: { s: number; n: string }, b: { s: number; n: string }) =>
-  a.s - b.s || a.n.length - b.n.length || a.n.localeCompare(b.n);
+  a.s - b.s || known(a.n) - known(b.n) || a.n.length - b.n.length || a.n.localeCompare(b.n);
 
 /**
  * The best `limit` matches for `q` (must already be lowercased and trimmed).
@@ -84,6 +88,7 @@ export function rankSuggestions(
     .sort(
       (a, b) =>
         a.s - b.s ||
+        known(a.n) - known(b.n) ||
         (a.r[0] === prefer ? 0 : 1) - (b.r[0] === prefer ? 0 : 1) ||
         byMatch(a, b),
     )

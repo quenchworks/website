@@ -130,7 +130,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   <nav class="mt-8 flex gap-1 border-b border-line" aria-label={t('catalog.tabs.label')}>
     {[
       { key: 'main', href: localizeUrl(lang, base), label: t('catalog.tabs.supported') },
-      { key: 'held', href: localizeUrl(lang, `${base}/held`), label: `${t('support.held')} (${heldCount})` },
+      ...(heldCount || isHeldTab ? [{ key: 'held', href: localizeUrl(lang, `${base}/held`), label: `${t('support.held')} (${heldCount})` }] : []),
       { key: 'eol', href: localizeUrl(lang, `${base}/eol`), label: `${t('support.eol')} (${eolCount})` },
     ].map((x) => (
       <a

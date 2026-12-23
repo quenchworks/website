@@ -5,6 +5,7 @@
 import securitySnapshot from './security.json';
 import chartsJson from './charts.json';
 import chartVersions from './chart-versions.json';
+import imagesJson from './images.json';
 import { compareVersionsDesc } from './versions';
 
 const API = 'https://artifacthub.io/api/v1';
@@ -32,13 +33,20 @@ function stackRecord(name: string): Record<string, any> | undefined {
   };
 }
 
+// what each tag points at now: a grade measured on another digest belongs to the build before
+const digestOf = new Map((imagesJson as { slug: string; versions?: { version: string; digest?: string }[] }[]).flatMap((i) => (i.versions ?? []).map((v) => [`${i.slug}:${v.version}`, v.digest] as const)));
+const isRebuilt = (name: string, rec: Record<string, any>) => {
+  const now = digestOf.get(`${name}:${rec.version}`);
+  return Boolean(now && rec.digest && now !== rec.digest);
+};
+
 function snapshotSecurity(name: string): { security?: SecuritySummary; securityTotal?: number } {
   const rec = (securitySnapshot as Record<string, any>)[name] ?? stackRecord(name);
   if (!rec) return {};
   return {
     security: {
       critical: rec.critical, high: rec.high, medium: rec.medium, low: rec.low, unknown: rec.unknown,
-      grade: rec.grade, score: rec.score, fixable: rec.fixable, version: rec.version,
+      grade: rec.grade, score: rec.score, fixable: rec.fixable, version: rec.version, rebuilt: isRebuilt(name, rec),
     },
     securityTotal: rec.total,
   };
@@ -123,6 +131,8 @@ export interface SecuritySummary {
   score?: number;
   fixable?: number;
   version?: string;
+  /** The image was rebuilt after this scan, so the numbers describe the build before it. */
+  rebuilt?: boolean;
 }
 
 export interface AhDetail {

@@ -42,6 +42,7 @@ export function attachSuggest(input: HTMLInputElement, cfg: HTMLElement, here: S
     if (q.length < SUGGEST_MIN) return close();
     const rows = rankSuggestions(await load(), q, here);
     if (query() !== q) return; // another key came in between, and that call renders
+    input.dataset.hits = String(rows.length); // outlives the list, which Enter and blur empty before a submit
     if (!rows.length) return close();
     box!.innerHTML = rows
       .map(
@@ -60,7 +61,7 @@ export function attachSuggest(input: HTMLInputElement, cfg: HTMLElement, here: S
   }
 
   input.addEventListener('focus', () => void load());
-  input.addEventListener('input', () => void open());
+  input.addEventListener('input', () => { delete input.dataset.hits; void open(); });
   input.addEventListener('blur', close);
   box.addEventListener('mousedown', (e) => e.preventDefault()); // keep the focus, or blur closes it before the click
   input.addEventListener('keydown', (e) => {

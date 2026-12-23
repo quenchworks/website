@@ -238,3 +238,7 @@ anywhere on the site is a private copy that needs deleting.
 - Don't track Arabic text.
 - Don't add a hue outside the ten Jordanian Identity Colors (plus the derived surfaces
   and lifted night tones above).
+
+## Relief map
+
+The home page draws the catalog as terrain (`src/components/Catalog.astro`, `src/lib/relief.ts`): one hill per category, as high as its chart count, one contour line per five charts, every fifth line heavier. One WebGL2 fragment shader, no library, about 4 kB. It draws once when it scrolls into view, again when a hill is pointed at or focused (its apps are then named under the map), and is idle otherwise. Summits are neutral ink; red stays with the hill you point at. Reduced motion shows the finished map at once. Phones, and browsers without WebGL2, get the names and counts without the terrain. It is the only canvas on the site: a second one needs its own data to show.

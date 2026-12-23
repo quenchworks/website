@@ -8,6 +8,10 @@ import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import charts from '../../data/charts.json';
 import securityHistory from '../../data/security-history.json';
+import snapshot from '../../data/security.json';
+import { counted } from '../../data/support';
+import { openFindings, fixableFindings, distinctCves, imagesToRebuild } from '../../data/totals';
+import { GRADE_CHIP } from '../../data/grade';
 import { catalogFixStats, type Point } from '../../lib/fix-episodes';
 
 const lang = getLangFromUrl(Astro.url);
@@ -16,24 +20,26 @@ const l = (p: string) => localizeUrl(lang, p);
 // The verify example uses the current redis chart and image, so the commands never point at a tag that is gone.
 const redis = charts.find((c) => c.slug === 'redis')!;
 
-const sections = [
-  {
-    h: tx.zeroFixableCvesAt,
-    p: tx.everyImageGoesThrough,
-  },
-  {
-    h: tx.builtFromSourceOn,
-    p: tx.weCompileEachApplication,
-  },
-  {
-    h: tx.signedKeyless,
-    p: tx.eachImageAndEach,
-  },
-  {
-    h: tx.pinnedByDigest,
-    p: tx.chartsReferenceImagesBy,
-  },
-];
+// Every open CVE once, with the images that carry it. The same images as the totals count.
+type Cve = { id: string; severity: string; pkg?: string; fixed?: string | null; url?: string | null };
+const names = new Map(listedImages.map((i) => [i.slug, i.name]));
+const RANK = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN'];
+const TONE = { CRITICAL: 'bad', HIGH: 'bad', MEDIUM: 'warn', LOW: 'warn', UNKNOWN: 'info' } as const;
+const open = new Map<string, { id: string; severity: string; url?: string | null; pkgs: Set<string>; fixed: Set<string>; images: Set<string> }>();
+for (const [slug, rec] of Object.entries(snapshot as unknown as Record<string, { cves?: Cve[] }>)) {
+  if (!counted(slug) || !names.has(slug)) continue;
+  for (const c of rec.cves ?? []) {
+    const e = open.get(c.id) ?? { id: c.id, severity: c.severity, url: c.url, pkgs: new Set(), fixed: new Set(), images: new Set() };
+    if (RANK.indexOf(c.severity) < RANK.indexOf(e.severity)) e.severity = c.severity;
+    if (c.pkg) e.pkgs.add(c.pkg);
+    if (c.fixed) e.fixed.add(c.fixed.split(',')[0].trim());
+    e.images.add(slug);
+    open.set(c.id, e);
+  }
+}
+const rows = [...open.values()].sort((a, b) => RANK.indexOf(a.severity) - RANK.indexOf(b.severity) || b.images.size - a.images.size || a.id.localeCompare(b.id));
+const waiting = Object.entries(snapshot as unknown as Record<string, { fixable: number }>).filter(([s, r]) => counted(s) && names.has(s) && r.fixable > 0).map(([s]) => s);
+const stats = [[openFindings, tx.findings], [fixableFindings, tx.withFix], [distinctCves, tx.distinct], [imagesToRebuild, tx.waiting]] as const;
 
 // the same images as on the home page: a delisted one no longer counts
 const listed = new Set(listedImages.map((i) => i.slug));
@@ -42,30 +48,63 @@ const fix = catalogFixStats(Object.fromEntries(Object.entries(securityHistory.im
 
 <Base title={tx.metaTitle} description={tx.metaDescription}>
   <Header />
-  <main class="mx-auto max-w-7xl px-5 py-16 *:max-w-3xl" data-pagefind-body data-pagefind-meta="type:Security">
-    <p class="font-mono text-xs uppercase tracking-widest text-ash">{tx.security}</p>
-    <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{tx.trustYouCanVerify}</h1>
-    <p class="mt-4 text-ash">
-      {tx.quenchworksIsBuiltSo}
-    </p>
+  <main class="mx-auto max-w-7xl px-5 py-16" data-pagefind-body data-pagefind-meta="type:Security">
+    <h1 class="text-4xl leading-none sm:text-6xl">{tx.trustYouCanVerify}</h1>
+    <p class="mt-5 max-w-[62ch] leading-relaxed text-ash">{tx.intro}</p>
 
-    <div class="mt-10 space-y-8">
-      {
-        sections.map((s) => (
-          <section>
-            <h2 class="text-xl font-semibold tracking-tight">{s.h}</h2>
-            <p class="mt-2 leading-relaxed text-ash">{s.p}</p>
-          </section>
-        ))
-      }
-    </div>
+    <dl class="mt-10 grid grid-cols-2 gap-x-8 border-y border-keyline lg:grid-cols-4">
+      {stats.map(([n, label]) => (
+        <div class="flex flex-col-reverse py-4"><dt class="text-sm text-ash">{label}</dt><dd class="font-mono text-3xl font-bold tabular-nums text-paper">{n}</dd></div>
+      ))}
+    </dl>
 
-    <section class="mt-10">
-      <h2 class="text-xl font-semibold tracking-tight">{tx.verifyItYourself}</h2>
+    <section class="mt-14">
+      <h2 class="text-2xl first-letter:uppercase sm:text-3xl">{tx.waiting}</h2>
+      <p class="mt-3 max-w-[62ch] text-ash">{waiting.length ? tx.waitingNote : tx.waitingNone}</p>
+      {waiting.length > 0 && <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">{waiting.map((s) => <li><a class="plain-link" href={l(`/images/${s}`)}>{names.get(s)}</a></li>)}</ul>}
+    </section>
+
+    <section class="cves mt-14" data-pagefind-ignore>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+        <h2 class="text-2xl sm:text-3xl">{tx.openCves}</h2>
+        <p class="text-sm text-ash">{tx.scanned} <time class="font-mono" dir="ltr">{securityHistory.to}</time></p>
+      </div>
+      <fieldset class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-paper">
+        <legend class="sr-only">{tx.filter}</legend>
+        {[['all', tx.all, rows.length], ['fix', tx.fix, rows.filter((r) => r.fixed.size).length], ['none', tx.noFix, rows.filter((r) => !r.fixed.size).length]].map(([v, label, n]) => (
+          <label class="flex min-h-8 cursor-pointer items-center gap-2"><input type="radio" name="fix" value={v} checked={v === 'all'} />{label} <span class="font-mono text-xs tabular-nums text-ash">{n}</span></label>
+        ))}
+      </fieldset>
+      <table class="mt-4 w-full border-t border-keyline text-start text-sm">
+        <thead class="max-md:sr-only"><tr class="border-b border-line text-ash">
+          {['CVE', tx.colPkg, tx.colFix, tx.colImages].map((h) => <th scope="col" class="py-2 pe-6 text-start font-medium">{h}</th>)}
+        </tr></thead>
+        <tbody>
+          {rows.map((r) => {
+            const im = [...r.images];
+            return (
+              <tr class="border-b border-line align-baseline max-md:grid max-md:gap-y-1 max-md:py-3" data-fix={r.fixed.size ? 'fix' : 'none'}>
+                <td class="pe-6 md:py-2.5"><span dir="ltr" class="inline-flex items-baseline gap-3"><span class:list={['w-20 border px-1.5 text-center font-mono text-[11px] font-bold', GRADE_CHIP[TONE[r.severity as keyof typeof TONE] ?? 'info']]}>{r.severity}</span>{r.url ? <a class="plain-link font-mono" href={r.url} rel="noopener">{r.id}</a> : <span class="font-mono text-paper">{r.id}</span>}</span></td>
+                <td class="pe-6 font-mono text-xs text-ash md:py-2.5"><bdi>{[...r.pkgs].slice(0, 2).join(', ')}{r.pkgs.size > 2 && ` +${r.pkgs.size - 2}`}</bdi></td>
+                <td class="pe-6 font-mono text-xs md:py-2.5">{r.fixed.size ? <bdi class="text-paper">{[...r.fixed].slice(0, 2).join(', ')}</bdi> : <span class="font-sans text-ash">{tx.noFix}</span>}</td>
+                <td class="md:py-2.5">
+                  {im.slice(0, 3).map((s, k) => <>{k > 0 && ', '}<a class="text-paper hover:text-route hover:underline" href={l(`/images/${s}`)}>{names.get(s)}</a></>)}
+                  {im.length > 3 && <details class="inline"><summary class="inline cursor-pointer whitespace-nowrap text-ash hover:text-route"> +{im.length - 3} {tx.more}</summary> {im.slice(3).map((s) => <><a class="text-paper hover:text-route hover:underline" href={l(`/images/${s}`)}>{names.get(s)}</a>{' '}</>)}</details>}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+
+    <div class="*:max-w-3xl">
+    <section class="mt-14">
+      <h2 class="text-2xl sm:text-3xl">{tx.verifyItYourself}</h2>
       <p class="mt-2 leading-relaxed text-ash">
         {tx.swapInAnyImage}
       </p>
-      <pre class="mt-4 overflow-x-auto rounded-xl border border-line bg-graphite p-4 font-mono text-sm text-paper"><code dir="ltr"><span class="text-ash">{tx.confirmAnImageWas}</span>
+      <pre class="mt-4 overflow-x-auto border border-line bg-graphite p-4 font-mono text-sm text-paper"><code dir="ltr"><span class="text-ash">{tx.confirmAnImageWas}</span>
 cosign verify ghcr.io/quenchworks/images/redis:{redis.appVersion} \
   --certificate-identity-regexp 'https://github.com/quenchworks/.+' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
@@ -76,18 +115,18 @@ cosign verify ghcr.io/quenchworks/charts/redis:{redis.chartVersion} \
   --certificate-identity-regexp 'https://github.com/quenchworks/.+' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com</code></pre>
 
-      <pre class="mt-4 overflow-x-auto rounded-xl border border-line bg-graphite p-4 font-mono text-sm text-paper"><code dir="ltr"><span class="text-ash">{tx.verifyTheSpdxSbom}</span>
+      <pre class="mt-4 overflow-x-auto border border-line bg-graphite p-4 font-mono text-sm text-paper"><code dir="ltr"><span class="text-ash">{tx.verifyTheSpdxSbom}</span>
 <span class="text-ash">{tx.thisIsTheRight}</span>
 gh attestation verify oci://ghcr.io/quenchworks/images/redis:{redis.appVersion} --owner quenchworks</code></pre>
 
-      <pre class="mt-4 overflow-x-auto rounded-xl border border-line bg-graphite p-4 font-mono text-sm text-paper"><code dir="ltr"><span class="text-ash">{tx.resolveTheExactSha256}</span>
+      <pre class="mt-4 overflow-x-auto border border-line bg-graphite p-4 font-mono text-sm text-paper"><code dir="ltr"><span class="text-ash">{tx.resolveTheExactSha256}</span>
 docker buildx imagetools inspect ghcr.io/quenchworks/images/redis:{redis.appVersion} \
   --format '{'{{.Manifest.Digest}}'}'
 <span class="text-ash">{tx.chartsPinThisExact}</span></code></pre>
     </section>
 
-    <section class="mt-10 rounded-xl border border-line bg-graphite p-6">
-      <h2 class="text-lg font-semibold tracking-tight">{tx.theFixableCveGate}</h2>
+    <section class="mt-10 border border-line bg-graphite p-6">
+      <h2 class="text-xl">{tx.theFixableCveGate}</h2>
       <p class="mt-2 text-sm leading-relaxed text-ash">
         {tx.aTrivyScanRuns} <span class="font-mono" dir="ltr">--ignore-unfixed</span> {tx.soWeOnlyBlock} <a href="/api/v1/security.json" class="underline underline-offset-4 hover:text-paper">/api/v1/security.json</a>.
       </p>
@@ -98,8 +137,8 @@ docker buildx imagetools inspect ghcr.io/quenchworks/images/redis:{redis.appVers
       )}
     </section>
 
-    <section class="mt-10 rounded-xl border border-line bg-graphite p-6">
-      <h2 class="text-lg font-semibold tracking-tight">{tx.reportingAVulnerability}</h2>
+    <section class="mt-10 border border-line bg-graphite p-6">
+      <h2 class="text-xl">{tx.reportingAVulnerability}</h2>
       <p class="mt-2 text-sm leading-relaxed text-ash">
         {tx.foundSomethingPleaseFollow}
       </p>
@@ -110,6 +149,11 @@ docker buildx imagetools inspect ghcr.io/quenchworks/images/redis:{redis.appVers
         {tx.securityPolicy}
       </a>
     </section>
+    </div>
   </main>
   <Footer />
 </Base>
+
+<style>
+  .cves:has(input[value='fix']:checked) tr[data-fix='none'], .cves:has(input[value='none']:checked) tr[data-fix='fix'] { display: none; }
+</style>

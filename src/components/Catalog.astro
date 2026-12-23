@@ -1,5 +1,6 @@
 ---
-// Home: the index of the catalog. Every chart category with its count, each one a link.
+// Home: the catalog as a relief map. The twelve biggest categories are hills, as high as their chart count; every
+// category is a link. Phones get the plain index, where a finger can hit a line.
 import { listedCharts, chartCount } from '../data/charts';
 import { availableCount } from '../data/images';
 import { slugify } from '../data/slugify';
@@ -12,9 +13,12 @@ const l = (p: string) => localizeUrl(lang, p);
 const counts = new Map<string, number>();
 for (const c of listedCharts) counts.set(c.category, (counts.get(c.category) ?? 0) + 1);
 const categories = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+// where each hill stands, biggest first: far enough apart that no label meets another
+const PLACES = [[0.27, 0.48], [0.66, 0.29], [0.5, 0.71], [0.87, 0.72], [0.07, 0.2], [0.46, 0.15], [0.91, 0.2], [0.7, 0.79], [0.07, 0.8], [0.37, 0.89], [0.8, 0.47], [0.53, 0.44]];
+const hills = categories.slice(0, PLACES.length).map(([label, n], i) => ({ label, n, x: PLACES[i][0], y: PLACES[i][1], apps: listedCharts.filter((c) => c.category === label).slice(0, 7).map((c) => c.name).join(', ') }));
 ---
 
-<section class="mx-auto max-w-7xl px-5 py-20 sm:py-28">
+<section class="catalog mx-auto max-w-7xl px-5 py-20 sm:py-28">
   <div class="grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
     <h2 class="max-w-[14ch] text-balance text-3xl leading-[1.05] sm:text-5xl">{t('catalog.title')}</h2>
     <p class="max-w-[65ch] text-pretty leading-relaxed text-ash">
@@ -24,6 +28,17 @@ const categories = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(
       <a href={l('/images')} class="plain-link">{t('catalog.bodyImages')}</a>.
     </p>
   </div>
+  <nav class="relief relative mt-10 hidden aspect-[2.3/1] border border-keyline lg:block" aria-label={t('home.relief.label')} data-relief={JSON.stringify(hills.map(({ x, y, n }) => ({ x, y, n })))}>
+    <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+    {hills.map(({ label, n, x, y, apps }) => (
+      <a href={l(`/charts/category/${slugify(label)}`)} data-apps={`${categoryName(lang, label)}: ${apps}${n > 7 ? ', …' : ''}`} class="peak absolute flex flex-col items-center px-2 py-1 text-center" style={`inset-inline-start:${x * 100}%;top:${y * 100}%`}>
+        <span class="peak-mark" aria-hidden="true"></span>
+        <span class="text-sm font-semibold leading-tight text-paper">{categoryName(lang, label)}</span>
+        <span class="font-mono text-xs tabular-nums text-paper">{n}</span>
+      </a>
+    ))}
+  </nav>
+  <p data-note class="relief mt-3 hidden truncate text-sm text-ash lg:block">{t('home.relief.note')}</p>
   {[categories.slice(0, 12), categories.slice(12)].map((list, rest) => {
     const items = (
       <ul class="gap-x-10 border-t border-keyline sm:columns-2 lg:columns-4">
@@ -42,6 +57,32 @@ const categories = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(
         <summary class="w-fit cursor-pointer py-2 font-semibold text-paper hover:text-route">{t('home.categories.all')} <span class="font-mono text-sm tabular-nums text-ash">{categories.length}</span></summary>
         <div class="mt-3">{items}</div>
       </details>
-    ) : <div class="mt-10">{items}</div>;
+    ) : <div class="index mt-10 lg:hidden">{items}</div>;
   })}
 </section>
+
+<script>
+  import { drawRelief } from '../lib/relief';
+  const map = document.querySelector<HTMLElement>('[data-relief]');
+  const canvas = map?.querySelector('canvas');
+  if (map && canvas) {
+    const light = drawRelief(canvas, JSON.parse(map.dataset.relief!));
+    if (!light) map.closest('section')!.dataset.flat = ''; // no WebGL2: the plain index instead of an empty sheet
+    const note = document.querySelector<HTMLElement>('[data-note]')!, rest = note.textContent;
+    map.querySelectorAll('a').forEach((a, i) => {
+      for (const on of ['pointerenter', 'focus']) a.addEventListener(on, () => { light?.(i); note.textContent = a.dataset.apps!; });
+      for (const off of ['pointerleave', 'blur']) a.addEventListener(off, () => { light?.(-1); note.textContent = rest; });
+    });
+  }
+</script>
+
+<style>
+  .catalog[data-flat] .relief { display: none; }
+  .catalog[data-flat] .index { display: block; }
+  .peak { translate: -50% -0.6rem; max-width: 11rem; }
+  :global([dir='rtl']) .peak { translate: 50% -0.6rem; }
+  /* a halo of the ground colour keeps the name readable over the lines, as map lettering does */
+  .peak span { text-shadow: 0 0 3px var(--qw-graphite), 0 0 3px var(--qw-graphite), 0 0 6px var(--qw-graphite), 0 0 6px var(--qw-graphite); }
+  .peak-mark { width: 0; height: 0; margin-bottom: 0.2rem; border: solid transparent; border-width: 0 0.3rem 0.5rem; border-bottom-color: var(--qw-paper); }
+  .peak:is(:hover, :focus-visible) span { color: var(--qw-route); }
+</style>
