@@ -66,6 +66,9 @@ const isLatest = versions.length === 0 || versions[0] === version;
 // The selected version's own digest, from the catalog lock: the pinned pull is what the tag above it resolves to.
 const digest = vmeta?.version === version ? vmeta.digest : undefined;
 const pinned = digest && `${image}@${digest}`;
+// The version its own chart runs: often an older line than the newest image.
+const chartDigest = charts.find((c) => c.slug === entry.slug)?.images?.find((i) => i.image.split('@')[0] === image)?.image.split('@')[1];
+const chartVersion = chartDigest && entry.versions?.find((v) => v.digest === chartDigest)?.version;
 
 const runsAs = runsAsLabel(entry.runsAs);
 
@@ -263,6 +266,7 @@ cosign verify-attestation --type https://spdx.dev/Document/v2.3 {verifyRef} \
       <section class="mt-8">
         <p class="text-sm font-semibold text-paper">{t('detail.digest.heading')}</p>
         <pre class="mt-2 overflow-x-auto rounded-lg border border-line bg-graphite p-3 font-mono text-xs text-paper"><code>{digest}</code></pre>
+        {chartVersion && <p class="mt-2 text-sm text-paper">{chartDigest === digest ? t('detail.digest.inChart') : t('detail.digest.chartOther').replace('{v}', chartVersion)}</p>}
         <p class="mt-2 text-xs text-ash">{t('detail.digest.note')}</p>
       </section>
     )}

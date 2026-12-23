@@ -27,8 +27,12 @@ export default {
   'chart.deployNote':
     'El chart fija su imagen por este digest firmado, así que nunca tienes que rastrearlo tú mismo. Las firmas, el SBOM y la procedencia se adjuntan al mismo digest.',
   'chart.own.summary': 'Usa tu propia imagen, usuario o grupo',
-  'chart.own.intro': 'Cada chart acepta tu imagen en lugar de la nuestra y la ejecuta con el usuario y el grupo que elijas. Rellena lo que necesites; el comando se actualiza mientras escribes. Nada sale de esta página.',
+  'chart.own.intro': 'Este chart acepta tu imagen en lugar de la nuestra y la ejecuta con el usuario y el grupo que elijas. Rellena lo que necesites; el comando se actualiza mientras escribes. Nada sale de esta página.',
   'chart.own.repository': 'Repositorio de la imagen',
+  'chart.install.needs': 'Define esto primero:',
+  'chart.install.needsLink': 'Ver los ajustes',
+  'chart.own.digestOnly': 'Digest',
+  'chart.own.needDigestPin': 'Añade un digest para usar tu repositorio',
   'chart.own.tag': 'Etiqueta',
   'chart.own.digest': 'Digest (tiene prioridad sobre la etiqueta)',
   'chart.own.needDigest': 'sha256: y 64 dígitos hexadecimales',

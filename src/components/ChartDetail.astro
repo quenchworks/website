@@ -9,6 +9,7 @@ import ChartHistoryRows from '../components/ChartHistoryRows.astro';
 import { ghcr, CHART_VERSION_PAGES, type ChartEntry } from '../data/charts';
 import chartVersions from '../data/chart-versions.json';
 import chartValues from '../data/chart-values.json';
+import chartInstalls from '../data/chart-installs.json';
 import { images, runsAsLabel } from '../data/images';
 import security from '../data/security.json';
 import DetailHead from '../components/DetailHead.astro';
@@ -141,13 +142,10 @@ const valueRows = (isLatest ? ((chartValues as unknown as Record<string, ValueRo
 // values.yaml says itself whether a missing password is generated
 const generated = valueRows.some(([, , note]) => /password[^.]*\b(is|are|gets?) (auto-?)?generated|generates? (a|the) (random |strong )?password/i.test(note ?? ''));
 const valueSections = [...Map.groupBy(valueRows, ([k]) => k.split('.')[0])];
-// One command for the two things nearly everybody sets first. Databases keep storage under primary.persistence.
-const hasKey = (k: string) => valueRows.some(([key]) => key === k);
-const sizeKey = ['primary.persistence.size', 'persistence.size'].find(hasKey);
-const sets = [
-  ...(hasKey('auth.password') ? ["--set auth.password='change-me'"] : []),
-  ...(sizeKey ? [`--set ${sizeKey}=20Gi`] : []),
-];
+// What `helm template` made of this chart (scripts/check-chart-installs.mjs): what it needs first, which of the usual
+// settings do something, and whether it takes another image.
+const install = isLatest ? (chartInstalls as Record<string, { needs?: { says?: string; keys?: string[] }; sets?: string[]; own?: string[] }>)[entry.slug] : undefined;
+const sets = (install?.sets ?? []).map((k) => `--set ${k}=${k === 'auth.password' ? 'change-me-please' : '20Gi'}`);
 const setCommand = isLatest && sets.length ? [`helm install my-${entry.slug} ${installRef} --version ${version}`, ...sets].join(' \\\n  ') : undefined;
 
 const ld = {
@@ -170,7 +168,7 @@ const ld = {
       doubled the Pagefind fragments past Cloudflare Pages' 20,000-file cap. */}
   <main class="mx-auto max-w-7xl px-5 py-16" data-pagefind-body={isLatest ? '' : undefined} data-pagefind-meta={isLatest ? `title:${entry.name} chart` : undefined}>
     {isLatest && <span hidden data-pagefind-meta="type:Chart"></span>}
-    <DetailHead section="charts" label={isLatest ? t('chart.install.heading') : `${t('chart.install.labelPinnedPre')} ${version})`} name={entry.name} suffix={isLatest ? '' : ` ${version}`} category={entry.category} summary={summary} english={!translated(lang, 'charts', entry.slug)} command={`helm install my-${entry.slug} ${installRef} \\\n  --version ${version}`}>
+    <DetailHead section="charts" label={isLatest ? t('chart.install.heading') : `${t('chart.install.labelPinnedPre')} ${version})`} name={entry.name} suffix={isLatest ? '' : ` ${version}`} category={entry.category} summary={summary} english={!translated(lang, 'charts', entry.slug)} command={`helm install my-${entry.slug} ${installRef} \\\n  --version ${version}`} needs={install?.needs}>
       <span>{t('detail.badge.digestPinned')}</span>
       <a href={l('/docs/verify')} class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.cosignSigned')}</a>
       <a href={l('/docs/sbom')} class="underline decoration-line underline-offset-4 hover:text-route">{t('detail.badge.spdxSbom')}</a>
@@ -243,7 +241,7 @@ const ld = {
         {t('chart.install.intro')}
       </p>
 
-      {isLatest && <OwnImage slug={entry.slug} installRef={installRef} version={version} />}
+      {install?.own && <OwnImage slug={entry.slug} installRef={installRef} version={version} takesTag={install.own.includes('tag')} />}
 
       {isLatest && deployed.length > 0 && (
         <>

@@ -14,7 +14,11 @@ export default {
   'detail.badge.nonroot': 'sin root',
   'detail.badge.digestPinned': 'fijado por digest',
   'detail.badge.rebuilt': 'Reconstruida ',
-  'detail.digest.heading': 'Digest actual (desplegado por el chart)',
+  'detail.digest.heading': 'Digest de esta versión',
+  'detail.digest.inChart': 'El chart despliega este digest.',
+  'detail.digest.chartOther': 'El chart despliega {v}, no esta versión.',
+  'detail.copied': 'Copiado',
+  'detail.copyFailed': 'El navegador bloquea la copia: el texto está seleccionado, pulsa Ctrl+C',
   'detail.digest.note':
     'Las firmas, el SBOM y la procedencia se adjuntan a este digest. Fíjate a él para descargas reproducibles y a prueba de manipulaciones.',
   'detail.meta.image': 'Imagen',

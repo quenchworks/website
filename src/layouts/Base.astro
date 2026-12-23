@@ -171,6 +171,7 @@ const jsonLd = {
       {t('a11y.skipToContent')}
     </a>
     <slot />
+    <p id="said" class="sr-only" role="status" data-done={t('detail.copied')} data-failed={t('detail.copyFailed')}></p>
 
     <script>
       // Copy buttons on every code block. Progressive enhancement: adds a button to
@@ -179,6 +180,8 @@ const jsonLd = {
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
       const CHECK =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      const said = document.querySelector<HTMLElement>('#said')!;
 
       for (const pre of document.querySelectorAll('pre')) {
         // Expressive Code blocks render their own copy button; skip them so we
@@ -199,14 +202,34 @@ const jsonLd = {
           try {
             await navigator.clipboard.writeText(text.trim());
             btn.classList.add('copied', 'text-paper');
+            said.textContent = said.dataset.done!;
             clearTimeout(back);
-            back = window.setTimeout(() => btn.classList.remove('copied', 'text-paper'), 1500);
+            back = window.setTimeout(() => { btn.classList.remove('copied', 'text-paper'); said.textContent = ''; }, 1500);
           } catch {
-            /* clipboard unavailable; no-op */
+            // no clipboard here: say so, and select the text so one key copies it
+            said.textContent = said.dataset.failed!;
+            getSelection()?.selectAllChildren(pre.querySelector('code') ?? pre);
           }
         });
         pre.appendChild(btn);
       }
+
+      // While the page or the theme cross-fades, the browser gives every click to <html>. Finish the animation at once
+      // and pass the click to what was under the pointer.
+      document.addEventListener('click', (e) => {
+        const root = document.documentElement;
+        if (e.target !== root || !e.isTrusted || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        (document as Document & { activeViewTransition?: ViewTransition | null }).activeViewTransition?.skipTransition();
+        const until = performance.now() + 400;
+        const pass = () => {
+          const el = document.elementFromPoint(e.clientX, e.clientY);
+          if (el === root && performance.now() < until) return void requestAnimationFrame(pass);
+          const target = el?.closest<HTMLElement>('a, button, summary, label, input, select, textarea');
+          if (target?.matches('input, select, textarea')) target.focus();
+          target?.click();
+        };
+        requestAnimationFrame(pass);
+      });
 
       // The name of the app that was clicked travels to the heading of its page (global.css).
       document.addEventListener('click', (e) => {

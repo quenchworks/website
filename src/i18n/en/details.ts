@@ -14,7 +14,11 @@ export default {
   'detail.badge.nonroot': 'nonroot',
   'detail.badge.digestPinned': 'digest pinned',
   'detail.badge.rebuilt': 'Rebuilt ',
-  'detail.digest.heading': 'Current digest (deployed by the chart)',
+  'detail.digest.heading': 'Digest of this version',
+  'detail.digest.inChart': 'The chart deploys this digest.',
+  'detail.digest.chartOther': 'The chart deploys {v}, not this version.',
+  'detail.copied': 'Copied',
+  'detail.copyFailed': 'Copying is blocked: the text is selected, press Ctrl+C',
   'detail.digest.note':
     'Signatures, the SBOM, and provenance all attach to this digest. Pin to it for reproducible, tamper-evident pulls.',
   'detail.meta.image': 'Image',

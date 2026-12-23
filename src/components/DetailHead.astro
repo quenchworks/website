@@ -17,8 +17,10 @@ interface Props {
   command: string;
   /** The same command by digest, shown under it. */
   pinned?: string;
+  /** Why the command does not work as it stands: the chart's own words, or the settings it wants. */
+  needs?: { says?: string; keys?: string[] };
 }
-const { section, label, name, suffix = '', category, summary, english, command, pinned } = Astro.props;
+const { section, label, name, suffix = '', category, summary, english, command, pinned, needs } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
@@ -37,6 +39,13 @@ const l = (p: string) => localizeUrl(lang, p);
   <div class="min-w-0">
     <p class="text-sm font-semibold text-paper">{label}</p>
     <pre class="mt-2 whitespace-pre-wrap break-words border border-keyline bg-graphite p-4 pe-14 font-mono text-sm leading-relaxed text-paper"><code>{command}</code></pre>
+    {needs && (
+      <p class="mt-3 border-s-2 border-amber-500 ps-3 text-sm leading-relaxed text-paper">
+        <b>{t('chart.install.needs')}</b>{' '}
+        {needs.says ? <bdi lang="en" class="wrap-anywhere">{needs.says}</bdi> : needs.keys?.map((k, i) => <>{i > 0 && ' '}<code class="font-mono" dir="ltr">{k}</code></>)}{' '}
+        <a href="#chart-values" class="plain-link">{t('chart.install.needsLink')}</a>
+      </p>
+    )}
     {pinned && (
       <details class="mt-2 text-sm text-ash">
         <summary class="disclosure cursor-pointer py-1 font-semibold hover:text-route">{t('detail.pull.pinned')}</summary>

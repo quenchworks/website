@@ -14,7 +14,11 @@ export default {
   'detail.badge.nonroot': 'بدون صلاحيات الجذر',
   'detail.badge.digestPinned': 'مثبّتة بالبصمة',
   'detail.badge.rebuilt': 'أُعيد بناؤها ',
-  'detail.digest.heading': 'البصمة الحالية (التي ينشرها المخطط)',
+  'detail.digest.heading': 'بصمة هذا الإصدار',
+  'detail.digest.inChart': 'ينشر المخطط هذه البصمة.',
+  'detail.digest.chartOther': 'ينشر المخطط {v} وليس هذا الإصدار.',
+  'detail.copied': 'تم النسخ',
+  'detail.copyFailed': 'المتصفح يمنع النسخ: النص محدَّد، اضغط Ctrl+C',
   'detail.digest.note':
     'تُرفَق التواقيع وقائمة المكوّنات والمنشأ جميعها بهذه البصمة. ثبّت عليها لعمليات سحب قابلة للتكرار ومقاومة للعبث.',
   'detail.meta.image': 'الصورة',

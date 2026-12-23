@@ -27,8 +27,12 @@ export default {
   'chart.deployNote':
     'The chart pins its image by this signed digest, so you never track it yourself. Signatures, SBOM, and provenance attach to the same digest.',
   'chart.own.summary': 'Use your own image, user or group',
-  'chart.own.intro': 'Every chart takes your image in place of ours and runs it as the user and group you choose. Fill in what you need; the command updates as you type. Nothing leaves this page.',
+  'chart.own.intro': 'This chart takes your image in place of ours and runs it as the user and group you choose. Fill in what you need; the command updates as you type. Nothing leaves this page.',
   'chart.own.repository': 'Image repository',
+  'chart.install.needs': 'Set this first:',
+  'chart.install.needsLink': 'See the settings',
+  'chart.own.digestOnly': 'Digest',
+  'chart.own.needDigestPin': 'Add a digest to use your repository',
   'chart.own.tag': 'Tag',
   'chart.own.digest': 'Digest (overrides the tag)',
   'chart.own.needDigest': 'sha256: then 64 hex digits',

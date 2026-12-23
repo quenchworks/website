@@ -16,10 +16,14 @@ type Dict = Record<ContentKind, Record<string, string>>;
 
 const dicts: Record<Lang, Dict> = { en, ar: ar as Dict, es: es as Dict };
 
+/** The translation; a chart described with its image's own words takes the image's translation. */
+const local = (lang: Lang, kind: ContentKind, key: string): string | undefined =>
+  dicts[lang][kind][key] || (kind === 'charts' && dicts.en.charts[key] === dicts.en.images[key] ? dicts[lang].images[key] : undefined);
+
 /** Catalog item text in `lang`; a key the locale has not translated yet reads the English entry. */
 export function localizedSummary(lang: Lang, kind: ContentKind, key: string): string {
-  return dicts[lang][kind][key] || dicts.en[kind][key];
+  return local(lang, kind, key) || dicts.en[kind][key];
 }
 
 /** False when `localizedSummary` falls back to English, so the page can mark that text as English. */
-export const translated = (lang: Lang, kind: ContentKind, key: string): boolean => lang === 'en' || !!dicts[lang][kind][key];
+export const translated = (lang: Lang, kind: ContentKind, key: string): boolean => lang === 'en' || !!local(lang, kind, key);
