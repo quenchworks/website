@@ -66,7 +66,7 @@ const next = current >= 0 && current < flat.length - 1 ? flat[current + 1] : nul
     <aside class="mb-10 lg:mb-0">
       {/* one menu, twice in the page: closed behind a summary on phones, a sticky column from lg up */}
       <details class="border-y border-line lg:hidden">
-        <summary class="cursor-pointer py-3 text-sm font-semibold text-paper">{t('docs.menu')}</summary>
+        <summary class="disclosure cursor-pointer py-3 text-sm font-semibold text-paper">{t('docs.menu')}</summary>
         <div class="pb-4"><DocsMenu {...menu} /></div>
       </details>
       <div class="hidden lg:sticky lg:top-24 lg:block"><DocsMenu {...menu} /></div>
@@ -77,7 +77,7 @@ const next = current >= 0 && current < flat.length - 1 ? flat[current + 1] : nul
         {docTitle && <h1>{docTitle}</h1>}
         {outline.length > 2 && (
           <details class="mt-6 border-y border-line xl:hidden" data-pagefind-ignore>
-            <summary class="cursor-pointer py-3 text-sm font-semibold text-paper">{t('docs.outline')}</summary>
+            <summary class="disclosure cursor-pointer py-3 text-sm font-semibold text-paper">{t('docs.outline')}</summary>
             <ol class="space-y-2 pb-4 text-sm">{outline.map((h) => <li><a class="text-ash hover:text-paper" href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
           </details>
         )}

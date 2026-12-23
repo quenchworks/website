@@ -135,7 +135,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
       <a
         href={x.href}
         aria-current={x.key === tab ? 'page' : undefined}
-        class={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold max-sm:px-2.5 transition-colors duration-200 ${x.key === tab ? 'border-paper text-paper' : 'border-transparent text-ash hover:text-paper'}`}
+        class={`relative -mb-px border-b-2 border-transparent px-4 py-2 text-sm font-semibold max-sm:px-2.5 transition-colors duration-200 ${x.key === tab ? 'tab-now text-paper' : 'text-ash hover:text-paper'}`}
       >{x.label}</a>
     ))}
   </nav>
@@ -230,7 +230,8 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
 <div class="mb-4 flex min-h-5 flex-wrap items-center justify-between gap-4">
   {/* role="status" (implicit aria-live="polite") so the match count is announced
       when typing/filtering changes it, instead of updating silently. */}
-  <p class="text-sm text-ash" id="result-count" role="status"></p>
+  {/* the status holds the final number; the one that counts is for the eye only */}
+  <p class="text-sm tabular-nums text-ash"><span class="sr-only" id="result-count" role="status"></span><span id="result-shown" aria-hidden="true"></span></p>
   <p class="hidden flex items-center gap-3 text-sm text-ash" id="no-results">
     <span>{isImages ? t('catalog.list.noMatchImages') : t('catalog.list.noMatchCharts')}</span>
     <button type="button" id="clear-filters" class="rounded border border-line px-2 py-0.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('catalog.list.clearFilters')}</button>
@@ -271,6 +272,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
 <script>
   import { esc, rowHTML, type CatalogEntry as Entry, type RowStrings } from '../lib/catalog-row';
   import { byMatch, suggestScore } from '../data/suggest';
+  import { counter, moveRows, rowTops, slideHighlight } from '../lib/motion';
 
   const dataEl = document.getElementById('catalog-data');
   const kind = dataEl?.getAttribute('data-kind') ?? 'charts';
@@ -302,6 +304,11 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   const noResults = document.getElementById('no-results');
   document.getElementById('search-site')?.addEventListener('click', () => document.dispatchEvent(new CustomEvent('qw:search', { detail: document.querySelector<HTMLInputElement>('#image-search, #chart-search')?.value.trim() ?? '' })));
   const count = document.getElementById('result-count');
+  const countShown = document.getElementById('result-shown');
+  let noun = '';
+  const countTo = counter((n) => { if (countShown) countShown.textContent = `${n} ${noun}`; });
+  const pressed = buttons[0]?.parentElement;
+  if (pressed) slideHighlight(pressed, '[aria-pressed="true"]');
   const clearFiltersBtn = document.getElementById('clear-filters');
 
   let activeFilter = 'all';
@@ -448,7 +455,16 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     return q !== '' || activeKind !== 'all' || !!ORDER[sort];
   }
 
-  function apply() {
+  // `move`: rows travel from where they are to their new place. Off for a page change,
+  // Back and the first render, where nothing on screen is being reordered.
+  function apply(move = true) {
+    const from = move ? rowTops(serverGrid?.classList.contains('hidden') ? filterGrid : serverGrid) : null;
+    render();
+    const grid = serverGrid?.classList.contains('hidden') ? filterGrid : serverGrid;
+    if (from && grid) moveRows(grid, from);
+  }
+
+  function render() {
     const q = (search?.value ?? '').trim().toLowerCase();
     if (byName) byName.textContent = q ? tMatch : tName;
 
@@ -463,6 +479,8 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
       letters?.classList.remove('hidden');
       noResults?.classList.add('hidden');
       if (count) count.textContent = '';
+      countTo(all.length);
+      if (countShown) countShown.textContent = '';
       return;
     }
 
@@ -507,8 +525,9 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
       filterPager.classList.toggle('hidden', matches.length === 0 || totalPages <= 1);
     }
     if (count) {
-      const noun = matches.length === 1 ? tResultOne : tResultMany;
+      noun = matches.length === 1 ? tResultOne : tResultMany;
       count.textContent = matches.length === 0 ? '' : `${matches.length} ${noun}`;
+      countTo(matches.length);
     }
   }
 
@@ -577,7 +596,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     if (!Number.isFinite(p) || p < 1) return;
     ev.preventDefault();
     currentPage = p; // NOT a filter change -- picking a page must not reset itself
-    apply();
+    apply(false);
     writeURL(currentState(), 'push');
   });
 
@@ -586,11 +605,11 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   // would fight the navigation.
   window.addEventListener('popstate', () => {
     syncControls(stateFromURL());
-    apply();
+    apply(false);
   });
 
   // Deep link on first load: adopt whatever q/status/cves/category/page the
   // URL carries before the first render of the filtered grid.
   syncControls(stateFromURL());
-  apply();
+  apply(false);
 </script>

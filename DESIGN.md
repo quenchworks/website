@@ -215,6 +215,7 @@ anywhere on the site is a private copy that needs deleting.
 - **The station table (`.stations`, `src/lib/catalog-row.ts`)**: one ruled row per app. The server and the
   browser render it with the same function. No icon, because every icon would be the same one.
 - **Detail pages**: `DetailHead` puts the one command at the top; facts sit in a ruled column beside the content.
+- **Motion**: 150 to 350ms, CSS first, helpers in `src/lib/motion.ts`, no library. Buttons press to 0.96 and spring back; a highlight slides to its new place; rows grow from their own summary and travel when re-sorted; icons turn into their other state. Every motion retargets from what is on screen, and none runs under `prefers-reduced-motion`. No hover-only effect on touch, no glow, no count-up of numbers that do not change.
 - **Dialogs**: native `<dialog>` with `showModal()`. The page behind an open dialog does not scroll (`global.css`).
 - **Cards**: graphite surface, 1px hairline, square. Never a card inside a card.
 - **Code blocks**: highlighted blocks in the docs stay dark in both themes, on Black Iris. A single command

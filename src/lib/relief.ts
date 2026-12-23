@@ -71,7 +71,7 @@ export function drawRelief(canvas: HTMLCanvasElement, hills: Hill[]) {
   const frame = (now: number) => {
     raf = 0;
     start ||= now;
-    const x = still.matches ? 1 : Math.min((now - start) / 1600, 1);
+    const x = still.matches ? 1 : Math.min((now - start) / 350, 1);
     grow = 1 - (1 - x) ** 4;
     let moving = x < 1;
     for (let i = 0; i < MAX; i++) {

@@ -251,6 +251,25 @@ const parts = (text: string) => text.split('`');
   <Footer />
 </Base>
 
+<script>
+  // Opening a row closes the open one above it. Hold the clicked row where it is while that one shrinks.
+  let hold = 0;
+  for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, () => cancelAnimationFrame(hold), { passive: true });
+  for (const summary of document.querySelectorAll<HTMLElement>('.row > summary')) {
+    summary.addEventListener('click', () => {
+      cancelAnimationFrame(hold);
+      const top = summary.getBoundingClientRect().top;
+      const end = performance.now() + 350;
+      const keep = () => {
+        const moved = summary.getBoundingClientRect().top - top;
+        if (Math.abs(moved) > 0.5) scrollBy({ top: moved, behavior: 'instant' });
+        if (performance.now() < end) hold = requestAnimationFrame(keep);
+      };
+      hold = requestAnimationFrame(keep);
+    });
+  }
+</script>
+
 <style>
   .row { border-bottom: 1px solid var(--color-line); }
   .row summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; align-items: baseline; padding: 0.7rem 0; cursor: pointer; list-style: none; }
@@ -265,7 +284,7 @@ const parts = (text: string) => text.split('`');
     .lead { grid-row: auto; grid-column: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .row[open] .lead { visibility: hidden; }
     .state { text-align: end; }
-    .chev { display: block; width: 0.9rem; align-self: center; color: var(--color-ash); }
+    .chev { display: block; width: 0.9rem; align-self: center; color: var(--color-ash); transition: rotate 0.28s ease-out; }
     .row[open] .chev { rotate: 180deg; }
     .body { padding-inline-start: 13.5rem; max-width: calc(75ch + 13.5rem); }
   }

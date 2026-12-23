@@ -90,8 +90,11 @@ const latest = listedImages
 
 <script>
   import { attachSuggest } from '../lib/suggest-box';
+  import { lean } from '../lib/motion';
   const field = document.querySelector<HTMLInputElement>('#home-search');
   if (field) attachSuggest(field, field, 0);
+  const stamp = field?.form?.querySelector<HTMLElement>('.btn-cta');
+  if (stamp) lean(stamp);
   // no app by that name: search the docs and the rest of the site instead of an empty catalog
   field?.form?.addEventListener('submit', (e) => {
     const query = field.value.trim();
