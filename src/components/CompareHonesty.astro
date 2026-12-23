@@ -1,11 +1,10 @@
 ---
-// Shared by the en/ar/es compare pages. part="live": catalog size and open fixable CVEs from the
-// same ArtifactHub scan the hero reads (held and end-of-life images left out, as there).
+// Shared by the en/ar/es compare pages. part="live": catalog size and open fixable findings, the
+// same number as in the hero.
 // part="short": what QuenchWorks does not offer.
 import { availableCount } from '../data/images';
 import { chartCount } from '../data/charts';
-import { counted } from '../data/support';
-import { fetchArtifactHub } from '../data/artifacthub';
+import { fixableFindings } from '../data/totals';
 import securityHistory from '../data/security-history.json';
 import { getLangFromUrl, localizeUrl } from '../i18n/ui';
 import { liveCopy, shortfalls, shortfallsHeading, pick } from '../data/compare';
@@ -16,13 +15,6 @@ interface Props {
 const { part } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const fill = (k: string, n: string | number) => pick(liveCopy[k], lang).replace('{n}', String(n));
-
-let fixable: number | null = null;
-if (part === 'live') {
-  const ah = await fetchArtifactHub();
-  const keys = Object.keys(ah).filter(counted);
-  if (keys.length > 0) fixable = keys.reduce((s, k) => s + (ah[k].security?.fixable ?? 0), 0);
-}
 ---
 
 {
@@ -31,14 +23,10 @@ if (part === 'live') {
       <span class="text-paper tabular-nums">{fill('images', availableCount)}</span>
       <span aria-hidden="true">·</span>
       <span class="text-paper tabular-nums">{fill('charts', chartCount)}</span>
-      {fixable !== null && (
-        <Fragment>
-          <span aria-hidden="true">·</span>
-          <span class="tabular-nums">{fill('fixable', fixable)}</span>
-          <span aria-hidden="true">·</span>
-          <time datetime={securityHistory.to}>{fill('scanned', securityHistory.to)}</time>
-        </Fragment>
-      )}
+      <span aria-hidden="true">·</span>
+      <span class="tabular-nums">{fill('fixable', fixableFindings)}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={securityHistory.to}>{fill('scanned', securityHistory.to)}</time>
       <a href={localizeUrl(lang, '/security')} class="text-paper underline underline-offset-4 hover:text-ash">
         {pick(liveCopy.report, lang)}
       </a>

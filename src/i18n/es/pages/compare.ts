@@ -310,7 +310,7 @@ const copy: Copy = {
   liveCopy: {
     images: '{n} imágenes',
     charts: '{n} charts firmados',
-    fixable: '{n} CVE corregibles abiertos en imágenes con soporte',
+    fixable: '{n} hallazgos corregibles abiertos en imágenes con soporte',
     scanned: 'escaneado el {n}',
     report: 'Informe de seguridad',
   },

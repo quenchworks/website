@@ -308,7 +308,7 @@ const copy = {
   liveCopy: {
     images: '{n} images',
     charts: '{n} signed charts',
-    fixable: '{n} fixable CVEs open in supported images',
+    fixable: '{n} fixable findings open in supported images',
     scanned: 'scanned {n}',
     report: 'Security report',
   },

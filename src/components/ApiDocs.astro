@@ -1,4 +1,5 @@
 ---
+import { openFindings as cveTotal } from '../data/totals';
 import { pageCopy } from '../i18n/copy';
 import type { Copy } from '../i18n/en/pages/api-docs';
 // The /api/docs page body, localized (en/ar/es) + with the live status badges
@@ -17,7 +18,6 @@ import { getLangFromUrl, localizeUrl } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const l = (p: string) => localizeUrl(lang, p);
-const cveTotal = Object.values(security as Record<string, { total: number }>).reduce((a, r) => a + r.total, 0);
 // Link the docs at a real record, one that actually has CVEs when the catalog has any,
 // so the example response isn't an empty list.
 const secEntries = Object.entries(security as Record<string, any>);
