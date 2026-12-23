@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { productLabel, type VexEntry } from '../data/vex';
+import { images } from '../data/images';
 import { useTranslations, localizeUrl, type Lang } from '../i18n/ui';
 
 const { lang, e } = Astro.props as { lang: Lang; e: VexEntry };
@@ -11,6 +12,8 @@ const l = (p: string) => localizeUrl(lang, p);
 // Status and justification are fixed OpenVEX enums; unknown values fall back to the raw token.
 const tr = (key: string, raw: string) => (t(key as any) ?? raw.replaceAll('_', ' '));
 const n = e.statements.length;
+// a VEX record can exist for an image that is not in the catalog (yet)
+const hasImage = images.some((i) => i.slug === e.slug);
 ---
 
 <Base title={t('vex.metaTitle').replace('{name}', e.name)} description={t('vex.detailDesc').replace('{name}', e.name)}>
@@ -26,7 +29,7 @@ const n = e.statements.length;
       {t('vex.detailIntro')}
     </p>
     <div class="mt-6 flex flex-wrap gap-2 font-mono text-xs uppercase tracking-widest">
-      <a href={l(`/images/${e.slug}`)} class="rounded-lg border border-line px-3.5 py-1.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('vex.image')}</a>
+      {hasImage && <a href={l(`/images/${e.slug}`)} class="rounded-lg border border-line px-3.5 py-1.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('vex.image')}</a>}
       <a href={`/${e.path}`} class="rounded-lg border border-line px-3.5 py-1.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('vex.json')}</a>
     </div>
     <p class="mt-3 break-all font-mono text-[11px] text-ash" dir="ltr">@id {e.id}</p>
