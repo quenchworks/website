@@ -4,7 +4,7 @@ const copy = {
   metaDescription: 'Open-source tools QuenchWorks builds and ships next to the catalog, each with a signed image and a Helm chart.',
   h1: 'Projects',
   lead: 'Tools we write ourselves, for problems we hit running the catalog. Each one ships the way the catalog does: a signed image, a Helm chart, and its source on GitHub.',
-  open: 'Read more',
+  open: 'Read about {name}',
   source: 'Source',
   chart: 'Helm chart',
   image: 'Container image',

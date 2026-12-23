@@ -6,7 +6,7 @@ const copy: Copy = {
   metaDescription: 'Herramientas de código abierto que QuenchWorks construye y publica junto al catálogo, cada una con una imagen firmada y un chart de Helm.',
   h1: 'Proyectos',
   lead: 'Herramientas que escribimos nosotros, para problemas que encontramos al operar el catálogo. Cada una se publica como el catálogo: una imagen firmada, un chart de Helm y su código en GitHub.',
-  open: 'Leer más',
+  open: 'Leer sobre {name}',
   source: 'Código',
   chart: 'Chart de Helm',
   image: 'Imagen de contenedor',

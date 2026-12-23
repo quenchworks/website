@@ -31,7 +31,7 @@ const l = (p: string) => localizeUrl(lang, p);
           </div>
           <p class="flex-1 text-[15px] leading-relaxed text-ash">{p.summary}</p>
           <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-            <a href={l(`/projects/${p.slug}`)} class="text-paper underline-offset-4 hover:text-route hover:underline">{tx.open}</a>
+            <a href={l(`/projects/${p.slug}`)} class="text-paper underline-offset-4 hover:text-route hover:underline">{tx.open.replace('{name}', p.name)}</a>
             <a href={`https://github.com/quenchworks/${p.slug}`} class="text-ash underline-offset-4 hover:text-paper hover:underline">{tx.source}</a>
           </div>
         </li>
