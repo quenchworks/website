@@ -3,258 +3,15 @@
   "version": "2.49.9",
   "tag": "ghcr.io/quenchworks/images/n8n:2.49.9",
   "critical": 0,
-  "high": 5,
-  "medium": 12,
+  "high": 0,
+  "medium": 4,
   "low": 0,
   "unknown": 0,
-  "total": 17,
-  "fixable": 13,
-  "grade": "D",
-  "score": 0,
+  "total": 4,
+  "fixable": 0,
+  "grade": "C",
+  "score": 84,
   "cves": [
-    {
-      "id": "CVE-2026-139876",
-      "severity": "HIGH",
-      "pkg": "axios",
-      "installed": "1.20.0",
-      "fixed": "1.21.0",
-      "title": "Axios 1.7.6 before 1.21.0 contains a prototype pollution gadget in the ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-139876",
-      "desc": "Axios 1.7.6 before 1.21.0 contains a prototype pollution gadget in the fetch adapter signal cleanup in lib/helpers/composeSignals.js that allows attackers to crash Node.js processes. Attackers who pollute Object.prototype.unsubscribe with a non-callable value trigger an uncaught TypeError during AbortSignal cleanup, terminating the process when no uncaughtException handler exists.",
-      "cvss": null,
-      "modified": "2026-12-04",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145164",
-      "severity": "HIGH",
-      "pkg": "domutils",
-      "installed": "2.8.0",
-      "fixed": "4.1.0",
-      "title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145164",
-      "desc": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability in getFeed() that allows remote attackers to crash Node.js processes by supplying feeds with nested items. Attackers can nest many item or entry elements around media:content elements, multiplying collected media objects and causing an uncatchable out-of-memory process termination.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "score": 7.5
-      },
-      "modified": "2026-12-09",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145164",
-      "severity": "HIGH",
-      "pkg": "domutils",
-      "installed": "3.2.2",
-      "fixed": "4.1.0",
-      "title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145164",
-      "desc": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability in getFeed() that allows remote attackers to crash Node.js processes by supplying feeds with nested items. Attackers can nest many item or entry elements around media:content elements, multiplying collected media objects and causing an uncatchable out-of-memory process termination.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "score": 7.5
-      },
-      "modified": "2026-12-09",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145165",
-      "severity": "HIGH",
-      "pkg": "domutils",
-      "installed": "2.8.0",
-      "fixed": "4.1.0",
-      "title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145165",
-      "desc": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in removeSubsets() that allows remote attackers to cause CPU exhaustion by supplying documents with many nested or sibling nodes. Attackers can submit crafted HTML or XML processed by css-select selectAll() or cheerio find() to block the Node.js event loop for seconds.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "score": 7.5
-      },
-      "modified": "2026-12-04",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145165",
-      "severity": "HIGH",
-      "pkg": "domutils",
-      "installed": "3.2.2",
-      "fixed": "4.1.0",
-      "title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145165",
-      "desc": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in removeSubsets() that allows remote attackers to cause CPU exhaustion by supplying documents with many nested or sibling nodes. Attackers can submit crafted HTML or XML processed by css-select selectAll() or cheerio find() to block the Node.js event loop for seconds.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "score": 7.5
-      },
-      "modified": "2026-12-04",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145156",
-      "severity": "MEDIUM",
-      "pkg": "sanitize-html",
-      "installed": "2.18.1",
-      "fixed": "2.18.2",
-      "title": "sanitize-html: SMIL attributeName extra-colon bypass (e.g. \"xlink:href:x\") allows javascript: URI injection (XSS); incomplete fix of GHSA-374f-7chj-9948",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145156",
-      "desc": "sanitize-html 2.17.7 before 2.18.2 contains a cross-site scripting vulnerability that allows attackers to bypass allowedSchemes by supplying SVG animation attributeName values with multiple colons. Attackers can submit markup like attributeName xlink:href:x with javascript: URLs in values, from, or to attributes, executing script when victims click the animated link.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-        "score": 4.7
-      },
-      "modified": "2026-12-07",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145158",
-      "severity": "MEDIUM",
-      "pkg": "domutils",
-      "installed": "2.8.0",
-      "fixed": "4.1.0",
-      "title": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145158",
-      "desc": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability in compareDocumentPosition() that takes quadratic time when building ancestor chains with unshift(). Attackers can supply HTML or XML documents with deeply nested elements that applications compare or sort via uniqueSort() to block the Node.js event loop.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "score": 5.3
-      },
-      "modified": "2026-12-09",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145158",
-      "severity": "MEDIUM",
-      "pkg": "domutils",
-      "installed": "3.2.2",
-      "fixed": "4.1.0",
-      "title": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145158",
-      "desc": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability in compareDocumentPosition() that takes quadratic time when building ancestor chains with unshift(). Attackers can supply HTML or XML documents with deeply nested elements that applications compare or sort via uniqueSort() to block the Node.js event loop.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "score": 5.3
-      },
-      "modified": "2026-12-09",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145166",
-      "severity": "MEDIUM",
-      "pkg": "domutils",
-      "installed": "2.8.0",
-      "fixed": "4.1.0",
-      "title": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145166",
-      "desc": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnerability in findOne(), existsOne() and getElementById() that allows attackers to exhaust the call stack with deeply nested documents. Attackers can supply HTML or XML with about 20,000 nested elements to trigger a RangeError, causing request failures or process termination.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "score": 5.3
-      },
-      "modified": "2026-12-07",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145166",
-      "severity": "MEDIUM",
-      "pkg": "domutils",
-      "installed": "3.2.2",
-      "fixed": "4.1.0",
-      "title": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145166",
-      "desc": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnerability in findOne(), existsOne() and getElementById() that allows attackers to exhaust the call stack with deeply nested documents. Attackers can supply HTML or XML with about 20,000 nested elements to trigger a RangeError, causing request failures or process termination.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "score": 5.3
-      },
-      "modified": "2026-12-07",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145167",
-      "severity": "MEDIUM",
-      "pkg": "domutils",
-      "installed": "2.8.0",
-      "fixed": "4.1.0",
-      "title": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145167",
-      "desc": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnerability in getText(), textContent() and innerText() in src/stringify.ts that allows attackers to exhaust the call stack. Attackers can supply HTML or XML documents with about 10,000 nested levels to trigger a RangeError, failing requests or terminating the Node.js process.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "score": 5.3
-      },
-      "modified": "2026-12-04",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145167",
-      "severity": "MEDIUM",
-      "pkg": "domutils",
-      "installed": "3.2.2",
-      "fixed": "4.1.0",
-      "title": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145167",
-      "desc": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnerability in getText(), textContent() and innerText() in src/stringify.ts that allows attackers to exhaust the call stack. Attackers can supply HTML or XML documents with about 10,000 nested levels to trigger a RangeError, failing requests or terminating the Node.js process.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "score": 5.3
-      },
-      "modified": "2026-12-04",
-      "targets": [
-        "Node.js"
-      ]
-    },
-    {
-      "id": "CVE-2026-145168",
-      "severity": "MEDIUM",
-      "pkg": "domutils",
-      "installed": "3.2.2",
-      "fixed": "4.1.0",
-      "title": "domutils 3.1.0 before 4.1.0 contains a quadratic-time denial of servic ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145168",
-      "desc": "domutils 3.1.0 before 4.1.0 contains a quadratic-time denial of service vulnerability in find() and findAll() caused by stack handling with unshift() and shift(). Attackers can supply deeply nested HTML or XML documents searched via filter(), getElements(), or getElementsByTagName() to block the Node.js event loop.",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "score": 5.3
-      },
-      "modified": "2026-12-09",
-      "targets": [
-        "Node.js"
-      ]
-    },
     {
       "id": "CVE-2024-1899",
       "severity": "MEDIUM",
@@ -333,258 +90,15 @@
       "version": "2.49.9",
       "tag": "ghcr.io/quenchworks/images/n8n:2.49.9",
       "critical": 0,
-      "high": 5,
-      "medium": 12,
+      "high": 0,
+      "medium": 4,
       "low": 0,
       "unknown": 0,
-      "total": 17,
-      "fixable": 13,
-      "grade": "D",
-      "score": 0,
+      "total": 4,
+      "fixable": 0,
+      "grade": "C",
+      "score": 84,
       "cves": [
-        {
-          "id": "CVE-2026-139876",
-          "severity": "HIGH",
-          "pkg": "axios",
-          "installed": "1.20.0",
-          "fixed": "1.21.0",
-          "title": "Axios 1.7.6 before 1.21.0 contains a prototype pollution gadget in the ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-139876",
-          "desc": "Axios 1.7.6 before 1.21.0 contains a prototype pollution gadget in the fetch adapter signal cleanup in lib/helpers/composeSignals.js that allows attackers to crash Node.js processes. Attackers who pollute Object.prototype.unsubscribe with a non-callable value trigger an uncaught TypeError during AbortSignal cleanup, terminating the process when no uncaughtException handler exists.",
-          "cvss": null,
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145164",
-          "severity": "HIGH",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145164",
-          "desc": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability in getFeed() that allows remote attackers to crash Node.js processes by supplying feeds with nested items. Attackers can nest many item or entry elements around media:content elements, multiplying collected media objects and causing an uncatchable out-of-memory process termination.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145164",
-          "severity": "HIGH",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145164",
-          "desc": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability in getFeed() that allows remote attackers to crash Node.js processes by supplying feeds with nested items. Attackers can nest many item or entry elements around media:content elements, multiplying collected media objects and causing an uncatchable out-of-memory process termination.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145165",
-          "severity": "HIGH",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145165",
-          "desc": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in removeSubsets() that allows remote attackers to cause CPU exhaustion by supplying documents with many nested or sibling nodes. Attackers can submit crafted HTML or XML processed by css-select selectAll() or cheerio find() to block the Node.js event loop for seconds.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145165",
-          "severity": "HIGH",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145165",
-          "desc": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in removeSubsets() that allows remote attackers to cause CPU exhaustion by supplying documents with many nested or sibling nodes. Attackers can submit crafted HTML or XML processed by css-select selectAll() or cheerio find() to block the Node.js event loop for seconds.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145156",
-          "severity": "MEDIUM",
-          "pkg": "sanitize-html",
-          "installed": "2.18.1",
-          "fixed": "2.18.2",
-          "title": "sanitize-html: SMIL attributeName extra-colon bypass (e.g. \"xlink:href:x\") allows javascript: URI injection (XSS); incomplete fix of GHSA-374f-7chj-9948",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145156",
-          "desc": "sanitize-html 2.17.7 before 2.18.2 contains a cross-site scripting vulnerability that allows attackers to bypass allowedSchemes by supplying SVG animation attributeName values with multiple colons. Attackers can submit markup like attributeName xlink:href:x with javascript: URLs in values, from, or to attributes, executing script when victims click the animated link.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-            "score": 4.7
-          },
-          "modified": "2026-12-07",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145158",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145158",
-          "desc": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability in compareDocumentPosition() that takes quadratic time when building ancestor chains with unshift(). Attackers can supply HTML or XML documents with deeply nested elements that applications compare or sort via uniqueSort() to block the Node.js event loop.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145158",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145158",
-          "desc": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability in compareDocumentPosition() that takes quadratic time when building ancestor chains with unshift(). Attackers can supply HTML or XML documents with deeply nested elements that applications compare or sort via uniqueSort() to block the Node.js event loop.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145166",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145166",
-          "desc": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnerability in findOne(), existsOne() and getElementById() that allows attackers to exhaust the call stack with deeply nested documents. Attackers can supply HTML or XML with about 20,000 nested elements to trigger a RangeError, causing request failures or process termination.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-07",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145166",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145166",
-          "desc": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnerability in findOne(), existsOne() and getElementById() that allows attackers to exhaust the call stack with deeply nested documents. Attackers can supply HTML or XML with about 20,000 nested elements to trigger a RangeError, causing request failures or process termination.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-07",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145167",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145167",
-          "desc": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnerability in getText(), textContent() and innerText() in src/stringify.ts that allows attackers to exhaust the call stack. Attackers can supply HTML or XML documents with about 10,000 nested levels to trigger a RangeError, failing requests or terminating the Node.js process.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145167",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145167",
-          "desc": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnerability in getText(), textContent() and innerText() in src/stringify.ts that allows attackers to exhaust the call stack. Attackers can supply HTML or XML documents with about 10,000 nested levels to trigger a RangeError, failing requests or terminating the Node.js process.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145168",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 3.1.0 before 4.1.0 contains a quadratic-time denial of servic ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145168",
-          "desc": "domutils 3.1.0 before 4.1.0 contains a quadratic-time denial of service vulnerability in find() and findAll() caused by stack handling with unshift() and shift(). Attackers can supply deeply nested HTML or XML documents searched via filter(), getElements(), or getElementsByTagName() to block the Node.js event loop.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
         {
           "id": "CVE-2024-1899",
           "severity": "MEDIUM",
@@ -663,258 +177,15 @@
       "version": "2.48.8",
       "tag": "ghcr.io/quenchworks/images/n8n:2.48.8",
       "critical": 0,
-      "high": 5,
-      "medium": 12,
+      "high": 0,
+      "medium": 4,
       "low": 0,
       "unknown": 0,
-      "total": 17,
-      "fixable": 13,
-      "grade": "D",
-      "score": 0,
+      "total": 4,
+      "fixable": 0,
+      "grade": "C",
+      "score": 84,
       "cves": [
-        {
-          "id": "CVE-2026-139876",
-          "severity": "HIGH",
-          "pkg": "axios",
-          "installed": "1.20.0",
-          "fixed": "1.21.0",
-          "title": "Axios 1.7.6 before 1.21.0 contains a prototype pollution gadget in the ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-139876",
-          "desc": "Axios 1.7.6 before 1.21.0 contains a prototype pollution gadget in the fetch adapter signal cleanup in lib/helpers/composeSignals.js that allows attackers to crash Node.js processes. Attackers who pollute Object.prototype.unsubscribe with a non-callable value trigger an uncaught TypeError during AbortSignal cleanup, terminating the process when no uncaughtException handler exists.",
-          "cvss": null,
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145164",
-          "severity": "HIGH",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145164",
-          "desc": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability in getFeed() that allows remote attackers to crash Node.js processes by supplying feeds with nested items. Attackers can nest many item or entry elements around media:content elements, multiplying collected media objects and causing an uncatchable out-of-memory process termination.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145164",
-          "severity": "HIGH",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145164",
-          "desc": "domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability in getFeed() that allows remote attackers to crash Node.js processes by supplying feeds with nested items. Attackers can nest many item or entry elements around media:content elements, multiplying collected media objects and causing an uncatchable out-of-memory process termination.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145165",
-          "severity": "HIGH",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145165",
-          "desc": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in removeSubsets() that allows remote attackers to cause CPU exhaustion by supplying documents with many nested or sibling nodes. Attackers can submit crafted HTML or XML processed by css-select selectAll() or cheerio find() to block the Node.js event loop for seconds.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145165",
-          "severity": "HIGH",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in remov ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145165",
-          "desc": "domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in removeSubsets() that allows remote attackers to cause CPU exhaustion by supplying documents with many nested or sibling nodes. Attackers can submit crafted HTML or XML processed by css-select selectAll() or cheerio find() to block the Node.js event loop for seconds.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145156",
-          "severity": "MEDIUM",
-          "pkg": "sanitize-html",
-          "installed": "2.18.1",
-          "fixed": "2.18.2",
-          "title": "sanitize-html: SMIL attributeName extra-colon bypass (e.g. \"xlink:href:x\") allows javascript: URI injection (XSS); incomplete fix of GHSA-374f-7chj-9948",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145156",
-          "desc": "sanitize-html 2.17.7 before 2.18.2 contains a cross-site scripting vulnerability that allows attackers to bypass allowedSchemes by supplying SVG animation attributeName values with multiple colons. Attackers can submit markup like attributeName xlink:href:x with javascript: URLs in values, from, or to attributes, executing script when victims click the animated link.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-            "score": 4.7
-          },
-          "modified": "2026-12-07",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145158",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145158",
-          "desc": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability in compareDocumentPosition() that takes quadratic time when building ancestor chains with unshift(). Attackers can supply HTML or XML documents with deeply nested elements that applications compare or sort via uniqueSort() to block the Node.js event loop.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145158",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145158",
-          "desc": "domutils 1.5.0 before 4.1.0 contains a denial of service vulnerability in compareDocumentPosition() that takes quadratic time when building ancestor chains with unshift(). Attackers can supply HTML or XML documents with deeply nested elements that applications compare or sort via uniqueSort() to block the Node.js event loop.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145166",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145166",
-          "desc": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnerability in findOne(), existsOne() and getElementById() that allows attackers to exhaust the call stack with deeply nested documents. Attackers can supply HTML or XML with about 20,000 nested elements to trigger a RangeError, causing request failures or process termination.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-07",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145166",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145166",
-          "desc": "domutils 1.0.0 before 4.1.0 contains an uncontrolled recursion vulnerability in findOne(), existsOne() and getElementById() that allows attackers to exhaust the call stack with deeply nested documents. Attackers can supply HTML or XML with about 20,000 nested elements to trigger a RangeError, causing request failures or process termination.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-07",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145167",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "2.8.0",
-          "fixed": "4.1.0",
-          "title": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145167",
-          "desc": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnerability in getText(), textContent() and innerText() in src/stringify.ts that allows attackers to exhaust the call stack. Attackers can supply HTML or XML documents with about 10,000 nested levels to trigger a RangeError, failing requests or terminating the Node.js process.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145167",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnera ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145167",
-          "desc": "domutils 1.1.0 before 4.1.0 contains an uncontrolled recursion vulnerability in getText(), textContent() and innerText() in src/stringify.ts that allows attackers to exhaust the call stack. Attackers can supply HTML or XML documents with about 10,000 nested levels to trigger a RangeError, failing requests or terminating the Node.js process.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-04",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-145168",
-          "severity": "MEDIUM",
-          "pkg": "domutils",
-          "installed": "3.2.2",
-          "fixed": "4.1.0",
-          "title": "domutils 3.1.0 before 4.1.0 contains a quadratic-time denial of servic ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145168",
-          "desc": "domutils 3.1.0 before 4.1.0 contains a quadratic-time denial of service vulnerability in find() and findAll() caused by stack handling with unshift() and shift(). Attackers can supply deeply nested HTML or XML documents searched via filter(), getElements(), or getElementsByTagName() to block the Node.js event loop.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-09",
-          "targets": [
-            "Node.js"
-          ]
-        },
         {
           "id": "CVE-2024-1899",
           "severity": "MEDIUM",
@@ -992,6 +263,93 @@
     {
       "version": "2.40.7",
       "tag": "ghcr.io/quenchworks/images/n8n:2.40.7",
+      "critical": 0,
+      "high": 0,
+      "medium": 4,
+      "low": 0,
+      "unknown": 0,
+      "total": 4,
+      "fixable": 0,
+      "grade": "C",
+      "score": 84,
+      "cves": [
+        {
+          "id": "CVE-2024-1899",
+          "severity": "MEDIUM",
+          "pkg": "showdown",
+          "installed": "2.1.0",
+          "fixed": null,
+          "title": "Showdown vulnerable to Regular Expression Denial of Service (ReDoS) in link/anchor parsing",
+          "url": "https://avd.aquasec.com/nvd/cve-2024-1899",
+          "desc": "An issue in the anchors subparser of Showdownjs versions <= 2.1.0 could allow a remote attacker to cause denial of service conditions.\n",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "score": 5.3
+          },
+          "modified": "2026-06-17",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2025-57665",
+          "severity": "MEDIUM",
+          "pkg": "element-plus",
+          "installed": "2.4.3",
+          "fixed": null,
+          "title": "Element Plus Link component (el-link) implements insufficient input validation for the href attribute",
+          "url": "https://avd.aquasec.com/nvd/cve-2025-57665",
+          "desc": "Element Plus Link component (el-link) through 2.10.6 implements insufficient input validation for the href attribute, creating a security abstraction gap that obscures URL-based attack vectors. The component passes user-controlled href values directly to underlying anchor elements without protocol validation, URL sanitization, or security headers. This allows attackers to inject malicious URLs using dangerous protocols (javascript:, data:, file:) or redirect users to external malicious sites. While native HTML anchor elements present similar risks, UI component libraries bear additional responsibility for implementing security safeguards and providing clear risk documentation. The vulnerability enables XSS attacks, phishing campaigns, and open redirect exploits affecting applications that use Element Plus Link components with user-controlled or untrusted URL inputs.",
+          "cvss": null,
+          "modified": "2026-11-07",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-59710",
+          "severity": "MEDIUM",
+          "pkg": "showdown",
+          "installed": "2.1.0",
+          "fixed": null,
+          "title": "showdown: Showdown: Stored Cross-Site Scripting via unescaped table header ID attributes in markdown",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-59710",
+          "desc": "showdown contains a stored cross-site scripting vulnerability in the parseHeaders function of src/subParsers/makehtml/tables.js that fails to properly escape table header ID attributes. Attackers can inject arbitrary HTML and script-executing SVG elements through double-quote characters in markdown table headers, achieving stored XSS when untrusted markdown is rendered with the default github flavor configuration.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "score": 6.1
+          },
+          "modified": "2026-07-07",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-59711",
+          "severity": "MEDIUM",
+          "pkg": "showdown",
+          "installed": "2.1.0",
+          "fixed": null,
+          "title": "showdown: Showdown: Cross-site scripting via unescaped metadata title allows arbitrary code execution",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-59711",
+          "desc": "showdown contains a cross-site scripting vulnerability in metadata title handling that allows attackers to inject arbitrary HTML and JavaScript. When completeHTMLDocument option is enabled, unescaped less-than and greater-than characters in markdown frontmatter metadata are inserted directly into HTML title tags, enabling attackers to break out of the title context and execute malicious scripts in the rendered page.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "score": 6.1
+          },
+          "modified": "2026-10-25",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "chart:automation-stack",
+      "tag": "ghcr.io/quenchworks/images/n8n:chart:automation-stack",
       "critical": 0,
       "high": 5,
       "medium": 12,
