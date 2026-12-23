@@ -108,13 +108,13 @@
   },
   {
     "slug": "appsmith",
-    "path": "vex/appsmith/2026-12-08",
+    "path": "vex/appsmith/2026-12-23",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/appsmith/2026-12-08",
+      "@id": "https://quench-works.com/vex/appsmith/2026-12-23",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-08T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -154,6 +154,22 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "Measured 2026-12-08 on the Appsmith v2.7.3 source (app/server). The advisory (GHSA-549f-4rpc-3rw9) needs a Spring MVC app rendering field errors from an HTML-escaping Errors instance (EscapedErrors) through getFieldErrors() or getFieldError(). Checked: no main source calls getFieldErrors or getFieldError or references EscapedErrors or Spring's BindingResult (DatasourceCredentialBindingResult is Appsmith's own record), spring-webmvc is absent, and no Thymeleaf or FreeMarker template engine is on the classpath. No 6.2.x open-source fix exists."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59414"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@3.5.16"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@3.5.16"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-qrf8-rpgm-gx6r): request matchers made with EndpointRequest or PathRequest may miss a path with a trailing slash and leave it unsecured. Appsmith uses neither class. Its rules match with PathPatternParserServerWebExchangeMatcher(\"/actuator/**\") and ServerWebExchangeMatchers.pathMatchers (app/server/appsmith-server/src/main/java/com/appsmith/server/configurations/SecurityConfig.java:219 and :288 of v2.8.3). The build fails if either class appears in the source (guard in melange.yaml). Verified 2026-12-23. There is no public fixed 3.5 release."
         }
       ]
     }
@@ -4190,13 +4206,13 @@
   },
   {
     "slug": "gravitee-management-api",
-    "path": "vex/gravitee-management-api/2026-12-06",
+    "path": "vex/gravitee-management-api/2026-12-23",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/gravitee-management-api/2026-12-06",
+      "@id": "https://quench-works.com/vex/gravitee-management-api/2026-12-23",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-06T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -4210,6 +4226,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "GHSA-549f-4rpc-3rw9: Spring MVC and WebFlux applications that obtain a data-binding Errors instance with HTML escaping enabled (org.springframework.web.bind.EscapedErrors) and render field errors through the no-argument getFieldErrors()/getFieldError() accessors are open to reflected XSS. The 6.2 line has no open-source fix (6.2.19 is the last affected release; the only public fix is 7.0.9). Gravitee's management API serves its REST API through Jersey and ships spring-web for dependency injection only: the image has no spring-webmvc or spring-webflux jar, and across all 608 jars in lib/ and plugins-expanded/ the only class that references web/bind/EscapedErrors is EscapedErrors itself in spring-web. Measured 2026-12-06 on the published 4.12.34 image. The recipe fails the build if spring-webmvc or spring-webflux appears or any other class references EscapedErrors."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47889"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "WebFlux applications on the Jetty 12 Core reactive adapter send response cookies without the SameSite attribute. The fix is only in 7.0.9; the 6.2 line has none. Gravitee's management API serves its REST API through Jersey, not WebFlux: verified 2026-12-23 on the published 4.14.17 image, which has no spring-webflux jar, and none of its other 618 jars references org.springframework.http.server.reactive.JettyCore*, the adapter classes inside spring-web. The recipe fails the build if spring-webflux appears or any other jar references them."
         }
       ]
     }
@@ -9774,13 +9803,13 @@
   },
   {
     "slug": "sim",
-    "path": "vex/sim/2026-11-18",
+    "path": "vex/sim/2026-12-23",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/sim/2026-11-18",
+      "@id": "https://quench-works.com/vex/sim/2026-12-23",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-18T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -9875,19 +9904,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "Measured 2026-11-18 on the simstudioai/sim v0.9.62 source and the published packages. GHSA-g3hv-75wg-m249 needs an attacker-supplied glob pattern compiled by minimatch with optimizationLevel >= 2. No Sim source imports minimatch or glob (apps/sim, apps/realtime, packages). In the image this copy is reached only through archiver 8.0.0's readdir-glob, which archiver calls only from directory() and glob() (lib/core.js:570-650 and :672); Sim uses archiver's ZipArchive only through append(), finalize(), on(), once() and destroy() (apps/sim/lib/workspace-files/api/archive-presenter.ts:32-84, apps/sim/lib/knowledge/transfer/export-archive.ts:96-207). The other consumer, glob 13 via react-email, is a devDependency (apps/sim/package.json:343) whose glob use is its email CLI (dist/cli/index.mjs). The fix is only in minimatch 11, which removes makeRe and changes Minimatch.set, so glob 13 and readdir-glob 3 cannot take it in place. Revisit if Sim calls archive.directory() or archive.glob(), or upstream moves to minimatch 11."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-141323"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/better-auth@1.6.27"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "Verified 2026-12-23 on the simstudioai/sim v0.9.90 source. The advisory needs better-auth's phone-number plugin (and uses SIWE nonces as an example target). Sim enables neither: the realtime server's verifier imports only oneTimeToken (packages/auth/src/verify.ts:5), and the app imports admin, captcha, customSession, emailOTP, genericOAuth, oneTimeToken, organization and twoFactor (apps/sim/lib/auth/auth.ts). The phone-number names elsewhere in the tree are a data enrichment and block fields, not the plugin. The fix is only in better-auth 1.7.16, whose 1.7 line changes the OAuth schema. Revisit when upstream Sim moves to 1.7 or enables the plugin."
         }
       ]
     }
   },
   {
     "slug": "sim-realtime",
-    "path": "vex/sim/2026-11-18",
+    "path": "vex/sim/2026-12-23",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/sim/2026-11-18",
+      "@id": "https://quench-works.com/vex/sim/2026-12-23",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-18T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -9982,6 +10024,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "Measured 2026-11-18 on the simstudioai/sim v0.9.62 source and the published packages. GHSA-g3hv-75wg-m249 needs an attacker-supplied glob pattern compiled by minimatch with optimizationLevel >= 2. No Sim source imports minimatch or glob (apps/sim, apps/realtime, packages). In the image this copy is reached only through archiver 8.0.0's readdir-glob, which archiver calls only from directory() and glob() (lib/core.js:570-650 and :672); Sim uses archiver's ZipArchive only through append(), finalize(), on(), once() and destroy() (apps/sim/lib/workspace-files/api/archive-presenter.ts:32-84, apps/sim/lib/knowledge/transfer/export-archive.ts:96-207). The other consumer, glob 13 via react-email, is a devDependency (apps/sim/package.json:343) whose glob use is its email CLI (dist/cli/index.mjs). The fix is only in minimatch 11, which removes makeRe and changes Minimatch.set, so glob 13 and readdir-glob 3 cannot take it in place. Revisit if Sim calls archive.directory() or archive.glob(), or upstream moves to minimatch 11."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-141323"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/better-auth@1.6.27"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "Verified 2026-12-23 on the simstudioai/sim v0.9.90 source. The advisory needs better-auth's phone-number plugin (and uses SIWE nonces as an example target). Sim enables neither: the realtime server's verifier imports only oneTimeToken (packages/auth/src/verify.ts:5), and the app imports admin, captcha, customSession, emailOTP, genericOAuth, oneTimeToken, organization and twoFactor (apps/sim/lib/auth/auth.ts). The phone-number names elsewhere in the tree are a data enrichment and block fields, not the plugin. The fix is only in better-auth 1.7.16, whose 1.7 line changes the OAuth schema. Revisit when upstream Sim moves to 1.7 or enables the plugin."
         }
       ]
     }
