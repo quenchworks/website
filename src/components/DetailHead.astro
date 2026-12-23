@@ -13,9 +13,10 @@ interface Props {
   suffix?: string;
   category: string;
   summary: string;
+  english?: boolean;
   command: string;
 }
-const { section, label, name, suffix = '', category, summary, command } = Astro.props;
+const { section, label, name, suffix = '', category, summary, english, command } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
@@ -29,7 +30,7 @@ const l = (p: string) => localizeUrl(lang, p);
 <header class="mt-5 grid items-end gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
   <div>
     <h1 class="break-words text-4xl leading-none sm:text-6xl"><span class="app-title inline-block max-w-full">{name}</span>{suffix}</h1>
-    <p class="mt-4 max-w-[60ch] text-pretty leading-relaxed text-ash">{summary}</p>
+    <p class="mt-4 max-w-[60ch] text-pretty leading-relaxed text-ash" dir="auto" lang={english ? 'en' : undefined}>{summary}</p>
   </div>
   <div class="min-w-0">
     <p class="text-sm font-semibold text-paper">{label}</p>

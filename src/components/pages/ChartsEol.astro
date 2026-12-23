@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import CatalogList from '../CatalogList.astro';
-import { listedCharts as charts, eolCharts, heldCharts, chartCount, chartTiers, PAGE_SIZE } from '../../data/charts';
+import { listedCharts as charts, eolCharts, heldCharts, chartCount, PAGE_SIZE } from '../../data/charts';
 import { fetchArtifactHub } from '../../data/artifacthub';
 
 const lang = getLangFromUrl(Astro.url);
@@ -18,7 +18,6 @@ const ah = await fetchArtifactHub();
 
 const entries = eolCharts.toSorted((a, b) => a.name.localeCompare(b.name));
 const categories = [...new Set(eolCharts.map((e) => e.category))].sort();
-const tierFilters = chartTiers.map((t) => ({ key: t, label: t[0].toUpperCase() + t.slice(1) }));
 
 // End-of-life tab: every EOL entry on one page, next to the supported list at /charts.
 const total = 1;
@@ -39,7 +38,6 @@ const slice = entries;
       page={{ data: slice, current: 1, total }}
       count={eolCharts.length}
       categories={categories}
-      tierFilters={tierFilters}
       pageSize={PAGE_SIZE}
       tab="eol"
       eolCount={eolCharts.length}

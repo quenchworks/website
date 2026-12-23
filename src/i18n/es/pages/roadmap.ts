@@ -5,7 +5,7 @@ const copy: Copy = {
   metaTitle: 'Hoja de ruta · QuenchWorks',
   roadmap: 'Hoja de ruta',
   whatIsShippedWhat: 'Lo publicado y lo que viene',
-  datastoresAndToolsAre: 'bases de datos y herramientas están reforzadas y publicadas hoy. Abajo está lo que viene, primero las opciones limpias OSI. Cada entrada se compila desde el código fuente sobre Wolfi, pasa la puerta de CVE (sin CVE corregibles al compilar), se firma y se fija por digest antes de pasar a disponible.',
+  datastoresAndToolsAre: 'bases de datos y herramientas están reforzadas y publicadas hoy. Abajo está lo que viene, primero las opciones limpias OSI. Cada entrada se construye sobre Wolfi, desde el código fuente o desde la versión oficial del proyecto, pasa la puerta de CVE (sin CVE corregibles al compilar), se firma y se fija por digest antes de pasar a disponible.',
   eachRowHasA: 'Cada fila tiene un ticket, y lo que se construye ahora está en',
   theLiveProjectBoard: 'el tablero del proyecto en vivo',
   catalogProgress: 'Progreso del catálogo',

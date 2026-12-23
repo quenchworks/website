@@ -6,7 +6,7 @@ const copy: Copy = {
     metaTitle: ({ category }: { category: string }) => `Imágenes de ${category} · QuenchWorks`,
     metaDescription: ({ category }: { category: string }) => `Imágenes de contenedor reforzadas en la categoría ${category}, firmadas con cosign y fijadas por digest.`,
     heading: ({ category }: { category: string }) => `Imágenes de ${category}`,
-    intro: ({ category }: { category: string }) => `Imágenes de contenedor reforzadas en la categoría ${category.toLowerCase()}. Compiladas desde el código fuente en Wolfi, con puerta de CVE al compilar, firmadas con cosign y fijadas por digest.`,
+    intro: ({ category }: { category: string }) => `Imágenes de contenedor reforzadas en la categoría ${category.toLowerCase()}. Construidas en Wolfi desde el código fuente o desde la versión oficial del proyecto, con puerta de CVE al compilar, firmadas con cosign y fijadas por digest.`,
   },
   charts: {
     metaTitle: ({ category }: { category: string }) => `Charts de ${category} · QuenchWorks`,

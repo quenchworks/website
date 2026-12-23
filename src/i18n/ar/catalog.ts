@@ -26,7 +26,7 @@ export default {
   'catalog.list.titleImages': 'صور حاويات مُحصّنة',
   'catalog.list.titleCharts': 'مخططات Helm مُحصّنة',
   'catalog.list.descImages':
-    'كل صورة مبنية من المصدر على Wolfi، ولا يمرّ بناؤها وفيه ثغرة قابلة للإصلاح، وموقّعة بـ cosign، ومثبّتة بالبصمة الرقمية، مع قائمة مكوّنات SPDX SBOM وشهادة منشأ بناء SLSA يمكنك التحقق منها. تعمل بدون صلاحيات الجذر، بنظام ملفات جذر للقراءة فقط، amd64 + arm64.',
+    'كل صورة مبنية على Wolfi، من المصدر أو من الإصدار الرسمي للمشروع، ولا يمرّ بناؤها وفيه ثغرة قابلة للإصلاح، وموقّعة بـ cosign، ومثبّتة بالبصمة الرقمية، مع قائمة مكوّنات SPDX SBOM وشهادة منشأ بناء SLSA يمكنك التحقق منها. تعمل بدون صلاحيات الجذر، بنظام ملفات جذر للقراءة فقط، amd64 + arm64.',
   'catalog.list.descImagesAvailable': 'متاحة الآن.',
   'catalog.list.descCharts':
     'يَنشُر كل مخطط صورتنا المُحصّنة المثبّتة ببصمتها الموقّعة، مع إعدادات إنتاجية افتراضية معقولة. موقّعة بـ cosign ومنشورة كناشر موثّق على ArtifactHub.',
@@ -63,6 +63,11 @@ export default {
   "catalog.tier.standard": "قياسية",
   "catalog.tier.low": "منخفضة",
   'catalog.sort.label': 'الترتيب حسب',
+  'catalog.sort.match': 'الترتيب: الأقرب للبحث',
+  'catalog.filter.clean': 'بلا ثغرات مفتوحة',
+  'catalog.filter.open': 'فيها ثغرات مفتوحة',
+  'catalog.fixable': 'قابلة للإصلاح',
+  'catalog.gradeKey': 'درجة آخر فحص ليلي: A+ بلا نتائج، A خطورة غير معروفة فقط، B منخفضة، C متوسطة، D عالية، F حرجة. والرقم هو عدد الثغرات المفتوحة.',
   'catalog.sort.name': 'الترتيب: الاسم',
   'catalog.sort.updated': 'الترتيب: الأحدث بناءً',
   'catalog.sort.findings': 'الترتيب: الأكثر نتائج',

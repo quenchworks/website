@@ -7,7 +7,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import CatalogList from '../CatalogList.astro';
-import { listedCharts as charts, eolCharts, heldCharts, chartCount, chartTiers, PAGE_SIZE } from '../../data/charts';
+import { listedCharts as charts, eolCharts, heldCharts, chartCount, PAGE_SIZE } from '../../data/charts';
 import { fetchArtifactHub } from '../../data/artifacthub';
 
 const lang = getLangFromUrl(Astro.url);
@@ -20,7 +20,6 @@ const ah = await fetchArtifactHub();
 
 const entries = charts.toSorted((a, b) => a.name.localeCompare(b.name));
 const categories = [...new Set(charts.map((e) => e.category))].sort();
-const tierFilters = chartTiers.map((k) => ({ key: k, label: t(`catalog.tier.${k}`) }));
 
 // Page 1 lives here at /charts. Pages 2..N are static routes under page/[page].
 const total = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
@@ -41,7 +40,6 @@ const slice = entries.slice(0, PAGE_SIZE);
       page={{ data: slice, current: 1, total }}
       count={chartCount}
       categories={categories}
-      tierFilters={tierFilters}
       pageSize={PAGE_SIZE}
       eolCount={eolCharts.length}
       heldCount={heldCharts.length}

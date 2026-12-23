@@ -20,3 +20,6 @@ const dicts: Record<Lang, Dict> = { en, ar: ar as Dict, es: es as Dict };
 export function localizedSummary(lang: Lang, kind: ContentKind, key: string): string {
   return dicts[lang][kind][key] || dicts.en[kind][key];
 }
+
+/** False when `localizedSummary` falls back to English, so the page can mark that text as English. */
+export const translated = (lang: Lang, kind: ContentKind, key: string): boolean => lang === 'en' || !!dicts[lang][kind][key];

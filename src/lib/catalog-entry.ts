@@ -4,7 +4,7 @@ import { canonicalVersions } from '../data/images';
 import { supportOf, supportKey } from '../data/support';
 import { cardSummary } from '../data/truncate';
 import { categoryName } from '../i18n/categories';
-import { localizedSummary } from '../i18n/content';
+import { localizedSummary, translated } from '../i18n/content';
 import { useTranslations } from '../i18n/ui';
 import type { CatalogEntry, RowStrings } from './catalog-row';
 
@@ -24,6 +24,7 @@ export function toEntry(e: any, kind: 'charts' | 'images', live: AhFacts | undef
     license: e.license,
     status: e.status ?? 'available',
     summary: cardSummary(localizedSummary(lang, kind, e.slug)),
+    english: !translated(lang, kind, e.slug) || undefined,
     version: isImages ? (tags[0]?.version ?? live?.appVersion ?? e.version ?? null) : (live?.version ?? e.chartVersion ?? null),
     appVersion: isImages ? null : (live?.appVersion ?? e.appVersion ?? null),
     caution: !!e.caution,
@@ -47,6 +48,7 @@ export function rowStrings(lang: Lang): RowStrings {
     operator: t('catalog.list.badgeOperator'),
     unscanned: t('catalog.list.badgeCve'),
     versions: t('catalog.list.versions'),
+    fixable: t('catalog.fixable'),
     app: t('catalog.list.appV'),
   };
 }

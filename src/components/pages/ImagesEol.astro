@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import CatalogList from '../CatalogList.astro';
-import { listedImages as images, eolImages, heldImages, availableCount, imageTiers, PAGE_SIZE } from '../../data/images';
+import { listedImages as images, eolImages, heldImages, availableCount, PAGE_SIZE } from '../../data/images';
 import { fetchArtifactHub } from '../../data/artifacthub';
 
 const lang = getLangFromUrl(Astro.url);
@@ -22,7 +22,6 @@ const entries = eolImages.toSorted((a, b) => {
 });
 
 const categories = [...new Set(eolImages.map((e) => e.category))].sort();
-const tierFilters = imageTiers.map((t) => ({ key: t, label: t[0].toUpperCase() + t.slice(1) }));
 
 // End-of-life tab: every EOL entry on one page, next to the supported list at /images.
 const total = 1;
@@ -43,7 +42,6 @@ const slice = entries;
       page={{ data: slice, current: 1, total }}
       count={eolImages.length}
       categories={categories}
-      tierFilters={tierFilters}
       pageSize={PAGE_SIZE}
       tab="eol"
       eolCount={eolImages.length}

@@ -2,6 +2,7 @@
 import Base from './Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import DocsMenu from '../components/DocsMenu.astro';
 import { getCollection } from 'astro:content';
 import { getLangFromUrl, useTranslations, localizeUrl } from '../i18n/ui';
 
@@ -38,6 +39,7 @@ const groups = order.map((g) => ({
 
 const path = Astro.url.pathname.replace(/\/$/, '');
 const docsHref = l('/docs');
+const menu = { indexLabel: t('docs.index'), docsHref, path, groups };
 
 // The GitHub source for a doc page is always the English MDX / index (the
 // canonical source that gets edited), regardless of the rendered locale.
@@ -60,39 +62,12 @@ const next = current >= 0 && current < flat.length - 1 ? flat[current + 1] : nul
   <Header />
   <div class="mx-auto max-w-7xl px-5 py-16 lg:grid lg:grid-cols-[210px_1fr] lg:gap-12">
     <aside class="mb-10 lg:mb-0">
-      <div class="lg:sticky lg:top-24">
-        <a
-          href={docsHref}
-          aria-current={path === docsHref ? 'page' : undefined}
-          class:list={[
-            'font-mono text-xs uppercase tracking-widest transition-colors duration-200',
-            path === docsHref ? 'text-paper' : 'text-ash hover:text-paper',
-          ]}
-        >
-          {t('docs.index')}
-        </a>
-        <nav class="mt-4 flex flex-col gap-5" aria-label="Docs">
-          {
-            groups.map((g) => (
-              <div class="flex flex-col gap-1">
-                <p class="px-3 font-mono text-[10px] uppercase tracking-widest text-ash/70">{g.title}</p>
-                {g.items.map((n) => (
-                  <a
-                    href={n.href}
-                    aria-current={path === n.href ? 'page' : undefined}
-                    class:list={[
-                      'rounded-lg px-3 py-2 text-sm transition-colors duration-200',
-                      path === n.href ? 'bg-graphite font-medium text-paper' : 'text-ash hover:text-paper',
-                    ]}
-                  >
-                    {n.label}
-                  </a>
-                ))}
-              </div>
-            ))
-          }
-        </nav>
-      </div>
+      {/* one menu, twice in the page: closed behind a summary on phones, a sticky column from lg up */}
+      <details class="border-y border-line lg:hidden">
+        <summary class="cursor-pointer py-3 text-sm font-semibold text-paper">{t('docs.menu')}</summary>
+        <div class="pb-4"><DocsMenu {...menu} /></div>
+      </details>
+      <div class="hidden lg:sticky lg:top-24 lg:block"><DocsMenu {...menu} /></div>
     </aside>
 
     <main class="max-w-2xl" data-pagefind-body data-pagefind-meta="type:Docs">

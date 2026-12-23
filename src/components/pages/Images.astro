@@ -7,7 +7,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import CatalogList from '../CatalogList.astro';
-import { listedImages as images, eolImages, heldImages, availableCount, imageTiers, PAGE_SIZE } from '../../data/images';
+import { listedImages as images, eolImages, heldImages, availableCount, PAGE_SIZE } from '../../data/images';
 import { fetchArtifactHub } from '../../data/artifacthub';
 
 const lang = getLangFromUrl(Astro.url);
@@ -24,7 +24,6 @@ const entries = images.toSorted((a, b) => {
 });
 
 const categories = [...new Set(images.map((e) => e.category))].sort();
-const tierFilters = imageTiers.map((k) => ({ key: k, label: t(`catalog.tier.${k}`) }));
 
 // Page 1 lives here at /images. Pages 2..N are static routes under page/[page].
 const total = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
@@ -45,7 +44,6 @@ const slice = entries.slice(0, PAGE_SIZE);
       page={{ data: slice, current: 1, total }}
       count={availableCount}
       categories={categories}
-      tierFilters={tierFilters}
       pageSize={PAGE_SIZE}
       eolCount={eolImages.length}
       heldCount={heldImages.length}

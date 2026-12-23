@@ -2,8 +2,8 @@
 const copy = {
   n0FixableCves: '0 fixable CVEs',
   aHardTrivyGate: 'A hard Trivy gate; a fixable CVE fails the build, so nothing ships dirty.',
-  builtFromSource: 'Built from source',
-  compiledOnWolfiWith: 'Compiled on Wolfi with melange + apko. No Dockerfile, nothing inherited.',
+  builtFromSource: 'Built on Wolfi',
+  compiledOnWolfiWith: 'From source or the official release, with melange + apko. No Dockerfile, nothing inherited.',
   nonrootReadOnly: 'Nonroot, read-only',
   uid1001ReadOnly: 'uid 1001, read-only root filesystem, all capabilities dropped.',
   multiArch: 'Multi-arch',

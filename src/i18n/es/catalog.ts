@@ -26,7 +26,7 @@ export default {
   'catalog.list.titleImages': 'Imágenes de contenedor reforzadas',
   'catalog.list.titleCharts': 'Charts de Helm reforzados',
   'catalog.list.descImages':
-    'Cada imagen se compila desde el código fuente en Wolfi, ninguna compilación pasa con un CVE corregible, se firma con cosign y se fija por digest, con un SBOM SPDX y una atestación de procedencia de compilación SLSA que puedes verificar. Sin root, rootfs de solo lectura, amd64 + arm64.',
+    'Cada imagen se construye en Wolfi, desde el código fuente o desde la versión oficial del proyecto, ninguna compilación pasa con un CVE corregible, se firma con cosign y se fija por digest, con un SBOM SPDX y una atestación de procedencia de compilación SLSA que puedes verificar. Sin root, rootfs de solo lectura, amd64 + arm64.',
   'catalog.list.descImagesAvailable': 'disponibles ahora.',
   'catalog.list.descCharts':
     'Cada chart despliega nuestra imagen reforzada fijada por su digest firmado, con valores predeterminados de producción sensatos. Firmado con cosign y publicado como editor verificado de ArtifactHub.',
@@ -63,6 +63,11 @@ export default {
   "catalog.tier.standard": "Estándar",
   "catalog.tier.low": "Bajo",
   'catalog.sort.label': 'Ordenar por',
+  'catalog.sort.match': 'Orden: mejor coincidencia',
+  'catalog.filter.clean': 'Sin CVE abiertos',
+  'catalog.filter.open': 'Con CVE abiertos',
+  'catalog.fixable': 'corregibles',
+  'catalog.gradeKey': 'Nota del último escaneo nocturno: A+ sin hallazgos, A solo gravedad desconocida, B baja, C media, D alta, F crítica. El número indica cuántos hay abiertos.',
   'catalog.sort.name': 'Orden: nombre',
   'catalog.sort.updated': 'Orden: última compilación',
   'catalog.sort.findings': 'Orden: más hallazgos',

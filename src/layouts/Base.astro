@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import publicSans from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getLangFromUrl, ogLocales, rtlLangs, useTranslations, type Lang } from '../i18n/ui';
 
@@ -16,7 +18,7 @@ interface Props {
 
 const {
   title = 'QuenchWorks: hardened Helm charts and container images',
-  description = 'QuenchWorks is a free, open-source catalog of hardened container images and signed Helm charts, built from source on Wolfi, gated on fixable CVEs, cosign-signed, and pinned by digest. Every open CVE is published. A vendor-neutral, drop-in alternative to the Bitnami catalog.',
+  description = 'QuenchWorks is a free, open-source catalog of hardened container images and signed Helm charts, built on Wolfi, gated on fixable CVEs, cosign-signed, and pinned by digest. Every open CVE is published. A vendor-neutral, drop-in alternative to the Bitnami catalog.',
   image = '/og.png',
   locales = ['en', 'ar', 'es'],
 } = Astro.props;
@@ -60,7 +62,7 @@ const jsonLd = {
       logo: { '@type': 'ImageObject', url: new URL('/brand/logo.svg', Astro.site).href },
       image: ogImage.href,
       description:
-        'QuenchWorks is a free, independent open-source project: a catalog of hardened container images and signed Helm charts, built from source on Wolfi, gated on fixable CVEs, cosign-signed, and pinned by digest. Every open CVE is published. A vendor-neutral, drop-in alternative to the Bitnami catalog.',
+        'QuenchWorks is a free, independent open-source project: a catalog of hardened container images and signed Helm charts, built on Wolfi, gated on fixable CVEs, cosign-signed, and pinned by digest. Every open CVE is published. A vendor-neutral, drop-in alternative to the Bitnami catalog.',
       foundingDate: '2026',
       slogan: 'Hardened container images and Helm charts, with every open CVE published.',
       knowsAbout: [
@@ -136,7 +138,9 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
-    <!-- Fonts (Inter + JetBrains Mono) are self-hosted via @fontsource, imported in global.css. -->
+    <!-- Self-hosted fonts, imported in global.css. These two are on every first screen: loaded early, the text does not re-wrap. -->
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={publicSans} as="font" type="font/woff2" crossorigin />
 
     <!-- Microsoft Clarity analytics (site-wide; is:inline so Astro emits it verbatim). -->
     <script is:inline type="text/javascript">

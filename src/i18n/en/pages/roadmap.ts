@@ -3,7 +3,7 @@ const copy = {
   metaTitle: 'Roadmap · QuenchWorks',
   roadmap: 'Roadmap',
   whatIsShippedWhat: 'What is shipped, what is next',
-  datastoresAndToolsAre: 'datastores and tools are hardened and shipping today. Below is what is on deck, OSI-clean options first. Every entry is built from source on Wolfi, passes the CVE gate (no fixable CVEs at build), is signed, and is pinned by digest before it moves to available.',
+  datastoresAndToolsAre: 'datastores and tools are hardened and shipping today. Below is what is on deck, OSI-clean options first. Every entry is built on Wolfi, from source or from the project\'s own official release, passes the CVE gate (no fixable CVEs at build), is signed, and is pinned by digest before it moves to available.',
   eachRowHasA: 'Each row has a ticket, and what is being built right now is on',
   theLiveProjectBoard: 'the live project board',
   catalogProgress: 'Catalog progress',

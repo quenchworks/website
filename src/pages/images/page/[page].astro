@@ -6,7 +6,7 @@ import type { Copy } from '../../../i18n/en/pages/images';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import CatalogList from '../../../components/CatalogList.astro';
-import { listedImages as images, eolImages, heldImages, availableCount, imageTiers, PAGE_SIZE } from '../../../data/images';
+import { listedImages as images, eolImages, heldImages, availableCount, PAGE_SIZE } from '../../../data/images';
 import { fetchArtifactHub } from '../../../data/artifacthub';
 
 // Static pages 2..N. Page 1 lives at /images (index.astro), so it is NOT
@@ -43,7 +43,6 @@ const ah = await fetchArtifactHub();
 
 const entries = sortImages(images);
 const categories = [...new Set(images.map((e) => e.category))].sort();
-const tierFilters = imageTiers.map((k) => ({ key: k, label: t(`catalog.tier.${k}`) }));
 ---
 
 <Base
@@ -60,7 +59,6 @@ const tierFilters = imageTiers.map((k) => ({ key: k, label: t(`catalog.tier.${k}
       page={{ data: slice, current, total }}
       count={availableCount}
       categories={categories}
-      tierFilters={tierFilters}
       pageSize={PAGE_SIZE}
       eolCount={eolImages.length}
       heldCount={heldImages.length}

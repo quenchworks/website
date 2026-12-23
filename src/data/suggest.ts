@@ -29,19 +29,40 @@ export const SUGGEST_MAX = 8;
 /** Most rows omit `name` because it equals `slug`. */
 export const suggestName = (r: SuggestRow): string => (r[2] === 0 ? r[1] : r[2]);
 
-/**
- * Match rank for a lowercased query, lower is better:
- * name exact → name prefix → name substring → category → summary. -1 = no match.
- */
-export function suggestScore(r: SuggestRow, q: string): number {
+/** What people type -> the slug they mean, or the word the catalog uses. */
+const ALIAS: Record<string, string> = {
+  postgres: 'postgresql', pg: 'postgresql', psql: 'postgresql', nodejs: 'node', 'node.js': 'node', golang: 'go', mongo: 'mongodb',
+  k8s: 'kubernetes', otel: 'opentelemetry', java: 'jdk', py: 'python', maria: 'mariadb', kube: 'kubernetes',
+};
+
+function rank(r: SuggestRow, q: string): number {
   const n = suggestName(r).toLowerCase();
-  if (n === q) return 0;
-  if (n.startsWith(q)) return 1;
-  if (n.includes(q)) return 2;
+  const slug = r[1];
+  if (n === q || slug === q) return 0;
+  if (n.startsWith(q) || slug.startsWith(q)) return 1;
+  if (n.includes(q) || slug.includes(q)) return 2;
   if (r[3].toLowerCase().includes(q)) return 3;
   if (r[4].toLowerCase().includes(q)) return 4;
   return -1;
 }
+
+/**
+ * Match rank for a lowercased query, lower is better:
+ * name or slug exact → prefix → substring → category → summary. -1 = no match.
+ * An alias counts as if the real name was typed. Of several words, each one has to match.
+ */
+export function suggestScore(r: SuggestRow, q: string): number {
+  const found = [q, ALIAS[q]].filter(Boolean).map((x) => rank(r, x)).filter((x) => x >= 0);
+  if (found.length) return Math.min(...found);
+  const words = q.split(/\s+/);
+  if (words.length < 2) return -1;
+  const each = words.map((w) => suggestScore(r, w));
+  return each.includes(-1) ? -1 : Math.max(...each);
+}
+
+/** Best match first; then the shorter name, the one closest to what was typed; then A to Z, so nothing reshuffles. */
+export const byMatch = (a: { s: number; n: string }, b: { s: number; n: string }) =>
+  a.s - b.s || a.n.length - b.n.length || a.n.localeCompare(b.n);
 
 /**
  * The best `limit` matches for `q` (must already be lowercased and trimmed).
@@ -64,8 +85,7 @@ export function rankSuggestions(
       (a, b) =>
         a.s - b.s ||
         (a.r[0] === prefer ? 0 : 1) - (b.r[0] === prefer ? 0 : 1) ||
-        a.n.length - b.n.length ||
-        a.n.localeCompare(b.n),
+        byMatch(a, b),
     )
     .slice(0, limit)
     .map((x) => x.r);

@@ -5,8 +5,9 @@ export default {
   'cta.github': 'View on GitHub',
   'hero.title':
     'Hardened images and charts for the infrastructure you run, with every open CVE published.',
+  'home.categories.all': 'All categories',
   'hero.subtitle':
-    'apps shipped end-to-end as small nonroot container images and signed Helm charts. Built from source on Wolfi, gated on fixable CVEs at build, rescanned nightly, cosign-signed, digest-pinned, and multi-arch. Free and independent.',
+    'apps shipped end-to-end as small nonroot container images and signed Helm charts. Built on Wolfi from source or from the project\'s own official release, gated on fixable CVEs at build, rescanned nightly, cosign-signed, digest-pinned, and multi-arch. Free and independent.',
   'hero.cta.primary': 'Browse the charts',
   'hero.cta.secondary': 'View on GitHub',
   'hero.statImages': 'hardened images',
@@ -33,10 +34,10 @@ export default {
   'demo.alt':
     'Terminal: docker runs a QuenchWorks Python image and prints its version, cosign verifies the image signature, helm installs the Valkey chart, the pod reaches Running, and Valkey replies PONG.',
   'features.eyebrow': 'How it works',
-  'features.title': 'Hardened from source to install.',
-  'features.builtFromSource.title': 'Built from source',
+  'features.title': 'Hardened from build to install.',
+  'features.builtFromSource.title': 'Built on Wolfi',
   'features.builtFromSource.body':
-    'We compile each app from source on Wolfi with melange, then apko assembles a small nonroot image. No Dockerfiles, and nothing inherited from another distro.',
+    'We build each app on Wolfi with melange, from source or from the project\'s own official release, then apko assembles a small nonroot image. No Dockerfiles, and nothing inherited from another distro.',
   'features.zeroCve.title': 'A fixable CVE fails the build',
   'features.zeroCve.body':
     'A Trivy gate fails the build on any fixable CVE. Every image is rescanned nightly and rebuilt when a fix lands. A CVE that waits on an upstream release stays open, and the security report lists it.',

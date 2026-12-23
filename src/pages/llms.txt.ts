@@ -35,7 +35,7 @@ export const GET: APIRoute = () => {
   lines.push('');
   lines.push(
     `> Free, independent catalog of hardened container images and signed Helm charts, gated on fixable CVEs at build; open CVEs are published at /api/v1/security.json. ` +
-      `Built from source on Wolfi, cosign-signed, and pinned by digest, with an SPDX SBOM and a ` +
+      `Built on Wolfi, from source or from the project's own official release, cosign-signed, and pinned by digest, with an SPDX SBOM and a ` +
       `SLSA build-provenance attestation on every image that anyone can verify. ` +
       `${availableCount} hardened container images (including base/runtime ` +
       `images to build FROM) and ${chartCount} signed charts.`,

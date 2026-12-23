@@ -5,8 +5,9 @@ export default {
   'cta.github': 'Ver en GitHub',
   'hero.title':
     'Imágenes y charts reforzados para la infraestructura que ejecutas, con cada CVE abierto publicado.',
+  'home.categories.all': 'Todas las categorías',
   'hero.subtitle':
-    'apps entregadas de extremo a extremo como pequeñas imágenes de contenedor sin root y charts de Helm firmados. Compiladas desde el código fuente en Wolfi, ninguna compilación pasa con un CVE corregible, reanalizadas cada noche, firmadas con cosign, fijadas por digest y multiarquitectura. Libre e independiente.',
+    'apps entregadas de extremo a extremo como pequeñas imágenes de contenedor sin root y charts de Helm firmados. Construidas en Wolfi desde el código fuente o desde la versión oficial del proyecto, ninguna compilación pasa con un CVE corregible, reanalizadas cada noche, firmadas con cosign, fijadas por digest y multiarquitectura. Libre e independiente.',
   'hero.cta.primary': 'Explorar los charts',
   'hero.cta.secondary': 'Ver en GitHub',
   'hero.statImages': 'imágenes endurecidas',
@@ -33,8 +34,8 @@ export default {
   'demo.alt':
     'Terminal: docker ejecuta una imagen de Python de QuenchWorks e imprime su versión, cosign verifica la firma de la imagen, helm instala el chart de Valkey, el pod llega a Running y Valkey responde PONG.',
   'features.eyebrow': 'Cómo funciona',
-  'features.title': 'Reforzado desde el código fuente hasta la instalación.',
-  'features.builtFromSource.title': 'Compilado desde el código fuente',
+  'features.title': 'Reforzado desde la construcción hasta la instalación.',
+  'features.builtFromSource.title': 'Construido en Wolfi',
   'features.builtFromSource.body':
     'Compilamos cada aplicación desde el código fuente en Wolfi con melange, y luego apko ensambla una imagen pequeña sin root. Sin Dockerfiles y sin nada heredado de otra distribución.',
   'features.zeroCve.title': 'Un CVE corregible hace fallar la compilación',

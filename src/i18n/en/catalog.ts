@@ -26,7 +26,7 @@ export default {
   'catalog.list.titleImages': 'Hardened container images',
   'catalog.list.titleCharts': 'Hardened Helm charts',
   'catalog.list.descImages':
-    'Every image is built from source on Wolfi, gated on fixable CVEs at build, cosign-signed, and pinned by digest, with an SPDX SBOM and a SLSA build-provenance attestation you can verify. Nonroot, read-only rootfs, amd64 + arm64.',
+    'Every image is built on Wolfi, from source or from the project\'s own official release, gated on fixable CVEs at build, cosign-signed, and pinned by digest, with an SPDX SBOM and a SLSA build-provenance attestation you can verify. Nonroot, read-only rootfs, amd64 + arm64.',
   'catalog.list.descImagesAvailable': 'available now.',
   'catalog.list.descCharts':
     'Each chart deploys our hardened image pinned by its signed digest, with sensible production defaults. Cosign-signed and published as an ArtifactHub verified publisher.',
@@ -63,6 +63,11 @@ export default {
   "catalog.tier.standard": "Standard",
   "catalog.tier.low": "Low",
   'catalog.sort.label': 'Sort by',
+  'catalog.sort.match': 'Sort: best match',
+  'catalog.filter.clean': 'No open CVEs',
+  'catalog.filter.open': 'Open CVEs',
+  'catalog.fixable': 'fixable',
+  'catalog.gradeKey': 'Grade of the last nightly scan: A+ no findings, A unknown severity only, B low, C medium, D high, F critical. The number is how many are open.',
   'catalog.sort.name': 'Sort: name',
   'catalog.sort.updated': 'Sort: last built',
   'catalog.sort.findings': 'Sort: most findings',

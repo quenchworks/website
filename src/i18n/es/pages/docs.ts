@@ -4,8 +4,8 @@ import type { Copy } from '../../en/pages/docs';
 const copy: Copy = {
   n0FixableCves: 'Cero CVE corregibles',
   aHardTrivyGate: 'Una puerta de control estricta de Trivy; un CVE corregible hace fallar la compilación, así que nada sale sucio.',
-  builtFromSource: 'Compilado desde el código fuente',
-  compiledOnWolfiWith: 'Compilado en Wolfi con melange + apko. Sin Dockerfile, nada heredado.',
+  builtFromSource: 'Construido en Wolfi',
+  compiledOnWolfiWith: 'Desde el código fuente o la versión oficial, con melange + apko. Sin Dockerfile, nada heredado.',
   nonrootReadOnly: 'Sin root, solo lectura',
   uid1001ReadOnly: 'uid 1001, sistema de archivos raíz de solo lectura, todas las capacidades eliminadas.',
   multiArch: 'Multiarquitectura',

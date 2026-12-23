@@ -6,7 +6,7 @@ export default {
   'operators.type': 'Operators',
   'operators.count': 'operators',
   'operators.title': 'Kubernetes operators and controllers',
-  'operators.desc': 'Charts that run a controller and install its CustomResourceDefinitions, from databases to certificates and policy. Same guarantees as every chart: built from source, CVE-gated, cosign-signed and pinned by digest.',
+  'operators.desc': 'Charts that run a controller and install its CustomResourceDefinitions, from databases to certificates and policy. Same guarantees as every chart: images built on Wolfi, CVE-gated, cosign-signed and pinned by digest.',
   'stacks.searchLabel': 'Search stacks',
   'stacks.searchPlaceholder': 'Search by stack or component (Grafana, Kafka, Keycloak…)',
   'stacks.filterLabel': 'Filter stacks',

@@ -4,7 +4,7 @@ const copy = {
     metaTitle: ({ category }: { category: string }) => `${category} images · QuenchWorks`,
     metaDescription: ({ category }: { category: string }) => `Hardened container images in the ${category} category, cosign-signed and digest-pinned.`,
     heading: ({ category }: { category: string }) => `${category} images`,
-    intro: ({ category }: { category: string }) => `Hardened container images in the ${category.toLowerCase()} category. Built from source on Wolfi, CVE-gated at build, cosign-signed, and pinned by digest.`,
+    intro: ({ category }: { category: string }) => `Hardened container images in the ${category.toLowerCase()} category. Built on Wolfi from source or from the project's own official release, CVE-gated at build, cosign-signed, and pinned by digest.`,
   },
   charts: {
     metaTitle: ({ category }: { category: string }) => `${category} charts · QuenchWorks`,

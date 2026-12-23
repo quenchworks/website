@@ -4,8 +4,8 @@ import type { Copy } from '../../en/pages/docs';
 const copy: Copy = {
   n0FixableCves: 'صفر ثغرات قابلة للإصلاح',
   aHardTrivyGate: 'بوابة Trivy صارمة؛ أي ثغرة قابلة للإصلاح تُفشل البناء، فلا يُطرح شيء غير نظيف.',
-  builtFromSource: 'مبنية من المصدر',
-  compiledOnWolfiWith: 'مُجمّعة على Wolfi بـ melange + apko. لا Dockerfile، ولا شيء موروث.',
+  builtFromSource: 'مبنية على Wolfi',
+  compiledOnWolfiWith: 'من المصدر أو الإصدار الرسمي، بـ melange + apko. لا Dockerfile، ولا شيء موروث.',
   nonrootReadOnly: 'بدون صلاحيات الجذر، للقراءة فقط',
   uid1001ReadOnly: 'uid 1001، ونظام ملفات جذر للقراءة فقط، وإسقاط جميع الصلاحيات.',
   multiArch: 'متعددة المعماريات',

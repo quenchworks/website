@@ -17,7 +17,7 @@ import { resolveAlternatives } from '../data/alternatives';
 import { slugify } from '../data/slugify';
 import type { AhDetail } from '../data/artifacthub';
 import { getLangFromUrl, useTranslations, localizeUrl } from '../i18n/ui';
-import { localizedSummary } from '../i18n/content';
+import { localizedSummary, translated } from '../i18n/content';
 
 interface Props {
   entry: ChartEntry;
@@ -70,14 +70,6 @@ const releaseDate = releaseTs ? new Date(releaseTs * 1000).toISOString().slice(0
 const alternatives = entry.caution ? resolveAlternatives(entry.cleanAlternative) : [];
 const categorySlug = slugify(entry.category);
 
-function freshness(iso: string): { abs: string; rel: string } {
-  const built = new Date(iso);
-  const abs = built.toISOString().slice(0, 10);
-  const days = Math.floor((Date.now() - built.getTime()) / 86_400_000);
-  const rel = days <= 0 ? 'today' : days === 1 ? '1 day ago' : `${days} days ago`;
-  return { abs, rel };
-}
-
 // Size/built for the image this chart deploys (shares the chart's slug), from
 // images.json versions[]. Only meaningful on the latest line.
 const imgVersions = images.find((i) => i.slug === entry.slug)?.versions ?? [];
@@ -85,7 +77,7 @@ const vmeta = isLatest
   ? (imgVersions.find((v) => v.version === appVersion) ?? imgVersions.find((v) => v.version === entry.appVersion) ?? imgVersions[0])
   : undefined;
 const sizeLabel = vmeta?.size;
-const fresh = vmeta?.published ? freshness(vmeta.published) : undefined;
+const fresh = vmeta?.published ? vmeta.published.slice(0, 10) : undefined;
 
 // Trivy security for the image this chart deploys (shares the chart's slug), from
 // the nightly scan (security.json). Umbrella stacks with no single matching image
@@ -170,13 +162,13 @@ const ld = {
       doubled the Pagefind fragments past Cloudflare Pages' 20,000-file cap. */}
   <main class="mx-auto max-w-7xl px-5 py-16" data-pagefind-body={isLatest ? '' : undefined} data-pagefind-meta={isLatest ? `title:${entry.name} chart` : undefined}>
     {isLatest && <span hidden data-pagefind-meta="type:Chart"></span>}
-    <DetailHead section="charts" label={isLatest ? t('chart.install.heading') : `${t('chart.install.labelPinnedPre')} ${version})`} name={entry.name} suffix={isLatest ? '' : ` ${version}`} category={entry.category} summary={summary} command={`helm install my-${entry.slug} ${installRef} \\\n  --version ${version}`}>
+    <DetailHead section="charts" label={isLatest ? t('chart.install.heading') : `${t('chart.install.labelPinnedPre')} ${version})`} name={entry.name} suffix={isLatest ? '' : ` ${version}`} category={entry.category} summary={summary} english={!translated(lang, 'charts', entry.slug)} command={`helm install my-${entry.slug} ${installRef} \\\n  --version ${version}`}>
       <span>{t('detail.badge.digestPinned')}</span>
       <span>{t('detail.badge.cosignSigned')}</span>
       <span>{t('detail.badge.spdxSbom')}</span>
       <span>{t('detail.badge.slsaProvenance')}</span>
       <span dir="ltr">{t('detail.badge.arch')}</span>
-      {fresh && <span title={`${t('detail.rebuiltTitle')} ${fresh.rel}`}>{t('detail.badge.rebuilt')}<bdi>{fresh.abs}</bdi></span>}
+      {fresh && <span>{t('detail.badge.rebuilt')}<bdi>{fresh}</bdi></span>}
     </DetailHead>
     <SupportNotice slug={entry.slug} />
 
@@ -287,10 +279,10 @@ const ld = {
 
       {/* The values keys make the chart findable in search by the setting it exposes. */}
       {isLatest && entry.valuesKeys?.length && (
-        <details class="mt-5 border-t border-line pt-4">
+        <details class="group mt-5 border-t border-line pt-4">
           <summary class="flex cursor-pointer items-baseline justify-between gap-3 font-mono text-xs uppercase tracking-widest text-ash hover:text-paper">
             {t('chart.valuesKeys.heading')}
-            <span class="text-[11px] tracking-normal tabular-nums text-ash/70">{valuesGroups.size} · {entry.valuesKeys.length}</span>
+            <span class="flex items-baseline gap-2 text-[11px] tracking-normal tabular-nums text-ash">{valuesGroups.size} · {entry.valuesKeys.length}<span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span></span>
           </summary>
           <div dir="ltr">
             <ul class="mt-3 flex flex-wrap gap-1">

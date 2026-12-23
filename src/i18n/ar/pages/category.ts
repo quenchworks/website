@@ -6,7 +6,7 @@ const copy: Copy = {
     metaTitle: ({ category }: { category: string }) => `صور ${category} · QuenchWorks`,
     metaDescription: ({ category }: { category: string }) => `صور حاويات مُحصّنة في فئة ${category}، موقّعة بـ cosign ومثبّتة بالبصمة الرقمية.`,
     heading: ({ category }: { category: string }) => `صور ${category}`,
-    intro: ({ category }: { category: string }) => `صور حاويات مُحصّنة في فئة ${category}. مبنية من المصدر على Wolfi، وتمرّ ببوابة الثغرات عند البناء، وموقّعة بـ cosign، ومثبّتة بالبصمة الرقمية.`,
+    intro: ({ category }: { category: string }) => `صور حاويات مُحصّنة في فئة ${category}. مبنية على Wolfi من المصدر أو من الإصدار الرسمي للمشروع، وتمرّ ببوابة الثغرات عند البناء، وموقّعة بـ cosign، ومثبّتة بالبصمة الرقمية.`,
   },
   charts: {
     metaTitle: ({ category }: { category: string }) => `مخططات ${category} · QuenchWorks`,

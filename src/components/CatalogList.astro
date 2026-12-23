@@ -8,6 +8,8 @@
  */
 import Pager from './Pager.astro';
 import type { AhFacts } from '../data/artifacthub';
+import { eolImages, heldImages } from '../data/images';
+import { eolCharts, heldCharts } from '../data/charts';
 import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
 import { categoryName } from '../i18n/categories';
 import { toEntry, rowStrings } from '../lib/catalog-entry';
@@ -38,8 +40,6 @@ interface Props {
   count: number;
   /** Sorted category list for the filter row. */
   categories: string[];
-  /** Tier filters: [{ key, label }]. */
-  tierFilters: { key: string; label: string }[];
   /** Same page size as the server-rendered pager (images.ts / charts.ts PAGE_SIZE), so the client-side filtered/paginated grid matches it exactly. */
   pageSize: number;
   /** Which tab this list is: the supported catalog, or the held / end-of-life entries moved off it. */
@@ -52,7 +52,7 @@ interface Props {
   view?: { type: string; noun: string; title: string; lede: string };
 }
 
-const { kind, base, all, ah, page, count, categories, tierFilters, pageSize, tab = 'main', eolCount = 0, heldCount = 0, view } = Astro.props;
+const { kind, base, all, ah, page, count, categories, pageSize, tab = 'main', eolCount = 0, heldCount = 0, view } = Astro.props;
 const isEolTab = tab === 'eol';
 const isHeldTab = tab === 'held';
 
@@ -72,10 +72,12 @@ const itemBase = localizeUrl(lang, `/${noun}`);
 const pagerBase = localizeUrl(lang, base);
 
 // Embedded for filtering and sorting in the browser, across the whole catalog.
-const dataset = all.map((e) => toEntry(e, kind, ah[e.slug], lang));
+// A search on the main tab also finds the held and end-of-life entries of the other tabs; without a search they stay there.
+const aside: any[] = tab !== 'main' || view ? [] : isImages ? [...heldImages, ...eolImages] : [...heldCharts, ...eolCharts];
+const dataset = [...all, ...aside].map((e) => toEntry(e, kind, ah[e.slug], lang));
 const strings = rowStrings(lang);
 const bySlug = new Map(dataset.map((e) => [e.slug, e]));
-const hasPlanned = isImages && dataset.some((e) => e.status !== 'available');
+const hasPlanned = isImages && all.some((e) => e.status !== 'available');
 
 // A to Z: each letter links to the page that holds its first entry.
 const letters = new Map<string, string>();
@@ -205,15 +207,15 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
       class="filter-btn min-h-10 border border-line px-3.5 text-sm font-medium text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
       aria-pressed="false">{t('catalog.list.filterAvailable')}</button>
   )}
-  {tierFilters.map((f) => (
+  {[['clean', 'catalog.filter.clean'], ['open', 'catalog.filter.open']].map(([key, label]) => (
     <button
-      data-filter={f.key}
-      data-kind="tier"
+      data-filter={key}
+      data-kind="cves"
       class="filter-btn min-h-10 border border-line px-3.5 text-sm font-medium text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
-      aria-pressed="false">{f.label}</button>
+      aria-pressed="false">{t(label as any)}</button>
   ))}
   {/* 28-35 categories is a button wall; a native select stays scannable and gets
-      the OS picker + keyboard for free. Tier/status stay as buttons (only a few). */}
+      the OS picker + keyboard for free. CVE state and status stay as buttons (only a few). */}
   <label for="cat-filter" class="sr-only">{isImages ? t('catalog.list.filterImages') : t('catalog.list.filterCharts')}</label>
   <select
     id="cat-filter"
@@ -227,6 +229,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   <label for="sort-by" class="sr-only">{t('catalog.sort.label')}</label>
   <select
     id="sort-by"
+    data-match={t('catalog.sort.match')}
     class="min-h-10 min-w-0 border border-line bg-graphite px-3 text-sm text-ash transition-colors duration-200 hover:border-paper/40 max-sm:w-[calc(50%-0.25rem)] sm:ms-auto"
   >
     {sorts.map((k) => <option value={k === 'name' ? '' : k}>{t(`catalog.sort.${k}`)}</option>)}
@@ -251,6 +254,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   </p>
 </div>
 
+<p class="mb-3 text-xs text-ash">{t('catalog.gradeKey')}</p>
 {/* The page of the catalog that this URL stands for. Hidden while the browser shows filtered or sorted results. */}
 <ul id="server-grid" class="stations">
   <Fragment set:html={page.data.map((e) => rowHTML(bySlug.get(e.slug)!, itemBase, strings)).join('')} />
@@ -271,6 +275,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   data-kind={kind}
   data-itembase={itemBase}
   data-page-size={pageSize}
+  data-aside={aside.length}
   data-strings={JSON.stringify(strings)}
   data-result-one={t('catalog.list.resultOne')}
   data-result-many={t('catalog.list.resultMany')}
@@ -287,6 +292,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
 <script>
   import { esc, rowHTML, type CatalogEntry as Entry, type RowStrings } from '../lib/catalog-row';
   import { attachSuggest } from '../lib/suggest-box';
+  import { byMatch, suggestScore } from '../data/suggest';
 
   const dataEl = document.getElementById('catalog-data');
   const kind = dataEl?.getAttribute('data-kind') ?? 'charts';
@@ -297,6 +303,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   const tPrevPage = dataEl?.getAttribute('data-prev-page') ?? '';
   const tNextPage = dataEl?.getAttribute('data-next-page') ?? '';
   const isImages = kind === 'images';
+  const hasAside = Number(dataEl?.getAttribute('data-aside')) > 0;
   const all: Entry[] = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
   // Same page size as the server-rendered Pager (images.ts / charts.ts PAGE_SIZE = 12),
   // passed through as a data attribute so the filtered/paginated grid matches it exactly.
@@ -306,6 +313,9 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
   const sortSelect = document.querySelector<HTMLSelectElement>('#sort-by');
   const letters = document.getElementById('letters');
+  const byName = sortSelect?.options[0];
+  const tName = byName?.textContent ?? '';
+  const tMatch = sortSelect?.dataset.match ?? tName;
   const catSelect = document.querySelector<HTMLSelectElement>('#cat-filter');
   const serverGrid = document.getElementById('server-grid');
   const filterGrid = document.getElementById('filter-grid');
@@ -322,9 +332,9 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
 
   // --- URL as source of truth for q / status / tier / category / page ------
   // Buttons + the category select are one mutually-exclusive facet (see the
-  // click handlers below), so at most one of status/tier/category is ever in
-  // the URL alongside q. Priority on read mirrors that: status > tier > category.
-  // Changing q/status/tier/category always resets page back to 1 (a stale page
+  // click handlers below), so at most one of status/cves/category is ever in
+  // the URL alongside q. Priority on read mirrors that: status > cves > category.
+  // Changing q/status/cves/category always resets page back to 1 (a stale page
   // number from a previous, larger result set would otherwise render blank).
   type UrlState = { q: string; kind: string; filter: string; page: number; sort: string };
 
@@ -332,13 +342,13 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     const p = new URLSearchParams(location.search);
     const q = p.get('q') ?? '';
     const status = p.get('status');
-    const tier = p.get('tier');
+    const cves = p.get('cves');
     const category = p.get('category');
     const rawPage = parseInt(p.get('page') ?? '1', 10);
     const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
     const sort = p.get('sort') ?? '';
     if (isImages && status) return { q, kind: 'status', filter: status, page, sort };
-    if (tier) return { q, kind: 'tier', filter: tier, page, sort };
+    if (cves) return { q, kind: 'cves', filter: cves, page, sort };
     if (category) return { q, kind: 'category', filter: category, page, sort };
     return { q, kind: 'all', filter: 'all', page, sort };
   }
@@ -371,7 +381,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     const p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
     if (state.kind === 'status') p.set('status', state.filter);
-    else if (state.kind === 'tier') p.set('tier', state.filter);
+    else if (state.kind === 'cves') p.set('cves', state.filter);
     else if (state.kind === 'category') p.set('category', state.filter);
     if (state.sort) p.set('sort', state.sort);
     if (state.page > 1) p.set('page', String(state.page));
@@ -448,12 +458,20 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     size: (a, b) => mb(a) - mb(b),
   };
 
+  // the same ranking as the suggestions; a match in the license alone comes last
+  const kindId = isImages ? 0 : 1;
+  const score = (e: Entry, q: string) => {
+    const s = suggestScore([kindId, e.slug, e.name, `${e.categoryLabel} ${e.category}`, e.summary], q);
+    return s >= 0 ? s : e.license.toLowerCase().includes(q) ? 5 : -1;
+  };
+
   function isFiltering(q: string): boolean {
     return q !== '' || activeKind !== 'all' || !!ORDER[sort];
   }
 
   function apply() {
     const q = (search?.value ?? '').trim().toLowerCase();
+    if (byName) byName.textContent = q ? tMatch : tName;
 
     if (!isFiltering(q)) {
       // Restore the real, server-rendered slice + the real URL pager.
@@ -473,16 +491,19 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     // at the same PAGE_SIZE as the server-rendered grid. Hide the server slice
     // and the real pager -- this is a separate, client-only paginated view.
     const matches = all.filter((e) => {
+      if (hasAside && e.supportLabel && !q) return false;
       const matchFilter =
         activeKind === 'all' ||
         (activeKind === 'status' && e.status === activeFilter) ||
-        (activeKind === 'tier' && e.tier === activeFilter) ||
+        (activeKind === 'cves' && e.cveTotal !== null && (e.cveTotal > 0) === (activeFilter === 'open')) ||
         (activeKind === 'category' && e.category === activeFilter);
-      const haystack = `${e.name} ${e.category} ${e.license} ${e.summary}`.toLowerCase();
-      const matchSearch = q === '' || haystack.includes(q);
-      return matchFilter && matchSearch;
+      return matchFilter && (q === '' || score(e, q) >= 0);
     });
     if (ORDER[sort]) matches.sort(ORDER[sort]);
+    else if (q) {
+      const rank = new Map(matches.map((e) => [e, { s: score(e, q), n: e.name }]));
+      matches.sort((a, b) => byMatch(rank.get(a)!, rank.get(b)!));
+    }
 
     // Clamp a stale/out-of-range page (e.g. a deep link to page 9 of a set
     // that now only has 2 pages) to the last valid page instead of rendering blank.
@@ -596,7 +617,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     closeSuggest();
   });
 
-  // Deep link on first load: adopt whatever q/status/tier/category/page the
+  // Deep link on first load: adopt whatever q/status/cves/category/page the
   // URL carries before the first render of the filtered grid.
   syncControls(stateFromURL());
   apply();

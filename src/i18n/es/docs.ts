@@ -1,6 +1,7 @@
 // Docs navigation and chrome.
 export default {
   // --- Documentación: chrome (barra lateral + navegación de página) ---
+  'docs.menu': 'Todas las páginas de la documentación',
   'docs.index': 'Documentación',
   'docs.group.Guides': 'Guías',
   'docs.group.Build images': 'Crear imágenes',

@@ -1,4 +1,5 @@
 ---
+import SupportNotice from '../components/SupportNotice.astro';
 import Base from '../layouts/Base.astro';
 import { gradeTone, GRADE_CHIP } from '../data/grade';
 import Header from '../components/Header.astro';
@@ -14,7 +15,7 @@ import SecurityPanel from '../components/SecurityPanel.astro';
 import { dockerfileFor } from '../data/dockerfiles';
 import { slugify } from '../data/slugify';
 import { getLangFromUrl, useTranslations, localizeUrl } from '../i18n/ui';
-import { localizedSummary } from '../i18n/content';
+import { localizedSummary, translated } from '../i18n/content';
 
 interface Props {
   /** The runtime catalog entry. */
@@ -29,15 +30,6 @@ const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
 const summary = localizedSummary(lang, 'images', entry.slug);
 const image = entry.image || `${ghcr}/images/${entry.slug}`;
-
-// Turn a build timestamp into a short, friendly label.
-function freshness(iso: string): { abs: string; rel: string } {
-  const built = new Date(iso);
-  const abs = built.toISOString().slice(0, 10);
-  const days = Math.floor((Date.now() - built.getTime()) / 86_400_000);
-  const rel = days <= 0 ? 'today' : days === 1 ? '1 day ago' : `${days} days ago`;
-  return { abs, rel };
-}
 
 // Map each runtime slug to the build guide that covers its ecosystem.
 const BUILD_GUIDE: Record<string, { slug: string; label: string }> = {
@@ -81,7 +73,7 @@ const selected = variants.find((v) => v.version === version) ?? variants[0];
 // Per-version size/published from the catalog lock.
 const vmeta = allVersions.find((v) => v.version === version) ?? allVersions[0];
 const sizeLabel = vmeta?.size;
-const fresh = vmeta?.published ? freshness(vmeta.published) : undefined;
+const fresh = vmeta?.published ? vmeta.published.slice(0, 10) : undefined;
 
 // Every reference on this page is pinned to the selected version's tag.
 const ref = `${image}:${version}`;
@@ -126,13 +118,15 @@ const ld = {
   <Header />
   <main class="mx-auto max-w-7xl px-5 py-16" data-pagefind-body={isLatest ? '' : undefined} data-pagefind-meta={isLatest ? `title:${entry.name} runtime` : undefined}>
     {isLatest && <span hidden data-pagefind-meta="type:Runtime"></span>}
-    <DetailHead section="images" label={t('runtime.base.heading')} name={entry.name} suffix={isLatest ? '' : ` ${version}`} category={entry.category} summary={summary} command={`FROM ${ref}`}>
+    <SupportNotice slug={entry.slug} />
+    <DetailHead section="images" label={t('runtime.base.heading')} name={entry.name} suffix={isLatest ? '' : ` ${version}`} category={entry.category} summary={summary} english={!translated(lang, 'images', entry.slug)} command={`FROM ${ref}`}>
       <CveStatus total={total} sec={sec} cleanLabel={t('detail.badge.fixableCves')} />
       <span>{t('detail.badge.nonroot')}</span>
       <span>{t('detail.badge.cosignSigned')}</span>
       <span>{t('detail.badge.spdxSbom')}</span>
       <span>{t('detail.badge.slsaProvenance')}</span>
       <span dir="ltr">{t('detail.badge.arch')}</span>
+      {fresh && <span>{t('detail.badge.rebuilt')}<bdi>{fresh}</bdi></span>}
     </DetailHead>
     {entry.knownIssue && (
       <div class="mt-4 flex max-w-2xl items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
@@ -235,7 +229,7 @@ cosign verify-attestation --type https://spdx.dev/Document/v2.3 {ref} \
           <div class="mb-3 flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
             <span class="rounded border border-line bg-ink px-2 py-0.5 text-paper">{ref}</span>
             {sizeLabel && <span class="rounded border border-line bg-ink px-2 py-0.5">{sizeLabel}</span>}
-            {fresh && <span class="rounded border border-line bg-ink px-2 py-0.5">{t('runtime.dockerfile.rebuilt')}{fresh.rel}</span>}
+            {fresh && <span class="rounded border border-line bg-ink px-2 py-0.5">{t('runtime.dockerfile.rebuilt')}{fresh}</span>}
           </div>
           <Code code={selected.code} lang="dockerfile" />
         </div>
@@ -260,7 +254,7 @@ cosign verify-attestation --type https://spdx.dev/Document/v2.3 {ref} \
             [t('detail.meta.runsAs'), 'nonroot (uid 1001)'],
             [t('detail.meta.rootFs'), t('detail.meta.rootFsValue')],
             ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel]] : []),
-            ...(fresh ? [[t('detail.meta.lastRebuilt'), fresh.abs]] : []),
+            ...(fresh ? [[t('detail.meta.lastRebuilt'), fresh]] : []),
           ] as [string, string][]).map(([k, v]) => (
             <div class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
               <dt class="text-ash">{k}</dt>

@@ -4,8 +4,8 @@ import type { Copy } from '../../en/pages/security';
 const copy: Copy = {
   zeroFixableCvesAt: 'Cero CVE corregibles al compilar',
   everyImageGoesThrough: 'Cada imagen pasa por una puerta de control de Trivy que hace fallar la compilación ante cualquier vulnerabilidad corregible. Cada imagen publicada se reanaliza cada noche y se recompila cuando llega una corrección. Algunas correcciones esperan una versión del upstream o de Wolfi; esos CVE siguen abiertos hasta entonces, y el informe de seguridad los lista todos.',
-  builtFromSourceOn: 'Compilado desde el código fuente en Wolfi',
-  weCompileEachApplication: 'Compilamos cada aplicación desde el código fuente con melange, y luego apko ensambla una imagen pequeña sin root. No hay Dockerfiles ni nada heredado de otra distribución, así que la superficie de ataque es solo lo que la aplicación necesita.',
+  builtFromSourceOn: 'Construido en Wolfi',
+  weCompileEachApplication: 'Construimos cada aplicación con melange, desde el código fuente o desde la versión oficial del proyecto, y luego apko ensambla una imagen pequeña sin root. No hay Dockerfiles ni nada heredado de otra distribución, así que la superficie de ataque es solo lo que la aplicación necesita.',
   signedKeyless: 'Firmado, sin clave',
   eachImageAndEach: 'Cada imagen y cada chart se firma con cosign usando GitHub OIDC (Sigstore). No hay ninguna clave de larga duración que pueda filtrarse. La firma vincula el artefacto al flujo de trabajo que lo construyó, y cualquiera puede comprobarlo.',
   pinnedByDigest: 'Fijado por digest',

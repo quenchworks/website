@@ -5,7 +5,7 @@ group: Guides
 order: 0.5
 ---
 
-QuenchWorks es un catálogo gratuito e independiente de imágenes de contenedor endurecidas y charts de Helm. Cada imagen se compila desde el código fuente sobre Wolfi, se escanea hasta cero CVE corregibles, se firma y se fija por digest. Cada chart se reescribe desde cero sobre una biblioteca compartida y despliega esas imágenes exactas.
+QuenchWorks es un catálogo gratuito e independiente de imágenes de contenedor endurecidas y charts de Helm. Cada imagen se construye sobre Wolfi, desde el código fuente o desde la versión oficial del proyecto, tras una puerta que falla ante cualquier CVE corregible, se firma y se fija por digest. Cada chart se reescribe desde cero sobre una biblioteca compartida y despliega esas imágenes exactas.
 
 ## El problema
 
@@ -17,7 +17,7 @@ QuenchWorks es la cuarta opción. Es una fuente mantenida y gratuita del mismo t
 
 Cada imagen del catálogo es:
 
-- **Compilada desde el código fuente sobre Wolfi**, así que el conjunto de paquetes es mínimo y actual, no heredado de una imagen base grande.
+- **Construida sobre Wolfi**, así que el conjunto de paquetes es mínimo y actual, no heredado de una imagen base grande.
 - **Escaneada hasta cero CVE corregibles** con Trivy en cada construcción. El escaneo se ejecuta contra el digest que se entrega.
 - **Firmada con cosign** usando GitHub OIDC, así que no hay ninguna clave que distribuir y puedes demostrar qué flujo de trabajo la construyó.
 - **Entregada con un SBOM y procedencia de construcción SLSA** como attestations, así que puedes inventariar el contenido y rastrear la construcción.

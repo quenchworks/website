@@ -1,6 +1,7 @@
 // Docs navigation and chrome.
 export default {
   // --- توثيق: عناصر الواجهة (شريط جانبي + تنقّل الصفحة) ---
+  'docs.menu': 'كل صفحات التوثيق',
   'docs.index': 'التوثيق',
   'docs.group.Guides': 'الأدلّة',
   'docs.group.Build images': 'بناء الصور',

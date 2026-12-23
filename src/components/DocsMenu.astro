@@ -1,0 +1,37 @@
+---
+// The list of all documentation pages, used by src/layouts/Docs.astro.
+interface Props { indexLabel: string; docsHref: string; path: string; groups: { title: string; items: { label: string; href: string }[] }[] }
+const { indexLabel, docsHref, path, groups } = Astro.props;
+---
+
+<a
+  href={docsHref}
+  aria-current={path === docsHref ? 'page' : undefined}
+  class:list={[
+    'font-mono text-xs uppercase tracking-widest transition-colors duration-200',
+    path === docsHref ? 'text-paper' : 'text-ash hover:text-paper',
+  ]}
+>
+  {indexLabel}
+</a>
+<nav class="mt-4 flex flex-col gap-5" aria-label="Docs">
+  {
+    groups.map((g) => (
+      <div class="flex flex-col gap-1">
+        <p class="px-3 font-mono text-[10px] uppercase tracking-widest text-ash/70">{g.title}</p>
+        {g.items.map((n) => (
+          <a
+            href={n.href}
+            aria-current={path === n.href ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-2 text-sm transition-colors duration-200',
+              path === n.href ? 'bg-graphite font-medium text-paper' : 'text-ash hover:text-paper',
+            ]}
+          >
+            {n.label}
+          </a>
+        ))}
+      </div>
+    ))
+  }
+</nav>

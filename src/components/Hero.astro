@@ -2,7 +2,7 @@
 // Home, first view: what this is, a search over the whole catalog, and what CI built last.
 import { listedImages, canonicalVersions } from '../data/images';
 import { fetchArtifactHub } from '../data/artifacthub';
-import { chartCount } from '../data/charts';
+import { chartCount, listedCharts } from '../data/charts';
 import { availableCount } from '../data/images';
 import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
 import { toEntry, rowStrings } from '../lib/catalog-entry';
@@ -11,7 +11,8 @@ import { gradeChip } from '../lib/catalog-row';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
-const shipped = Math.min(availableCount, chartCount); // apps with both an image and a chart
+const withChart = new Set(listedCharts.map((c) => c.slug));
+const shipped = listedImages.filter((i) => withChart.has(i.slug)).length; // apps with both an image and a chart
 
 const ah = await fetchArtifactHub();
 const strings = rowStrings(lang);
@@ -31,7 +32,7 @@ const latest = listedImages
       <span class="font-bold tabular-nums text-paper">{shipped}</span> {t('hero.subtitle')}
     </p>
 
-    <!-- a plain GET form: without JavaScript it still opens the filtered catalog -->
+    <!-- a plain GET form: without JavaScript it opens the catalog, unfiltered (the filter runs in the browser) -->
     <form action={l('/images')} method="get" role="search" class="mt-9 max-w-2xl">
       <label for="home-search" class="text-sm font-semibold text-paper">{t('home.search.label')}</label>
       <div class="mt-2 flex gap-3">

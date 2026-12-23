@@ -32,7 +32,7 @@ const copy = {
       },
     },
     i1: {
-      label: 'Built from source on Wolfi',
+      label: 'Built on Wolfi',
       cells: {
         i1: {
           n: 'Photon OS based (Debian for legacy images), not Wolfi',
@@ -240,7 +240,7 @@ const copy = {
   vendorIntro: {
     bitnami: {
       headline: 'A free, signed replacement for Bitnami',
-      body: 'Broadcom moved the free Bitnami secure-images catalog to a paid model in 2025, leaving teams that built on bitnami/* images and charts looking for a maintained, hardened replacement. QuenchWorks is that replacement: a free, MIT-licensed, clean-room catalog of container images built to a 0-fixable-CVE gate, plus signed Helm charts. It is built independently from source on Wolfi. It is not a fork or copy of Bitnami charts, and every claim is yours to verify.',
+      body: 'Broadcom moved the free Bitnami secure-images catalog to a paid model in 2025, leaving teams that built on bitnami/* images and charts looking for a maintained, hardened replacement. QuenchWorks is that replacement: a free, MIT-licensed, clean-room catalog of container images built to a 0-fixable-CVE gate, plus signed Helm charts. It is built independently on Wolfi. It is not a fork or copy of Bitnami charts, and every claim is yours to verify.',
     },
     chainguard: {
       headline: 'A fully-free alternative to Chainguard',
@@ -248,11 +248,11 @@ const copy = {
     },
     docker: {
       headline: 'QuenchWorks vs Docker Hardened Images',
-      body: 'Docker Hardened Images opened as a free, Apache-2.0 catalog in late 2025, built on Debian and Alpine. QuenchWorks takes a different base, every app compiled from source on Wolfi, and ships first-party signed Helm charts that pin their image by digest, so the comparison is more about approach than price.',
+      body: 'Docker Hardened Images opened as a free, Apache-2.0 catalog in late 2025, built on Debian and Alpine. QuenchWorks takes a different base, every app built on Wolfi from source or its official release, and ships first-party signed Helm charts that pin their image by digest, so the comparison is more about approach than price.',
     },
     rapidfort: {
       headline: 'A from-source alternative to RapidFort',
-      body: 'RapidFort curates and optimizes upstream images to strip attack surface, as a commercial platform. QuenchWorks instead builds each app from source on Wolfi behind a CVE gate that fails on any fixable finding, and ships signed Helm charts pinned by digest: free, public, and fully verifiable.',
+      body: 'RapidFort curates and optimizes upstream images to strip attack surface, as a commercial platform. QuenchWorks instead builds each app on Wolfi, from source or its official release, behind a CVE gate that fails on any fixable finding, and ships signed Helm charts pinned by digest: free, public, and fully verifiable.',
     },
     minimus: {
       headline: 'A free, open alternative to Minimus',
@@ -262,7 +262,7 @@ const copy = {
   ui: {
     eyebrow: 'Alternatives',
     hubTitle: 'Switching from another provider?',
-    hubIntro: 'Whatever hardened-image catalog you use today, QuenchWorks gives you a free, fully public, no-account alternative: images compiled from source on Wolfi behind a CVE gate that fails on any fixable finding, and signed Helm charts pinned by digest. Pick your current provider below to see how the two line up, feature by feature.',
+    hubIntro: 'Whatever hardened-image catalog you use today, QuenchWorks gives you a free, fully public, no-account alternative: images built on Wolfi from source or the official release behind a CVE gate that fails on any fixable finding, and signed Helm charts pinned by digest. Pick your current provider below to see how the two line up, feature by feature.',
     leads: 'Where QuenchWorks leads',
     holdsUp: 'Where {vendor} holds up',
     fullComparison: 'Full comparison',
@@ -354,7 +354,7 @@ const copy = {
     },
     rapidfort: {
       notes: {
-        i0: 'A hardened copy of an upstream image keeps that image\'s file layout and environment variables. QuenchWorks images are built from source with their own layout, so read the image page or chart README for the config paths and variables before you switch.',
+        i0: 'A hardened copy of an upstream image keeps that image\'s file layout and environment variables. QuenchWorks images are built with their own layout, so read the image page or chart README for the config paths and variables before you switch.',
       },
     },
     minimus: {

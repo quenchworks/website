@@ -3,7 +3,7 @@ import type { Copy } from '../../en/pages/how-it-works';
 
 const copy: Copy = {
   theImageFactory: 'La fábrica de imágenes',
-  weCompileEachApplication: 'Compilamos cada aplicación desde el código fuente con melange, y luego apko ensambla una imagen pequeña sin root sobre Wolfi. No hay Dockerfiles ni nada heredado de otra distribución, así que la imagen solo lleva lo que la aplicación necesita. Una puerta de control de Trivy hace fallar la compilación ante cualquier CVE corregible, y una reconstrucción programada mantiene el resultado limpio con el tiempo.',
+  weCompileEachApplication: 'Construimos cada aplicación con melange, desde el código fuente o desde la versión oficial del proyecto, y luego apko ensambla una imagen pequeña sin root sobre Wolfi. No hay Dockerfiles ni nada heredado de otra distribución, así que la imagen solo lleva lo que la aplicación necesita. Una puerta de control de Trivy hace fallar la compilación ante cualquier CVE corregible, y una reconstrucción programada mantiene el resultado limpio con el tiempo.',
   cleanRoomCharts: 'Charts de sala limpia',
   eachHelmChartIs: 'Cada chart de Helm se escribe a partir de la documentación oficial de esa aplicación, nunca copiado de otro proveedor. Un chart de biblioteca compartido aporta las etiquetas, los contextos de seguridad reforzados y un resolutor que referencia las imágenes estrictamente por digest. Los charts se ejecutan sin root, sobre un sistema de archivos raíz de solo lectura y con todas las capacidades eliminadas.',
   signedDistribution: 'Distribución firmada',

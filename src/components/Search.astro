@@ -3,11 +3,12 @@
  * Site-wide search: the field in the navbar and the dialog it opens. The dialog is a native <dialog>, so the browser
  * keeps the focus inside it, closes it on Escape, and makes the page behind it inert (global.css stops its scrolling).
  */
-import { getLangFromUrl, useTranslations } from '../i18n/ui';
+import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
 
-const t = useTranslations(getLangFromUrl(Astro.url));
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 // the dialog script runs in the browser, so it reads its strings from data-i18n
-const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none'), unavailable: t('search.unavailable'), page: t('search.page') });
+const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none'), unavailable: t('search.unavailable'), page: t('search.page'), image: t('detail.breadcrumb.images'), chart: t('detail.breadcrumb.charts'), imageBase: localizeUrl(lang, '/images'), chartBase: localizeUrl(lang, '/charts'), index: `/suggest/${lang}.json` });
 ---
 
 <button
@@ -63,6 +64,9 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
 </dialog>
 
 <script>
+  import { rankSuggestions, suggestName, suggestScore, SUGGEST_MIN, type SuggestRow } from '../data/suggest';
+  import { esc } from '../lib/catalog-row';
+
   const modal = document.getElementById('search-modal') as HTMLDialogElement | null;
   const input = document.getElementById('search-input') as HTMLInputElement | null;
   const results = document.getElementById('search-results');
@@ -164,6 +168,7 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
         top.append(title, tag);
         const ex = document.createElement('span');
         ex.className = 'line-clamp-2 text-sm leading-snug text-ash';
+        ex.dir = 'auto';
         ex.innerHTML = r.excerpt;
         a.append(top, ex);
         li.append(a);
@@ -172,6 +177,16 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
     }
 
     let debounce: ReturnType<typeof setTimeout> | undefined;
+    // Apps whose name matches come first, ranked like the catalog; Pagefind adds docs and other pages below them.
+    let index: Promise<SuggestRow[]> | undefined;
+    const loadApps = () => (index ??= fetch(s.index).then((r) => (r.ok ? r.json() : [])).catch(() => []));
+    async function appsFor(q: string) {
+      if (q.length < SUGGEST_MIN) return [];
+      return rankSuggestions(await loadApps(), q, 0, 6)
+        .filter((r) => suggestScore(r, q) <= 2)
+        .map((r) => ({ url: `${r[0] ? s.chartBase : s.imageBase}/${r[1]}/`, title: suggestName(r), excerpt: esc(r[4]), type: r[0] ? s.chart : s.image }));
+    }
+
     async function runSearch(q: string) {
       const query = q.trim();
       if (!query) {
@@ -179,8 +194,12 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
         setStatus(s.prompt, true);
         return;
       }
+      const apps = await appsFor(query.toLowerCase());
+      if (input!.value.trim() !== query) return; // typed on: that call renders
+      if (apps.length) render(apps);
       await loadPagefind();
       if (!pagefind) {
+        if (apps.length) return;
         clearResults();
         setStatus(
           loadFailed && import.meta.env.DEV
@@ -192,14 +211,17 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
       }
       const search = await pagefind.search(query);
       const data = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
-      render(
-        data.map((d) => ({
+      if (input!.value.trim() !== query) return;
+      const seen = new Set(apps.map((a) => a.url));
+      const pages = data.map((d) => ({
           url: localized(d.url),
           title: d.meta?.title || d.url,
           excerpt: d.excerpt,
           type: d.meta?.type || s.page,
-        })),
-      );
+        }));
+      const picked = activeIndex;
+      render([...apps, ...pages.filter((p) => !seen.has(p.url))]);
+      if (picked >= 0) { activeIndex = picked; highlight(); } // the apps keep their place
     }
 
     function openModal() {
@@ -209,6 +231,7 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
         modal!.showModal();
         // Warm up the index in the background.
         if (!loadAttempted) loadPagefind();
+        void loadApps();
       }
 
       for (const btn of document.querySelectorAll('[data-search-open]')) {

@@ -94,6 +94,19 @@ assert.deepEqual(
   ['postgresql', 'postgres-exporter'],
 );
 
+// What people type for an app leads to it, above names that merely start the same.
+const typed = [
+  ...pg,
+  [IMG, 'postgrest', 'PostgREST', 'Backend', 'REST API over PostgreSQL.'],
+  [IMG, 'node', 'Node.js', 'Runtimes', 'JavaScript runtime.'],
+  [IMG, 'node-exporter', 0, 'Metrics/Exporter', 'Host metrics.'],
+  [IMG, 'mastodon-streaming', 0, 'Social', 'Streaming API on nodejs.'],
+];
+for (const [q, slug] of [['postgres', 'postgresql'], ['pg', 'postgresql'], ['node', 'node'], ['nodejs', 'node']])
+  assert.equal(rankSuggestions(typed, q, IMG)[0][1], slug, q);
+assert.deepEqual(rankSuggestions(rows, 'redis exporter', IMG).map((r) => r[1])[0], 'redis-exporter', 'every word has to match');
+assert.equal(suggestScore(rows[0], 'redis zzz'), -1);
+
 // Non-matches never leak in, and the cap holds.
 assert.deepEqual(rankSuggestions(rows, 'nothinghere', IMG), []);
 assert.ok(rankSuggestions(rows, 'e', IMG).length <= SUGGEST_MAX);
@@ -111,6 +124,8 @@ if (existsSync(built)) {
     assert.ok(r[2] !== r[1], `name should be 0 when identical to slug: ${JSON.stringify(r)}`);
   }
   assert.ok(index.some((r) => r[0] === 0), 'index has images');
+  for (const [q, slug] of [['postgres', 'postgresql'], ['node', 'node'], ['nodejs', 'node'], ['redis', 'redis'], ['nginx', 'nginx'], ['mongo', 'mongodb']])
+    assert.equal(rankSuggestions(index, q, 0)[0][1], slug, `the built index: ${q}`);
   assert.ok(index.some((r) => r[0] === 1), 'index has charts');
   console.log(`ok, ranking contract + ${index.length} built rows`);
 } else {

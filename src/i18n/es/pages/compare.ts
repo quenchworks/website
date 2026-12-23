@@ -34,7 +34,7 @@ const copy: Copy = {
       },
     },
     i1: {
-      label: 'Compilado desde el código fuente en Wolfi',
+      label: 'Construido en Wolfi',
       cells: {
         i1: {
           n: 'Basado en Photon OS (Debian para imágenes heredadas), no Wolfi',

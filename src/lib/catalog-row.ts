@@ -1,6 +1,6 @@
 // One catalog row, as HTML. The server renders the first page with it and the browser renders filtered and sorted
 // results with it, so the two cannot drift. Keep it free of data imports: it ships to the browser.
-import { gradeNote, gradeTone, GRADE_CHIP } from '../data/grade';
+import { gradeTone, GRADE_CHIP } from '../data/grade';
 
 export interface CatalogEntry {
   slug: string;
@@ -11,6 +11,8 @@ export interface CatalogEntry {
   license: string;
   status: string;
   summary: string;
+  /** The summary has no translation yet and is shown in English. */
+  english?: boolean;
   version: string | null;
   appVersion: string | null;
   caution: boolean;
@@ -25,7 +27,7 @@ export interface CatalogEntry {
   supportLabel: string | null;
   supportNote: string | null;
 }
-export interface RowStrings { planned: string; operator: string; unscanned: string; versions: string; app: string }
+export interface RowStrings { planned: string; operator: string; unscanned: string; fixable: string; versions: string; app: string }
 
 export const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -43,9 +45,8 @@ export function gradeChip(e: CatalogEntry, s: RowStrings): string {
   if (total === null && !e.cveGrade) return `<span class="${CHIP} border-line text-ash">${esc(s.unscanned)}</span>`;
   const has = (total ?? 0) > 0;
   const grade = e.cveGrade ?? (has ? null : 'A+');
-  const note = gradeNote(grade);
   const title = esc(
-    `Trivy scan: grade ${grade ?? '-'} · ${has ? `${total} CVE${total === 1 ? '' : 's'}` : 'no CVEs'}${e.cveFixable ? ` · ${e.cveFixable} fixable` : ''}${note ? ` · ${note}` : ''}`,
+    `Trivy ${grade ?? '-'} · ${total ?? 0} CVE${e.cveFixable ? ` · ${e.cveFixable} ${s.fixable}` : ''}`,
   );
   const label = grade ? `${grade}${has ? `&nbsp;·&nbsp;${total}` : ''}` : `${total}&nbsp;CVE${total === 1 ? '' : 's'}`;
   return `<span class="${CHIP} ${GRADE_CHIP[gradeTone(grade, has)]}" dir="ltr" role="img" aria-label="${title}" title="${title}">${label}</span>`;
@@ -67,7 +68,7 @@ export function rowHTML(e: CatalogEntry, itemBase: string, s: RowStrings): strin
       <h2 class="break-words text-base leading-tight">${name}</h2>
       <p class="mt-1 text-xs text-ash">${esc(e.categoryLabel)}${e.operator ? ` · ${esc(s.operator)}` : ''}</p>
     </div>
-    <p class="station-summary text-sm leading-snug text-ash">${esc(e.summary)}</p>
+    <p class="station-summary text-sm leading-snug text-ash" dir="auto"${e.english ? ' lang="en"' : ''}>${esc(e.summary)}</p>
     <p class="station-facts font-mono text-xs tabular-nums text-ash" dir="ltr">${facts}</p>
     <p class="station-license text-xs ${e.caution ? 'text-amber-400' : 'text-ash'}">${e.license === 'Unknown' ? '' : `<bdi>${esc(e.license)}</bdi>`}</p>
     <p class="station-grade">${gradeChip(e, s)}</p>
