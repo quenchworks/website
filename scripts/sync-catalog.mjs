@@ -10,6 +10,7 @@
 //
 // Run: `node scripts/sync-catalog.mjs` (wired into predev/prebuild).
 
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -399,10 +400,18 @@ writeFileSync(resolve(outDir, 'blocked-apps.json'), JSON.stringify(blocked, null
 // itself https://quench-works.com/vex/<slug>/<date> in its @id, so the site must serve the
 // document at exactly that path; src/pages/vex/[...path].ts does, from this file.
 const SITE = 'https://quench-works.com/';
-const vex = readdirSync(appsDir)
-  .filter((slug) => existsSync(resolve(appsDir, slug, 'vex.openvex.json')))
-  .map((slug) => {
-    const doc = JSON.parse(readFileSync(resolve(appsDir, slug, 'vex.openvex.json'), 'utf8'));
+// Read them from git, not from disk: a statement still being written must not go live, and
+// neither must one hold back the committed rest.
+const git = (...args) => execFileSync('git', ['-C', appsDir, ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
+const vex = git('ls-tree', '-r', '--name-only', 'HEAD', '.')
+  .split('\n')
+  .filter((f) => /^[^/]+\/vex\.openvex\.json$/.test(f))
+  .map((f) => {
+    const slug = f.split('/')[0];
+    const read = (p) => git('show', `HEAD:./${p}`);
+    const text = read(f);
+    // one app can link to another's file; git shows a link as its target path
+    const doc = JSON.parse(text.startsWith('../') ? read(text.trim().slice(3)) : text);
     const id = String(doc['@id'] ?? '');
     if (!id.startsWith(SITE + 'vex/')) {
       console.warn(`! ${slug}: VEX @id ${id || '(none)'} is not under ${SITE}vex/, not published`);
@@ -413,13 +422,6 @@ const vex = readdirSync(appsDir)
   .filter(Boolean)
   .sort((a, b) => a.slug.localeCompare(b.slug));
 writeFileSync(resolve(outDir, 'vex.json'), JSON.stringify(vex, null, 2) + '\n');
-// The raw documents have no extension; mark exactly those paths as JSON (a /vex/* rule would
-// also hit the HTML pages at /vex/ and /vex/<slug>/).
-writeFileSync(
-  resolve(websiteRoot, 'public', '_headers'),
-  vex.map((v) => `/${v.path}\n  Content-Type: application/json; charset=utf-8\n`).join(''),
-);
-
 const avail = images.filter((i) => i.status === 'available').length;
 const cautionCount = images.filter((i) => i.caution).length;
 console.log(

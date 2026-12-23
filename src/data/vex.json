@@ -78,6 +78,35 @@
     }
   },
   {
+    "slug": "apicurio-registry",
+    "path": "vex/apicurio-registry/2026-12-16",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/apicurio-registry/2026-12-16",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-16T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-118259",
+            "aliases": [
+              "GHSA-ccrj-gw8r-854m"
+            ]
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/io.opentelemetry/opentelemetry-api@1.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The vulnerable code is not in the image: the build replaces it. The fix (open-telemetry/opentelemetry-java cc4f5f22ae, released in 1.67.0) changes io/opentelemetry/api/trace/propagation/internal/W3CTraceContextEncoding. opentelemetry-api 1.62.0 has exactly two classes under io/opentelemetry/api/trace/propagation (W3CTraceContextPropagator and internal/W3CTraceContextEncoding); the build replaces both with the 1.67.0 builds (sha256 5d442823... and 5a6e4a74..., asserted after the swap), keeping the jar name and class set, because the 1.57 SDK and the Quarkus fast-jar index cannot take a whole 1.67 jar. Tested 2026-12-16 with the upstream test's inputs (tracestate foo=bar + 100,000 spaces or tabs): 2.4 to 6.1 s per extract() before, 29 ms or less after, with the results the upstream test expects. Evidence: quenchworks/images#313.",
+          "justification": "vulnerable_code_not_present"
+        }
+      ]
+    }
+  },
+  {
     "slug": "appsmith",
     "path": "vex/appsmith/2026-12-08",
     "doc": {
@@ -513,8 +542,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/buildkit/2026-10-13",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-10-13T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -528,6 +557,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "GHSA-cq8v-f236-94qc makes rand unsound only when BOTH its log and thread_rng features are enabled and a custom logger calls rand::rng() while ThreadRng reseeds; the unsafe path is the log call inside the reseeding core. rand 0.9.2 reaches the image only in Wolfi libpathrs 0.2.5 (/usr/lib/libpathrs.so.0.2.5, a runc dependency), built from tag v0.2.5 commit 080908395e75a32a5c4dbe9b318bf93643429f9f with that tag Cargo.lock, which ships at /usr/share/doc/libpathrs/Cargo.lock. libpathrs Cargo.toml:78 declares rand = { version = \"0.9\", optional = true } with default features (no log), and the lock entry for rand 0.9.2 lists only rand_chacha and rand_core as dependencies: log, the optional dependency the log feature enables, is not resolved, so the log feature and the logging calls in rand are not compiled into the library. The recipe fails the build if libpathrs leaves 0.2.5 or the rand lock entry gains log. Verified 2026-10-13."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97044"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.63.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97044 (GO-2026-7051) affects golang.org/x/net in golang.org/x/net/idna.encode (reached via ToASCII and ToUnicode). golang.org/x/net v0.63.0 reaches this image only in Wolfi runc 1.6.0 (/usr/bin/runc). Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: golang.org/x/net/idna.encode is absent. The only idna encoder linked is vendor/golang.org/x/net/idna.encode, the standard library's own copy, which the same report fixes in go1.27.5, the Go these binaries are built with."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.63.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.63.0 reaches this image only in Wolfi runc 1.6.0 (/usr/bin/runc), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
         }
       ]
     }
@@ -677,13 +732,13 @@
   },
   {
     "slug": "cdi-importer",
-    "path": "vex/cdi-importer/2026-12-06",
+    "path": "vex/cdi-importer/2026-12-09",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/cdi-importer/2026-12-06",
+      "@id": "https://quench-works.com/vex/cdi-importer/2026-12-09",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-06T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -710,19 +765,71 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the cdi-importer source links only docker/docker api/types/versions, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon or libnetwork package is ever linked. Verified 2026-12-06 from source."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-41567"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-41567 is host command execution through PUT /containers/{id}/archive in the Moby daemon (the container archive and docker cp code). cdi-importer and cdi-source-update-poller link one package from the module, github.com/docker/docker/api/types/versions (API version string comparison, pulled in by the registry client). Checked with `go list -deps` at CDI v1.67.0 with docker v28.5.2: no daemon, archive, client or API server package is in the build, and the melange build fails if any other docker/docker package is linked. The fix exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-41568"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-41568 is a docker cp symlink-swap race that creates empty files on the host in the Moby daemon (the container archive and docker cp code). cdi-importer and cdi-source-update-poller link one package from the module, github.com/docker/docker/api/types/versions (API version string comparison, pulled in by the registry client). Checked with `go list -deps` at CDI v1.67.0 with docker v28.5.2: no daemon, archive, client or API server package is in the build, and the melange build fails if any other docker/docker package is linked. The fix exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-42306"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-42306 is a docker cp race that redirects bind mounts to a host path in the Moby daemon (the container archive and docker cp code). cdi-importer and cdi-source-update-poller link one package from the module, github.com/docker/docker/api/types/versions (API version string comparison, pulled in by the registry client). Checked with `go list -deps` at CDI v1.67.0 with docker v28.5.2: no daemon, archive, client or API server package is in the build, and the melange build fails if any other docker/docker package is linked. The fix exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-85747"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/distribution@v2.8.3%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-85747 (GHSA-685w-q87j-wqw3): the registry client's manifests.Get() does not check returned content against the requested digest. That method lives in github.com/docker/distribution/registry/client. cdi-importer and cdi-source-update-poller link only registry/api/errcode, registry/api/v2 and registry/client/auth/challenge from the module (go list -deps at CDI v1.67.0); image pulls go through containers/image, which verifies digests itself. Verified on every build: the melange recipe runs go list -deps on the binaries and fails if any other docker/distribution package is linked."
         }
       ]
     }
   },
   {
     "slug": "cdi-uploadserver",
-    "path": "vex/cdi-uploadserver/2026-12-06",
+    "path": "vex/cdi-uploadserver/2026-12-09",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/cdi-uploadserver/2026-12-06",
+      "@id": "https://quench-works.com/vex/cdi-uploadserver/2026-12-09",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-06T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -749,6 +856,84 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the cdi-uploadserver source links only docker/docker api/types/versions, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon or libnetwork package is ever linked. Verified 2026-12-06 from source."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-41567"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-41567 is host command execution through PUT /containers/{id}/archive in the Moby daemon (the container archive and docker cp code). cdi-uploadserver link one package from the module, github.com/docker/docker/api/types/versions (API version string comparison, pulled in by the registry client). Checked with `go list -deps` at CDI v1.67.0 with docker v28.5.2: no daemon, archive, client or API server package is in the build, and the melange build fails if any other docker/docker package is linked. The fix exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-41568"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-41568 is a docker cp symlink-swap race that creates empty files on the host in the Moby daemon (the container archive and docker cp code). cdi-uploadserver link one package from the module, github.com/docker/docker/api/types/versions (API version string comparison, pulled in by the registry client). Checked with `go list -deps` at CDI v1.67.0 with docker v28.5.2: no daemon, archive, client or API server package is in the build, and the melange build fails if any other docker/docker package is linked. The fix exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-42306"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-42306 is a docker cp race that redirects bind mounts to a host path in the Moby daemon (the container archive and docker cp code). cdi-uploadserver link one package from the module, github.com/docker/docker/api/types/versions (API version string comparison, pulled in by the registry client). Checked with `go list -deps` at CDI v1.67.0 with docker v28.5.2: no daemon, archive, client or API server package is in the build, and the melange build fails if any other docker/docker package is linked. The fix exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-85747"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/distribution@v2.8.3%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-85747 (GHSA-685w-q87j-wqw3): the registry client's manifests.Get() does not check returned content against the requested digest. That method lives in github.com/docker/distribution/registry/client. cdi-uploadserver link only registry/api/errcode, registry/api/v2 and registry/client/auth/challenge from the module (go list -deps at CDI v1.67.0); image pulls go through containers/image, which verifies digests itself. Verified on every build: the melange recipe runs go list -deps on the binaries and fails if any other docker/distribution package is linked."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "checkov",
+    "path": "vex/checkov/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/checkov/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2024-23342"
+          },
+          "products": [
+            {
+              "@id": "pkg:pypi/ecdsa@0.19.2"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2024-23342 (Minerva): the pure-Python ecdsa package leaks private-key bits through timing while signing. checkov 3.4.14 uses ecdsa only in checkov/common/external_checks/verification (VerifyingKey, verify with sigdecode_der) to check signatures on downloaded external checks with public keys; it never loads a private key or signs. Verified on every build: the melange recipe fails if checkov uses SigningKey or a sign method."
         }
       ]
     }
@@ -1237,8 +1422,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/concourse/2026-11-11",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-11T00:00:00Z",
-      "version": 3,
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 4,
       "statements": [
         {
           "vulnerability": {
@@ -1278,6 +1463,58 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-85747 is in github.com/docker/distribution registry/client: (*manifests).Get never hashes a fetched manifest against the requested digest, and the bundled registry/proxy pull-through cache consumes it (advisory GHSA-685w-q87j-wqw3; the v2 module path has no fix, only distribution/v3 3.1.2). This image links other packages of the module (registry/api/errcode, registry/api/v2, reference) but not registry/client or registry/proxy. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/distribution/registry/client. and docker/distribution/registry/proxy. (the function table keeps them in stripped binaries); every one returned 0 matches, while connaisseur and harbor-registry, which do link the client, returned matches. The melange recipe repeats that search on every build output and fails the build if one appears."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97044"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.63.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97044 (GO-2026-7051) affects golang.org/x/net in golang.org/x/net/idna.encode (reached via ToASCII and ToUnicode). golang.org/x/net v0.63.0 reaches this image only in Wolfi runc 1.6.0 (/usr/bin/runc). Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: golang.org/x/net/idna.encode is absent. The only idna encoder linked is vendor/golang.org/x/net/idna.encode, the standard library's own copy, which the same report fixes in go1.27.5, the Go these binaries are built with."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.63.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.63.0 reaches this image only in Wolfi runc 1.6.0 (/usr/bin/runc), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97044"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97044 (GO-2026-7051) affects golang.org/x/net in golang.org/x/net/idna.encode (reached via ToASCII and ToUnicode). golang.org/x/net v0.62.0 reaches this image only in Wolfi containerd 2.4.3 (/usr/bin/containerd-shim-runc-v2 and /usr/bin/ctr). Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: golang.org/x/net/idna.encode is absent. The only idna encoder linked is vendor/golang.org/x/net/idna.encode, the standard library's own copy, which the same report fixes in go1.27.5, the Go these binaries are built with."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi containerd 2.4.3 (/usr/bin/containerd-shim-runc-v2 and /usr/bin/ctr), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
         }
       ]
     }
@@ -1432,8 +1669,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/coolify-realtime/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-06T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -1463,6 +1700,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g) needs glob's ignore option with an absolute pattern built from a root or cwd containing braces. In soketi 1.6.1's production tree glob 8.0.3 is used only by bullmq 1.91.1 (dist/cjs/commands/script-loader.js, GlobOptions = { dot: true, silent: false }) and glob 7.2.3 only by the yaml2json/json2yaml CLI scripts of yamljs 0.3.0, which the image never runs; neither passes ignore. Verified 2026-12-06 from soketi 1.6.1's package-lock.json and the bullmq 1.91.1 and yamljs 0.3.0 npm tarballs."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-137058"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/cron-parser@4.6.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "The recipe patches cron-parser 4.6.0 at build: lib/expression.js parseSequence throws once a field holds more than 256 values, the same limit upstream's 5.10.1 sets (MAX_FIELD_VALUES in dist/CronExpressionParser.js). The build fails unless every copy rejects a 1000-term field and still parses an ordinary schedule (melange.yaml, step 'cron-parser 4.x CVE-2026-137058 backport'). Verified 2026-12-22 by running the patched 4.6.0 and 4.9.0: a 200 KB field is refused and five ordinary schedules parse unchanged. 5.x is not a drop-in: it removes parseExpression(), which bull, bullmq 5 and node-schedule call."
         }
       ]
     }
@@ -1494,14 +1744,53 @@
     }
   },
   {
+    "slug": "crowdsec",
+    "path": "vex/crowdsec/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/crowdsec/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97044"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97044 (GO-2026-7051) affects golang.org/x/net in golang.org/x/net/idna.encode (reached via ToASCII and ToUnicode). golang.org/x/net v0.62.0 reaches this image only in Wolfi yq 4.54.3 (/usr/bin/yq). Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: golang.org/x/net/idna.encode is absent. The only idna encoder linked is vendor/golang.org/x/net/idna.encode, the standard library's own copy, which the same report fixes in go1.27.5, the Go these binaries are built with."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi yq 4.54.3 (/usr/bin/yq), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
+        }
+      ]
+    }
+  },
+  {
     "slug": "cube",
     "path": "vex/cube/2026-12-08",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/cube/2026-12-08",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-08T00:00:00Z",
-      "version": 7,
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 8,
       "statements": [
         {
           "vulnerability": {
@@ -1814,6 +2103,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the cube tree is not the npm release 7.5.24: apps/cube/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 (this CVE added 2026-12-08 from its OSV record, which lists the same commit) with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-137058"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/cron-parser@4.9.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "The recipe patches cron-parser 4.9.0 at build: lib/expression.js parseSequence throws once a field holds more than 256 values, the same limit upstream's 5.10.1 sets (MAX_FIELD_VALUES in dist/CronExpressionParser.js). The build fails unless every copy rejects a 1000-term field and still parses an ordinary schedule (melange.yaml, step 'cron-parser 4.x CVE-2026-137058 backport'). Verified 2026-12-22 by running the patched 4.6.0 and 4.9.0: a 200 KB field is refused and five ordinary schedules parse unchanged. 5.x is not a drop-in: it removes parseExpression(), which bull, bullmq 5 and node-schedule call."
         }
       ]
     }
@@ -1957,6 +2259,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the dive source links only docker/docker API type and client packages, with no libnetwork or daemon package, and nothing in the image runs a Docker daemon or Swarm node. The recipe fails the build if a daemon or libnetwork package is ever linked. Verified 2026-12-06 from source."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "docmost",
+    "path": "vex/docmost/2026-12-22",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/docmost/2026-12-22",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-137058"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/cron-parser@4.9.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "The recipe patches cron-parser 4.9.0 at build: lib/expression.js parseSequence throws once a field holds more than 256 values, the same limit upstream's 5.10.1 sets (MAX_FIELD_VALUES in dist/CronExpressionParser.js). The build fails unless every copy rejects a 1000-term field and still parses an ordinary schedule (melange.yaml, step 'cron-parser 4.x CVE-2026-137058 backport'). Verified 2026-12-22 by running the patched 4.6.0 and 4.9.0: a 200 KB field is refused and five ordinary schedules parse unchanged. 5.x is not a drop-in: it removes parseExpression(), which bull, bullmq 5 and node-schedule call."
         }
       ]
     }
@@ -2513,6 +2841,45 @@
     }
   },
   {
+    "slug": "flatnotes",
+    "path": "vex/flatnotes/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/flatnotes/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-85394"
+          },
+          "products": [
+            {
+              "@id": "pkg:pypi/python-jose@3.5.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "impact_statement": "CVE-2026-85394: python-jose accepts a DER public key as an HMAC secret, so a token signed with the public key verifies when algorithms are not restricted. flatnotes (server/auth/local/local.py, the only jose user) signs and verifies with its own symmetric FLATNOTES_SECRET_KEY and calls jwt.decode(token, secret_key, algorithms=[\"HS256\"]); no public key is ever the verification key. Verified on every build: the melange recipe fails if the algorithm, the algorithms restriction, or the single-file use changes."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2024-23342"
+          },
+          "products": [
+            {
+              "@id": "pkg:pypi/ecdsa@0.19.2"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2024-23342 (Minerva): timing leakage during ECDSA signing in the pure-Python ecdsa package, present as a python-jose dependency. flatnotes uses only HS256 (HMAC); no ECDSA key is loaded or used to sign. Verified on every build: the melange recipe fails if flatnotes' JWT algorithm changes or jose/ecdsa are imported elsewhere."
+        }
+      ]
+    }
+  },
+  {
     "slug": "floci",
     "path": "vex/floci/2026-11-09",
     "doc": {
@@ -2591,14 +2958,40 @@
     }
   },
   {
-    "slug": "ghost",
-    "path": "vex/ghost/2026-12-08",
+    "slug": "garak",
+    "path": "vex/garak/2026-12-22",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/ghost/2026-12-08",
+      "@id": "https://quench-works.com/vex/garak/2026-12-22",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-08T00:00:00Z",
-      "version": 7,
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-145808"
+          },
+          "products": [
+            {
+              "@id": "pkg:pypi/transformers@5.19.0"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flaw is in the HTTP handlers of the transformers serve command (/load_model and /v1/audio/transcriptions). garak imports transformers as a library and never starts that server, and the server cannot start in this image: transformers/cli/serve.py:116 raises ImportError unless is_serve_available(), which transformers/utils/import_utils.py:966 defines as needing fastapi and uvicorn. Verified 2026-12-22 in the published 0.18.0 image: neither fastapi, uvicorn nor starlette is installed in the venv or the system site-packages. garak 0.18.0 caps transformers below 5.20, so the fixed 5.25.0 waits for a garak release. Evidence: quenchworks/images#335.",
+          "justification": "vulnerable_code_not_in_execute_path"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ghost",
+    "path": "vex/ghost/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/ghost/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 8,
       "statements": [
         {
           "vulnerability": {
@@ -2937,6 +3330,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the ghost tree is not the npm release 7.5.24: apps/ghost/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 (this CVE added 2026-12-08 from its OSV record, which lists the same commit) with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-56876"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/extract-zip@2.0.1"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "extract-zip 2.0.1 (no fixed release) creates symlink entries without checking their targets, and a later entry with the same name writes through the planted link, outside the destination. Ghost 6.67.0 extracts admin-uploaded theme and import zips with it (@tryghost/zip 3.x). The QuenchWorks build patches every installed copy so a symlink entry throws and nothing is written; neither CVE can write outside the destination without a symlink. Ghost 6.80+ no longer ships extract-zip."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-19693"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/extract-zip@2.0.1"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "extract-zip 2.0.1 (no fixed release) creates symlink entries without checking their targets, and a later entry with the same name writes through the planted link, outside the destination. Ghost 6.67.0 extracts admin-uploaded theme and import zips with it (@tryghost/zip 3.x). The QuenchWorks build patches every installed copy so a symlink entry throws and nothing is written; neither CVE can write outside the destination without a symlink. Ghost 6.80+ no longer ships extract-zip."
         }
       ]
     }
@@ -2948,8 +3367,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/ghostfolio/2026-11-17",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-17T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -2963,6 +3382,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "Measured 2026-11-17 on Ghostfolio 3.100.0. The flaw is in node-forge's RSA PKCS#1 v1.5 signature verification. The only importer of node-forge in the API's production tree is google-p12-pem 3.1.4 (via gtoken <- google-auth-library), and its whole use of the library is build/src/index.js:36-43: util.decode64, asn1.fromDer, pkcs12.pkcs12FromAsn1 (whose integrity check is an HMAC MAC, not an RSA signature), getBags and pki.privateKeyToPem. No RSA signature is verified on any path. Revisit if another package in the tree starts importing node-forge or google-p12-pem changes its calls. Re-checked 2026-12-02 for node-forge 1.4.4 (CVE-2026-140099 fix): the tree and google-p12-pem's calls are unchanged."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-137058"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/cron-parser@4.9.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "The recipe patches cron-parser 4.9.0 at build: lib/expression.js parseSequence throws once a field holds more than 256 values, the same limit upstream's 5.10.1 sets (MAX_FIELD_VALUES in dist/CronExpressionParser.js). The build fails unless every copy rejects a 1000-term field and still parses an ordinary schedule (melange.yaml, step 'cron-parser 4.x CVE-2026-137058 backport'). Verified 2026-12-22 by running the patched 4.6.0 and 4.9.0: a 200 KB field is refused and five ordinary schedules parse unchanged. 5.x is not a drop-in: it removes parseExpression(), which bull, bullmq 5 and node-schedule call."
         }
       ]
     }
@@ -3439,11 +3871,14 @@
           "products": [
             {
               "@id": "pkg:golang/github.com/docker/cli@v25.0.1%2Bincompatible"
+            },
+            {
+              "@id": "pkg:golang/github.com/docker/cli@v25.0.7%2Bincompatible"
             }
           ],
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
-          "impact_statement": "Measured 2026-11-19 on the devfile gem 0.5.5's Go helper, which the image rebuilds from the gem's own source (ext/) with Go 1.27.4 and floated modules (apps/gitlab-rails/melange.yaml, devfile step). docker/cli v25 and docker/docker v28 stay: docker/cli v29 breaks oras-go v1's registry auth (login.go:102 AuthConfig type), and docker/docker has no v29 under that module path (moby moved to new module paths). devfile uses them only as client libraries for registry credentials through oras-go. CVE-2025-15558 is privilege escalation through CLI plugin binaries in the Docker CLI on Windows; the helper is a Linux binary that never loads or runs CLI plugins."
+          "impact_statement": "Measured 2026-11-19 on the devfile gem 0.5.5's Go helper, which the image rebuilds from the gem's own source (ext/) with Go 1.27.4 and floated modules (apps/gitlab-rails/melange.yaml, devfile step). docker/cli v25 and docker/docker v28 stay: docker/cli v29 breaks oras-go v1's registry auth (login.go:102 AuthConfig type), and docker/docker has no v29 under that module path (moby moved to new module paths). devfile uses them only as client libraries for registry credentials through oras-go. CVE-2025-15558 is privilege escalation through CLI plugin binaries in the Docker CLI on Windows; the helper is a Linux binary that never loads or runs CLI plugins. Re-checked 2026-12-16 on devfile 0.5.6 (GitLab 19.7), whose helper carries docker/cli v25.0.7: the same Windows-only plugin path."
         },
         {
           "vulnerability": {
@@ -3637,8 +4072,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/grafana/2026-08-27",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-08-27T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-14T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -3647,11 +4082,14 @@
           "products": [
             {
               "@id": "pkg:golang/github.com/grafana/tempo@v1.5.1-0.20260427112133-525d1bab07e0"
+            },
+            {
+              "@id": "pkg:golang/github.com/grafana/tempo@v1.5.1-0.20260910130453-bcfe9f230c1d"
             }
           ],
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
-          "impact_statement": "PROVEN false-positive. The advisory is a denial of service in the Tempo SERVER's query path (large queries against pkg/api, pkg/traceql and tempodb). Grafana is a Tempo CLIENT: it links github.com/grafana/tempo solely for the generated protobuf message types used to speak OTLP over the wire, and it does not contain or run any Tempo server component. Verified against the built binary rather than reasoned about: `strings` over usr/share/grafana/bin/grafana lists only github.com/grafana/tempo/pkg/tempopb and its common/v1, resource/v1 and trace/v1 subpackages, and an explicit search for each tree the advisory concerns returns 0 matches -- tempodb 0, modules/ 0, pkg/api 0, cmd/tempo 0, pkg/traceql 0. The vulnerable code is absent from the shipped artifact, so it cannot be reached. Note the finding is also permanent by construction, not staleness: Grafana pins Tempo by commit, which renders as v1.5.1-0.<pseudo>, and every fixed Tempo release (2.8.4, 2.9.2, 2.10.2) declares `module github.com/grafana/tempo` with no /vN suffix, so `go list -m github.com/grafana/tempo@v2.10.3` is refused outright -- no fixed version is obtainable under the path Grafana requires."
+          "impact_statement": "PROVEN false-positive. The advisory is a denial of service in the Tempo SERVER's query path (large queries against pkg/api, pkg/traceql and tempodb). Grafana is a Tempo CLIENT: it links github.com/grafana/tempo solely for the generated protobuf message types used to speak OTLP over the wire, and it does not contain or run any Tempo server component. Verified against the built binary rather than reasoned about: `strings` over usr/share/grafana/bin/grafana lists only github.com/grafana/tempo/pkg/tempopb and its common/v1, resource/v1 and trace/v1 subpackages, and an explicit search for each tree the advisory concerns returns 0 matches -- tempodb 0, modules/ 0, pkg/api 0, cmd/tempo 0, pkg/traceql 0. The vulnerable code is absent from the shipped artifact, so it cannot be reached. Note the finding is also permanent by construction, not staleness: Grafana pins Tempo by commit, which renders as v1.5.1-0.<pseudo>, and every fixed Tempo release (2.8.4, 2.9.2, 2.10.2) declares `module github.com/grafana/tempo` with no /vN suffix, so `go list -m github.com/grafana/tempo@v2.10.3` is refused outright -- no fixed version is obtainable under the path Grafana requires. 2026-12-14: Grafana 13.4 bundles the tempo datasource backend (data/plugins-bundled/tempo) built against Tempo main at bcfe9f230c1d (2026-09-10). The fix 650eb1985a07 (PR 6525, the commit the advisory names) is an ancestor of that commit (GitHub compare: behind_by 0), so the code is the fixed code; Trivy compares the v1.5.1 pseudo-version with 2.x tags."
         },
         {
           "vulnerability": {
@@ -3660,11 +4098,14 @@
           "products": [
             {
               "@id": "pkg:golang/github.com/grafana/tempo@v1.5.1-0.20260427112133-525d1bab07e0"
+            },
+            {
+              "@id": "pkg:golang/github.com/grafana/tempo@v1.5.1-0.20260910130453-bcfe9f230c1d"
             }
           ],
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
-          "impact_statement": "PROVEN false-positive. The advisory discloses an S3 encryption key through the Tempo SERVER's /status endpoint. Grafana ships no Tempo server, no Tempo HTTP API and no Tempo storage backend: it links github.com/grafana/tempo only for the generated protobuf message types it uses as a client. Verified on the built binary, not inferred: an explicit search of usr/share/grafana/bin/grafana returns 0 matches for grafana/tempo/pkg/api, 0 for grafana/tempo/pkg/util/status and 0 for grafana/tempo/backend/s3, while the only tempo packages present are pkg/tempopb and its common/v1, resource/v1, trace/v1 subpackages. There is no S3 backend and no /status handler in this artifact to disclose anything. As with CVE-2026-21728 the version can never satisfy the scanner either: Grafana pins Tempo by commit (v1.5.1-0.<pseudo>) and the fixed 2.10.3 release keeps `module github.com/grafana/tempo` without a /vN suffix, so Go refuses to resolve it under that path."
+          "impact_statement": "PROVEN false-positive. The advisory discloses an S3 encryption key through the Tempo SERVER's /status endpoint. Grafana ships no Tempo server, no Tempo HTTP API and no Tempo storage backend: it links github.com/grafana/tempo only for the generated protobuf message types it uses as a client. Verified on the built binary, not inferred: an explicit search of usr/share/grafana/bin/grafana returns 0 matches for grafana/tempo/pkg/api, 0 for grafana/tempo/pkg/util/status and 0 for grafana/tempo/backend/s3, while the only tempo packages present are pkg/tempopb and its common/v1, resource/v1, trace/v1 subpackages. There is no S3 backend and no /status handler in this artifact to disclose anything. As with CVE-2026-21728 the version can never satisfy the scanner either: Grafana pins Tempo by commit (v1.5.1-0.<pseudo>) and the fixed 2.10.3 release keeps `module github.com/grafana/tempo` without a /vN suffix, so Go refuses to resolve it under that path. 2026-12-14: Grafana 13.4 bundles the tempo datasource backend (data/plugins-bundled/tempo) built against Tempo main at bcfe9f230c1d (2026-09-10). The fix bb8ca663db34 (PR 6711, the v2.10.3 fix) is an ancestor of that commit (GitHub compare: behind_by 0), so the code is the fixed code; Trivy compares the v1.5.1 pseudo-version with 2.x tags."
         }
       ]
     }
@@ -3754,8 +4195,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/grist/2026-12-08",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-08T00:00:00Z",
-      "version": 7,
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 8,
       "statements": [
         {
           "vulnerability": {
@@ -4123,6 +4564,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the grist tree is not the npm release 7.5.24: apps/grist/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 (this CVE added 2026-12-08 from its OSV record, which lists the same commit) with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-137058"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/cron-parser@4.9.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "The recipe patches cron-parser 4.9.0 at build: lib/expression.js parseSequence throws once a field holds more than 256 values, the same limit upstream's 5.10.1 sets (MAX_FIELD_VALUES in dist/CronExpressionParser.js). The build fails unless every copy rejects a 1000-term field and still parses an ordinary schedule (melange.yaml, step 'cron-parser 4.x CVE-2026-137058 backport'). Verified 2026-12-22 by running the patched 4.6.0 and 4.9.0: a 200 KB field is refused and five ordinary schedules parse unchanged. 5.x is not a drop-in: it removes parseExpression(), which bull, bullmq 5 and node-schedule call."
         }
       ]
     }
@@ -4149,6 +4603,188 @@
           "status": "not_affected",
           "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
           "impact_statement": "CVE-2026-113730 (GHSA-crwc-vw2r-qr6m) lets an OGNL EXPRESSION reach blocked methods through java.lang.reflect proxies, bypassing the stricter-invocation block list. It needs the attacker to author the expression text. Here ognl 3.4.4 exists only relocated to org/apache/ibatis/ognl inside mybatis-3.5.19.jar, nested in /etc/guacamole/extensions/guacamole-auth-jdbc-postgresql-1.6.0.jar (checked with unzip -l on the published 1.6.0 image: META-INF/maven/ognl/ognl/pom.properties version=3.4.4; no other ognl copy in any of the image's 83 jars). MyBatis evaluates OGNL only for expressions written in mapper XML: the 21 *Mapper.xml files shipped in that jar hold the only expressions, all constant, e.g. UserPermissionMapper.xml:76 test=\"caseSensitivity.caseSensitiveUsernames()\"; the ${caseSensitivity}/${entityID}/${groups}/${column} placeholders are <include> properties fixed at parse time (SystemPermissionMapper.xml:42-43). Request data reaches MyBatis only as #{...} bound parameter values, never as expression text, and no Guacamole class references org.apache.ibatis.ognl directly (grep of guacamole-auth-jdbc-base-1.6.0.jar). The fix is unreleased for this path: mybatis 3.5.19 is the newest release on Maven Central and still shades ognl 3.4.4 (master moved to 3.4.16, not yet released). Drop this statement when a mybatis release ships ognl 3.4.13 or later inside a Guacamole JDBC extension."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "harbor-core",
+    "path": "vex/harbor-core/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/harbor-core/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-33540"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-33540 (GHSA-3p65-76g6-3w7r): distribution's pull-through cache sends upstream credentials to an unvalidated bearer realm. That code lives in github.com/docker/distribution/registry/proxy, which no Harbor package imports (Harbor 2.15.5 and 2.16.0, go.mod replaces docker/distribution with distribution/distribution v2.8.2). Verified on every build: the melange recipe fails if go list -deps shows registry/proxy linked."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-35172"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-35172 (GHSA-f2g3-hh2r-cwgc): after a delete, a registry with a redis blob-descriptor cache can repopulate the shared descriptor and serve the deleted blob again. That code lives in github.com/docker/distribution/registry/storage, which harbor_core does not link (it uses the manifest, reference, auth/token and storage driver packages only). Verified on every build: the melange recipe fails if go list -deps shows registry/storage (other than storage/driver) linked."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "harbor-exporter",
+    "path": "vex/harbor-exporter/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/harbor-exporter/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-33540"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-33540 (GHSA-3p65-76g6-3w7r): distribution's pull-through cache sends upstream credentials to an unvalidated bearer realm. That code lives in github.com/docker/distribution/registry/proxy, which no Harbor package imports (Harbor 2.15.5 and 2.16.0, go.mod replaces docker/distribution with distribution/distribution v2.8.2). Verified on every build: the melange recipe fails if go list -deps shows registry/proxy linked."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-35172"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-35172 (GHSA-f2g3-hh2r-cwgc): after a delete, a registry with a redis blob-descriptor cache can repopulate the shared descriptor and serve the deleted blob again. That code lives in github.com/docker/distribution/registry/storage, which harbor_exporter does not link (it uses the manifest, reference, auth/token and storage driver packages only). Verified on every build: the melange recipe fails if go list -deps shows registry/storage (other than storage/driver) linked."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "harbor-jobservice",
+    "path": "vex/harbor-jobservice/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/harbor-jobservice/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-33540"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-33540 (GHSA-3p65-76g6-3w7r): distribution's pull-through cache sends upstream credentials to an unvalidated bearer realm. That code lives in github.com/docker/distribution/registry/proxy, which no Harbor package imports (Harbor 2.15.5 and 2.16.0, go.mod replaces docker/distribution with distribution/distribution v2.8.2). Verified on every build: the melange recipe fails if go list -deps shows registry/proxy linked."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-35172"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-35172 (GHSA-f2g3-hh2r-cwgc): after a delete, a registry with a redis blob-descriptor cache can repopulate the shared descriptor and serve the deleted blob again. That code lives in github.com/docker/distribution/registry/storage, which harbor_jobservice does not link (it uses the manifest, reference, auth/token and storage driver packages only). Verified on every build: the melange recipe fails if go list -deps shows registry/storage (other than storage/driver) linked."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "harbor-registry",
+    "path": "vex/harbor-registry/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/harbor-registry/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-85747"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/docker/distribution@v2.8.3-patch-redis"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-85747 (GHSA-685w-q87j-wqw3): registry/client's manifests.Get() does not hash a returned manifest against the requested digest. Read the source of goharbor/distribution 11540ea: in the registry binary only registry/proxy calls that client, and registry/handlers/app.go builds the pull-through cache only when proxy.remoteurl is set. Harbor never configures its registry as a pull-through cache (Harbor's proxy-cache projects run in harbor-core), and the QuenchWorks harbor chart's registry config has no proxy section. A registry run with proxy.remoteurl set is affected."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "harbor-registryctl",
+    "path": "vex/harbor-registryctl/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/harbor-registryctl/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-33540"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-33540 (GHSA-3p65-76g6-3w7r): distribution's pull-through cache sends upstream credentials to an unvalidated bearer realm. That code lives in github.com/docker/distribution/registry/proxy, which no Harbor package imports (Harbor 2.15.5 and 2.16.0, go.mod replaces docker/distribution with distribution/distribution v2.8.2). Verified on every build: the melange recipe fails if go list -deps shows registry/proxy linked."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-35172"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-35172 (GHSA-f2g3-hh2r-cwgc): after a delete, a registry with a redis blob-descriptor cache can repopulate the shared descriptor and serve the deleted blob again. harbor_registryctl links registry/storage only to run storage.NewVacuum on the raw storage driver for blob and manifest deletion; it never builds a registry, blob-descriptor cache or Stat/Get path. Verified on every build: the melange recipe fails if registryctl's non-test code calls anything else in registry/storage, or links the test helper that builds a registry."
         }
       ]
     }
@@ -4201,6 +4837,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "CVE-2026-39824 is an integer overflow in NewNTUnicodeString, in golang.org/x/sys/windows, which Go compiles only for GOOS=windows. The finding is Wolfi's checksec 3.2.0-r12 (/usr/bin/checksec), a linux ELF built with go1.27.4: `go tool nm` on the binary from ghcr.io/quenchworks/images/hexstrike-ai:6.0.20260803 lists 0 golang.org/x/sys/windows symbols (it links x/sys/unix only). Measured 2026-12-08. Revisit when checksec moves past x/sys v0.42.0 or is built for Windows."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ingress-nginx",
+    "path": "vex/ingress-nginx/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/ingress-nginx/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi ingress-nginx-controller-1.15 1.15.19 (/nginx-ingress-controller), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
         }
       ]
     }
@@ -4443,14 +5105,66 @@
     }
   },
   {
+    "slug": "k8ssandra-operator",
+    "path": "vex/k8ssandra-operator/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/k8ssandra-operator/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-76101"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/pavel-v-chernykh/keystore-go@v2.1.0%2Bincompatible"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "CVE-2026-76101: keystore-go's keystore.Decode ignores the read error on the trailing SHA-1 digest, so a JKS with the digest removed decodes without error. k8ssandra-operator 1.34.0 links keystore-go only through cass-operator v1.33.1 pkg/utils/crypto.go, which calls keystore.Encode to write keystores and never decodes one. Verified on every build: the melange recipe fails if any linked package that imports keystore-go calls keystore.Decode."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kellnr",
+    "path": "vex/kellnr/2026-12-16",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kellnr/2026-12-16",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-16T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations (decryption and signing) take non-constant time, so a network attacker who can time them may recover the private key. Kellnr 7.6.0 links rsa only through openidconnect 4.0.1, its OIDC login client, which verifies ID-token signatures with the provider's public keys. Kellnr's only RSA private-key code (CoreRsaPrivateSigningKey in crates/oauth2/src/lib.rs) is a mock OIDC provider in a #[cfg(test)] module (line 993), not compiled into the release binary, so no private-key operation runs. Verified 2026-12-16 from source; re-check on each version bump."
+        }
+      ]
+    }
+  },
+  {
     "slug": "kener",
     "path": "vex/kener/2026-11-19",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/kener/2026-11-19",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-19T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -4503,6 +5217,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The flaw is XSS through an untrusted cache-control header written into a prerendered page (GHSA-27mw-82g8-phjj). Kener prerenders nothing: no route under src/ exports prerender = true, and adapter-node serves every page at request time. Measured 2026-11-19 on the rajnandan1/kener v4.2.2 source the image builds, with @sveltejs/kit floored to 2.70.4 (apps/kener/melange.yaml; GitHub advisory data: only CVE-2026-128117 was backported to 2.70.4, these are fixed only in kit 3.x, and Kener 4.2.2 still declares @sveltejs/kit ^2.53.3). Revisit when Kener moves to SvelteKit 3 or adopts that feature."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-137058"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/cron-parser@4.9.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "The recipe patches cron-parser 4.9.0 at build: lib/expression.js parseSequence throws once a field holds more than 256 values, the same limit upstream's 5.10.1 sets (MAX_FIELD_VALUES in dist/CronExpressionParser.js). The build fails unless every copy rejects a 1000-term field and still parses an ordinary schedule (melange.yaml, step 'cron-parser 4.x CVE-2026-137058 backport'). Verified 2026-12-22 by running the patched 4.6.0 and 4.9.0: a 200 KB field is refused and five ordinary schedules parse unchanged. 5.x is not a drop-in: it removes parseExpression(), which bull, bullmq 5 and node-schedule call."
         }
       ]
     }
@@ -4540,8 +5267,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/kgateway/2026-08-27",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-07T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-20T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -4553,6 +5280,9 @@
             },
             {
               "@id": "pkg:golang/istio.io/istio@v0.0.0-20261203004201-f36614deb086"
+            },
+            {
+              "@id": "pkg:golang/istio.io/istio@v0.0.0-20261207212314-c04288dc250d"
             }
           ],
           "status": "not_affected",
@@ -4569,6 +5299,9 @@
             },
             {
               "@id": "pkg:golang/istio.io/istio@v0.0.0-20261203004201-f36614deb086"
+            },
+            {
+              "@id": "pkg:golang/istio.io/istio@v0.0.0-20261207212314-c04288dc250d"
             }
           ],
           "status": "not_affected",
@@ -4585,6 +5318,9 @@
             },
             {
               "@id": "pkg:golang/istio.io/istio@v0.0.0-20261203004201-f36614deb086"
+            },
+            {
+              "@id": "pkg:golang/istio.io/istio@v0.0.0-20261207212314-c04288dc250d"
             }
           ],
           "status": "not_affected",
@@ -4601,6 +5337,9 @@
             },
             {
               "@id": "pkg:golang/istio.io/istio@v0.0.0-20261203004201-f36614deb086"
+            },
+            {
+              "@id": "pkg:golang/istio.io/istio@v0.0.0-20261207212314-c04288dc250d"
             }
           ],
           "status": "not_affected",
@@ -4617,6 +5356,9 @@
             },
             {
               "@id": "pkg:golang/istio.io/istio@v0.0.0-20261203004201-f36614deb086"
+            },
+            {
+              "@id": "pkg:golang/istio.io/istio@v0.0.0-20261207212314-c04288dc250d"
             }
           ],
           "status": "not_affected",
@@ -4860,6 +5602,58 @@
     }
   },
   {
+    "slug": "kube-bench",
+    "path": "vex/kube-bench/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kube-bench/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi kubectl-1.37 1.37.4 (the kubectl binary), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kubectl",
+    "path": "vex/kubectl/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kubectl/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi kubectl-1.37 1.37.4 (the kubectl binary), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
+        }
+      ]
+    }
+  },
+  {
     "slug": "kubescape",
     "path": "vex/kubescape/2026-12-06",
     "doc": {
@@ -4952,234 +5746,39 @@
   },
   {
     "slug": "kubescape-node-agent",
-    "path": "vex/kubescape-node-agent/2026-11-11b",
+    "path": "vex/kubescape-node-agent/2026-12-09",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/kubescape-node-agent/2026-11-11b",
+      "@id": "https://quench-works.com/vex/kubescape-node-agent/2026-12-09",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-11T00:00:00Z",
-      "version": 4,
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
       "statements": [
         {
           "vulnerability": {
-            "name": "CVE-2026-33997"
+            "name": "CVE-2026-33540"
           },
           "products": [
             {
-              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
             }
           ],
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
-          "impact_statement": "CVE-2026-33997 is a privilege-validation bypass in the Moby daemon's plugin installation. Checked with `go list -deps` on both binaries in the CI build (images run 37738632616, both arches): node-agent v0.3.258 (./cmd) and ./cmd/sbom-scanner each link github.com/docker/docker/client, api, the api/types packages and pkg/homedir, and from github.com/moby/moby only pkg/stringid (a random ID helper); no daemon, plugin manager, api/server or pkg/authorization package of either module path. The build fails if one is ever linked. The fix (29.3.1) exists only under the new moby module path, so the +incompatible modules cannot be floated to it."
+          "impact_statement": "CVE-2026-33540 (GHSA-3p65-76g6-3w7r): distribution's pull-through cache sends upstream credentials to an unvalidated bearer realm. That code lives in the registry/proxy package. node-agent imports only distribution/reference itself, and the melange build fails if go list -deps of node-agent or sbom-scanner shows registry/proxy linked."
         },
         {
           "vulnerability": {
-            "name": "CVE-2026-33997"
+            "name": "CVE-2026-35172"
           },
           "products": [
             {
-              "@id": "pkg:golang/github.com/moby/moby@v28.5.2%2Bincompatible"
+              "@id": "pkg:golang/github.com/distribution/distribution@v2.8.2%2Bincompatible"
             }
           ],
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
-          "impact_statement": "CVE-2026-33997 is a privilege-validation bypass in the Moby daemon's plugin installation. Checked with `go list -deps` on both binaries in the CI build (images run 37738632616, both arches): node-agent v0.3.258 (./cmd) and ./cmd/sbom-scanner each link github.com/docker/docker/client, api, the api/types packages and pkg/homedir, and from github.com/moby/moby only pkg/stringid (a random ID helper); no daemon, plugin manager, api/server or pkg/authorization package of either module path. The build fails if one is ever linked. The fix (29.3.1) exists only under the new moby module path, so the +incompatible modules cannot be floated to it."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-34040"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/moby/moby@v28.5.2%2Bincompatible"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "CVE-2026-34040 is an authorization bypass in the Moby daemon's AuthZ plugin handling of API requests. Checked with `go list -deps` on both binaries in the CI build (images run 37738632616, both arches): node-agent v0.3.258 (./cmd) and ./cmd/sbom-scanner each link github.com/docker/docker/client, api, the api/types packages and pkg/homedir, and from github.com/moby/moby only pkg/stringid (a random ID helper); no daemon, plugin manager, api/server or pkg/authorization package of either module path. The build fails if one is ever linked. The fix (29.3.1) exists only under the new moby module path, so the +incompatible modules cannot be floated to it."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-46680"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-47262"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-50195"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-53488"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-53489"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-53492"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-53493"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-53495"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-95837"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-95838"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/containerd/containerd/v2@v2.2.0"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Measured 2026-11-10 on a local build of kubescape-node-agent 0.3.310. /usr/bin/node-agent is built on upstream's go.mod pins (replace containerd/v2 => v2.2.0, runtime-spec => v1.2.1, the combination upstream tests: with the v2.2.10 + runtime-spec 1.3 override the binary recorded no container profile in the chart gate, charts run 42792511808). `govulncheck -mode=binary /usr/bin/node-agent` lists every containerd/v2 v2.2.0 advisory only under modules the binary requires and reports 0 vulnerabilities in packages it imports: none of the affected containerd/v2 packages (CRI plugin, checkpoint restore, image unpack, user resolution) is compiled into node-agent. /usr/bin/sbom-scanner, the binary that does use containerd/v2 (through syft), is built on v2.2.10, which carries the fixes, so this statement matches only the v2.2.0 module in node-agent."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-85747"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/docker/distribution@v2.8.3%2Bincompatible"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "CVE-2026-85747 is in github.com/docker/distribution registry/client: (*manifests).Get never hashes a fetched manifest against the requested digest, and the bundled registry/proxy pull-through cache consumes it (advisory GHSA-685w-q87j-wqw3; the v2 module path has no fix, only distribution/v3 3.1.2). This image links other packages of the module (registry/api/errcode, registry/api/v2, reference) but not registry/client or registry/proxy. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/distribution/registry/client. and docker/distribution/registry/proxy. (the function table keeps them in stripped binaries); every one returned 0 matches, while connaisseur and harbor-registry, which do link the client, returned matches. The melange recipe repeats that search on every build output and fails the build if one appears."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-41567"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "CVE-2026-41567 is in the Moby/Docker daemon: a malicious container image making the daemon run its own decompression binary on PUT /containers/{id}/archive. Both affected module paths have no fix (only moby/moby/v2 2.0.0-beta.14). The image links Docker client code only and runs no dockerd. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/docker/daemon and moby/moby/daemon (the function table keeps them in stripped binaries); every one returned 0 matches, while client-package symbols were found where the client is linked, so the search sees the module. The melange recipe repeats the daemon search on every build output and fails the build if one appears."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-42306"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "CVE-2026-42306 is in the Moby/Docker daemon: a race in docker cp mount setup that redirects a bind mount to a host path. Both affected module paths have no fix (only moby/moby/v2 2.0.0-beta.14). The image links Docker client code only and runs no dockerd. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/docker/daemon and moby/moby/daemon (the function table keeps them in stripped binaries); every one returned 0 matches, while client-package symbols were found where the client is linked, so the search sees the module. The melange recipe repeats the daemon search on every build output and fails the build if one appears."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-41568"
-          },
-          "products": [
-            {
-              "@id": "pkg:golang/github.com/docker/docker@v28.5.2%2Bincompatible"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "CVE-2026-41568 is in the Moby/Docker daemon: a race in docker cp mountpoint creation (createIfNotExists) that creates files at host paths. Both affected module paths have no fix (only moby/moby/v2 2.0.0-beta.14). The image links Docker client code only and runs no dockerd. Verified on 2026-11-11 against every published version: each flagged binary was extracted from GHCR and searched for Go symbol names under docker/docker/daemon and moby/moby/daemon (the function table keeps them in stripped binaries); every one returned 0 matches, while client-package symbols were found where the client is linked, so the search sees the module. The melange recipe repeats the daemon search on every build output and fails the build if one appears."
+          "impact_statement": "CVE-2026-35172 (GHSA-f2g3-hh2r-cwgc): a registry with a redis blob-descriptor cache can serve a deleted blob again. That code lives in the registry/storage package, which node-agent does not run as a registry. The melange build fails if go list -deps of node-agent or sbom-scanner shows registry/storage (other than storage drivers) linked."
         }
       ]
     }
@@ -5535,6 +6134,58 @@
     }
   },
   {
+    "slug": "kutt",
+    "path": "vex/kutt/2026-12-22",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kutt/2026-12-22",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-137058"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/cron-parser@4.9.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "The recipe patches cron-parser 4.9.0 at build: lib/expression.js parseSequence throws once a field holds more than 256 values, the same limit upstream's 5.10.1 sets (MAX_FIELD_VALUES in dist/CronExpressionParser.js). The build fails unless every copy rejects a 1000-term field and still parses an ordinary schedule (melange.yaml, step 'cron-parser 4.x CVE-2026-137058 backport'). Verified 2026-12-22 by running the patched 4.6.0 and 4.9.0: a 200 KB field is refused and five ordinary schedules parse unchanged. 5.x is not a drop-in: it removes parseExpression(), which bull, bullmq 5 and node-schedule call."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "langflow",
+    "path": "vex/langflow/2026-12-22",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/langflow/2026-12-22",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-145808"
+          },
+          "products": [
+            {
+              "@id": "pkg:pypi/transformers@5.17.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is in the `transformers serve` command: its HTTP handlers ignore the force_model pin. In the 5.17.0 wheel force_model exists only in transformers/cli/serve.py:44 and :144 and transformers/cli/serving/ (model_manager.py:109-149, utils.py:1122-1130), reached from the `transformers` console script (transformers.cli.transformers:main). This image's entrypoint is `langflow run` (apko.yaml:37), and the Python source of Langflow 1.14.1 has no reference to transformers.cli or to that command. Verified 2026-12-22 in the published 1.14.1 image by searching every langflow and lfx module for transformers.cli and for a transformers serve call: 0 matches (the serve command they register is Langflow's own). The fix, 5.25.0, requires huggingface-hub >= 2.4, while Langflow 1.14.1 requires huggingface-hub < 2.0.0 (src/backend/base/pyproject.toml:345), so the bump waits for a Langflow release that lifts that cap. Evidence: quenchworks/images#335."
+        }
+      ]
+    }
+  },
+  {
     "slug": "leantime",
     "path": "vex/leantime/2026-11-19",
     "doc": {
@@ -5634,6 +6285,84 @@
           "status": "not_affected",
           "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
           "impact_statement": "The advisory (RUSTSEC-2023-0071, Marvin): rsa's private-key operations take non-constant time, so an attacker who can submit many inputs and time them over the network may recover the key. In litellm's Rust bridge (1.111.1 and 1.112.x; older lines have none) rsa comes through jsonwebtoken 11.1.0, litellm-license and litellm-auth-gcp. Incoming JWTs and licenses are only verified with public keys (crates/gateway-auth-core/src/authn/jwt/verify.rs, crates/license). The one private-key operation signs litellm's own Google service-account assertion when a GCP credential is configured (crates/auth-gcp), at token refresh; no client of the proxy chooses what is signed or can trigger it on demand. Fixed rsa 0.10.0 needs jsonwebtoken 12, which litellm has not taken. Verified 2026-12-06 from the v1.112.1 source; re-check on each version bump."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "longhorn-engine",
+    "path": "vex/longhorn-engine/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/longhorn-engine/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97044"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97044 (GO-2026-7051) affects golang.org/x/net in golang.org/x/net/idna.encode (reached via ToASCII and ToUnicode). golang.org/x/net v0.62.0 reaches this image only in Wolfi grpc-health-probe 0.4.64 (/usr/bin/grpc-health-probe). Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: golang.org/x/net/idna.encode is absent. The only idna encoder linked is vendor/golang.org/x/net/idna.encode, the standard library's own copy, which the same report fixes in go1.27.5, the Go these binaries are built with."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi grpc-health-probe 0.4.64 (/usr/bin/grpc-health-probe), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "longhorn-instance-manager",
+    "path": "vex/longhorn-instance-manager/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/longhorn-instance-manager/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97044"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97044 (GO-2026-7051) affects golang.org/x/net in golang.org/x/net/idna.encode (reached via ToASCII and ToUnicode). golang.org/x/net v0.62.0 reaches this image only in Wolfi grpc-health-probe 0.4.64 (/usr/bin/grpc-health-probe). Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: golang.org/x/net/idna.encode is absent. The only idna encoder linked is vendor/golang.org/x/net/idna.encode, the standard library's own copy, which the same report fixes in go1.27.5, the Go these binaries are built with."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi grpc-health-probe 0.4.64 (/usr/bin/grpc-health-probe), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
         }
       ]
     }
@@ -5840,8 +6569,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/n8n/2026-12-08",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-08T00:00:00Z",
-      "version": 9,
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 10,
       "statements": [
         {
           "vulnerability": {
@@ -6284,292 +7013,45 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the n8n tree is not the npm release 7.5.24: apps/n8n/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 (this CVE added 2026-12-08 from its OSV record, which lists the same commit) with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-137058"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/cron-parser@4.9.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "The recipe patches cron-parser 4.9.0 at build: lib/expression.js parseSequence throws once a field holds more than 256 values, the same limit upstream's 5.10.1 sets (MAX_FIELD_VALUES in dist/CronExpressionParser.js). The build fails unless every copy rejects a 1000-term field and still parses an ordinary schedule (melange.yaml, step 'cron-parser 4.x CVE-2026-137058 backport'). Verified 2026-12-22 by running the patched 4.6.0 and 4.9.0: a 200 KB field is refused and five ordinary schedules parse unchanged. 5.x is not a drop-in: it removes parseExpression(), which bull, bullmq 5 and node-schedule call."
         }
       ]
     }
   },
   {
     "slug": "n8n-runners",
-    "path": "vex/n8n-runners/2026-12-08",
+    "path": "vex/n8n-runners/2026-12-10",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/n8n-runners/2026-12-08",
+      "@id": "https://quench-works.com/vex/n8n-runners/2026-12-10",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-08T00:00:00Z",
-      "version": 4,
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 5,
       "statements": [
         {
           "vulnerability": {
-            "name": "CVE-2026-140244"
+            "name": "CVE-2023-49092"
           },
           "products": [
             {
-              "@id": "pkg:npm/tar@7.5.24"
+              "@id": "pkg:cargo/rsa@0.9.10"
             }
           ],
           "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 23b36812 (symlink containment (unpack: reject symlink targets that can leave the cwd)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'contains '..' after a path portion' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 23b36812 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140245"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 23b36812 (symlink containment (unpack: reject symlink targets that can leave the cwd)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'contains '..' after a path portion' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 23b36812 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140246"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 23b36812 (symlink containment (unpack: reject symlink targets that can leave the cwd)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'contains '..' after a path portion' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 23b36812 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140247"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 23b36812 (symlink containment (unpack: reject symlink targets that can leave the cwd)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'contains '..' after a path portion' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 23b36812 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140248"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 23b36812 (symlink containment (unpack: reject symlink targets that can leave the cwd)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'contains '..' after a path portion' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 23b36812 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140249"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 23b36812 (symlink containment (unpack: reject symlink targets that can leave the cwd)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'contains '..' after a path portion' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 23b36812 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140250"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 23b36812 (symlink containment (unpack: reject symlink targets that can leave the cwd)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'contains '..' after a path portion' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 23b36812 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140234"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix f351e5b4 (archive framing (parse: read archives in the same way as other tar programs)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe builds from the sha-pinned archive (sha256 4645d674...5b2f), which contains this commit. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, f351e5b4 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140235"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix f351e5b4 (archive framing (parse: read archives in the same way as other tar programs)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe builds from the sha-pinned archive (sha256 4645d674...5b2f), which contains this commit. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, f351e5b4 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140236"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix f351e5b4 (archive framing (parse: read archives in the same way as other tar programs)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe builds from the sha-pinned archive (sha256 4645d674...5b2f), which contains this commit. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, f351e5b4 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140237"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix f351e5b4 (archive framing (parse: read archives in the same way as other tar programs)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe builds from the sha-pinned archive (sha256 4645d674...5b2f), which contains this commit. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, f351e5b4 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140238"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix f351e5b4 (archive framing (parse: read archives in the same way as other tar programs)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe builds from the sha-pinned archive (sha256 4645d674...5b2f), which contains this commit. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, f351e5b4 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140239"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix f351e5b4 (archive framing (parse: read archives in the same way as other tar programs)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe builds from the sha-pinned archive (sha256 4645d674...5b2f), which contains this commit. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, f351e5b4 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140240"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140241"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140251"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140252"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140230"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar 7 copy in the n8n-runners tree is not the npm release 7.5.24: apps/n8n-runners/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits, including the linkpath depth limit), the fix OSV lists for this CVE (GHSA-xm6h-2993-3ch9) alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-03 with gh api repos/isaacs/node-tar/compare/73b352e0...2b84c67b (73b352e0 is an ancestor) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140229"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record. CVE-2026-140229 (GHSA-9239-v992-p74f, data after the end-of-archive marker kept in memory) is fixed by the same commit 73b352e0, whose message lists it. Added 2026-12-06."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140118"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 (this CVE added 2026-12-08 from its OSV record, which lists the same commit) with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
-        },
-        {
-          "vulnerability": {
-            "name": "CVE-2026-140119"
-          },
-          "products": [
-            {
-              "@id": "pkg:npm/tar@7.5.24"
-            }
-          ],
-          "status": "not_affected",
-          "justification": "vulnerable_code_not_present",
-          "impact_statement": "Every tar copy in the image (npm's bundled one and the app tree's) is not the npm release 7.5.24: apps/n8n-runners/melange.yaml (step 3b) builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before step 4 swaps it over each tar 7 copy. Verified 2026-12-02 (this CVE added 2026-12-08 from its OSV record, which lists the same commit) with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "impact_statement": "The advisory (RUSTSEC-2023-0071, the Marvin attack) is a timing side channel in rsa's private-key operations that an attacker exploits by submitting many chosen ciphertexts to a decryption oracle and timing the replies. The only rsa copy in the image is inside Wolfi's uv 0.13.13 binary (uv's Cargo.lock: rsa 0.9.10 via reqsign-core 3.3.2, reqsign-google 3.2.0 and reqsign-azure-storage 3.3.0). Those crates use it only to sign: reqsign-core jwt.rs and reqsign-google sign_request.rs build a pkcs1v15 SigningKey from the operator's own service-account or client-certificate key and sign with RandomizedSigner (blinded, OsRng) to obtain GCS or Azure credentials. Checked 2026-12-10 with grep over the three crates' published sources (static.crates.io) for rsa::, RsaPrivateKey, Pkcs1v15, Oaep, decrypt and SigningKey: the private-key uses are those signing sites plus test-key generation, with no matches for Oaep or decrypt, so nothing decrypts with RSA; the signed payloads are built by uv, and uv here is an operator-run install tool with no network listener, so no adversary can submit inputs to the private-key operation or time it. The image's npm, the only other source of findings held here, was removed on 2026-12-10."
         }
       ]
     }
@@ -6700,6 +7182,84 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Measured 2026-11-17 on NetBird v0.83.1. The fix (pion/stun commit fa9f074a33, 'Fix panic on short XOR-MAPPED-ADDRESS value', released in 3.1.5) moves the len(value) <= 4 check in XORMappedAddress.GetFromAs ahead of the read of the address family. Every fixed stun release moves to pion/transport v4, whose types NetBird's client passes into stun (client/internal/relay/relay.go), so the module stays at v3.1.0 and the build applies that exact change to the vendored copy: apps/<image>/stun-v3.1.0-xoraddr.patch, patched in melange.yaml with go mod vendor and built with -mod=vendor, and the build fails unless the check sits before the family read. The vulnerable code is therefore not in the binary. Revisit when NetBird moves to pion/stun 3.1.5 or later."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "neuvector-controller",
+    "path": "vex/neuvector-controller/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/neuvector-controller/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97044"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97044 (GO-2026-7051) affects golang.org/x/net in golang.org/x/net/idna.encode (reached via ToASCII and ToUnicode). golang.org/x/net v0.62.0 reaches this image only in Wolfi opa 1.23.1 (/usr/bin/opa). Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: golang.org/x/net/idna.encode is absent. The only idna encoder linked is vendor/golang.org/x/net/idna.encode, the standard library's own copy, which the same report fixes in go1.27.5, the Go these binaries are built with."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi opa 1.23.1 (/usr/bin/opa), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "neuvector-enforcer",
+    "path": "vex/neuvector-enforcer/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/neuvector-enforcer/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97044"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97044 (GO-2026-7051) affects golang.org/x/net in golang.org/x/net/idna.encode (reached via ToASCII and ToUnicode). golang.org/x/net v0.62.0 reaches this image only in Wolfi yq 4.54.3 (/usr/bin/yq). Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: golang.org/x/net/idna.encode is absent. The only idna encoder linked is vendor/golang.org/x/net/idna.encode, the standard library's own copy, which the same report fixes in go1.27.5, the Go these binaries are built with."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi yq 4.54.3 (/usr/bin/yq), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
         }
       ]
     }
@@ -7689,6 +8249,32 @@
     }
   },
   {
+    "slug": "otel-collector",
+    "path": "vex/otel-collector/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/otel-collector/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97050"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/stdlib@v1.26.12"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97050 (GO-2026-7038, unused JSON errors in decoding) affects encoding/json only from go1.27.0 and, before 1.27, only encoding/json/v2, which go1.26 compiles only under GOEXPERIMENT=jsonv2 (its v2 files carry the goexperiment.jsonv2 build tag); the fix was backported to 1.27 only (golang/go#83817). This image is built with go1.26.12 without GOEXPERIMENT (go version -m /usr/bin/otelcol-contrib lists no GOEXPERIMENT setting). Checked 2026-12-10 by reading the .gopclntab function table of /usr/bin/otelcol-contrib from the gated image (479796 functions): 0 matches for encoding/json/v2., encoding/json/jsontext. and encoding/json/internal/, while encoding/json.Unmarshal (v1) is present, so the vulnerable code is not present. The app stays on go 1.26 because it fails on Go 1.27 (see the go-1.26 line in melange.yaml)."
+        }
+      ]
+    }
+  },
+  {
     "slug": "podman",
     "path": "vex/podman/2026-11-11",
     "doc": {
@@ -8358,8 +8944,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/rustfs/2026-11-01",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-11-01T00:00:00Z",
-      "version": 2,
+      "timestamp": "2026-12-14T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -8425,6 +9011,19 @@
           "status": "not_affected",
           "justification": "component_not_present",
           "impact_statement": "russh 0.64.1 (1.0.4) is listed only because the image ships the tag Cargo.lock at /usr/share/doc/rustfs/Cargo.lock (the prebuilt binary has no cargo-auditable section); the crate is not compiled into /usr/bin/rustfs. russh is optional in the rustfs-protocols crate and enabled only by the sftp feature (tag 1.0.4 commit 46337942d55f3a8e6a97b147ca98d9ea8115555d: crates/protocols/Cargo.toml:179 russh = { workspace = true, optional = true }, crates/protocols/Cargo.toml:109 sftp = [dep:russh, ...]; rustfs/Cargo.toml:60 default = [ftps, webdav, gcs], rustfs/Cargo.toml:66 the only route to rustfs-protocols/sftp). The other russh user, e2e_test, is a test crate outside the release build. Verified 2026-11-01: grep -aoE over the sha256-pinned musl binaries found 383 (1.0.4 x86_64), 379 (1.0.4 aarch64) registry/src crate-version paths and 0 matching russh or pageant, so the russh channel maximum-packet-size handling code is not present. The recipe fails the build if any russh crate path appears in the binary or if the binary stops carrying crate paths."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "Measured 2026-12-14 on the rustfs 1.0.5, 1.0.6 and 1.0.7 Cargo.lock files and the 1.0.7 source. CVE-2023-49092 (Marvin) is a timing side channel in RSA private-key operations. rsa 0.9.10 comes in only through openidconnect, which crates/iam/src/oidc/runtime.rs runs as a confidential client authenticating with a client secret (ClientSecret, AuthType::RequestBody; no private_key_jwt or RSA signing key), so rsa only verifies ID token signatures with the provider's public keys (CoreIdTokenVerifier). No decryption or signing with a private key runs, so the leaking code path never executes. The other copy, rsa 0.10.0-rc.18 (russh, ssh-key, rustfs-crypto), is not covered here and stays held (images#262). Revisit if rustfs adds private_key_jwt client authentication."
         }
       ]
     }
@@ -8527,8 +9126,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/seerr/2026-12-08",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-08T00:00:00Z",
-      "version": 5,
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 6,
       "statements": [
         {
           "vulnerability": {
@@ -8815,6 +9414,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the seerr tree is not the npm release 7.5.24: apps/seerr/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 (this CVE added 2026-12-08 from its OSV record, which lists the same commit) with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-137058"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/cron-parser@4.9.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "inline_mitigations_already_exist",
+          "impact_statement": "The recipe patches cron-parser 4.9.0 at build: lib/expression.js parseSequence throws once a field holds more than 256 values, the same limit upstream's 5.10.1 sets (MAX_FIELD_VALUES in dist/CronExpressionParser.js). The build fails unless every copy rejects a 1000-term field and still parses an ordinary schedule (melange.yaml, step 'cron-parser 4.x CVE-2026-137058 backport'). Verified 2026-12-22 by running the patched 4.6.0 and 4.9.0: a 200 KB field is refused and five ordinary schedules parse unchanged. 5.x is not a drop-in: it removes parseExpression(), which bull, bullmq 5 and node-schedule call."
         }
       ]
     }
@@ -9281,6 +9893,32 @@
     }
   },
   {
+    "slug": "tetragon-operator",
+    "path": "vex/tetragon-operator/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/tetragon-operator/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97047"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/golang.org/x/net@v0.62.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97047 (GO-2026-7052) reaches golang.org/x/net only through golang.org/x/net/http2 responseWriterState.declareTrailer, promoteUndeclaredTrailers and writeChunk, and the Go report marks them: \"On Go 1.27 and later, these methods are only built with the http2legacy tag\". golang.org/x/net v0.62.0 reaches this image only in Wolfi tetragon-operator 1.8.0 (the operator binary), built with go1.27.5 (earlier revisions go1.27.3 and go1.27.4) without http2legacy. Checked 2026-12-10 by extracting the x86_64 and aarch64 apks (the current and the three previous revisions) and reading each binary's .gopclntab function table: 0 matches for golang.org/x/net/http2.(*responseWriterState), so the vulnerable code is not present. The standard-library side of the CVE is fixed in go1.27.5."
+        }
+      ]
+    }
+  },
+  {
     "slug": "tidb-operator",
     "path": "vex/tidb-operator/2026-11-14",
     "doc": {
@@ -9424,6 +10062,32 @@
     }
   },
   {
+    "slug": "traggo",
+    "path": "vex/traggo/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/traggo/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97050"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/stdlib@v1.26.12"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97050 (GO-2026-7038, unused JSON errors in decoding) affects encoding/json only from go1.27.0 and, before 1.27, only encoding/json/v2, which go1.26 compiles only under GOEXPERIMENT=jsonv2 (its v2 files carry the goexperiment.jsonv2 build tag); the fix was backported to 1.27 only (golang/go#83817). This image is built with go1.26.12 without GOEXPERIMENT (go version -m /usr/bin/traggo lists no GOEXPERIMENT setting). Checked 2026-12-10 by reading the .gopclntab function table of /usr/bin/traggo from the gated image (14823 functions): 0 matches for encoding/json/v2., encoding/json/jsontext. and encoding/json/internal/, while encoding/json.Unmarshal (v1) is present, so the vulnerable code is not present. The app stays on go 1.26 because Go 1.27 refuses its build (see the go-1.26 line in melange.yaml)."
+        }
+      ]
+    }
+  },
+  {
     "slug": "trickster",
     "path": "vex/trickster/2026-11-12",
     "doc": {
@@ -9549,6 +10213,58 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. trufflehog 3.100.1 links only github.com/docker/docker/client and api/types/... (go list -deps: 0 libnetwork packages) and runs no Docker daemon or Swarm node. The recipe fails the build if a daemon, plugin, api/server or libnetwork package is ever linked. Verified 2026-12-03 from the v3.100.1 source."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tududi",
+    "path": "vex/tududi/2026-12-09",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/tududi/2026-12-09",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-09T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-144291"
+          },
+          "products": [
+            {
+              "@id": "pkg:npm/glob@7.2.3"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The advisory (GHSA-c6wh-w8c3-cv3g): glob's ignore option brace-expands an absolute ignore rule built from a root or cwd containing braces, so ignored files can be returned. In tududi 2.1.6, glob 7.2.3 reaches the production install only as exceljs 4.4.0 > archiver 5.3.2 > archiver-utils 2.1.0 (and zip-stream 4.1.1 > archiver-utils 3.0.4) > glob, called only from archiver-utils file.expand. Neither archiver 5.3.2 (its directory and glob methods use readdir-glob) nor zip-stream 4.1.1 nor exceljs calls file.expand; exceljs uses archiver only in its streaming workbook writer, through append and file, and tududi reads and writes workbooks with Workbook.xlsx (JSZip). Verified 2026-12-09 from the tududi v2.1.6 package-lock.json and the exceljs 4.4.0, archiver 5.3.2, archiver-utils 2.1.0 and 3.0.4 and zip-stream 4.1.1 npm tarballs."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tyk",
+    "path": "vex/tyk/2026-12-10",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/tyk/2026-12-10",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-10T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-97050"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/stdlib@v1.26.12"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "CVE-2026-97050 (GO-2026-7038, unused JSON errors in decoding) affects encoding/json only from go1.27.0 and, before 1.27, only encoding/json/v2, which go1.26 compiles only under GOEXPERIMENT=jsonv2 (its v2 files carry the goexperiment.jsonv2 build tag); the fix was backported to 1.27 only (golang/go#83817). This image is built with go1.26.12 without GOEXPERIMENT (go version -m /usr/bin/tyk lists no GOEXPERIMENT setting). Checked 2026-12-10 by reading the .gopclntab function table of /usr/bin/tyk from the gated image (373249 functions): 0 matches for encoding/json/v2., encoding/json/jsontext. and encoding/json/internal/, while encoding/json.Unmarshal (v1) is present, so the vulnerable code is not present. The app stays on go 1.26 because Go 1.27 refuses its build (see the go-1.26 line in melange.yaml)."
         }
       ]
     }
@@ -10250,6 +10966,370 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory: a client records the server-selected key-exchange group from an unauthenticated ServerHello. rustls 0.21.12 (vector 0.58.0 only) comes in only through hyper-rustls 0.24.2 <- aws-smithy-http-client 1.2.0, the default hyper-0.14 client of aws-smithy-runtime, measured 2026-11-01 with cargo tree --locked -e all --target all --no-default-features --features <this recipe's FEATURES> -i rustls@0.21.12 on v0.58.0 (with -e normal,build it prints nothing). Vector never sends traffic through that client: src/aws/mod.rs:109-125 (fn connector) wraps vector's hyper-openssl connector (src/http.rs:260 build_tls_connector) and every SDK config and credential provider gets that client (src/aws/mod.rs:143-144 and :224, src/aws/auth.rs:254, :334, :419-421); grep for aws_config::defaults|load_defaults|load_from_env|from_env over src and lib returned 0 matches. No rustls 0.21 connection is ever constructed, so no handshake or session store runs on this copy. The recipe fails the build if a default AWS loader appears or the OpenSSL connector changes. No fixed 0.21.x release exists (fix 0.23.46)."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "warpgate",
+    "path": "vex/warpgate/2026-12-14",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/warpgate/2026-12-14",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-14T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2023-49092"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/rsa@0.9.10"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "Measured 2026-12-14 on the warpgate v0.30.6 source and Cargo.lock the image is built from. CVE-2023-49092 (Marvin) is a timing side channel in RSA private-key operations. Two crates pull rsa 0.9.10: openidconnect 4.0.1, which warpgate uses as an OIDC client with a client secret (AuthType, ClientSecret; no private_key_jwt or RSA signing key anywhere in the source), so rsa only verifies ID token signatures with the provider's public keys; and sqlx-mysql 0.8.6, which uses rsa to encrypt a password with the MySQL server's public key during caching_sha2_password authentication. Neither runs a decryption or signing operation with a private key, so the leaking code path never executes. The other copy, rsa 0.10.0-rc.18 (russh host keys, ssh-key, picky, sspi, warpgate-protocol-mysql), does sign with private keys and is not covered here; it stays held until russh moves to rsa 0.10.0 (images#262). Revisit if warpgate adds private_key_jwt client authentication."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "wazuh-indexer",
+    "path": "vex/wazuh-indexer/2026-12-22",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/wazuh-indexer/2026-12-22",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-22T00:00:00Z",
+      "version": 2,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-102554"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.google.guava/guava@33.0.0-jre"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.google.guava/guava but contains no class under com/google/common. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-19032"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-40542"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for org.apache.httpcomponents.client5/httpclient5 but contains no class under org/apache/hc/client5. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-54399"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.4"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for org.apache.httpcomponents.core5/httpcore5 but contains no class under org/apache/hc/core5. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-54428"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.4"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for org.apache.httpcomponents.core5/httpcore5-h2 but contains no class under org/apache/hc/core5/http2. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-54512"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-54513"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-54514"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-54515"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-54516"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-54517"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-54518"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59888"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59889"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-64607"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for org.apache.httpcomponents.client5/httpclient5 but contains no class under org/apache/hc/client5. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-68494"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-core but contains no class under com/fasterxml/jackson/core. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-68497"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-77310"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-83557"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-89407"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-core but contains no class under com/fasterxml/jackson/core. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-89425"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-core but contains no class under com/fasterxml/jackson/core. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-91776"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-91777"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "GHSA-mhm7-754m-9p8w"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for com.fasterxml.jackson.core/jackson-databind but contains no class under com/fasterxml/jackson/databind. Verified 2026-12-16 by listing the jar from the 5.0.0 deb with unzip -l and counting class files under each of those paths: 0 matches for every one. The plugin loads those classes from its own standalone jars in the same directory, which this image replaces with fixed releases (jackson 2.21.7, guava 33.7.2-jre, httpclient5 5.6.3, httpcore5 5.4.3). Evidence: quenchworks/images#316.",
+          "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-71290"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The flagged library is not in opensaml-5.0.0.1-all.jar, only its Maven metadata. The wazuh-indexer-security plugin's opensaml uber jar carries META-INF/maven/.../pom.properties for org.apache.httpcomponents.client5/httpclient5 but contains no class under org/apache/hc. Verified 2026-12-22 by listing the jar from the published 5.0.0 image with unzip -l: 0 class files under that path. The plugin loads those classes from its own standalone jar, which this image replaces with httpclient5 5.6.4, the fixed release. Evidence: quenchworks/images#335.",
+          "justification": "vulnerable_code_not_present"
         }
       ]
     }

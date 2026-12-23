@@ -506,7 +506,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.5.2026122300",
+    "chartVersion": "1.6.2026122300",
     "appVersion": "1.0.0",
     "description": "Self-hosted AI stack: llm-stack (Ollama runs the models, LiteLLM serves them through one OpenAI-compatible API, Qdrant stores embeddings) with Langflow as the visual builder, pre-wired to LiteLLM and Qdrant. All QuenchWorks images are built from source, CVE-gated, cosign-signed and pinned by digest.",
     "repositoryID": "9eb49b35-5874-4a84-9bf3-a3b2a3d88727",
@@ -525,7 +525,7 @@
       },
       {
         "name": "litellm",
-        "image": "ghcr.io/quenchworks/images/litellm@sha256:bd8961fe000d80be8cd876150a3e582c117ed3f816b19895d69ecbad5485cd7e"
+        "image": "ghcr.io/quenchworks/images/litellm@sha256:578c3f90174deda3c5838d679bad6c8f12dfa48b666b3223cbbb146b4160bed1"
       },
       {
         "name": "qdrant",
@@ -3113,7 +3113,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.7.2026122300",
+    "chartVersion": "1.7.2026122301",
     "appVersion": "2.40.7",
     "description": "n8n in queue mode with PostgreSQL and Valkey: workflow automation that scales out, with the main instance taking webhooks and the editor, workers running executions, and the database, queue and shared secrets wired at install. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "8fbb3bbc-2ba8-4a90-b82e-a2af68a96990",
@@ -3172,7 +3172,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.13.2026122000",
+    "chartVersion": "1.13.2026122300",
     "appVersion": "2.21.1",
     "description": "Kubernetes autoscaling in one install: metrics-server for the resource metrics API, KEDA for event-driven and resource scaling, the Vertical Pod Autoscaler for right-sizing requests, and the descheduler for rebalancing pods. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "c6e25c62-746c-4258-a1ba-cac4ce886342",
@@ -20581,7 +20581,7 @@
     "tier": "standard",
     "license": "AGPL-3.0 AND BSD-3-Clause AND PostgreSQL",
     "licenseClean": "agpl",
-    "chartVersion": "1.3.2026122200",
+    "chartVersion": "1.3.2026122300",
     "appVersion": "3.4.3",
     "description": "Immich: self-hosted photo and video library with mobile backup, on the bundled PostgreSQL (pgvector) and Valkey. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/immich-server",
@@ -20598,7 +20598,7 @@
       },
       {
         "name": "immich-machine-learning",
-        "image": "ghcr.io/quenchworks/images/immich-machine-learning@sha256:9a8b45f51a506fa17a9fa39ccf9e83ced60179f50a164cd7df8fc1d118fd23ac"
+        "image": "ghcr.io/quenchworks/images/immich-machine-learning@sha256:2901e24e8d40f272f4f511fea0a879dac45486122b5ac3bec67f5645a1e1a08b"
       },
       {
         "name": "postgresql",
@@ -26602,6 +26602,50 @@
     ]
   },
   {
+    "slug": "limits-stack",
+    "name": "Limits Stack",
+    "category": "Stacks",
+    "summary": "Finds the containers that their own resource limits hurt, and fixes them where you opt in: unthrottle for CPU limits that slow containers down, unoom for memory limits that get them killed, unevict for ephemeral-storage limits that get pods evicted.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122300",
+    "appVersion": "1.0.0",
+    "description": "Finds the containers that their own resource limits hurt, and fixes them where you opt in: unthrottle for CPU limits that slow containers down, unoom for memory limits that get them killed, unevict for ephemeral-storage limits that get pods evicted. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "73d3c98a-05a4-4d2b-bc05-22434a529b9f",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/limits-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "unthrottle",
+      "unoom",
+      "unevict"
+    ],
+    "images": [
+      {
+        "name": "unthrottle",
+        "image": "ghcr.io/quenchworks/images/unthrottle@sha256:cc60051bd86e371df3873ee3f54562c425d1b0e790c0d343c51ffd74d7199fda"
+      },
+      {
+        "name": "unoom",
+        "image": "ghcr.io/quenchworks/images/unoom@sha256:53cbfed5426553cb783b7fa50240ed9565b7646719e069ae10b78d3edb01f46c"
+      },
+      {
+        "name": "unevict",
+        "image": "ghcr.io/quenchworks/images/unevict@sha256:4167a4fb9da0e7fdc20f598c74abc81d0aa32d38a6971e8b9f9bcc87e08e073c"
+      }
+    ],
+    "valuesKeys": [
+      "unthrottle",
+      "unthrottle.enabled",
+      "unoom",
+      "unoom.enabled",
+      "unevict",
+      "unevict.enabled"
+    ]
+  },
+  {
     "slug": "linkding",
     "name": "linkding",
     "category": "Apps & productivity",
@@ -27273,7 +27317,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.11.2026122300",
+    "chartVersion": "1.12.2026122300",
     "appVersion": "1.0.0",
     "description": "Self-hosted LLM stack: Ollama runs the models, LiteLLM serves them through one OpenAI-compatible API with a generated key, and Qdrant stores embeddings for retrieval. The models you list are pulled at install. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "ff84a3b9-4bf9-49fd-be69-4b4e771b851a",
@@ -27293,7 +27337,7 @@
       },
       {
         "name": "litellm",
-        "image": "ghcr.io/quenchworks/images/litellm@sha256:bd8961fe000d80be8cd876150a3e582c117ed3f816b19895d69ecbad5485cd7e"
+        "image": "ghcr.io/quenchworks/images/litellm@sha256:578c3f90174deda3c5838d679bad6c8f12dfa48b666b3223cbbb146b4160bed1"
       },
       {
         "name": "qdrant",
@@ -32891,6 +32935,55 @@
     ]
   },
   {
+    "slug": "node-maintenance-stack",
+    "name": "Node Maintenance Stack",
+    "category": "Stacks",
+    "summary": "Looks after cluster nodes: node-problem-detector reports kernel and runtime problems, kured drains and reboots nodes that need it one at a time, and descheduler moves pods back afterwards.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122300",
+    "appVersion": "1.0.0",
+    "description": "Looks after cluster nodes: node-problem-detector reports kernel and runtime problems, kured drains and reboots nodes that need it one at a time, and descheduler moves pods back afterwards. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "ce66072c-6ffe-4f33-b055-90d55dce493a",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/node-maintenance-stack",
+    "stack": true,
+    "ahCategory": "integration-delivery",
+    "components": [
+      "node-problem-detector",
+      "kured",
+      "descheduler"
+    ],
+    "images": [
+      {
+        "name": "node-problem-detector",
+        "image": "ghcr.io/quenchworks/images/node-problem-detector@sha256:85c8f4f93e49f0eb5de2ffdb85d2a56902d92be9976f8aa7726feb87a832e037"
+      },
+      {
+        "name": "kured",
+        "image": "ghcr.io/quenchworks/images/kured@sha256:f57f8366cb466360119fa645c42960633014cb41352494cf5c0f503edd30bb99"
+      },
+      {
+        "name": "descheduler",
+        "image": "ghcr.io/quenchworks/images/descheduler@sha256:d4961ab62879baa11e00cc799f03984cee8615c3c137a55502d5017adfc59e49"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/kubernetes/node-problem-detector",
+      "https://github.com/kubereboot/kured",
+      "https://github.com/kubernetes-sigs/descheduler"
+    ],
+    "valuesKeys": [
+      "node-problem-detector",
+      "node-problem-detector.enabled",
+      "kured",
+      "kured.enabled",
+      "descheduler",
+      "descheduler.enabled"
+    ]
+  },
+  {
     "slug": "node-exporter",
     "name": "node-exporter",
     "category": "Metrics/Exporter",
@@ -33449,7 +33542,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.15.2026122200",
+    "chartVersion": "1.15.2026122300",
     "appVersion": "2.20.0",
     "description": "Hardened, operator-free observability stack: Prometheus + Grafana + Alertmanager + kube-state-metrics + node-exporter + cAdvisor, wired together for metrics, alerting, and populated Kubernetes dashboards. No Prometheus Operator, no CRDs. All components are QuenchWorks-hardened, nonroot, CVE-gated images pinned by digest and cosign-signed. node-exporter and cAdvisor take host access by design (the stack's purpose is node + container observability); both are toggleable.",
     "repositoryID": "b35aa9cc-1558-4053-b967-ae9f74250035",
@@ -45605,7 +45698,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026122300",
+    "chartVersion": "1.3.2026122301",
     "appVersion": "1.0.0",
     "description": "Hardened event-streaming stack: a KRaft Kafka cluster, the Karapace schema registry and REST proxy, and the AKHQ web console, wired together in one install. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "1a4af9f1-9838-4c60-a88c-837d661694f0",
@@ -49610,11 +49703,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121700",
-    "appVersion": "1.0.2026121700",
+    "chartVersion": "1.0.2026122300",
+    "appVersion": "1.0.2026122300",
     "description": "unevict: finds Kubernetes pods the kubelet evicted for, or that live close to, their ephemeral-storage limits. One operator Deployment, no node agent: it reads every node's kubelet stats through the API server, names the check behind each eviction (emptyDir sizeLimit, the pod's total, a container's limit, or node pressure), writes a StorageReport per workload, records Events, and raises ephemeral-storage limits on workloads that opt in (with a proposed patch for the rest, and restore). Built by QuenchWorks: from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/unevict",
-    "imageDigest": "sha256:defa07a1091e08e0bf177017b5ea926cf34ea5667a848dbd559727dd19d991e0",
+    "imageDigest": "sha256:4167a4fb9da0e7fdc20f598c74abc81d0aa32d38a6971e8b9f9bcc87e08e073c",
     "repositoryID": "a8db1dc7-fe7a-483d-a204-86f4e8499691",
     "upstream": "https://github.com/quenchworks/unevict",
     "chartRef": "oci://ghcr.io/quenchworks/charts/unevict",
@@ -49626,7 +49719,7 @@
     "images": [
       {
         "name": "unevict",
-        "image": "ghcr.io/quenchworks/images/unevict@sha256:defa07a1091e08e0bf177017b5ea926cf34ea5667a848dbd559727dd19d991e0"
+        "image": "ghcr.io/quenchworks/images/unevict@sha256:4167a4fb9da0e7fdc20f598c74abc81d0aa32d38a6971e8b9f9bcc87e08e073c"
       }
     ],
     "valuesKeys": [
@@ -49734,11 +49827,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122300",
-    "appVersion": "1.1.2026121500",
+    "chartVersion": "1.1.2026122301",
+    "appVersion": "1.1.2026122300",
     "description": "unoom: finds Kubernetes containers OOM killed by, or living at, their memory limits. An agent DaemonSet reads cgroup memory, peaks and OOM kills (v2 or v1) on every node; the operator writes a MemoryReport per workload, records Events, alerts through Alertmanager, exports Prometheus and OTLP metrics, and raises limits.memory on workloads that opt in (with a dry-run patch for the rest, and restore). Built by QuenchWorks: from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/unoom",
-    "imageDigest": "sha256:d2dce0db4228965e2cac46160eee345539b30e3cb504f460c8124062a926a931",
+    "imageDigest": "sha256:53cbfed5426553cb783b7fa50240ed9565b7646719e069ae10b78d3edb01f46c",
     "repositoryID": "b4395814-e8ff-4621-8dca-e9e264654b91",
     "upstream": "https://github.com/quenchworks/unoom",
     "chartRef": "oci://ghcr.io/quenchworks/charts/unoom",
@@ -49750,7 +49843,7 @@
     "images": [
       {
         "name": "unoom",
-        "image": "ghcr.io/quenchworks/images/unoom@sha256:d2dce0db4228965e2cac46160eee345539b30e3cb504f460c8124062a926a931"
+        "image": "ghcr.io/quenchworks/images/unoom@sha256:53cbfed5426553cb783b7fa50240ed9565b7646719e069ae10b78d3edb01f46c"
       }
     ],
     "valuesKeys": [
@@ -51537,11 +51630,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122000",
+    "chartVersion": "1.1.2026122300",
     "appVersion": "0.35.0",
     "description": "vLLM, the high-throughput OpenAI-compatible inference/serving engine for open LLMs. Hardened by QuenchWorks as a minimal, nonroot, read-only-rootfs, CVE-gated image, cosign-signed and pinned by digest. CPU-only; runs as a StatefulSet that serves a user-supplied model over an OpenAI-compatible REST API, with a persistent Hugging Face cache volume.",
     "imageRepository": "ghcr.io/quenchworks/images/vllm",
-    "imageDigest": "sha256:8a95eb1e91568b5effa53f6a1554d46455ccb8de94f509dee34ad2c8b2f11380",
+    "imageDigest": "sha256:de2f4834291274e957e62f8f36976526a612f2b751d80469871de7b85b38f437",
     "repositoryID": "6953f63b-89cf-4793-8f39-75b8287c2f7f",
     "port": 8000,
     "upstream": "https://docs.vllm.ai",
@@ -51550,7 +51643,7 @@
     "images": [
       {
         "name": "vllm",
-        "image": "ghcr.io/quenchworks/images/vllm@sha256:8a95eb1e91568b5effa53f6a1554d46455ccb8de94f509dee34ad2c8b2f11380"
+        "image": "ghcr.io/quenchworks/images/vllm@sha256:de2f4834291274e957e62f8f36976526a612f2b751d80469871de7b85b38f437"
       }
     ],
     "valuesKeys": [
