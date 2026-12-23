@@ -1,0 +1,58 @@
+---
+title: "Leer un informe de seguridad"
+description: "Qué te dicen un CVE, una nota, un digest, un SBOM y una declaración VEX sobre una imagen, y qué hacer cuando un CVE está abierto."
+group: Guides
+order: 3.5
+---
+
+Cada página de imagen muestra el resultado del último análisis nocturno. Esta página explica sus términos y qué hacer con ellos.
+
+## CVE
+
+Un CVE es un fallo publicado en un programa concreto, con un ID como `CVE-2026-136270`. Un escáner compara los paquetes de la imagen con la lista de CVE conocidos. Una coincidencia indica que el paquete está ahí. No prueba que alguien pueda aprovechar el fallo en tu entorno.
+
+En la [página de seguridad](/es/security), abre un CVE para leer qué es, cómo se ataca y qué imágenes lo llevan.
+
+## Gravedad y CVSS
+
+La gravedad es una palabra: crítica, alta, media, baja, o desconocida si nadie la ha valorado aún. CVSS es una puntuación de 0 a 10 con sus motivos: si el ataque funciona por la red, si requiere una cuenta y qué obtiene el atacante. Dos fuentes pueden valorar el mismo CVE de forma distinta. La página lo indica cuando ocurre.
+
+## Nota
+
+La letra depende del peor hallazgo abierto:
+
+| Nota | Peor hallazgo abierto |
+| --- | --- |
+| A+ | Ninguno |
+| A | Solo gravedad desconocida |
+| B | Baja |
+| C | Media |
+| D | Alta |
+| F | Crítica |
+
+La puntuación sobre 100 empieza en 100 y baja con cada hallazgo, más con los graves y con los que ya tienen corrección.
+
+## Con corrección, o sin corrección todavía
+
+"Con corrección" significa que existe un paquete corregido y la imagen necesita una nueva compilación para incluirlo. "Sin corrección" significa que el proyecto aún no la ha publicado.
+
+## Qué hacer con un CVE abierto
+
+1. Abre el CVE y lee cómo se ataca. Un fallo en un comando que nunca ejecutas importa menos que uno que funciona por la red sin cuenta.
+2. Búscalo en la [página VEX](/es/vex). Puede que ya esté descartado para el paquete de tu imagen.
+3. Si tiene corrección, descarga la imagen de nuevo tras nuestra próxima compilación. Si [fijas por digest](/es/docs/pin-by-digest), cambia también el digest.
+4. Si no tiene corrección y te afecta, limita quién puede llegar al servicio hasta que la haya.
+
+## VEX
+
+Una declaración VEX dice que un CVE que reporta un escáner no afecta a una imagen, y da la evidencia. Por ejemplo, el código vulnerable no está en la compilación. Cada declaración cubre un paquete. El mismo CVE puede seguir abierto por otro paquete de la misma imagen, y ambas páginas lo indican.
+
+Trivy puede leer nuestros archivos VEX. Cada [página VEX](/es/vex) incluye el comando.
+
+## Digest
+
+Un digest, `sha256:` y 64 caracteres, nombra una compilación exacta. Una etiqueta como `8.2` puede pasar a otra más nueva; un digest no. Consulta [Fijar por digest](/es/docs/pin-by-digest).
+
+## SBOM
+
+El SBOM es la lista de todos los paquetes de la imagen. Va firmado y adjunto a la imagen, así que puedes comprobar tú mismo si lleva un paquete. Consulta [SBOM y procedencia](/es/docs/sbom).

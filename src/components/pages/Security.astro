@@ -86,7 +86,7 @@ const fix = catalogFixStats(Object.fromEntries(Object.entries(securityHistory.im
       {alone.map(([slug, own]) => (
         <details id={`own-${slug}`} data-with={own.filter((r) => r.fixed.size).length} data-without={own.filter((r) => !r.fixed.size).length} class="border-b border-line first-of-type:mt-4 first-of-type:border-t first-of-type:border-t-keyline">
           <summary class="disclosure cursor-pointer py-3 text-paper hover:bg-graphite"><b>{names.get(slug)}</b> {([['all', own, tx.onlyHere({ n: own.length, fix: own.filter((r) => r.fixed.size).length })], ['fix', own.filter((r) => r.fixed.size), tx.onlyFix({ n: own.filter((r) => r.fixed.size).length })], ['none', own.filter((r) => !r.fixed.size), tx.onlyNone({ n: own.filter((r) => !r.fixed.size).length })]] as const).map(([when, list, text]) => (
-            <span data-when={when} class="ms-3 text-sm text-ash">{text} {tally(list).map(([sev, n]) => <span dir="ltr" class:list={['ms-2 inline-block whitespace-nowrap border px-1.5 font-mono text-xs font-bold', GRADE_CHIP[TONE[sev as keyof typeof TONE]]]}>{n} {sev}</span>)}</span>
+            <span data-when={when} class="ms-3 text-sm text-ash">{text}{when === 'all' && rest.some((r) => r.images.has(slug)) && ` ${tx.moreShared({ n: rest.filter((r) => r.images.has(slug)).length })}`} {tally(list).map(([sev, n]) => <span dir="ltr" class:list={['ms-2 inline-block whitespace-nowrap border px-1.5 font-mono text-xs font-bold', GRADE_CHIP[TONE[sev as keyof typeof TONE]]]}>{n} {sev}</span>)}</span>
           ))}</summary>
           <CveRows rows={own} names={names} tx={tx} />
         </details>

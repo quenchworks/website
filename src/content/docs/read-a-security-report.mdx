@@ -1,0 +1,58 @@
+---
+title: "Read a security report"
+description: "What a CVE, a grade, a digest, an SBOM and a VEX statement tell you about an image, and what to do when a CVE is open."
+group: Guides
+order: 3.5
+---
+
+Every image page shows the result of the last nightly scan. This page explains the words on it and what to do about them.
+
+## CVE
+
+A CVE is a published flaw in one piece of software, with an ID such as `CVE-2026-136270`. A scanner compares the packages in an image with the list of known CVEs. A match means the package is there. It does not prove that anyone can use the flaw in your setup.
+
+On the [security page](/security), open a CVE to read what it is, how it is attacked, and which images carry it.
+
+## Severity and CVSS
+
+Severity is a word: critical, high, medium, low, or unknown when nobody has rated it yet. CVSS is a score from 0 to 10 with the reasons behind it: whether the attack works over the network, whether it needs an account, and what an attacker gets. Two sources can rate the same CVE differently. The page says so when they do.
+
+## Grade
+
+The letter follows the worst open finding:
+
+| Grade | Worst open finding |
+| --- | --- |
+| A+ | None |
+| A | Unknown severity only |
+| B | Low |
+| C | Medium |
+| D | High |
+| F | Critical |
+
+The score out of 100 starts at 100 and drops with every finding, more for severe ones and for ones that already have a fix.
+
+## Has a fix, or no fix yet
+
+"Has a fix" means a fixed package exists and the image needs a new build to get it. "No fix yet" means the project has not released one.
+
+## What to do about an open CVE
+
+1. Open the CVE and read how it is attacked. A flaw in a command you never run matters less than one that works over the network without an account.
+2. Look the CVE up on the [VEX page](/vex). It may already be ruled out for the package in your image.
+3. If it has a fix, pull the image again after our next build of it. If you [pin by digest](/docs/pin-by-digest), change the digest too.
+4. If it has no fix and it does affect you, limit who can reach the service until one is out.
+
+## VEX
+
+A VEX statement says that a CVE a scanner reports does not affect an image, and gives the evidence. For example, the vulnerable code is not in the build. A statement covers one package. The same CVE can still be open through another package in the same image, and both pages say when that is the case.
+
+Trivy can read our VEX files. Each [VEX page](/vex) has the command.
+
+## Digest
+
+A digest, `sha256:` and 64 characters, names one exact build. A tag such as `8.2` can move to a newer build; a digest cannot. See [Pin by digest](/docs/pin-by-digest).
+
+## SBOM
+
+The SBOM is the list of every package in the image. It is signed and attached to the image, so you can check for a package yourself. See [SBOM & provenance](/docs/sbom).

@@ -28,6 +28,7 @@ export default {
   'vex.about': 'What this CVE is',
   'vex.someOpen': 'Still open in this image through another package: {n} of these CVEs.',
   'vex.noAbout': 'No public description of this CVE was found.',
+  'vex.panelOpen': '{n} of those CVEs are still open here through another package.',
   'vex.more': "more",
   'vex.issued': "issued",
   'vex.detailIntro': 'Each one is a scanner finding that does not apply to the package it names, and why.',

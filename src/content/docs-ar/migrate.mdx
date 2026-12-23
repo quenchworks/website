@@ -40,7 +40,7 @@ helm install cache oci://ghcr.io/quenchworks/charts/redis
 ثلاثة فروق تغطّي معظم المخططات:
 
 - **التخزين في أحد موضعين.** تضعه قواعد البيانات تحت `primary.persistence`، وهو المفتاح نفسه لدى Bitnami: PostgreSQL وTimescaleDB وMySQL وMariaDB وMongoDB وDocumentDB وRedis وValkey وDragonfly وKafka وRabbitMQ. أما معظم الـ charts الأخرى ففيها `persistence` واحد في المستوى الأعلى. يبيّن جدول القيم في كل [صفحة chart](/ar/charts) أيّهما ينطبق. تحقّق منه قبل التثبيت: يقبل Helm مفتاحًا لا يقرؤه الـ chart، فتحصل وحدة التخزين عندها على الحجم الافتراضي.
-- **الصورة مثبّتة بالبصمة.** لا يوجد `image.registry` ولا `image.tag`. يشير المخطط إلى بصمة `sha256` يُبقيها التكامل المستمر محدّثة، ويرفض quench-common المرجع المعتمد على وسم وحده عن قصد. تترك كتلة الصورة وشأنها عادةً.
+- **الصورة مثبّتة بالبصمة.** يشير المخطط إلى بصمة `sha256` يُبقيها التكامل المستمر محدّثة. تتوفر `image.registry` و`image.repository` و`image.tag` لصورتك الخاصة، لكن الوسم لا يُعتمد إلا إذا كان `image.digest` فارغًا. تترك كتلة الصورة وشأنها عادةً.
 - **لا مفاتيح `global` خاصة بـ Bitnami.** مقابض مثل `global.imageRegistry` و`global.security.allowInsecureImages` وحاويات init الخاصة بـ Bitnami للتنقيح/أذونات وحدات التخزين غير موجودة. الصور تعمل أصلًا بدون صلاحيات الجذر على نظام ملفات جذر للقراءة فقط مع إسقاط جميع الصلاحيات، فالترقيعات التي حلّوا بها تلك المشكلات غير لازمة.
 
 <Tabs>

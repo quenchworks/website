@@ -5,6 +5,8 @@ export default {
   'stack.off': 'معطّلة افتراضيًا',
   'stack.shared': 'في {n} من حزمنا',
   'stack.license': 'رخصة لكل صورة',
+  'catalog.list.alsoCharts': 'ابحث عن “{q}” في المخططات',
+  'catalog.list.alsoImages': 'ابحث عن “{q}” في الصور',
   'catalog.list.didYouMean': 'هل تقصد {name}؟',
   'catalog.tabs.supported': 'مدعومة',
   'catalog.tabs.label': 'أقسام الكتالوج',

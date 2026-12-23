@@ -5,6 +5,8 @@ export default {
   'stack.off': 'desactivado por defecto',
   'stack.shared': 'en {n} de nuestros stacks',
   'stack.license': 'una por imagen',
+  'catalog.list.alsoCharts': 'Buscar “{q}” en los charts',
+  'catalog.list.alsoImages': 'Buscar “{q}” en las imágenes',
   'catalog.list.didYouMean': '¿Querías decir {name}?',
   'catalog.tabs.supported': 'Con soporte',
   'catalog.tabs.label': 'Secciones del catálogo',

@@ -9,7 +9,7 @@ Every chart depends on one library chart, `quench-common`, so the operational kn
 
 ## Image (pinned by digest)
 
-The image is referenced by `sha256` digest, never a tag. `quench-common` refuses a tag-only reference on purpose, so a chart can never deploy something unpinned. CI rewrites this to the latest signed digest on each image build, so you normally leave it alone.
+The image is referenced by `sha256` digest, never a tag. The default is always pinned. For your own image, set `image.digest`, or set `image.tag` together with an empty `image.digest`. A tag on its own is ignored, because the pinned digest wins. CI rewrites this to the latest signed digest on each image build, so you normally leave it alone.
 
 ```yaml
 image:

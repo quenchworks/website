@@ -138,6 +138,8 @@ const titleSuffix = isLatest ? '' : ` ${version}`;
 // values.yaml as a reference: [key, default as YAML/JSON or null for a group note, comment], grouped by top-level key.
 type ValueRow = [string, string | null, string?];
 const valueRows = (isLatest ? ((chartValues as unknown as Record<string, ValueRow[]>)[entry.slug] ?? []) : []);
+// values.yaml says itself whether a missing password is generated
+const generated = valueRows.some(([, , note]) => /password[^.]*\b(is|are|gets?) (auto-?)?generated|generates? (a|the) (random |strong )?password/i.test(note ?? ''));
 const valueSections = [...Map.groupBy(valueRows, ([k]) => k.split('.')[0])];
 // One command for the two things nearly everybody sets first. Databases keep storage under primary.persistence.
 const hasKey = (k: string) => valueRows.some(([key]) => key === k);
@@ -284,6 +286,7 @@ const ld = {
       )}
 
 
+      {generated && <p class="mt-5 text-sm text-paper">{t('chart.values.generated')}</p>}
       {setCommand && (
         <>
           <p class="mt-5 text-sm font-semibold text-paper">{t('chart.values.common')}</p>
@@ -315,17 +318,23 @@ const ld = {
           <span class="font-mono text-xs tabular-nums text-ash">{valueRows.length}</span>
         </div>
         <p class="mt-2 text-sm leading-relaxed text-ash">{t('chart.values.intro')} <a href={`https://github.com/quenchworks/charts/blob/main/quench/${entry.slug}/README.md`} class="text-link underline underline-offset-4">README</a></p>
-        {valueSections.map(([top, rows]) => (
-          <details class="group border-b border-line first-of-type:mt-4 first-of-type:border-t">
+        <div class="mt-4 border-t border-line"></div>
+        {valueSections.map(([top, rows]) => rows.length === 1 ? (
+          <dl class="value-one border-b border-line py-2.5" dir="ltr"><div class="grid gap-x-4 gap-y-0.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <dt class="wrap-anywhere font-mono text-sm text-paper">{rows[0][0]}</dt>
+            <dd class="min-w-0 text-xs leading-relaxed text-ash wrap-anywhere">{rows[0][1] !== null && <code class="wrap-anywhere font-mono text-paper">{rows[0][1]}</code>}{rows[0][2] && <span lang="en" class="block">{rows[0][2]}</span>}</dd>
+          </div></dl>
+        ) : (
+          <details class="group border-b border-line">
             <summary class="flex cursor-pointer items-baseline justify-between gap-3 py-2.5 font-mono text-sm text-paper hover:bg-ink/60">
-              <span class="min-w-0 break-words" dir="ltr">{top}</span>
+              <span class="min-w-0 wrap-anywhere" dir="ltr">{top}</span>
               <span class="flex shrink-0 items-baseline gap-2 text-xs tabular-nums text-ash">{rows.length}<span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span></span>
             </summary>
             <dl class="pb-3" dir="ltr">
               {rows.map(([key, def, note]) => (
                 <div class="grid gap-x-4 gap-y-0.5 py-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                  <dt class="break-words font-mono text-xs text-paper">{key}</dt>
-                  <dd class="min-w-0 text-xs leading-relaxed text-ash">{def !== null && <code class="break-words font-mono text-paper">{def}</code>}{note && <span lang="en" class="block">{note}</span>}</dd>
+                  <dt class="wrap-anywhere font-mono text-xs text-paper">{key}</dt>
+                  <dd class="min-w-0 text-xs leading-relaxed text-ash wrap-anywhere">{def !== null && <code class="wrap-anywhere font-mono text-paper">{def}</code>}{note && <span lang="en" class="block">{note}</span>}</dd>
                 </div>
               ))}
             </dl>
@@ -340,7 +349,7 @@ const ld = {
       <section aria-labelledby="chart-history">
         <div class="flex items-baseline justify-between gap-3">
           <h2 id="chart-history" class="text-2xl">{t('chart.history.heading')}</h2>
-          <span class="font-mono text-xs tabular-nums text-ash/70">{t('chart.history.count').replace('{n}', String(history.length))}</span>
+          <span class="font-mono text-xs tabular-nums text-ash">{t('chart.history.count').replace('{n}', String(history.length))}</span>
         </div>
         <ChartHistoryRows groups={historyGroups.slice(0, HISTORY_SHOWN)} appLabel={t('chart.history.app')} chartLabel={t('chart.history.chart')} newest />
         {historyGroups.length > HISTORY_SHOWN && (

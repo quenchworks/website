@@ -11,6 +11,14 @@ const copy: Copy = {
   whatShippedInThe2: "Lo que se publicó en el catálogo, lo más reciente primero. Nuevas imágenes reforzadas,\n        charts firmados y cambios en cómo se construye y verifica todo. Síguelo por RSS.",
   whatIsBeingBuilt: 'Lo que se construye ahora, lo que sigue y lo que está retenido, ticket por ticket:',
   theLiveProjectBoard: 'el tablero del proyecto en vivo',
+  show: 'Mostrar',
+  all: 'Todo',
+  charts: 'Charts',
+  images: 'Imágenes',
+  security: 'Seguridad',
+  website: 'Sitio web',
+  action: 'Requiere acción',
+  count: ({ n }: { n: number }) => `${n} ${n === 1 ? 'entrada' : 'entradas'}`,
   ticket: 'Ticket #',
 };
 

@@ -151,10 +151,10 @@ const td = 'border border-line px-3 py-2 text-center font-mono text-sm tabular-n
           <span class="text-xs uppercase tracking-widest text-ash">{t('detail.security.image')}:</span>
           <span class="font-bold text-paper" dir="ltr">{im.subject}</span>
         </p>
-        {targetsOf(im).map(([target, rows], ti) => {
+        {targetsOf(im).map(([target, rows], ti, all) => {
           const n = countBy(rows);
           return (
-            <details class="group/target mt-2 ms-4" open={ii === 0 && ti === 0}>
+            <details class="group/target mt-2 ms-4" open={ii === 0 && ti === all.reduce((best, x, i) => (x[1].length > all[best][1].length ? i : best), 0)}>
               <summary class="flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 py-1.5 font-mono text-sm marker:text-ash">
                 <span class="text-xs uppercase tracking-widest text-ash">{t('detail.security.target')}:</span>
                 <span class="min-w-0 break-all font-semibold text-paper" dir="ltr">{target}</span>
@@ -190,7 +190,7 @@ const td = 'border border-line px-3 py-2 text-center font-mono text-sm tabular-n
                       <span class="truncate text-paper">{r.pkg ?? '-'}</span>
                       <span class="hidden truncate tabular-nums text-ash sm:block">{r.installed ?? '-'}</span>
                       <span class="hidden truncate tabular-nums sm:block">
-                        {r.fixed ? <span class="text-paper">{r.fixed}</span> : <span class="text-xs uppercase tracking-widest text-ash/70">{t('detail.security.notFixable')}</span>}
+                        {r.fixed ? <span class="text-paper">{r.fixed}</span> : <span class="text-xs uppercase tracking-widest text-ash">{t('detail.security.notFixable')}</span>}
                       </span>
                     </summary>
                     <div class="px-5 pb-6 pt-2 text-sm leading-relaxed text-ash">

@@ -9,7 +9,7 @@ export default {
   'home.relief.note': 'Each hill is a category. One contour line is five charts. Point at a hill to see what is in it.',
   'home.categories.all': 'All categories',
   'hero.subtitle':
-    'apps shipped end-to-end as small nonroot container images and signed Helm charts. Built on Wolfi from source or from the project\'s own official release, gated on fixable CVEs at build, rescanned nightly, cosign-signed, digest-pinned, and multi-arch. Free and independent.',
+    'apps shipped end-to-end as hardened container images and signed Helm charts. Built on Wolfi from source or from the project\'s own official release, gated on fixable CVEs at build, rescanned nightly, cosign-signed, digest-pinned, and multi-arch. Free and independent.',
   'hero.cta.primary': 'Browse the charts',
   'hero.cta.secondary': 'View on GitHub',
   'hero.statImages': 'hardened images',
@@ -42,7 +42,7 @@ export default {
     'We build each app on Wolfi with melange, from source or from the project\'s own official release, then apko assembles a small nonroot image. No Dockerfiles, and nothing inherited from another distro.',
   'features.zeroCve.title': 'A fixable CVE fails the build',
   'features.zeroCve.body':
-    'A Trivy gate fails the build on any fixable CVE. Every image is rescanned nightly and rebuilt when a fix lands. A CVE that waits on an upstream release stays open, and the security report lists it.',
+    'A Trivy gate fails the build on any fixable CVE. Every image is rescanned nightly. A CVE that waits on an upstream release or on our rebuild stays open, and the security report lists it.',
   'features.signed.title': 'Signed and attested',
   'features.signed.body':
     'Every image is cosign-signed, with an SLSA build-provenance attestation and an SPDX SBOM attached to the same digest. Verify all three from your own terminal.',

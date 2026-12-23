@@ -28,6 +28,7 @@ export default {
   'vex.about': 'Qué es este CVE',
   'vex.someOpen': 'Siguen abiertos en esta imagen por otro paquete: {n} de estos CVE.',
   'vex.noAbout': 'No se encontró una descripción pública de este CVE.',
+  'vex.panelOpen': '{n} de esos CVE siguen abiertos aquí por otro paquete.',
   'vex.more': "más",
   'vex.issued': "emitidas el",
   'vex.detailIntro': 'Cada una es un hallazgo del escáner que no aplica al paquete que nombra, y el motivo.',

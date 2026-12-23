@@ -5,7 +5,7 @@ import type { Copy } from '../../i18n/en/pages/changelog';
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 const lang = getLangFromUrl(Astro.url);
 const tx = pageCopy<Copy>('changelog', lang);
@@ -18,6 +18,8 @@ const entries = (await getCollection(tx.changelog)).sort(
 const fmt = (d: Date) =>
   d.toLocaleDateString(tx.enUs, { year: 'numeric', month: 'long', day: 'numeric' });
 const iso = (d: Date) => d.toISOString().slice(0, 10);
+const days = [...Map.groupBy(await Promise.all(entries.map(async (e) => ({ e, Body: (await render(e)).Content }))), ({ e }) => iso(e.data.date)).values()];
+const kinds = ['charts', 'images', 'security', 'website'] as const;
 ---
 
 <Base
@@ -47,32 +49,71 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       </p>
     </header>
 
-    <ol class="mt-12 space-y-10">
-      {
-        entries.map((entry) => (
-          <li class="border-s border-line ps-6">
-            <time
-              datetime={iso(entry.data.date)}
-              class="font-mono text-xs uppercase tracking-widest text-ash"
-            >
-              {fmt(entry.data.date)}
-            </time>
-            <h2 class="mt-2 text-xl font-semibold tracking-tight">{entry.data.title}</h2>
-            <p class="mt-2 leading-relaxed text-ash">{entry.data.summary}</p>
-            {entry.data.issue && (
-              <a href={entry.data.issue} class="mt-2 inline-block font-mono text-xs text-ash underline decoration-line underline-offset-4 hover:text-paper">{tx.ticket}{entry.data.issue.split('/').pop()}</a>
-            )}
-            {entry.data.tags && entry.data.tags.length > 0 && (
-              <div class="mt-3 flex flex-wrap gap-1.5 font-mono text-xs uppercase tracking-widest text-ash">
-                {entry.data.tags.map((t) => (
-                  <span class="rounded bg-graphite px-2 py-0.5">{t}</span>
-                ))}
-              </div>
-            )}
-          </li>
-        ))
-      }
-    </ol>
+    <div class="log mt-10">
+      <fieldset class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-paper">
+        <legend class="sr-only">{tx.show}</legend>
+        {(['all', ...kinds] as const).map((k) => (
+          <label class="flex min-h-8 cursor-pointer items-center gap-2"><input type="radio" name="kind" value={k} checked={k === 'all'} />{tx[k]} <span class="font-mono text-xs tabular-nums text-ash">{k === 'all' ? entries.length : entries.filter((e) => e.data.tags?.includes(k)).length}</span></label>
+        ))}
+      </fieldset>
+      {days.map((list) => (
+        <section class="day mt-10" data-tags={list.flatMap(({ e }) => e.data.tags ?? []).join(' ')}>
+          <h2 class="flex flex-wrap items-baseline gap-x-4 border-b border-keyline pb-2 text-lg"><time datetime={iso(list[0].e.data.date)}>{fmt(list[0].e.data.date)}</time><span class="text-sm font-normal text-ash">{tx.count({ n: list.length })}</span></h2>
+          <ul>
+            {list.map(({ e, Body }) => (
+              <li id={e.id} class="entry scroll-mt-20 border-b border-line bg-ink" data-tags={(e.data.tags ?? []).join(' ')}>
+                <details>
+                  <summary class="disclosure cursor-pointer py-3 font-semibold leading-snug text-paper hover:bg-graphite">{e.data.title}{e.data.action && <span class="ms-3 inline-block whitespace-nowrap border border-amber-500/40 bg-amber-500/10 px-1.5 font-mono text-xs font-bold text-amber-300">{tx.action}</span>}</summary>
+                  <div class="log-body pb-6 ps-[1.1em] leading-relaxed text-ash">
+                    <p>{e.data.summary}</p>
+                    <Body />
+                    <p class="mt-3 flex flex-wrap gap-x-5 text-sm"><a class="plain-link" href={`#${e.id}`}>#{e.id}</a>{e.data.issue && <a class="plain-link" href={e.data.issue}>{tx.ticket}{e.data.issue.split('/').pop()}</a>}</p>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   </main>
   <Footer />
 </Base>
+
+<style>
+  .log:has(input[value='charts']:checked) [data-tags]:not([data-tags~='charts']), .log:has(input[value='images']:checked) [data-tags]:not([data-tags~='images']), .log:has(input[value='security']:checked) [data-tags]:not([data-tags~='security']), .log:has(input[value='website']:checked) [data-tags]:not([data-tags~='website']) { display: none; }
+  .log[data-now] :global(details::details-content) { transition: none; }
+  .log-body :global(ul) { margin-top: 0.75rem; padding-inline-start: 1.1rem; list-style: disc; }
+  .log-body :global(li) { margin-top: 0.4rem; }
+  .log-body :global(strong) { color: var(--color-paper); }
+</style>
+
+<script>
+  import { moveRows, rowTops } from '../../lib/motion';
+
+  // The filter itself is CSS. This lets the entries that stay travel to their new place.
+  const box = document.querySelector('.log')!;
+  const rows = [...box.querySelectorAll('.day > h2, .entry')];
+  let last = box.querySelector<HTMLInputElement>('input:checked')!;
+  for (const input of box.querySelectorAll<HTMLInputElement>('input[name=kind]')) {
+    input.addEventListener('change', () => {
+      last.checked = true; // for a moment, to see where everything stood
+      const from = rowTops(rows);
+      input.checked = true;
+      last = input;
+      moveRows(rows, from);
+    });
+  }
+  // a link to one entry opens it
+  const reveal = () => {
+    const entry = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!entry?.matches('.entry')) return;
+    if (!entry.getClientRects().length) (last = box.querySelector<HTMLInputElement>('input[value=all]')!).checked = true;
+    box.toggleAttribute('data-now', true);
+    entry.querySelector('details')!.open = true;
+    entry.scrollIntoView();
+    requestAnimationFrame(() => requestAnimationFrame(() => box.removeAttribute('data-now')));
+  };
+  reveal();
+  addEventListener('hashchange', reveal);
+</script>

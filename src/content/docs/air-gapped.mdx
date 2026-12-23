@@ -56,7 +56,7 @@ helm install my-redis oci://registry.internal/charts/redis --version VERSION \
   --set image.repository=registry.internal/quenchworks/redis
 ```
 
-The `quench-common` library refuses a tag-only image reference on purpose, so your mirror must carry the digest the chart pins. Mirroring by digest (or mirroring the exact tag the chart resolves) keeps that contract intact.
+A chart uses its pinned digest even when you also set a tag, so your mirror must carry the digest the chart pins. Mirroring by digest (or mirroring the exact tag the chart resolves) keeps that contract intact.
 
 ## Verify inside the perimeter
 

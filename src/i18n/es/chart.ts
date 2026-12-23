@@ -38,8 +38,9 @@ export default {
   'chart.own.fsGroup': 'Grupo de volúmenes (fsGroup)',
   'chart.own.serviceAccount': 'ServiceAccount existente',
   'chart.own.command': 'Comando de instalación',
-  'chart.own.copy': 'Copiar',
-  'chart.own.copied': 'Copiado',
+  'chart.own.needNonroot': 'un número mayor que 0',
+  'chart.own.needPin': 'Añade un digest o una etiqueta para usar tu repositorio',
+  'chart.values.generated': 'Si no defines una contraseña, el chart genera una y la guarda en un Secret.',
   'chart.own.note': 'Tu imagen tiene que ejecutarse como usuario no root con el sistema de archivos raíz de solo lectura, como las nuestras. Un digest fijado es más seguro que una etiqueta. Los charts que llaman a la API de Kubernetes aceptan también rbac.create=false con tu propia ServiceAccount.',
   'chart.install.heading': 'Instala el chart',
   'chart.install.intro':

@@ -56,7 +56,7 @@ helm install my-redis oci://registry.internal/charts/redis --version VERSION \
   --set image.repository=registry.internal/quenchworks/redis
 ```
 
-La biblioteca `quench-common` rechaza a propósito una referencia de imagen que solo tenga etiqueta, así que tu réplica debe llevar el digest que el chart fija. Replicar por digest (o replicar la etiqueta exacta a la que resuelve el chart) mantiene ese contrato intacto.
+Un chart usa su digest fijado aunque también definas una etiqueta, así que tu réplica debe llevar el digest que el chart fija. Replicar por digest (o replicar la etiqueta exacta a la que resuelve el chart) mantiene ese contrato intacto.
 
 ## Verificar dentro del perímetro
 

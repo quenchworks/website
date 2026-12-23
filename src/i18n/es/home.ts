@@ -9,7 +9,7 @@ export default {
   'home.relief.note': 'Cada colina es una categoría. Una curva de nivel son cinco charts. Señala una colina para ver qué contiene.',
   'home.categories.all': 'Todas las categorías',
   'hero.subtitle':
-    'apps entregadas de extremo a extremo como pequeñas imágenes de contenedor sin root y charts de Helm firmados. Construidas en Wolfi desde el código fuente o desde la versión oficial del proyecto, ninguna compilación pasa con un CVE corregible, reanalizadas cada noche, firmadas con cosign, fijadas por digest y multiarquitectura. Libre e independiente.',
+    'apps entregadas de extremo a extremo como imágenes de contenedor reforzadas y charts de Helm firmados. Construidas en Wolfi desde el código fuente o desde la versión oficial del proyecto, ninguna compilación pasa con un CVE corregible, reanalizadas cada noche, firmadas con cosign, fijadas por digest y multiarquitectura. Libre e independiente.',
   'hero.cta.primary': 'Explorar los charts',
   'hero.cta.secondary': 'Ver en GitHub',
   'hero.statImages': 'imágenes endurecidas',
@@ -42,7 +42,7 @@ export default {
     'Compilamos cada aplicación desde el código fuente en Wolfi con melange, y luego apko ensambla una imagen pequeña sin root. Sin Dockerfiles y sin nada heredado de otra distribución.',
   'features.zeroCve.title': 'Un CVE corregible hace fallar la compilación',
   'features.zeroCve.body':
-    'Una puerta de control de Trivy hace fallar la compilación ante cualquier CVE corregible. Cada imagen se reanaliza cada noche y se recompila cuando llega una corrección. Un CVE que espera una versión del upstream sigue abierto, y el informe de seguridad lo lista.',
+    'Una puerta de control de Trivy hace fallar la compilación ante cualquier CVE corregible. Cada imagen se reanaliza cada noche. Un CVE que espera una versión del upstream o nuestra recompilación sigue abierto, y el informe de seguridad lo lista.',
   'features.signed.title': 'Firmado y certificado',
   'features.signed.body':
     'Cada imagen está firmada con cosign, con una atestación de procedencia de compilación SLSA y un SBOM SPDX adjuntos al mismo digest. Verifica los tres desde tu propia terminal.',

@@ -240,7 +240,8 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   </p>
 </div>
 
-<p class="mb-3 text-xs text-ash">{t('catalog.gradeKey')}</p>
+<p class="mb-3 text-sm" id="other-kind" hidden><a class="plain-link" href={localizeUrl(lang, isImages ? '/charts' : '/images')} data-text={t(isImages ? 'catalog.list.alsoCharts' : 'catalog.list.alsoImages')}></a></p>
+<p class="mb-3 text-xs text-ash">{t('catalog.gradeKey')} <a class="plain-link" href={localizeUrl(lang, '/docs/read-a-security-report')}>{t('detail.security.howTo')}</a></p>
 {/* The page of the catalog that this URL stands for. Hidden while the browser shows filtered or sorted results. */}
 <ul id="server-grid" class="stations">
   <Fragment set:html={page.data.map((e) => rowHTML(bySlug.get(e.slug)!, itemBase, strings)).join('')} />
@@ -435,7 +436,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     const numbers = pageTokens(cur, tot)
       .map((tok) =>
         tok === 'ellipsis'
-          ? `<span class="inline-flex min-h-9 min-w-9 items-center justify-center font-mono text-xs text-ash/70" aria-hidden="true">…</span>`
+          ? `<span class="inline-flex min-h-9 min-w-9 items-center justify-center font-mono text-xs text-ash" aria-hidden="true">…</span>`
           : tok === cur
             ? `<span class="${PAGER_BTN_BASE} tabular-nums ${PAGER_BTN_ACTIVE}" aria-current="page" aria-label="${esc(tPage.replace('{n}', String(tok)))}">${tok}</span>`
             : `<a href="${hrefFor(tok)}" data-page="${tok}" class="${PAGER_BTN_BASE} tabular-nums ${PAGER_BTN_IDLE}" aria-label="${esc(tPage.replace('{n}', String(tok)))}">${tok}</a>`,
@@ -476,6 +477,13 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
 
   let fold: Animation | undefined;
   function render() {
+    // the same words in the other catalog: someone after a chart may have landed among the images
+    const other = document.querySelector<HTMLElement>('#other-kind')!;
+    const asked = document.querySelector<HTMLInputElement>('#image-search, #chart-search')?.value.trim() ?? '';
+    const link = other.querySelector('a')!;
+    other.hidden = !asked;
+    link.textContent = link.dataset.text!.replace('{q}', asked);
+    link.search = asked ? `?q=${encodeURIComponent(asked)}` : '';
     const list = [serverGrid, filterGrid].find((g) => g && !g.classList.contains('hidden'));
     const q = (search?.value ?? '').trim().toLowerCase();
     if (byName) byName.textContent = q ? tMatch : tName;

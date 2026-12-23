@@ -38,8 +38,9 @@ export default {
   'chart.own.fsGroup': 'مجموعة الأقراص (fsGroup)',
   'chart.own.serviceAccount': 'حساب خدمة موجود',
   'chart.own.command': 'أمر التثبيت',
-  'chart.own.copy': 'نسخ',
-  'chart.own.copied': 'نُسخ',
+  'chart.own.needNonroot': 'رقم أكبر من 0',
+  'chart.own.needPin': 'أضف بصمة أو وسمًا لاستخدام مستودعك',
+  'chart.values.generated': 'إن لم تحدد كلمة مرور، يولّد المخطط واحدة ويحفظها في Secret.',
   'chart.own.note': 'يجب أن تعمل صورتك كمستخدم غير جذري على نظام ملفات جذري للقراءة فقط، مثل صورنا. البصمة المثبّتة أكثر أمانًا من الوسم. المخططات التي تستدعي واجهة Kubernetes تقبل أيضًا rbac.create=false مع حساب الخدمة الخاص بك.',
   'chart.install.heading': 'ثبّت المخطط',
   'chart.install.intro':

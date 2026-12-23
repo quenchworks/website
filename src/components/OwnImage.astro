@@ -11,7 +11,7 @@ interface Props {
 }
 const { slug, installRef, version } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
-const field = 'mt-1 w-full rounded-lg border border-line bg-ink px-3 py-2 font-mono text-sm text-paper placeholder:text-ash/70 focus:border-paper focus:outline-none';
+const field = 'mt-1 w-full rounded-lg border border-line bg-ink px-3 py-2 font-mono text-sm text-paper placeholder:text-ash focus:border-paper focus:outline-none';
 const label = 'block text-xs text-ash';
 ---
 
@@ -29,8 +29,8 @@ const label = 'block text-xs text-ash';
       <label class={label}><span class="flex justify-between gap-2"><span data-label>{t('chart.own.digest')}</span><span class="own-hint" id={`own-digest-${slug}`} data-rule={t('chart.own.needDigest')}></span></span>
         <input name="digest" aria-describedby={`own-digest-${slug}`} class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="sha256:…" pattern="sha256:[0-9a-f]{64}" />
       </label>
-      <label class={label}><span class="flex justify-between gap-2"><span data-label>{t('chart.own.uid')}</span><span class="own-hint" id={`own-uid-${slug}`} data-rule={t('chart.own.needNumber')}></span></span>
-        <input name="uid" aria-describedby={`own-uid-${slug}`} class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
+      <label class={label}><span class="flex justify-between gap-2"><span data-label>{t('chart.own.uid')}</span><span class="own-hint" id={`own-uid-${slug}`} data-rule={t('chart.own.needNonroot')}></span></span>
+        <input name="uid" aria-describedby={`own-uid-${slug}`} class={field} dir="ltr" inputmode="numeric" pattern="0*[1-9][0-9]*" placeholder="1001" />
       </label>
       <label class={label}><span class="flex justify-between gap-2"><span data-label>{t('chart.own.gid')}</span><span class="own-hint" id={`own-gid-${slug}`} data-rule={t('chart.own.needNumber')}></span></span>
         <input name="gid" aria-describedby={`own-gid-${slug}`} class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
@@ -42,11 +42,8 @@ const label = 'block text-xs text-ash';
         <input name="serviceAccount" class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="my-app" />
       </label>
     </form>
-    <p class="own-error mt-3 hidden text-xs text-amber-400" role="alert"></p>
-    <div class="mt-4 flex items-center justify-between gap-3">
-      <p class="font-mono text-xs uppercase tracking-widest text-ash">{t('chart.own.command')}</p>
-      <button type="button" class="own-copy rounded border border-line px-2.5 py-1 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-graphite" data-done={t('chart.own.copied')}>{t('chart.own.copy')}</button>
-    </div>
+    <p class="own-error mt-3 hidden text-xs text-amber-400" role="alert" data-pin={t('chart.own.needPin')}></p>
+    <p class="mt-4 text-sm font-semibold text-paper">{t('chart.own.command')}</p>
     <pre class="mt-2 overflow-x-auto rounded-lg border border-line bg-graphite p-3 font-mono text-xs leading-relaxed text-paper" dir="ltr"><code class="own-out"></code></pre>
     <p class="mt-3 text-xs leading-relaxed text-ash">{t('chart.own.note')}</p>
   </div>
@@ -67,7 +64,6 @@ const label = 'block text-xs text-ash';
     const form = box.querySelector('form')!;
     const out = box.querySelector<HTMLElement>('.own-out')!;
     const err = box.querySelector<HTMLElement>('.own-error')!;
-    const copy = box.querySelector<HTMLButtonElement>('.own-copy')!;
     const { release, ref, version } = box.dataset;
 
     // each format rule is checked while it is typed: how far the digest is, or what does not belong
@@ -82,19 +78,21 @@ const label = 'block text-xs text-ash';
     };
 
     const render = () => {
-      const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement).value || '').trim();
+      // a value that breaks its rule never reaches the command
+      const v = (n: string) => { const i = form.elements.namedItem(n) as HTMLInputElement; return i.checkValidity() ? i.value.trim() : ''; };
       const bad = [...form.querySelectorAll<HTMLInputElement>('input')].filter((i) => i.value.trim() && !i.checkValidity());
       for (const i of form.querySelectorAll<HTMLInputElement>('input[pattern]')) hint(i);
       // a field still being typed in speaks for itself, beside its name
       const left = bad.filter((i) => i !== document.activeElement);
-      err.classList.toggle('hidden', left.length === 0);
-      err.textContent = left.map((i) => i.closest('label')?.querySelector('[data-label]')?.textContent).join(', ');
+      const pinless = !!v('repository') && !v('digest') && !v('tag');
+      err.textContent = [...left.map((i) => i.closest('label')?.querySelector('[data-label]')?.textContent), ...(pinless ? [err.dataset.pin] : [])].join(', ');
+      err.classList.toggle('hidden', !err.textContent);
       const sets: string[] = [];
       const repo = v('repository');
-      if (repo) {
+      if (repo && !pinless) {
         sets.push(`image.repository=${repo}`);
         if (v('digest')) sets.push(`image.digest=${v('digest')}`);
-        else sets.push(`image.tag=${v('tag') || 'latest'}`, 'image.digest=""');
+        else sets.push(`image.tag=${v('tag')}`, 'image.digest=""');
       }
       if (v('uid')) sets.push(`podSecurityContext.runAsUser=${v('uid')}`);
       if (v('gid')) sets.push(`podSecurityContext.runAsGroup=${v('gid')}`);
@@ -108,16 +106,6 @@ const label = 'block text-xs text-ash';
     form.addEventListener('input', render);
     form.addEventListener('focusout', () => setTimeout(render));
     form.addEventListener('submit', (e) => e.preventDefault());
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(out.textContent ?? '');
-        const label = copy.textContent;
-        copy.textContent = copy.dataset.done ?? label;
-        setTimeout(() => (copy.textContent = label), 1500);
-      } catch {
-        // clipboard blocked (insecure origin or permissions): the command stays selectable
-      }
-    });
     render();
   }
 </script>

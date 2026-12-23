@@ -9,7 +9,7 @@ Cada chart depende de un único chart de biblioteca, `quench-common`, así que l
 
 ## Imagen (fijada por digest)
 
-La imagen se referencia mediante el digest `sha256`, nunca por una etiqueta. `quench-common` rechaza a propósito una referencia que solo tenga etiqueta, de modo que un chart nunca pueda desplegar algo sin fijar. CI reescribe esto al último digest firmado en cada construcción de imagen, así que normalmente lo dejas tal cual.
+La imagen se referencia mediante el digest `sha256`, nunca por una etiqueta. El valor por defecto siempre está fijado. Para tu propia imagen, define `image.digest`, o define `image.tag` junto con un `image.digest` vacío. Una etiqueta sola se ignora, porque gana el digest fijado. CI reescribe esto al último digest firmado en cada construcción de imagen, así que normalmente lo dejas tal cual.
 
 ```yaml
 image:

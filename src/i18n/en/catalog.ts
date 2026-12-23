@@ -5,6 +5,8 @@ export default {
   'stack.off': 'off by default',
   'stack.shared': 'in {n} of our stacks',
   'stack.license': 'one per image',
+  'catalog.list.alsoCharts': 'Search the charts for “{q}”',
+  'catalog.list.alsoImages': 'Search the images for “{q}”',
   'catalog.list.didYouMean': 'Did you mean {name}?',
   'catalog.tabs.supported': 'Supported',
   'catalog.tabs.label': 'Catalog sections',

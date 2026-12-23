@@ -40,7 +40,7 @@ The chart is independent, so your Bitnami `values.yaml` does not transfer verbat
 Three differences cover most charts:
 
 - **Storage sits in one of two places.** The databases keep it under `primary.persistence`, the same key Bitnami uses: PostgreSQL, TimescaleDB, MySQL, MariaDB, MongoDB, DocumentDB, Redis, Valkey, Dragonfly, Kafka, and RabbitMQ. Most other charts have a single top-level `persistence`. The Values table on each [chart page](/charts) shows which one applies. Check it before you install: Helm accepts a key the chart does not read, and the volume then gets the default size.
-- **The image is pinned by digest.** There is no `image.registry` or `image.tag`. The chart references a `sha256` digest that CI keeps current, and quench-common refuses a tag-only reference on purpose. You normally leave the image block alone.
+- **The image is pinned by digest.** The chart references a `sha256` digest that CI keeps current. `image.registry`, `image.repository` and `image.tag` exist for your own image, but a tag counts only when `image.digest` is empty. You normally leave the image block alone.
 - **No `global` Bitnami toggles.** Knobs like `global.imageRegistry`, `global.security.allowInsecureImages`, and the Bitnami debug/volume-permissions init containers do not exist. The images already run nonroot on a read-only root filesystem with all capabilities dropped, so the permission shims they patched around are not needed.
 
 <Tabs>
