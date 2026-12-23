@@ -4,164 +4,14 @@
   "tag": "ghcr.io/quenchworks/images/synapse:1.167.1",
   "critical": 0,
   "high": 0,
-  "medium": 12,
+  "medium": 2,
   "low": 0,
   "unknown": 0,
-  "total": 12,
-  "fixable": 10,
+  "total": 2,
+  "fixable": 0,
   "grade": "C",
-  "score": 2,
+  "score": 92,
   "cves": [
-    {
-      "id": "CVE-2026-145112",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r37",
-      "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-      "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-145112",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44-iconv-common",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r37",
-      "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-      "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-145112",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44-locale-posix",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r37",
-      "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-      "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-145112",
-      "severity": "MEDIUM",
-      "pkg": "ld-linux-2.44",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r37",
-      "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-      "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-145112",
-      "severity": "MEDIUM",
-      "pkg": "libcrypt1-2.44",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r37",
-      "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-      "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146837",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r38",
-      "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-      "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146837",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44-iconv-common",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r38",
-      "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-      "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146837",
-      "severity": "MEDIUM",
-      "pkg": "glibc-2.44-locale-posix",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r38",
-      "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-      "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146837",
-      "severity": "MEDIUM",
-      "pkg": "ld-linux-2.44",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r38",
-      "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-      "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
-    {
-      "id": "CVE-2026-146837",
-      "severity": "MEDIUM",
-      "pkg": "libcrypt1-2.44",
-      "installed": "2.44-r35",
-      "fixed": "2.44-r38",
-      "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-      "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-      "cvss": null,
-      "modified": "2026-12-18",
-      "targets": [
-        "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-      ]
-    },
     {
       "id": "CVE-2026-137940",
       "severity": "MEDIUM",
@@ -188,164 +38,14 @@
       "tag": "ghcr.io/quenchworks/images/synapse:1.167.1",
       "critical": 0,
       "high": 0,
-      "medium": 12,
+      "medium": 2,
       "low": 0,
       "unknown": 0,
-      "total": 12,
-      "fixable": 10,
+      "total": 2,
+      "fixable": 0,
       "grade": "C",
-      "score": 2,
+      "score": 92,
       "cves": [
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-iconv-common",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-locale-posix",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "ld-linux-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "libcrypt1-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-iconv-common",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-locale-posix",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "ld-linux-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "libcrypt1-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
-          ]
-        },
         {
           "id": "CVE-2026-137940",
           "severity": "MEDIUM",
@@ -372,164 +72,14 @@
       "tag": "ghcr.io/quenchworks/images/synapse:1.167.0",
       "critical": 0,
       "high": 0,
-      "medium": 12,
+      "medium": 2,
       "low": 0,
       "unknown": 0,
-      "total": 12,
-      "fixable": 10,
+      "total": 2,
+      "fixable": 0,
       "grade": "C",
-      "score": 2,
+      "score": 92,
       "cves": [
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-iconv-common",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-locale-posix",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "ld-linux-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-145112",
-          "severity": "MEDIUM",
-          "pkg": "libcrypt1-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r37",
-          "title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-145112",
-          "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-iconv-common",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "glibc-2.44-locale-posix",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "ld-linux-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
-        {
-          "id": "CVE-2026-146837",
-          "severity": "MEDIUM",
-          "pkg": "libcrypt1-2.44",
-          "installed": "2.44-r35",
-          "fixed": "2.44-r38",
-          "title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-146837",
-          "desc": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-          "cvss": null,
-          "modified": "2026-12-18",
-          "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:e7f89f8936e4e3698f3c9adf04e19cb25438ffe1396744820b46073881071c67 (wolfi 20230201)"
-          ]
-        },
         {
           "id": "CVE-2026-137940",
           "severity": "MEDIUM",
@@ -556,6 +106,40 @@
       "tag": "ghcr.io/quenchworks/images/synapse:1.166.0",
       "critical": 0,
       "high": 0,
+      "medium": 2,
+      "low": 0,
+      "unknown": 0,
+      "total": 2,
+      "fixable": 0,
+      "grade": "C",
+      "score": 92,
+      "cves": [
+        {
+          "id": "CVE-2026-137940",
+          "severity": "MEDIUM",
+          "pkg": "pillow",
+          "installed": "13.0.0",
+          "fixed": null,
+          "title": "pillow: pillow: Denial of Service via integer overflow in ImageMath division",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-137940",
+          "desc": "Pillow before 13.1.0 contains an integer overflow in the ImageMath integer divide and modulo operators (DIV_I and MOD_I in src/_imagingmath.c), which guard only against a zero divisor, so dividing INT32_MIN by -1 raises a hardware divide exception. Attackers can supply a crafted TIFF that decodes to a mode I image containing INT32_MIN, crashing applications that run an ImageMath divide or modulo with a -1 operand on it.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "score": 4.7
+          },
+          "modified": "2026-12-01",
+          "targets": [
+            "Python"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "chart:matrix-stack",
+      "tag": "ghcr.io/quenchworks/images/synapse:chart:matrix-stack",
+      "critical": 0,
+      "high": 0,
       "medium": 12,
       "low": 0,
       "unknown": 0,
@@ -576,7 +160,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
@@ -591,7 +175,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
@@ -606,7 +190,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
@@ -621,7 +205,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
@@ -636,7 +220,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
@@ -651,7 +235,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
@@ -666,7 +250,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
@@ -681,7 +265,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
@@ -696,7 +280,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
@@ -711,7 +295,7 @@
           "cvss": null,
           "modified": "2026-12-18",
           "targets": [
-            "ghcr.io/quenchworks/images/synapse@sha256:557b17eea1ac1c4022f4312aca413c761c67131684cdabe1a4625ba8fbab02e8 (wolfi 20230201)"
+            "ghcr.io/quenchworks/images/synapse@sha256:aa1037196233c00734e5ed146df01774c3f5f5db538f775d64a55abca9ef1c98 (wolfi 20230201)"
           ]
         },
         {
