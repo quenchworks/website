@@ -5,7 +5,7 @@ import { gradeTone, GRADE_CHIP } from '../data/grade';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import VersionSwitcher from '../components/VersionSwitcher.astro';
-import { ghcr, canonicalVersions, type ImageEntry } from '../data/images';
+import { ghcr, canonicalVersions, runsAsLabel, type ImageEntry } from '../data/images';
 import { charts } from '../data/charts';
 import { fetchPackageDetail } from '../data/artifacthub';
 import security from '../data/security.json';
@@ -33,10 +33,9 @@ const summary = localizedSummary(lang, 'images', entry.slug);
 const image = entry.image || `${ghcr}/images/${entry.slug}`;
 const hasChart = charts.some((c) => c.slug === entry.slug);
 
-// live, build-time facts from ArtifactHub (Trivy report + the digest the chart deploys).
+// live, build-time facts from ArtifactHub (Trivy report).
 const ah = await fetchPackageDetail(entry.slug);
 const appVersion = ah?.appVersion ?? entry.version;
-const pinned = ah?.image; // image@sha256:... (the chart's deployed digest)
 // Security for the SELECTED version (security.json carries per-version data), so the
 // report matches the tab you're on; falls back to the top-level (latest) record.
 const secRec = (security as Record<string, any>)[entry.slug];
@@ -63,17 +62,12 @@ const verifyRef = pullTag ? `${image}:${pullTag}` : image;
 // Public GHCR package page (the images repo is private; the package is public).
 const pkgUrl = `https://github.com/orgs/quenchworks/packages/container/package/images%2F${entry.slug}`;
 
-// The chart's digest only lines up with the latest line; show it only there.
 const isLatest = versions.length === 0 || versions[0] === version;
-const digest = isLatest && pinned?.includes('@') ? pinned.slice(pinned.indexOf('@') + 1) : undefined;
+// The selected version's own digest, from the catalog lock: the pinned pull is what the tag above it resolves to.
+const digest = vmeta?.version === version ? vmeta.digest : undefined;
+const pinned = digest && `${image}@${digest}`;
 
-// "Runs as" varies for a couple of Coolify images; default is nonroot uid 1001.
-const runsAs =
-  entry.slug === 'coolify-app'
-    ? 'nonroot (uid 9999)'
-    : entry.slug === 'coolify-helper'
-      ? 'root (by design)'
-      : 'nonroot (uid 1001)';
+const runsAs = runsAsLabel(entry.runsAs);
 
 const alternatives = entry.caution ? resolveAlternatives(entry.cleanAlternative) : [];
 const categorySlug = slugify(entry.category);
@@ -253,8 +247,7 @@ cosign verify-attestation --type https://spdx.dev/Document/v2.3 {verifyRef} \
           [t('detail.meta.provenance'), t('detail.meta.provenanceValue'), false],
           [t('detail.meta.sbom'), t('detail.meta.sbomOnDigest'), false],
           [t('detail.meta.architectures'), t('detail.meta.archValue'), true],
-          [t('detail.meta.runsAs'), runsAs, true],
-          [t('detail.meta.rootFs'), t('detail.meta.rootFsValue'), false],
+          ...(runsAs ? [[t('detail.meta.runsAs'), runsAs, true]] as [string, string, boolean][] : []),
           ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel, true]] as [string, string, boolean][] : []),
         ] as [string, string, boolean][]).map(([k, v, mono]) => (
           <div class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">

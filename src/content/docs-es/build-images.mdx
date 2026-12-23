@@ -40,15 +40,15 @@ El resultado entrega solo lo que se ejecuta en producción. El conjunto de herra
 Estas imágenes no son las habituales bases Debian-slim, así que dos costumbres de los Dockerfiles ordinarios te harán tropezar. Ambas tienen una solución limpia.
 
 <Notice type="warning">
-**Las imágenes no tienen shell.** No hay `/bin/sh`, así que la forma de shell de `RUN`, `CMD` y `ENTRYPOINT` no puede funcionar. Escríbelas en **forma exec**, como un array JSON: `RUN ["go", "build", "./..."]`, `CMD ["node", "server.js"]`. Cualquier cosa que necesite un shell (una cadena con `&&`, una expansión de `$VAR`, una tubería) pertenece a un script que copias con COPY e invocas, o debe dividirse en pasos multi-etapa. Las imágenes de base de runtime a menudo no tienen herramientas de construcción en absoluto, una razón más para hacer ese trabajo en la etapa de construcción.
+**La mayoría de las imágenes no tienen shell.** Sin `/bin/sh`, la forma de shell de `RUN`, `CMD` y `ENTRYPOINT` no puede funcionar, así que escríbelas en **forma exec**, como un array JSON: `RUN ["go", "build", "./..."]`, `CMD ["server.js"]`. Tampoco hay `cp` ni `mkdir`; deja que `COPY` cree las rutas. Lo que necesite un shell (una cadena con `&&`, una expansión de `$VAR`, una tubería) pasa a ser varios pasos `RUN`, o un script en el lenguaje que trae la imagen. Las imágenes `yarn`, `maven` y `gradle` sí llevan un shell pequeño, porque esas herramientas arrancan con uno.
 </Notice>
 
 <Notice type="warning">
-**Las imágenes se ejecutan como nonroot sobre un sistema de archivos raíz de solo lectura.** El usuario predeterminado es `uid 1001`. Si un paso de construcción necesita escribir fuera del directorio de la aplicación (una instalación global, un paquete del sistema), cambia a `USER root` para esa etapa y luego vuelve con `USER 1001` para la etapa de runtime, de modo que el contenedor en ejecución nunca sea root. En tiempo de ejecución el sistema de archivos raíz es de solo lectura, así que escribe solo en `/tmp` o en un volumen montado, y apunta las cachés allí (`GOCACHE`, `XDG_CACHE_HOME`, la caché de npm) cuando una herramienta insista en escribir.
+**Las imágenes base se ejecutan como uid 1001.** Un paso de construcción solo puede escribir donde ese usuario puede: su `WORKDIR`, `/home/nonroot` y `/tmp`. Si un paso debe escribir en otro sitio, cambia a `USER root` en esa etapa y usa `USER 1001` en la etapa de runtime, para que el contenedor en ejecución nunca sea root. El sistema de archivos raíz se puede escribir durante `docker build`; es de solo lectura cuando ejecutas el contenedor así, como hacen nuestros charts (`docker run --read-only --tmpfs /tmp`). Prueba tu imagen de esa forma y envía las cachés a `/tmp` (`GOCACHE`, `XDG_CACHE_HOME`, la caché de npm).
 </Notice>
 
 <Notice type="tip">
-Fija cada base por versión, nunca con `:latest`. La única excepción es `static`, que se etiqueta con `:latest` a propósito porque no lleva ninguna versión de lenguaje. Para la garantía más fuerte, fija por digest del mismo modo que hacen los charts; consulta [Fijar por digest](/es/docs/pin-by-digest).
+Fija cada base por versión; no hay `:latest`. `static` no lleva versión de lenguaje, así que su etiqueta es una fecha: `static:VERSION`. Para la garantía más fuerte, fija por digest del mismo modo que hacen los charts; consulta [Fijar por digest](/es/docs/pin-by-digest).
 </Notice>
 
 ## Guías por ecosistema

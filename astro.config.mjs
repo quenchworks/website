@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import astroExpressiveCode from "astro-expressive-code";
+import { catalogRefs } from "./src/data/catalog-refs.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -61,7 +62,7 @@ export default defineConfig({
     "/es/unthrottle": "/es/projects/unthrottle",
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [catalogRefs(), tailwindcss()],
     ssr: {
       external: ["@xt0rted/expressive-code-file-icons"],
     },

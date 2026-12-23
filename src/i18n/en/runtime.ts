@@ -3,7 +3,7 @@ export default {
   // Runtime-specific
   'runtime.base.heading': 'Use it as a base image',
   'runtime.base.intro':
-    'Reference it in the FROM line of your Dockerfile. Nonroot, read-only root filesystem, built for amd64 and arm64.',
+    'Reference it in the FROM line of your Dockerfile. Built for amd64 and arm64, and works with a read-only root filesystem.',
   'runtime.base.orPull': 'Or pull it directly',
   'runtime.field.versionLine': 'Version line',
   'runtime.field.latestLine': 'Latest line',

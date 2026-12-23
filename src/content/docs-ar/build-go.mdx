@@ -7,17 +7,17 @@ order: 4
 
 Go هي أنظف حالة للبناء المتعدد المراحل. يُجمَّع برنامج Go إلى ملف ثنائي ساكن واحد، فلا تحتاج صورة التشغيل إلى شيء سوى ذلك الملف. ابنِ على صورة `go`، وانسخ الملف الثنائي إلى `static`، فتكون الصورة النهائية لا تزيد كثيرًا عن برنامجك: لا سلسلة أدوات، ولا غلاف، ولا مدير حزم.
 
-يبني هذا على `ghcr.io/quenchworks/images/go:1.25` و`ghcr.io/quenchworks/images/static`. صورة `static` هي الصورة الوحيدة في الكتالوج الموسومة بـ `:latest`، لأنها لا تحمل إصدار لغة خاصًّا بها.
+يبني هذا على `ghcr.io/quenchworks/images/go:1.27` و`ghcr.io/quenchworks/images/static:VERSION`. لا تحمل صورة `static` إصدار لغة خاصًّا بها، لذا فوسمها تاريخ.
 
 ## ملف Dockerfile ذو المرحلتين
 
 ```dockerfile
 # Build stage: compile a fully static binary.
-FROM ghcr.io/quenchworks/images/go:1.25 AS build
+FROM ghcr.io/quenchworks/images/go:1.27 AS build
 WORKDIR /src
 
 # CGO off makes the binary static so it runs on the static base with no libc.
-# The root filesystem is read-only, so point the build caches at /tmp.
+# The build runs as uid 1001, so the caches go to /tmp.
 ENV CGO_ENABLED=0 \
     GOOS=linux \
     GOCACHE=/tmp/gocache \
@@ -27,11 +27,11 @@ ENV CGO_ENABLED=0 \
 COPY go.mod go.sum ./
 RUN ["go", "mod", "download"]
 COPY . .
-RUN ["go", "build", "-trimpath", "-ldflags=-s -w", "-o", "/out/app", "./cmd/app"]
+RUN ["go", "build", "-trimpath", "-ldflags=-s -w", "-o", "/src/bin/app", "./cmd/app"]
 
 # Runtime stage: just the binary on the tiny static base.
-FROM ghcr.io/quenchworks/images/static
-COPY --from=build /out/app /app
+FROM ghcr.io/quenchworks/images/static:VERSION
+COPY --from=build /src/bin/app /app
 USER 1001
 EXPOSE 8080
 ENTRYPOINT ["/app"]
@@ -45,7 +45,7 @@ ENTRYPOINT ["/app"]
 </Steps>
 
 <Notice type="tip">
-يزيل `-trimpath` و`-ldflags=-s -w` المسارات المطلقة ورموز التنقيح، ما يصغّر الملف الثنائي ويُبقي مسارات البناء خارج الصورة. مع BuildKit يمكنك أيضًا تخزين ذاكرات الوحدات والبناء بين عمليات البناء: `RUN --mount=type=cache,target=/tmp/gocache --mount=type=cache,target=/tmp/gomodcache go build ...`.
+يزيل `-trimpath` و`-ldflags=-s -w` المسارات المطلقة ورموز التنقيح، ما يصغّر الملف الثنائي ويُبقي مسارات البناء خارج الصورة. مع BuildKit يمكنك أيضًا تخزين ذاكرات الوحدات والبناء بين عمليات البناء: `RUN --mount=type=cache,uid=1001,gid=1001,target=/tmp/gocache --mount=type=cache,uid=1001,gid=1001,target=/tmp/gomodcache ["go", "build", ...]`.
 </Notice>
 
 <Notice type="warning">

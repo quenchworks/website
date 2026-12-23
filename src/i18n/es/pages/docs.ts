@@ -7,7 +7,7 @@ const copy: Copy = {
   builtFromSource: 'Construido en Wolfi',
   compiledOnWolfiWith: 'Desde el código fuente o la versión oficial, con melange + apko. Sin Dockerfile, nada heredado.',
   nonrootReadOnly: 'Sin root, solo lectura',
-  uid1001ReadOnly: 'uid 1001, sistema de archivos raíz de solo lectura, todas las capacidades eliminadas.',
+  uid1001ReadOnly: 'Los charts se ejecutan sin root (casi todos con uid 1001), con el sistema de archivos raíz de solo lectura y sin capacidades.',
   multiArch: 'Multiarquitectura',
   linuxAmd64LinuxArm64: 'linux/amd64 + linux/arm64, un único índice firmado.',
   signed: 'Firmado',

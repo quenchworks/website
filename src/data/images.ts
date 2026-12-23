@@ -18,7 +18,12 @@ export interface ImageVersion {
   digest?: string; // multi-arch index digest
 }
 
+/** "nonroot (uid 1001)" or "root (uid 0)", as the image is configured. */
+export const runsAsLabel = (uid?: number) => (uid === undefined ? undefined : uid === 0 ? 'root (uid 0)' : `nonroot (uid ${uid})`);
+
 export interface ImageEntry {
+  /** uid in the image config; 0 = root */
+  runsAs?: number;
   slug: string;
   name: string;
   category: string;

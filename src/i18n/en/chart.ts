@@ -11,6 +11,10 @@ export default {
   'chart.released.bodyEnd':
     'For the live security report and the currently deployed image digest, see the',
   'chart.released.latestLink': 'latest release',
+  'chart.released.notScanned': 'It pins an older image, which the nightly scan no longer covers.',
+  'chart.values.common': 'Set your password or storage size at install',
+  'chart.values.heading': 'Values',
+  'chart.values.intro': 'Every setting with its default and the comment from values.yaml. Longer explanations are in the',
   'chart.deployedDigest.heading': 'Deployed image digest',
   'chart.history.heading': 'Version history',
   'chart.history.chart': 'Chart',
@@ -52,7 +56,6 @@ export default {
   'chart.field.signedKeyless': 'cosign (keyless)',
   'chart.field.signedNo': 'no',
   'chart.field.valuesSchema': 'Values schema',
-  'chart.valuesKeys.heading': 'Values keys',
   'chart.field.yes': 'yes',
   'chart.field.no': 'no',
   'chart.field.lastPublished': 'Last published',

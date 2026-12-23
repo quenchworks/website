@@ -22,13 +22,13 @@ WORKDIR /src
 COPY ["App.csproj", "./"]
 RUN ["dotnet", "restore", "App.csproj"]
 COPY . .
-RUN ["dotnet", "publish", "App.csproj", "-c", "Release", "-o", "/app/publish", "--no-restore"]
+RUN ["dotnet", "publish", "App.csproj", "-c", "Release", "-o", "/src/publish", "--no-restore"]
 
 # Runtime stage: ASP.NET Core runtime, nonroot.
 FROM ghcr.io/quenchworks/images/aspnet:10 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:8080
-COPY --from=build /app/publish ./
+COPY --from=build /src/publish ./
 USER 1001
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "App.dll"]
@@ -43,12 +43,12 @@ WORKDIR /src
 COPY ["Worker.csproj", "./"]
 RUN ["dotnet", "restore", "Worker.csproj"]
 COPY . .
-RUN ["dotnet", "publish", "Worker.csproj", "-c", "Release", "-o", "/app/publish", "--no-restore"]
+RUN ["dotnet", "publish", "Worker.csproj", "-c", "Release", "-o", "/src/publish", "--no-restore"]
 
 # Runtime stage: the plain .NET runtime, no ASP.NET Core stack.
 FROM ghcr.io/quenchworks/images/dotnet-runtime:10 AS runtime
 WORKDIR /app
-COPY --from=build /app/publish ./
+COPY --from=build /src/publish ./
 USER 1001
 ENTRYPOINT ["dotnet", "Worker.dll"]
 ```
@@ -63,7 +63,7 @@ ENTRYPOINT ["dotnet", "Worker.dll"]
 </Steps>
 
 <Notice type="tip">
-With BuildKit you can keep the NuGet cache warm between builds with a cache mount instead of re-restoring each time: `RUN --mount=type=cache,target=/root/.nuget/packages dotnet restore`. The cache mount is build-time only and never reaches the image.
+With BuildKit you can keep the NuGet cache between builds. The mount must belong to uid 1001, the user the build runs as, and `publish` needs the same mount as `restore`: `RUN --mount=type=cache,uid=1001,gid=1001,target=/home/nonroot/.nuget ["dotnet", "restore"]`. The cache never ends up in the image.
 </Notice>
 
 <Notice type="warning">

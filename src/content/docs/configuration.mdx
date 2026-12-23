@@ -22,7 +22,21 @@ image:
 
 Stateful charts provision a PVC. Turn it off for ephemeral use, size it, choose a class, or bind an existing claim.
 
+Databases (PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Valkey, Kafka, RabbitMQ and their relatives) nest the block under `primary`; most other charts have it at the top level. Use the one the Values table on the [chart page](/charts) shows: Helm accepts a key the chart does not read, and your size is then ignored.
+
 ```yaml
+# databases
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+    storageClass: ""          # default class if empty
+    accessModes: ["ReadWriteOnce"]
+    existingClaim: ""         # bind an existing PVC instead
+```
+
+```yaml
+# most other charts
 persistence:
   enabled: true
   size: 8Gi

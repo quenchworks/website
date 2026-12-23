@@ -40,15 +40,15 @@ The result ships only what runs in production. The toolchain stays out of the im
 These images are not the usual Debian-slim bases, so two habits from ordinary Dockerfiles will trip you up. Both have a clean fix.
 
 <Notice type="warning">
-**The images are shell-less.** There is no `/bin/sh`, so the shell form of `RUN`, `CMD`, and `ENTRYPOINT` cannot work. Write them in **exec form**, as a JSON array: `RUN ["go", "build", "./..."]`, `CMD ["node", "server.js"]`. Anything that needs a shell (a `&&` chain, a `$VAR` expansion, a pipe) belongs in a script you COPY in and call, or it should be split across multi-stage steps. The runtime-base images often have no build tools at all, which is one more reason to do that work in the build stage.
+**Most of the images have no shell.** Without `/bin/sh` the shell form of `RUN`, `CMD`, and `ENTRYPOINT` cannot work, so write them in **exec form**, as a JSON array: `RUN ["go", "build", "./..."]`, `CMD ["server.js"]`. There is no `cp` or `mkdir` either; let `COPY` create paths. Work that needs a shell (a `&&` chain, a `$VAR` expansion, a pipe) becomes several `RUN` steps, or a script in the language the image carries. The `yarn`, `maven`, and `gradle` images do carry a small shell, because those tools start with one.
 </Notice>
 
 <Notice type="warning">
-**The images run nonroot on a read-only root filesystem.** The default user is `uid 1001`. If a build step needs to write outside the app directory (a global install, a system package), switch to `USER root` for that stage, then drop back with `USER 1001` for the runtime stage so the running container is never root. At runtime the root filesystem is read-only, so write only to `/tmp` or a mounted volume, and point caches there (`GOCACHE`, `XDG_CACHE_HOME`, npm's cache) when a tool insists on writing.
+**The base images run as uid 1001.** A build step can therefore write only where that user may: its `WORKDIR`, `/home/nonroot`, and `/tmp`. If a step must write elsewhere, switch to `USER root` for that stage, then use `USER 1001` in the runtime stage so the running container is never root. The root filesystem is writable during `docker build`; it is read-only when you run the container that way, as our charts do (`docker run --read-only --tmpfs /tmp`). Test your image like that, and send caches to `/tmp` (`GOCACHE`, `XDG_CACHE_HOME`, the npm cache).
 </Notice>
 
 <Notice type="tip">
-Pin every base by version, never `:latest`. The one exception is `static`, which is tagged `:latest` on purpose because it carries no language version. For the strongest guarantee, pin by digest the same way the charts do; see [Pin by digest](/docs/pin-by-digest).
+Pin every base by version; there is no `:latest`. `static` has no language version, so its tag is a date: `static:VERSION`. For the strongest guarantee, pin by digest the same way the charts do; see [Pin by digest](/docs/pin-by-digest).
 </Notice>
 
 ## Per-ecosystem guides

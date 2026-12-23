@@ -4,12 +4,13 @@
 // helm and cosign example failed. Anonymous pull tokens are enough: the packages are public.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { resolveRefs } from '../src/data/catalog-refs.mjs';
 
 const dirs = ['src/content/docs', 'src/content/docs-es', 'src/content/docs-ar'];
 const refs = new Set();
 for (const d of dirs) {
   for (const f of readdirSync(d).filter((f) => /\.mdx?$/.test(f))) {
-    const s = readFileSync(join(d, f), 'utf8');
+    const s = resolveRefs(readFileSync(join(d, f), 'utf8'));
     // image or chart ref with a tag: ghcr.io/quenchworks/images/redis:8.10.3
     for (const m of s.matchAll(/ghcr\.io\/quenchworks\/((?:images|charts)\/[a-z0-9-]+):([A-Za-z0-9._-]+)/g)) refs.add(`${m[1]}:${m[2]}`);
     // oci://ghcr.io/quenchworks/charts/redis --version 0.0.36

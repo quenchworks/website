@@ -31,10 +31,10 @@ Cada chart documenta sus valores en su página de [chart](/es/charts), e incluye
 Las imágenes se pueden usar por sí solas, fuera de los charts. Están etiquetadas por versión de la aplicación (no existe `:latest`), así que descarga siempre una etiqueta de versión, mostrada en la página de cada [imagen](/es/images):
 
 ```bash
-docker pull ghcr.io/quenchworks/images/redis:8.10.3
+docker pull ghcr.io/quenchworks/images/redis:VERSION
 ```
 
-Cada imagen se ejecuta como un usuario sin privilegios de root (uid 1001) sobre un sistema de archivos raíz de solo lectura, con todas las capacidades de Linux eliminadas, de modo que encaja limpiamente bajo una política PodSecurity restringida. Se construyen tanto para amd64 como para arm64.
+Casi todas las imágenes se ejecutan con un usuario sin root, la mayoría con el uid 1001. Unas pocas que gestionan el host o construyen otras imágenes, como los agentes de CNI y de almacenamiento, necesitan root, y la página de la imagen lo indica. Las imágenes funcionan con el sistema de archivos raíz de solo lectura y sin capacidades de Linux, que es como las ejecutan nuestros charts, así que encajan en una política PodSecurity restringida. Se construyen para amd64 y arm64.
 
 ## Próximos pasos
 

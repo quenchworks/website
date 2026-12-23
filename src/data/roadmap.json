@@ -726,11 +726,11 @@
     "note": "Open-source design and prototyping tool, an alternative to Figma (Clojure backend, ClojureScript frontend, a Rust render-wasm module, PostgreSQL and Valkey). Added 2026-12-17 at 2.20.0: three images (backend, frontend, exporter); the exporter renders with a headless Chromium, so it waits with the other Chromium-bound apps. The backend image is built. Paused 2026-12-20 while the catalog adds no new images; the frontend is next when that lifts, and the exporter (PDF and image export) waits for Chromium."
   },
   {
-    "name": "events-stack",
+    "name": "cronjob-stack",
     "category": "Stacks",
     "license": "Per component (all OSI)",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Keep the cluster's events: Kubernetes deletes them after an hour, so the reason a pod was killed last night is gone by morning. Fluent Bit reads them, Loki keeps them, and a Grafana dashboard shows them per namespace and app. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-23."
+    "note": "Know when a scheduled job did not do its work. Kubernetes stays silent when a CronJob fails, is suspended or simply never ran. kube-state-metrics reads the state of every CronJob, Prometheus and Alertmanager warn about the ones that failed or are late, and a Grafana dashboard shows the last good run of each. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-23."
   }
 ]

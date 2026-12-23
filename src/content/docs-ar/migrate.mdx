@@ -39,22 +39,36 @@ helm install cache oci://ghcr.io/quenchworks/charts/redis
 
 ثلاثة فروق تغطّي معظم المخططات:
 
-- **الاستمرارية مسطّحة.** يُداخل Bitnami التخزين تحت `primary.persistence` (و`readReplicas` و`secondary` وهكذا). تكشف QuenchWorks كتلة `persistence` واحدة؛ والنسخ المتماثل، حيث يدعمه مخطط، له قيمته الخاصة الموثّقة في صفحة المخطط.
+- **التخزين في أحد موضعين.** تضعه قواعد البيانات تحت `primary.persistence`، وهو المفتاح نفسه لدى Bitnami: PostgreSQL وTimescaleDB وMySQL وMariaDB وMongoDB وDocumentDB وRedis وValkey وDragonfly وKafka وRabbitMQ. أما معظم الـ charts الأخرى ففيها `persistence` واحد في المستوى الأعلى. يبيّن جدول القيم في كل [صفحة chart](/ar/charts) أيّهما ينطبق. تحقّق منه قبل التثبيت: يقبل Helm مفتاحًا لا يقرؤه الـ chart، فتحصل وحدة التخزين عندها على الحجم الافتراضي.
 - **الصورة مثبّتة بالبصمة.** لا يوجد `image.registry` ولا `image.tag`. يشير المخطط إلى بصمة `sha256` يُبقيها التكامل المستمر محدّثة، ويرفض quench-common المرجع المعتمد على وسم وحده عن قصد. تترك كتلة الصورة وشأنها عادةً.
 - **لا مفاتيح `global` خاصة بـ Bitnami.** مقابض مثل `global.imageRegistry` و`global.security.allowInsecureImages` وحاويات init الخاصة بـ Bitnami للتنقيح/أذونات وحدات التخزين غير موجودة. الصور تعمل أصلًا بدون صلاحيات الجذر على نظام ملفات جذر للقراءة فقط مع إسقاط جميع الصلاحيات، فالترقيعات التي حلّوا بها تلك المشكلات غير لازمة.
 
+<Tabs>
+<Tab label="Bitnami">
 ```yaml
-# Bitnami shape                      # QuenchWorks shape
-auth:                               auth:
-  password: s3cret                    password: s3cret
-primary:                            persistence:
-  persistence:                        enabled: true
-    enabled: true                     size: 8Gi
-    size: 8Gi                       image:
-image:                                repository: ghcr.io/quenchworks/images/redis
-  registry: docker.io                 digest: "sha256:..."   # set by CI
+auth:
+  password: s3cret
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+image:
+  registry: docker.io
   repository: bitnami/redis
 ```
+</Tab>
+<Tab label="QuenchWorks">
+```yaml
+auth:
+  password: s3cret
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+# image: leave it out, CI keeps the digest current
+```
+</Tab>
+</Tabs>
 
 المصادقة مفعّلة افتراضيًا، تمامًا مثل Bitnami: اضبط `auth.password` (أو دَع المخطط يولّد واحدة داخل Secret). شغّل `helm show values oci://ghcr.io/quenchworks/charts/<app>` لرؤية السطح كاملًا، واقرأ ملاحظات `config:` و`auth:` الخاصة بكل تطبيق في صفحة كل [مخطط](/ar/charts).
 
@@ -70,7 +84,7 @@ image:                                repository: ghcr.io/quenchworks/images/red
 - ثبّت مخطط QuenchWorks بالإصدار الرئيسي المطابق في إصدار جديد.
 - استعِد إليه، وتأكّد أن التطبيق يقرأ البيانات، ثم حوّل حركة المرور إليه.
 
-لإعادة استخدام PersistentVolumeClaim قائمة مباشرة، اربطها بـ `persistence.existingClaim`، لكن فقط عندما يطابق الإصدار الرئيسي وتخطيط وحدة التخزين ما تحمله تلك المطالبة أصلًا.
+لإعادة استخدام PersistentVolumeClaim قائمة مباشرة، اربطها عبر `primary.persistence.existingClaim` (أو `persistence.existingClaim` حيث يستخدم الـ chart المفتاح المسطّح)، لكن فقط عندما يطابق الإصدار الرئيسي وتخطيط وحدة التخزين ما تحمله تلك المطالبة أصلًا. تحفظ صور Bitnami البيانات في مجلدات فرعية خاصة بها، لذا فإن التفريغ ثم الاستعادة هو الطريق الآمن لقواعد البيانات.
 
 ## التطبيقات متاحة المصدر
 

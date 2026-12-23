@@ -92,4 +92,11 @@ const latest = listedImages
   import { attachSuggest } from '../lib/suggest-box';
   const field = document.querySelector<HTMLInputElement>('#home-search');
   if (field) attachSuggest(field, field, 0);
+  // no app by that name: search the docs and the rest of the site instead of an empty catalog
+  field?.form?.addEventListener('submit', (e) => {
+    const query = field.value.trim();
+    if (!query || document.querySelector('#home-suggest [role="option"]')) return;
+    e.preventDefault();
+    document.dispatchEvent(new CustomEvent('qw:search', { detail: query }));
+  });
 </script>

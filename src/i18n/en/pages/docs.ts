@@ -5,7 +5,7 @@ const copy = {
   builtFromSource: 'Built on Wolfi',
   compiledOnWolfiWith: 'From source or the official release, with melange + apko. No Dockerfile, nothing inherited.',
   nonrootReadOnly: 'Nonroot, read-only',
-  uid1001ReadOnly: 'uid 1001, read-only root filesystem, all capabilities dropped.',
+  uid1001ReadOnly: 'Charts run nonroot (nearly all as uid 1001) with a read-only root filesystem and every capability dropped.',
   multiArch: 'Multi-arch',
   linuxAmd64LinuxArm64: 'linux/amd64 + linux/arm64, one signed index.',
   signed: 'Signed',

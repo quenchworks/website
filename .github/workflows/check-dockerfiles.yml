@@ -1,0 +1,26 @@
+name: check-dockerfiles
+
+# Builds and runs every Dockerfile this site shows, on the published images.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/content/docs/build-*.mdx
+      - src/data/dockerfile-templates/**
+      - scripts/check-dockerfiles.mjs
+      - scripts/samples/**
+      - .github/workflows/check-dockerfiles.yml
+  schedule:
+    - cron: "40 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node scripts/check-dockerfiles.mjs

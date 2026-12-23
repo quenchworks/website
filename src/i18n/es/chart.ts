@@ -11,6 +11,10 @@ export default {
   'chart.released.bodyEnd':
     'Para el informe de seguridad en vivo y el digest de imagen desplegado actualmente, consulta la',
   'chart.released.latestLink': 'versión más reciente',
+  'chart.released.notScanned': 'Fija una imagen anterior, que el análisis nocturno ya no cubre.',
+  'chart.values.common': 'Define tu contraseña o tamaño de almacenamiento al instalar',
+  'chart.values.heading': 'Valores',
+  'chart.values.intro': 'Cada ajuste con su valor por defecto y el comentario de values.yaml. Las explicaciones más largas están en el',
   'chart.deployedDigest.heading': 'Digest de imagen desplegado',
   'chart.history.heading': 'Historial de versiones',
   'chart.history.chart': 'Chart',
@@ -52,7 +56,6 @@ export default {
   'chart.field.signedKeyless': 'cosign (sin llave)',
   'chart.field.signedNo': 'no',
   'chart.field.valuesSchema': 'Esquema de valores',
-  'chart.valuesKeys.heading': 'Claves de valores',
   'chart.field.yes': 'sí',
   'chart.field.no': 'no',
   'chart.field.lastPublished': 'Última publicación',

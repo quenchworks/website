@@ -3,7 +3,7 @@ export default {
   // Específico del entorno de ejecución
   'runtime.base.heading': 'Úsala como imagen base',
   'runtime.base.intro':
-    'Refiérela en la línea FROM de tu Dockerfile. Sin root, sistema de archivos raíz de solo lectura, compilada para amd64 y arm64.',
+    'Refiérela en la línea FROM de tu Dockerfile. Compilada para amd64 y arm64, y funciona con el sistema de archivos raíz de solo lectura.',
   'runtime.base.orPull': 'O descárgala directamente',
   'runtime.field.versionLine': 'Línea de versión',
   'runtime.field.latestLine': 'Línea más reciente',

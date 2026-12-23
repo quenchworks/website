@@ -22,13 +22,13 @@ WORKDIR /src
 COPY ["App.csproj", "./"]
 RUN ["dotnet", "restore", "App.csproj"]
 COPY . .
-RUN ["dotnet", "publish", "App.csproj", "-c", "Release", "-o", "/app/publish", "--no-restore"]
+RUN ["dotnet", "publish", "App.csproj", "-c", "Release", "-o", "/src/publish", "--no-restore"]
 
 # Runtime stage: ASP.NET Core runtime, nonroot.
 FROM ghcr.io/quenchworks/images/aspnet:10 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:8080
-COPY --from=build /app/publish ./
+COPY --from=build /src/publish ./
 USER 1001
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "App.dll"]
@@ -43,12 +43,12 @@ WORKDIR /src
 COPY ["Worker.csproj", "./"]
 RUN ["dotnet", "restore", "Worker.csproj"]
 COPY . .
-RUN ["dotnet", "publish", "Worker.csproj", "-c", "Release", "-o", "/app/publish", "--no-restore"]
+RUN ["dotnet", "publish", "Worker.csproj", "-c", "Release", "-o", "/src/publish", "--no-restore"]
 
 # Runtime stage: the plain .NET runtime, no ASP.NET Core stack.
 FROM ghcr.io/quenchworks/images/dotnet-runtime:10 AS runtime
 WORKDIR /app
-COPY --from=build /app/publish ./
+COPY --from=build /src/publish ./
 USER 1001
 ENTRYPOINT ["dotnet", "Worker.dll"]
 ```
@@ -63,7 +63,7 @@ ENTRYPOINT ["dotnet", "Worker.dll"]
 </Steps>
 
 <Notice type="tip">
-Con BuildKit puedes mantener caliente la caché de NuGet entre construcciones con un montaje de caché en lugar de volver a restaurar cada vez: `RUN --mount=type=cache,target=/root/.nuget/packages dotnet restore`. El montaje de caché es solo de tiempo de construcción y nunca llega a la imagen.
+Con BuildKit puedes conservar la caché de NuGet entre construcciones. El montaje debe pertenecer al uid 1001, el usuario con el que corre la construcción, y `publish` necesita el mismo montaje que `restore`: `RUN --mount=type=cache,uid=1001,gid=1001,target=/home/nonroot/.nuget ["dotnet", "restore"]`. La caché nunca acaba en la imagen.
 </Notice>
 
 <Notice type="warning">

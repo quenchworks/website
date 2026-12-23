@@ -1,19 +1,17 @@
-# Build stage: install CPAN deps into a local lib (build deps included).
-FROM ghcr.io/quenchworks/images/perl:5.44.0 AS build
-USER root
+# Build stage: the official Perl image, because ours carries neither cpanm nor a compiler.
+# Keep both on the same Perl line.
+FROM docker.io/library/perl:5.44 AS build
 WORKDIR /app
-ENV PERL_CPANM_HOME=/tmp/cpanm
-
 COPY cpanfile ./
-RUN ["cpanm", "--notest", "--local-lib=/app/local", "--installdeps", "."]
-COPY . .
+RUN ["cpanm", "--notest", "--local-lib-contained=/app/local", "--installdeps", "."]
 
-# Runtime stage: copy the local lib + app onto a clean perl base.
+# Runtime stage: the app and its modules on the hardened perl base, nonroot.
 FROM ghcr.io/quenchworks/images/perl:5.44.0 AS runtime
 WORKDIR /app
-ENV PERL5LIB=/app/local/lib/perl5 \
-    PATH="/app/local/bin:$PATH"
-COPY --from=build /app /app
+ENV PERL5LIB=/app/local/lib/perl5
+COPY --from=build /app/local ./local
+COPY . .
 USER 1001
 EXPOSE 5000
-CMD ["perl", "app.pl"]
+# The entrypoint is perl.
+CMD ["app.pl"]

@@ -50,6 +50,7 @@ export default {
   'catalog.list.resultMany': 'results',
   'catalog.list.chartV': 'chart v',
   'catalog.list.appV': 'app v',
+  'catalog.list.searchSite': 'Search the whole site',
   'catalog.list.clearFilters': 'Clear filters',
   // VersionSwitcher
   'versions.label': 'Version',

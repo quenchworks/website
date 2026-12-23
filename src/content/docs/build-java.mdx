@@ -63,7 +63,7 @@ ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 </Steps>
 
 <Notice type="tip">
-With BuildKit you can keep the local repository cache warm between builds with a cache mount, instead of re-downloading dependencies each time. For Maven: `RUN --mount=type=cache,target=/root/.m2 mvn -B package -DskipTests`. For Gradle, mount `/home/gradle/.gradle`. The cache mount is build-time only and does not end up in the image.
+With BuildKit you can keep the dependency cache between builds. The mount must belong to uid 1001, the user the build runs as. For Maven: `RUN --mount=type=cache,uid=1001,gid=1001,target=/home/nonroot/.m2 ["mvn", "-B", "package", "-DskipTests"]`. For Gradle, mount `/tmp/.gradle`. The cache never ends up in the image.
 </Notice>
 
 <Notice type="warning">

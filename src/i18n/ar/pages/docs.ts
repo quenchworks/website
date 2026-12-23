@@ -7,7 +7,7 @@ const copy: Copy = {
   builtFromSource: 'مبنية على Wolfi',
   compiledOnWolfiWith: 'من المصدر أو الإصدار الرسمي، بـ melange + apko. لا Dockerfile، ولا شيء موروث.',
   nonrootReadOnly: 'بدون صلاحيات الجذر، للقراءة فقط',
-  uid1001ReadOnly: 'uid 1001، ونظام ملفات جذر للقراءة فقط، وإسقاط جميع الصلاحيات.',
+  uid1001ReadOnly: 'تعمل الـ charts دون صلاحيات الجذر (معظمها بالمعرّف uid 1001)، بنظام ملفات جذر للقراءة فقط ودون أي صلاحيات Linux إضافية.',
   multiArch: 'متعددة المعماريات',
   linuxAmd64LinuxArm64: 'linux/amd64 + linux/arm64، فهرس موقّع واحد.',
   signed: 'موقّعة',

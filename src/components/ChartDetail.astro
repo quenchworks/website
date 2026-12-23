@@ -8,7 +8,8 @@ import VersionSwitcher from '../components/VersionSwitcher.astro';
 import ChartHistoryRows from '../components/ChartHistoryRows.astro';
 import { ghcr, CHART_VERSION_PAGES, type ChartEntry } from '../data/charts';
 import chartVersions from '../data/chart-versions.json';
-import { images } from '../data/images';
+import chartValues from '../data/chart-values.json';
+import { images, runsAsLabel } from '../data/images';
 import security from '../data/security.json';
 import DetailHead from '../components/DetailHead.astro';
 import SecurityPanel from '../components/SecurityPanel.astro';
@@ -60,7 +61,9 @@ const HISTORY_SHOWN = 3;
 const appVersion = ah?.appVersion ?? entry.appVersion;
 const signed = ah?.signed ?? true;
 const installRef = entry.chartRef || `oci://${ghcr}/charts/${entry.slug}`;
-const pinnedImage = ah?.image ?? (entry.imageDigest ? `${entry.imageRepository}@${entry.imageDigest}` : undefined);
+// The chart's own image: values.yaml `image`, else the listed image that carries the chart's name. Never just the first
+// one in the list, which for Jenkins or Tika is an openssl helper.
+const pinnedImage = entry.imageDigest ? `${entry.imageRepository}@${entry.imageDigest}` : entry.images?.find((i) => i.name === entry.slug)?.image;
 const imageDigest = pinnedImage?.includes('@') ? pinnedImage.slice(pinnedImage.indexOf('@') + 1) : undefined;
 
 // The release date for the version this page shows.
@@ -131,16 +134,18 @@ const deployed = deployRefs.map(({ image: ref }) => {
 
 const titleSuffix = isLatest ? '' : ` ${version}`;
 
-// Values keys grouped under their top-level key (auth: enabled existingSecret). The
-// leaves stand as bare words because Pagefind skips the parts of auth.existingSecret
-// whenever another page has the bare word, so "existingSecret" would miss most charts.
-const valuesGroups = new Map<string, string[]>();
-for (const k of entry.valuesKeys ?? []) {
-  const dot = k.indexOf('.');
-  const top = dot < 0 ? k : k.slice(0, dot);
-  if (!valuesGroups.has(top)) valuesGroups.set(top, []);
-  if (dot >= 0) valuesGroups.get(top)!.push(k.slice(dot + 1));
-}
+// values.yaml as a reference: [key, default as YAML/JSON or null for a group note, comment], grouped by top-level key.
+type ValueRow = [string, string | null, string?];
+const valueRows = (isLatest ? ((chartValues as unknown as Record<string, ValueRow[]>)[entry.slug] ?? []) : []);
+const valueSections = [...Map.groupBy(valueRows, ([k]) => k.split('.')[0])];
+// One command for the two things nearly everybody sets first. Databases keep storage under primary.persistence.
+const hasKey = (k: string) => valueRows.some(([key]) => key === k);
+const sizeKey = ['primary.persistence.size', 'persistence.size'].find(hasKey);
+const sets = [
+  ...(hasKey('auth.password') ? ["--set auth.password='change-me'"] : []),
+  ...(sizeKey ? [`--set ${sizeKey}=20Gi`] : []),
+];
+const setCommand = isLatest && sets.length ? [`helm install my-${entry.slug} ${installRef} --version ${version}`, ...sets].join(' \\\n  ') : undefined;
 
 const ld = {
   '@context': 'https://schema.org',
@@ -179,7 +184,7 @@ const ld = {
         <p class="font-mono text-xs uppercase tracking-widest text-ash">{t('chart.released.heading')}</p>
         <p class="mt-2 text-sm leading-relaxed text-paper">
           {t('chart.released.bodyPre')} <span class="font-mono">{version}</span> {t('chart.released.bodyMid')} {entry.name} {t('chart.released.bodyChart')}{releaseDate ? `${t('chart.released.published')} ${releaseDate}` : ''}.{' '}
-          {t('chart.released.bodyEnd')}
+          {t('chart.released.notScanned')} {t('chart.released.bodyEnd')}
           <a href={l(`/charts/${entry.slug}`)} class="text-paper underline-offset-4 hover:underline"> {t('chart.released.latestLink')}</a>.
         </p>
       </section>
@@ -214,7 +219,7 @@ const ld = {
 
     <div class="mt-12 grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1fr)_21rem]">
       <div class="min-w-0 space-y-14">
-    {secRec && <SecurityPanel sec={secRec} total={secRec.total} slug={entry.slug} subject={`${entry.slug} ${secRec.version ?? appVersion ?? ''}`.trim()} images={reportImages.length ? reportImages : undefined} />}
+    {isLatest && secRec && <SecurityPanel sec={secRec} total={secRec.total} slug={entry.slug} subject={`${entry.slug} ${secRec.version ?? appVersion ?? ''}`.trim()} images={reportImages.length ? reportImages : undefined} />}
 
     {entry.crds && entry.crds.length > 0 && (
       <section>
@@ -277,29 +282,11 @@ const ld = {
       )}
 
 
-      {/* The values keys make the chart findable in search by the setting it exposes. */}
-      {isLatest && entry.valuesKeys?.length && (
-        <details class="group mt-5 border-t border-line pt-4">
-          <summary class="flex cursor-pointer items-baseline justify-between gap-3 font-mono text-xs uppercase tracking-widest text-ash hover:text-paper">
-            {t('chart.valuesKeys.heading')}
-            <span class="flex items-baseline gap-2 text-[11px] tracking-normal tabular-nums text-ash">{valuesGroups.size} · {entry.valuesKeys.length}<span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span></span>
-          </summary>
-          <div dir="ltr">
-            <ul class="mt-3 flex flex-wrap gap-1">
-              {[...valuesGroups].filter(([, kids]) => !kids.length).map(([top]) => <li><code class="border border-line bg-ink px-1.5 py-0.5 font-mono text-[11px] text-paper">{top}</code></li>)}
-            </ul>
-            <dl class="mt-3 border-t border-line">
-              {[...valuesGroups].filter(([, kids]) => kids.length).map(([top, kids]) => (
-                <div class="grid grid-cols-1 gap-x-4 gap-y-1.5 border-b border-line py-2 last:border-0 sm:grid-cols-[10rem_minmax(0,1fr)]">
-                  <dt class="break-words font-mono text-xs font-bold text-paper">{top}</dt>
-                  <dd class="flex flex-wrap gap-1">
-                    {kids.map((k) => <code class="border border-line bg-ink px-1.5 py-0.5 font-mono text-[11px] text-ash">{k}</code>)}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </details>
+      {setCommand && (
+        <>
+          <p class="mt-5 text-sm font-semibold text-paper">{t('chart.values.common')}</p>
+          <pre class="mt-2 overflow-x-auto rounded-xl border border-line bg-graphite p-4 font-mono text-xs text-paper"><code>{setCommand}</code></pre>
+        </>
       )}
 
       <p class="mt-5 text-sm font-semibold text-paper">{t('chart.verify.heading')}</p>
@@ -318,6 +305,34 @@ const ld = {
         <a href={`https://github.com/quenchworks/charts/tree/main/quench/${entry.slug}`} class="rounded-lg border border-line px-3.5 py-2 text-paper transition-colors hover:bg-ink">{t('detail.action.chartSource')}</a>
       </div>
     </section>
+
+    {valueRows.length > 0 && (
+      <section aria-labelledby="chart-values">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 id="chart-values" class="text-2xl">{t('chart.values.heading')}</h2>
+          <span class="font-mono text-[11px] tabular-nums text-ash">{valueRows.length}</span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-ash">{t('chart.values.intro')} <a href={`https://github.com/quenchworks/charts/blob/main/quench/${entry.slug}/README.md`} class="text-link underline underline-offset-4">README</a></p>
+        {valueSections.map(([top, rows]) => (
+          <details class="group border-b border-line first-of-type:mt-4 first-of-type:border-t">
+            <summary class="flex cursor-pointer items-baseline justify-between gap-3 py-2.5 font-mono text-sm text-paper hover:bg-ink/60">
+              <span class="min-w-0 break-words" dir="ltr">{top}</span>
+              <span class="flex shrink-0 items-baseline gap-2 text-[11px] tabular-nums text-ash">{rows.length}<span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span></span>
+            </summary>
+            <dl class="pb-3" dir="ltr">
+              {rows.map(([key, def, note]) => (
+                <div class="grid gap-x-4 gap-y-0.5 py-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                  <dt class="break-words font-mono text-xs text-paper">{key}</dt>
+                  <dd class="min-w-0 text-xs leading-relaxed text-ash">{def !== null && <code class="break-words font-mono text-paper">{def}</code>}{note && <span lang="en" class="block">{note}</span>}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ))}
+        {/* Bare leaf words, for the site search only: Pagefind skips the parts of auth.existingSecret. */}
+        <p hidden>{[...new Set((entry.valuesKeys ?? []).flatMap((x) => x.split('.')))].join(' ')}</p>
+      </section>
+    )}
 
     {isLatest && history.length > 0 && (
       <section aria-labelledby="chart-history">
@@ -355,8 +370,8 @@ const ld = {
           [t('detail.meta.sbom'), t('detail.meta.sbomOnImage'), ''],
           ...(isLatest && ah?.hasValuesSchema !== undefined ? [[t('chart.field.valuesSchema'), ah.hasValuesSchema ? t('chart.field.yes') : t('chart.field.no'), '']] : []),
           [t('detail.meta.architectures'), t('detail.meta.archValue'), 'mono'],
-          [t('detail.meta.runsAs'), 'nonroot (uid 1001)', 'mono'],
-          [t('detail.meta.rootFs'), t('detail.meta.rootFsValue'), ''],
+          ...(isLatest && runsAsLabel(entry.runsAs) ? [[t('detail.meta.runsAs'), runsAsLabel(entry.runsAs)!, 'mono']] : []),
+          ...(isLatest && entry.readOnlyRoot ? [[t('detail.meta.rootFs'), t('detail.meta.rootFsValue'), '']] : []),
           ...(entry.port ? [[t('chart.field.servicePort'), String(entry.port), 'mono']] : []),
           ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel, 'mono']] : []),
           ...(releaseDate ? [[isLatest ? t('chart.field.lastPublished') : t('chart.field.released'), releaseDate, 'mono']] : []),

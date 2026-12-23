@@ -22,7 +22,21 @@ image:
 
 Los charts con estado aprovisionan un PVC. Desactívalo para uso efímero, dimensiónalo, elige una clase o vincula un claim existente.
 
+Las bases de datos (PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Valkey, Kafka, RabbitMQ y similares) anidan el bloque bajo `primary`; la mayoría de los demás charts lo tienen en el primer nivel. Usa el que muestra la tabla de valores de la [página del chart](/es/charts): Helm acepta una clave que el chart no lee, y entonces tu tamaño se ignora.
+
 ```yaml
+# databases
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+    storageClass: ""          # default class if empty
+    accessModes: ["ReadWriteOnce"]
+    existingClaim: ""         # bind an existing PVC instead
+```
+
+```yaml
+# most other charts
 persistence:
   enabled: true
   size: 8Gi

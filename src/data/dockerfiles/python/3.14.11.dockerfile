@@ -1,25 +1,21 @@
-# Build stage: install everything into a venv (build deps included).
+# Build stage: a venv with every dependency installed into it.
 FROM ghcr.io/quenchworks/images/python:3.14.11 AS build
-USER root
 WORKDIR /app
-ENV VIRTUAL_ENV=/opt/venv \
-    PATH="/opt/venv/bin:$PATH" \
-    PIP_CACHE_DIR=/tmp/pip
+ENV PATH="/app/.venv/bin:$PATH"
 
-RUN ["python", "-m", "venv", "/opt/venv"]
+RUN ["python3", "-m", "venv", "/app/.venv"]
 COPY requirements.txt ./
 RUN ["pip", "install", "--no-cache-dir", "-r", "requirements.txt"]
 COPY . .
 
-# Runtime stage: copy the venv + app onto a clean python base, run nonroot.
+# Runtime stage: the app and its venv on a clean python base, nonroot.
+# Same Python line and same path as the build stage: a venv does not move.
 FROM ghcr.io/quenchworks/images/python:3.14.11 AS runtime
 WORKDIR /app
-ENV VIRTUAL_ENV=/opt/venv \
-    PATH="/opt/venv/bin:$PATH" \
-    PYTHONUNBUFFERED=1 \
-    XDG_CACHE_HOME=/tmp
-COPY --from=build /opt/venv /opt/venv
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONUNBUFFERED=1
 COPY --from=build /app /app
 USER 1001
 EXPOSE 8000
-CMD ["python", "-m", "app"]
+ENTRYPOINT ["python"]
+CMD ["-m", "app"]

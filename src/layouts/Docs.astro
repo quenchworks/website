@@ -12,8 +12,10 @@ interface Props {
   // The collection id of the current doc, e.g. 'get-started'. Omitted on the
   // /docs landing page, which renders its own <h1> inside the slot.
   slug?: string;
+  headings?: { depth: number; slug: string; text: string }[];
 }
-const { title, description, slug } = Astro.props;
+const { title, description, slug, headings = [] } = Astro.props;
+const outline = headings.filter((h) => h.depth === 2);
 
 // Locale-aware: derive the active language from the URL, pick the matching docs
 // collection (en -> docs, ar -> docsAr, es -> docsEs), translate the static
@@ -60,7 +62,7 @@ const next = current >= 0 && current < flat.length - 1 ? flat[current + 1] : nul
 
 <Base title={title} description={description}>
   <Header />
-  <div class="mx-auto max-w-7xl px-5 py-16 lg:grid lg:grid-cols-[210px_1fr] lg:gap-12">
+  <div class="mx-auto max-w-7xl px-5 py-16 lg:grid lg:grid-cols-[210px_1fr] lg:gap-12 xl:grid-cols-[210px_minmax(0,42rem)_1fr]">
     <aside class="mb-10 lg:mb-0">
       {/* one menu, twice in the page: closed behind a summary on phones, a sticky column from lg up */}
       <details class="border-y border-line lg:hidden">
@@ -73,6 +75,12 @@ const next = current >= 0 && current < flat.length - 1 ? flat[current + 1] : nul
     <main class="max-w-2xl" data-pagefind-body data-pagefind-meta="type:Docs">
       <div class="doc">
         {docTitle && <h1>{docTitle}</h1>}
+        {outline.length > 2 && (
+          <details class="mt-6 border-y border-line xl:hidden" data-pagefind-ignore>
+            <summary class="cursor-pointer py-3 text-sm font-semibold text-paper">{t('docs.outline')}</summary>
+            <ol class="space-y-2 pb-4 text-sm">{outline.map((h) => <li><a class="text-ash hover:text-paper" href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
         <slot />
       </div>
 
@@ -89,14 +97,14 @@ const next = current >= 0 && current < flat.length - 1 ? flat[current + 1] : nul
 
       {
         (prev || next) && (
-          <nav class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-stretch sm:justify-between" aria-label="Pagination">
+          <nav class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-stretch sm:justify-between" aria-label={`${t('docs.prev')} / ${t('docs.next')}`}>
             {prev ? (
               <a
                 href={prev.href}
                 class="group flex flex-1 flex-col gap-1 rounded-xl border border-line px-4 py-3 transition-colors duration-200 hover:border-ash/40"
               >
                 <span class="font-mono text-[10px] uppercase tracking-widest text-ash/70">{t('docs.prev')}</span>
-                <span class="text-sm text-ash transition-colors duration-200 group-hover:text-paper">&larr; {prev.label}</span>
+                <span class="text-sm text-ash transition-colors duration-200 group-hover:text-paper"><span class="inline-block rtl:-scale-x-100" aria-hidden="true">&larr;</span> {prev.label}</span>
               </a>
             ) : (
               <span class="hidden flex-1 sm:block" />
@@ -107,7 +115,7 @@ const next = current >= 0 && current < flat.length - 1 ? flat[current + 1] : nul
                 class="group flex flex-1 flex-col gap-1 rounded-xl border border-line px-4 py-3 text-end transition-colors duration-200 hover:border-ash/40"
               >
                 <span class="font-mono text-[10px] uppercase tracking-widest text-ash/70">{t('docs.next')}</span>
-                <span class="text-sm text-ash transition-colors duration-200 group-hover:text-paper">{next.label} &rarr;</span>
+                <span class="text-sm text-ash transition-colors duration-200 group-hover:text-paper">{next.label} <span class="inline-block rtl:-scale-x-100" aria-hidden="true">&rarr;</span></span>
               </a>
             ) : (
               <span class="hidden flex-1 sm:block" />
@@ -116,20 +124,45 @@ const next = current >= 0 && current < flat.length - 1 ? flat[current + 1] : nul
         )
       }
     </main>
+    {outline.length > 2 && (
+      <nav class="hidden xl:sticky xl:top-24 xl:block xl:max-h-[calc(100dvh-7rem)] xl:self-start xl:overflow-y-auto" aria-label={t('docs.outline')} data-pagefind-ignore data-outline>
+        <p class="text-sm font-semibold text-paper">{t('docs.outline')}</p>
+        <ol class="mt-3 space-y-2 border-s border-line text-sm">
+          {outline.map((h) => <li><a class="-ms-px block border-s border-transparent ps-4 text-ash hover:text-paper aria-[current]:border-paper aria-[current]:text-paper" href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      </nav>
+    )}
   </div>
   <Footer />
+  <script>
+    // mark the section being read in the outline
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-outline] a')];
+    if (links.length) {
+      const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+      const mark = () => {
+        let i = heads.findLastIndex((h) => h && h.getBoundingClientRect().top < 140);
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = links.length - 1;
+        links.forEach((a, n) => (n === Math.max(i, 0) ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+      };
+      addEventListener('scroll', mark, { passive: true });
+      mark();
+    }
+  </script>
 
   <style is:global>
     .doc h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
     .doc h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; margin-top: 2.5rem; }
+    .doc :is(h2, h3) { scroll-margin-top: 6rem; }
     .doc p { color: var(--color-ash); line-height: 1.7; margin-top: 1rem; }
     .doc h1 + p { margin-top: 1rem; }
     .doc > p:first-of-type { color: var(--color-ash); font-size: 1.05rem; }
-    .doc ul { color: var(--color-ash); margin-top: 1rem; padding-left: 1.1rem; list-style: disc; }
+    .doc ul { color: var(--color-ash); margin-top: 1rem; padding-inline-start: 1.1rem; list-style: disc; }
     .doc li { margin-top: 0.4rem; }
-    .doc a { color: var(--color-paper); text-underline-offset: 4px; }
-    .doc a:hover { text-decoration: underline; }
-    .doc code { font-family: var(--font-mono); font-size: 0.9em; }
+    /* links in running text look like links; cards and buttons bring their own style */
+    .doc :is(p, li, td, th) a:not([class]) { color: var(--color-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .doc :is(p, li, td, th) a:not([class]):hover { text-decoration-thickness: 2px; }
+    .doc code { font-family: var(--font-mono); font-size: 0.9em; direction: ltr; unicode-bidi: isolate; }
+    .doc :is(p, li, td) code { overflow-wrap: anywhere; }
     .doc p code, .doc li code { color: var(--color-paper); background: var(--color-graphite); padding: 0.1rem 0.35rem; border-radius: 0; }
     /* Fenced code blocks in docs are rendered by Expressive Code, which owns
        its own frame, background, and padding. This rule styles only the rare
@@ -146,7 +179,7 @@ const next = current >= 0 && current < flat.length - 1 ? flat[current + 1] : nul
     .doc .lead { color: var(--color-ash); font-size: 1.05rem; }
     .doc hr { border: 0; border-top: 1px solid var(--color-line); margin: 2.5rem 0; }
     .doc table { width: 100%; margin-top: 1.25rem; border-collapse: collapse; font-size: 0.9rem; }
-    .doc th, .doc td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+    .doc th, .doc td { text-align: start; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
     .doc th { color: var(--color-paper); font-weight: 600; }
     .doc td { color: var(--color-ash); line-height: 1.55; }
   </style>

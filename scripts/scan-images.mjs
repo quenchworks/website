@@ -85,11 +85,14 @@ function cvssOf(map) {
 function parseReport(data) {
   const c = { critical: 0, high: 0, medium: 0, low: 0, unknown: 0, fixable: 0 };
   const rows = new Map();
+  // One CVE counts once per image, at its worst severity, however many files carry the package (until 2026-12-23 every
+  // finding counted, so a CVE in the Go library of three binaries showed as three).
+  const ids = new Map();
   for (const r of data.Results || []) {
     for (const v of r.Vulnerabilities || []) {
       const s = (v.Severity || 'UNKNOWN').toLowerCase();
-      if (s in c) c[s]++; else c.unknown++;
-      if (v.FixedVersion) c.fixable++;
+      const seen = ids.get(v.VulnerabilityID);
+      ids.set(v.VulnerabilityID, { sev: seen && SEV.indexOf(seen.sev) <= SEV.indexOf(s) ? seen.sev : (s in c ? s : 'unknown'), fixable: Boolean(seen?.fixable || v.FixedVersion) });
 
       const installed = v.InstalledVersion ?? null;
       const key = `${v.VulnerabilityID}|${v.PkgName}|${installed}`;
@@ -113,6 +116,7 @@ function parseReport(data) {
       if (r.Target && !row.targets.includes(r.Target)) row.targets.push(r.Target);
     }
   }
+  for (const { sev, fixable } of ids.values()) { c[sev]++; if (fixable) c.fixable++; }
   c.total = c.critical + c.high + c.medium + c.low + c.unknown;
 
   const cves = [...rows.values()].sort((a, b) =>
@@ -170,7 +174,7 @@ function summarize(version, image, c) {
   return e;
 }
 
-// `node scripts/scan-images.mjs --selftest`, checks parseReport (counts stay raw,
+// `node scripts/scan-images.mjs --selftest`, checks parseReport (a CVE counts once,
 // rows dedupe/sort/cap) without pulling a single image. Runs in ms; no Trivy needed.
 if (only[0] === '--selftest') {
   const dupe = (target) => ({
@@ -187,10 +191,10 @@ if (only[0] === '--selftest') {
       ...Array.from({ length: 10 }, (_, i) => dupe(`t${i}.jar`)), // same CVE in 10 targets
     ],
   });
-  assert.equal(got.total, 12, 'counts stay raw (every finding)');
+  assert.equal(got.total, 3, 'one CVE counts once, not once per target');
   assert.equal(got.critical, 1);
-  assert.equal(got.high, 11);
-  assert.equal(got.fixable, 10, 'fixable counts every raw finding, not deduped rows');
+  assert.equal(got.high, 2);
+  assert.equal(got.fixable, 1, 'fixable counts CVEs');
   assert.deepEqual(got.cves.map((r) => r.id), ['CVE-1', 'CVE-2', 'CVE-0'], 'severity, then fixable-first, then id');
   assert.equal(got.cves.length, 3, 'deduped by id|pkg|installed');
   assert.equal(got.cves[2].fixed, null, 'no FixedVersion => null');

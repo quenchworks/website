@@ -11,6 +11,10 @@ export default {
   'chart.released.bodyEnd':
     'للاطّلاع على تقرير الأمان الحي وبصمة الصورة المنشورة حاليًا، راجع',
   'chart.released.latestLink': 'أحدث إصدار',
+  'chart.released.notScanned': 'يثبّت هذا الإصدار صورة أقدم لم يعد الفحص الليلي يشملها.',
+  'chart.values.common': 'حدّد كلمة المرور أو حجم التخزين عند التثبيت',
+  'chart.values.heading': 'القيم',
+  'chart.values.intro': 'كل إعداد مع قيمته الافتراضية والتعليق المرافق له في values.yaml. الشرح الأطول في ملف',
   'chart.deployedDigest.heading': 'بصمة الصورة المنشورة',
   'chart.history.heading': 'سجل الإصدارات',
   'chart.history.chart': 'المخطط',
@@ -52,7 +56,6 @@ export default {
   'chart.field.signedKeyless': 'cosign (بدون مفتاح)',
   'chart.field.signedNo': 'لا',
   'chart.field.valuesSchema': 'مخطط القيم',
-  'chart.valuesKeys.heading': 'مفاتيح القيم',
   'chart.field.yes': 'نعم',
   'chart.field.no': 'لا',
   'chart.field.lastPublished': 'آخر نشر',

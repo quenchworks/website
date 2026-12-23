@@ -1,18 +1,17 @@
 # Build stage: resolve dependencies, then package the jar.
 FROM ghcr.io/quenchworks/images/maven:3.9.16 AS build
-USER root
 WORKDIR /app
-ENV MAVEN_OPTS=-Dmaven.repo.local=/tmp/.m2
 
+# Resolve dependencies first so the layer caches when only code changes.
 COPY pom.xml ./
-RUN ["mvn", "-B", "-Dmaven.repo.local=/tmp/.m2", "dependency:go-offline"]
+RUN ["mvn", "-B", "dependency:go-offline"]
 COPY src ./src
-RUN ["mvn", "-B", "-o", "-Dmaven.repo.local=/tmp/.m2", "package", "-DskipTests"]
+RUN ["mvn", "-B", "-o", "package", "-DskipTests"]
 
 # Runtime stage: run the jar on the slim JRE base, nonroot.
-FROM ghcr.io/quenchworks/images/jre:25.0.5.1 AS runtime
+FROM ghcr.io/quenchworks/images/jre:21.0.13.1 AS runtime
 WORKDIR /app
 COPY --from=build /app/target/*.jar /app/app.jar
 USER 1001
 EXPOSE 8080
-ENTRYPOINT ["java", "-Djava.io.tmpdir=/tmp", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

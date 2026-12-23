@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import VersionSwitcher from '../components/VersionSwitcher.astro';
 import { Code } from 'astro-expressive-code/components';
-import { ghcr, canonicalVersions, type ImageEntry } from '../data/images';
+import { ghcr, canonicalVersions, runsAsLabel, type ImageEntry } from '../data/images';
 import { fetchPackageDetail } from '../data/artifacthub';
 import security from '../data/security.json';
 import CveStatus from '../components/CveStatus.astro';
@@ -251,8 +251,7 @@ cosign verify-attestation --type https://spdx.dev/Document/v2.3 {ref} \
             [t('detail.meta.provenance'), t('detail.meta.provenanceValue')],
             [t('detail.meta.sbom'), t('detail.meta.sbomOnDigest')],
             [t('detail.meta.architectures'), t('detail.meta.archValue')],
-            [t('detail.meta.runsAs'), 'nonroot (uid 1001)'],
-            [t('detail.meta.rootFs'), t('detail.meta.rootFsValue')],
+            ...(runsAsLabel(entry.runsAs) ? [[t('detail.meta.runsAs'), runsAsLabel(entry.runsAs)]] : []),
             ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel]] : []),
             ...(fresh ? [[t('detail.meta.lastRebuilt'), fresh]] : []),
           ] as [string, string][]).map(([k, v]) => (

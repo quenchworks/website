@@ -22,7 +22,21 @@ image:
 
 تُوفّر المخططات الحالة (Stateful) مطالبة PVC. عطّلها للاستخدام العابر، أو حدّد حجمها، أو اختر صنفًا، أو اربط مطالبة قائمة.
 
+تضع قواعد البيانات (PostgreSQL وMySQL وMariaDB وMongoDB وRedis وValkey وKafka وRabbitMQ وما يشبهها) هذه الكتلة تحت `primary`، بينما تضعها معظم الـ charts الأخرى في المستوى الأعلى. استخدم ما يعرضه جدول القيم في [صفحة الـ chart](/ar/charts): يقبل Helm مفتاحًا لا يقرؤه الـ chart، فيُتجاهل حينها الحجم الذي حدّدته.
+
 ```yaml
+# databases
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+    storageClass: ""          # default class if empty
+    accessModes: ["ReadWriteOnce"]
+    existingClaim: ""         # bind an existing PVC instead
+```
+
+```yaml
+# most other charts
 persistence:
   enabled: true
   size: 8Gi

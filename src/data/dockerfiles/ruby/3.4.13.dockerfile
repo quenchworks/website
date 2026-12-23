@@ -1,23 +1,22 @@
-# Build stage: install gems in deployment mode (build deps included).
+# Build stage: Bundler installs the gems next to the app.
+# The image has no shell and no compiler: gems with precompiled Linux builds work, gems that compile C do not.
 FROM ghcr.io/quenchworks/images/ruby:3.4.13 AS build
-USER root
 WORKDIR /app
 ENV BUNDLE_PATH=/app/vendor/bundle \
     BUNDLE_DEPLOYMENT=true \
     BUNDLE_WITHOUT=development:test
-
 COPY Gemfile Gemfile.lock ./
-RUN ["bundle", "install"]
+RUN ["ruby", "/usr/bin/bundle", "install"]
 COPY . .
 
-# Runtime stage: copy the vendored bundle + app onto a clean ruby base.
+# Runtime stage: the app and its gems on a clean ruby base, nonroot.
 FROM ghcr.io/quenchworks/images/ruby:3.4.13 AS runtime
 WORKDIR /app
 ENV BUNDLE_PATH=/app/vendor/bundle \
     BUNDLE_DEPLOYMENT=true \
-    BUNDLE_WITHOUT=development:test \
-    GEM_HOME=/tmp/gem
+    BUNDLE_WITHOUT=development:test
 COPY --from=build /app /app
 USER 1001
 EXPOSE 3000
-CMD ["bundle", "exec", "ruby", "app.rb"]
+# The entrypoint is ruby; bundler/setup loads the locked gems.
+CMD ["-rbundler/setup", "app.rb"]

@@ -2,6 +2,7 @@
 export default {
   // --- توثيق: عناصر الواجهة (شريط جانبي + تنقّل الصفحة) ---
   'docs.menu': 'كل صفحات التوثيق',
+  'docs.outline': 'في هذه الصفحة',
   'docs.index': 'التوثيق',
   'docs.group.Guides': 'الأدلّة',
   'docs.group.Build images': 'بناء الصور',

@@ -1,30 +1,27 @@
-# Base: a common starting point for the dependency and build stages.
-FROM ghcr.io/quenchworks/images/node:24.22.3 AS base
+# Production dependencies only: the set the final image ships.
+FROM ghcr.io/quenchworks/images/node:24.22.3 AS deps
 WORKDIR /app
-ENV PNPM_HOME=/tmp/pnpm \
-    npm_config_cache=/tmp/npm
+COPY package.json package-lock.json ./
+RUN ["npm", "ci", "--omit=dev", "--ignore-scripts"]
 
-# prod-deps: resolve production dependencies only.
-FROM base AS prod-deps
-COPY package.json pnpm-lock.yaml ./
-RUN ["corepack", "enable"]
-RUN ["pnpm", "install", "--prod", "--frozen-lockfile"]
-
-# build: install the full dependency set and build.
-FROM base AS build
-COPY package.json pnpm-lock.yaml ./
-RUN ["corepack", "enable"]
-RUN ["pnpm", "install", "--frozen-lockfile"]
+# Every dependency, then the build.
+# `npm run` needs a shell, which this image does not have, so call the tool's own script with node.
+FROM ghcr.io/quenchworks/images/node:24.22.3 AS build
+WORKDIR /app
+# The base sets NODE_ENV=production, which would skip the dev dependencies.
+ENV NODE_ENV=development
+COPY package.json package-lock.json ./
+RUN ["npm", "ci", "--ignore-scripts"]
 COPY . .
-RUN ["pnpm", "run", "build"]
+RUN ["node", "node_modules/typescript/bin/tsc"]
 
-# final: prod node_modules + built dist on a clean node base, nonroot.
-FROM ghcr.io/quenchworks/images/node:24.22.3 AS final
+# Runtime stage: production dependencies and dist, nonroot.
+FROM ghcr.io/quenchworks/images/node:24.22.3 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/package.json ./package.json
 USER 1001
 EXPOSE 3000
-CMD ["node", "dist/server.js"]
+CMD ["dist/server.js"]

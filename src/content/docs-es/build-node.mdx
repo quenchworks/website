@@ -7,91 +7,102 @@ order: 2
 
 El objetivo para un servicio Node es una imagen final que lleve tu salida construida y tus `node_modules` de producción, y nada más. Sin dependencias de desarrollo, sin código fuente que no envías, sin caché del gestor de paquetes. Una construcción de tres etapas te lleva ahí: resuelve las dependencias de producción una vez, construye con el conjunto completo de dependencias en paralelo y luego ensambla una etapa de runtime limpia a partir de las dos.
 
-Estas construyen sobre `ghcr.io/quenchworks/images/node:24`. También existe `ghcr.io/quenchworks/images/pnpm:10`, una base node con pnpm ya habilitado a través de corepack, que ahorra el paso `corepack enable` en la variante pnpm.
+Estas construyen sobre `ghcr.io/quenchworks/images/node:24`. También existe `ghcr.io/quenchworks/images/pnpm:VERSION`, una base node con pnpm ya habilitado a través de corepack, que ahorra el paso `corepack enable` en la variante pnpm.
 
 ## El Dockerfile multi-etapa
 
 <Tabs>
 <Tab label="pnpm">
 ```dockerfile
-# Build stage: pnpm is already enabled on the pnpm base image.
-FROM ghcr.io/quenchworks/images/pnpm:10 AS build
+# Production dependencies only: the set the final image ships.
+FROM ghcr.io/quenchworks/images/pnpm:VERSION AS deps
 WORKDIR /app
-
-# Resolve production dependencies on their own so the runtime stage can
-# copy just these. A cache mount keeps the pnpm store warm across builds.
 COPY package.json pnpm-lock.yaml ./
-RUN ["pnpm", "install", "--prod", "--frozen-lockfile"]
-RUN ["cp", "-r", "node_modules", "/prod_modules"]
+RUN ["pnpm", "install", "--prod", "--frozen-lockfile", "--ignore-scripts"]
 
-# Now install everything (incl. dev deps) and build.
-RUN ["pnpm", "install", "--frozen-lockfile"]
+# Every dependency, then the build.
+# `pnpm run` needs a shell, which this image does not have, so call the tool's own script with node.
+FROM ghcr.io/quenchworks/images/pnpm:VERSION AS build
+WORKDIR /app
+# The base sets NODE_ENV=production, which would skip the dev dependencies.
+ENV NODE_ENV=development
+COPY package.json pnpm-lock.yaml ./
+RUN ["pnpm", "install", "--frozen-lockfile", "--ignore-scripts"]
 COPY . .
-RUN ["pnpm", "run", "build"]
+RUN ["node", "node_modules/typescript/bin/tsc"]
 
-# Runtime stage: a slim node base, nonroot, with only prod deps + dist.
-FROM ghcr.io/quenchworks/images/node:24 AS runtime
+# Runtime stage: production dependencies and dist, nonroot.
+FROM ghcr.io/quenchworks/images/node:26 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=build /prod_modules ./node_modules
+COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/package.json ./package.json
 USER 1001
 EXPOSE 3000
-CMD ["node", "dist/server.js"]
+CMD ["dist/server.js"]
 ```
 </Tab>
 <Tab label="npm">
 ```dockerfile
-FROM ghcr.io/quenchworks/images/node:24 AS build
+# Production dependencies only: the set the final image ships.
+FROM ghcr.io/quenchworks/images/node:26 AS deps
 WORKDIR /app
-
-# Production dependencies only, into their own copy.
 COPY package.json package-lock.json ./
-RUN ["npm", "ci", "--omit=dev"]
-RUN ["cp", "-r", "node_modules", "/prod_modules"]
+RUN ["npm", "ci", "--omit=dev", "--ignore-scripts"]
 
-# Full install (incl. dev deps) and build.
-RUN ["npm", "ci"]
+# Every dependency, then the build.
+# `npm run` needs a shell, which this image does not have, so call the tool's own script with node.
+FROM ghcr.io/quenchworks/images/node:26 AS build
+WORKDIR /app
+# The base sets NODE_ENV=production, which would skip the dev dependencies.
+ENV NODE_ENV=development
+COPY package.json package-lock.json ./
+RUN ["npm", "ci", "--ignore-scripts"]
 COPY . .
-RUN ["npm", "run", "build"]
+RUN ["node", "node_modules/typescript/bin/tsc"]
 
-FROM ghcr.io/quenchworks/images/node:24 AS runtime
+# Runtime stage: production dependencies and dist, nonroot.
+FROM ghcr.io/quenchworks/images/node:26 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=build /prod_modules ./node_modules
+COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/package.json ./package.json
 USER 1001
 EXPOSE 3000
-CMD ["node", "dist/server.js"]
+CMD ["dist/server.js"]
 ```
 </Tab>
 <Tab label="yarn">
 ```dockerfile
-# Yarn (Classic) is preinstalled on the yarn base image.
-FROM ghcr.io/quenchworks/images/yarn:1 AS build
+# Production dependencies only: the set the final image ships.
+FROM ghcr.io/quenchworks/images/yarn:1 AS deps
 WORKDIR /app
-
-# Production dependencies only.
 COPY package.json yarn.lock ./
 RUN ["yarn", "install", "--frozen-lockfile", "--production"]
-RUN ["cp", "-r", "node_modules", "/prod_modules"]
 
-# Full install (incl. dev deps) and build.
+# Every dependency, then the build.
+# The yarn image does carry a small shell, so package scripts run here.
+FROM ghcr.io/quenchworks/images/yarn:1 AS build
+WORKDIR /app
+# The base sets NODE_ENV=production, which would skip the dev dependencies.
+ENV NODE_ENV=development
+COPY package.json yarn.lock ./
 RUN ["yarn", "install", "--frozen-lockfile"]
 COPY . .
 RUN ["yarn", "build"]
 
-FROM ghcr.io/quenchworks/images/node:24 AS runtime
+# Runtime stage: production dependencies and dist, nonroot.
+FROM ghcr.io/quenchworks/images/node:26 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=build /prod_modules ./node_modules
+COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/package.json ./package.json
 USER 1001
 EXPOSE 3000
-CMD ["node", "dist/server.js"]
+CMD ["dist/server.js"]
 ```
 </Tab>
 </Tabs>
@@ -99,17 +110,17 @@ CMD ["node", "dist/server.js"]
 ## Qué hace cada etapa
 
 <Steps>
-1. **Dependencias de producción.** Instala solo las dependencias de producción y luego cópialas a una ruta fija (`/prod_modules`). Este es el conjunto que la imagen final necesita, mantenido aparte de las dependencias de desarrollo que la construcción incorpora a continuación.
+1. **Dependencias de producción.** Instala solo las dependencias de producción. Es el conjunto que necesita la imagen final, separado de las dependencias de desarrollo que la construcción instala a continuación.
 2. **Construcción.** Instala el conjunto completo de dependencias, copia el código fuente y ejecuta la construcción. Esta etapa contiene el compilador, las dependencias de desarrollo y el código fuente, ninguno de los cuales se entrega.
-3. **Runtime.** Empieza de nuevo desde `node:24`, copia los `node_modules` de producción y el `dist/` construido, baja a `uid 1001` y arranca. El conjunto de herramientas se queda atrás.
+3. **Runtime.** Empieza de nuevo desde `node:26`, copia los `node_modules` de producción y el `dist/` construido, baja a `uid 1001` y arranca. El entrypoint de la imagen ya es `node`, así que `CMD` solo nombra el script.
 </Steps>
 
 <Notice type="tip">
-Con BuildKit puedes mantener la caché del gestor de paquetes entre construcciones con un montaje de caché, lo que es más rápido que volver a descargar cada vez. Para pnpm: `RUN --mount=type=cache,target=/pnpm/store pnpm install --frozen-lockfile`. El montaje de caché es una característica de tiempo de construcción y no acaba en la imagen, así que no afecta al runtime de solo lectura.
+Con BuildKit puedes conservar la caché del gestor de paquetes entre construcciones, más rápido que descargar cada vez. El montaje debe pertenecer al uid 1001, el usuario con el que corre la construcción. Para pnpm: `RUN --mount=type=cache,uid=1001,gid=1001,target=/tmp/.pnpm ["pnpm", "install", "--frozen-lockfile", "--ignore-scripts"]`. Para npm la caché es `/tmp/.npm` y para yarn `/tmp/.yarn-cache`. La caché nunca acaba en la imagen.
 </Notice>
 
 <Notice type="warning">
-Las imágenes base no tienen shell, así que cada `RUN`, `CMD` y `ENTRYPOINT` aquí está en forma exec (un array JSON). Una línea como `RUN npm ci && npm run build` necesitaría un shell y fallará; divídela en dos pasos `RUN` en forma exec como se muestra. La etapa de runtime se ejecuta como `USER 1001` sobre un sistema de archivos raíz de solo lectura, así que si tu aplicación escribe algo, apúntalo a `/tmp` o a un volumen montado.
+Las imágenes `node` y `pnpm` no tienen shell, así que cada `RUN`, `CMD` y `ENTRYPOINT` está en forma exec (un array JSON). `npm run build` también arranca un shell; por eso la construcción llama a la herramienta con `node`. `--ignore-scripts` omite los scripts de instalación por la misma razón; si una dependencia compila código nativo al instalarse, haz esa etapa en una imagen con shell y compilador. Añade `node_modules` y `dist` a `.dockerignore`, o `COPY . .` pondrá tus copias locales sobre las recién instaladas. En ejecución escribe solo en `/tmp` o en un volumen montado, para que el contenedor funcione también con el sistema de archivos raíz de solo lectura.
 </Notice>
 
 ## Siguiente

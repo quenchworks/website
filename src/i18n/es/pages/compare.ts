@@ -321,7 +321,7 @@ const copy: Copy = {
     },
     i1: {
       title: 'Ajusta el usuario',
-      body: 'Las imágenes de QuenchWorks se ejecutan con el uid 1001. Comprueba el tuyo con docker inspect -f "{{.Config.User}}" <imagen-anterior>. Si difiere, entrega los volúmenes existentes a 1001: fsGroup: 1001 en el pod, o un chown único del volumen.',
+      body: 'La mayoría de las imágenes de QuenchWorks se ejecutan con el uid 1001; la página de la imagen muestra el exacto. Comprueba el tuyo con docker inspect -f "{{.Config.User}}" <imagen-anterior>. Si difiere, entrega los volúmenes existentes a 1001: fsGroup: 1001 en el pod, o un chown único del volumen.',
     },
     i2: {
       title: 'Revisa el entrypoint',
@@ -339,7 +339,7 @@ const copy: Copy = {
   vendorMigration: {
     bitnami: {
       notes: {
-        i0: 'Bitnami publica charts además de imágenes, así que los values también cambian: la persistencia es un único bloque, la imagen se fija por digest y desaparecen los ajustes global y los init containers de permisos. La guía completa cubre values, bases de datos incluidas y el traslado de datos con estado.',
+        i0: 'Bitnami publica charts además de imágenes, así que los values también cambian: las bases de datos guardan el almacenamiento en primary.persistence como Bitnami y la mayoría de los demás charts en un bloque persistence plano, la imagen se fija por digest y desaparecen los ajustes global y los init containers de permisos. La guía completa cubre values, bases de datos incluidas y el traslado de datos con estado.',
       },
     },
     chainguard: {

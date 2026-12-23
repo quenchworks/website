@@ -39,22 +39,36 @@ The chart is independent, so your Bitnami `values.yaml` does not transfer verbat
 
 Three differences cover most charts:
 
-- **Persistence is flat.** Bitnami nests storage under `primary.persistence` (and `readReplicas`, `secondary`, and so on). QuenchWorks exposes a single `persistence` block; replication, where a chart supports it, has its own value documented on the chart page.
+- **Storage sits in one of two places.** The databases keep it under `primary.persistence`, the same key Bitnami uses: PostgreSQL, TimescaleDB, MySQL, MariaDB, MongoDB, DocumentDB, Redis, Valkey, Dragonfly, Kafka, and RabbitMQ. Most other charts have a single top-level `persistence`. The Values table on each [chart page](/charts) shows which one applies. Check it before you install: Helm accepts a key the chart does not read, and the volume then gets the default size.
 - **The image is pinned by digest.** There is no `image.registry` or `image.tag`. The chart references a `sha256` digest that CI keeps current, and quench-common refuses a tag-only reference on purpose. You normally leave the image block alone.
 - **No `global` Bitnami toggles.** Knobs like `global.imageRegistry`, `global.security.allowInsecureImages`, and the Bitnami debug/volume-permissions init containers do not exist. The images already run nonroot on a read-only root filesystem with all capabilities dropped, so the permission shims they patched around are not needed.
 
+<Tabs>
+<Tab label="Bitnami">
 ```yaml
-# Bitnami shape                      # QuenchWorks shape
-auth:                               auth:
-  password: s3cret                    password: s3cret
-primary:                            persistence:
-  persistence:                        enabled: true
-    enabled: true                     size: 8Gi
-    size: 8Gi                       image:
-image:                                repository: ghcr.io/quenchworks/images/redis
-  registry: docker.io                 digest: "sha256:..."   # set by CI
+auth:
+  password: s3cret
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+image:
+  registry: docker.io
   repository: bitnami/redis
 ```
+</Tab>
+<Tab label="QuenchWorks">
+```yaml
+auth:
+  password: s3cret
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+# image: leave it out, CI keeps the digest current
+```
+</Tab>
+</Tabs>
 
 Authentication is on by default, the same as Bitnami: set `auth.password` (or let the chart generate one into a Secret). Run `helm show values oci://ghcr.io/quenchworks/charts/<app>` to see the full surface, and read the per-app `config:` and `auth:` notes on each [chart](/charts) page.
 
@@ -70,7 +84,7 @@ For anything holding data, treat the switch as a version migration rather than a
 - Install the QuenchWorks chart at the matching major version into a new release.
 - Restore into it, confirm the app reads the data, then cut traffic over.
 
-To reuse an existing PersistentVolumeClaim directly, bind it with `persistence.existingClaim`, but only when the major version and the volume layout match what that claim already holds.
+To reuse an existing PersistentVolumeClaim directly, bind it with `primary.persistence.existingClaim` (or `persistence.existingClaim`, where the chart has the flat key), but only when the major version and the volume layout match what that claim already holds. Bitnami images keep data in their own subdirectories, so for a database a dump and restore is the safer route.
 
 ## Source-available apps
 

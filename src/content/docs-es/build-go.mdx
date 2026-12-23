@@ -7,17 +7,17 @@ order: 4
 
 Go es el caso más limpio para las construcciones multi-etapa. Un programa Go compila a un único binario estático, así que la imagen de runtime no necesita nada más que ese archivo. Construye sobre la imagen `go`, copia el binario sobre `static`, y la imagen final es poco más que tu programa: sin conjunto de herramientas, sin shell, sin gestor de paquetes.
 
-Esto construye sobre `ghcr.io/quenchworks/images/go:1.25` y `ghcr.io/quenchworks/images/static`. La imagen `static` es la única imagen del catálogo etiquetada con `:latest`, porque no lleva ninguna versión de lenguaje propia.
+Esto construye sobre `ghcr.io/quenchworks/images/go:1.27` y `ghcr.io/quenchworks/images/static:VERSION`. La imagen `static` no lleva versión de lenguaje propia, así que su etiqueta es una fecha.
 
 ## El Dockerfile de dos etapas
 
 ```dockerfile
 # Build stage: compile a fully static binary.
-FROM ghcr.io/quenchworks/images/go:1.25 AS build
+FROM ghcr.io/quenchworks/images/go:1.27 AS build
 WORKDIR /src
 
 # CGO off makes the binary static so it runs on the static base with no libc.
-# The root filesystem is read-only, so point the build caches at /tmp.
+# The build runs as uid 1001, so the caches go to /tmp.
 ENV CGO_ENABLED=0 \
     GOOS=linux \
     GOCACHE=/tmp/gocache \
@@ -27,11 +27,11 @@ ENV CGO_ENABLED=0 \
 COPY go.mod go.sum ./
 RUN ["go", "mod", "download"]
 COPY . .
-RUN ["go", "build", "-trimpath", "-ldflags=-s -w", "-o", "/out/app", "./cmd/app"]
+RUN ["go", "build", "-trimpath", "-ldflags=-s -w", "-o", "/src/bin/app", "./cmd/app"]
 
 # Runtime stage: just the binary on the tiny static base.
-FROM ghcr.io/quenchworks/images/static
-COPY --from=build /out/app /app
+FROM ghcr.io/quenchworks/images/static:VERSION
+COPY --from=build /src/bin/app /app
 USER 1001
 EXPOSE 8080
 ENTRYPOINT ["/app"]
@@ -45,7 +45,7 @@ ENTRYPOINT ["/app"]
 </Steps>
 
 <Notice type="tip">
-`-trimpath` y `-ldflags=-s -w` eliminan las rutas absolutas y los símbolos de depuración, lo que reduce el binario y mantiene las rutas de construcción fuera de la imagen. Con BuildKit también puedes cachear los módulos y las cachés de construcción entre construcciones: `RUN --mount=type=cache,target=/tmp/gocache --mount=type=cache,target=/tmp/gomodcache go build ...`.
+`-trimpath` y `-ldflags=-s -w` eliminan las rutas absolutas y los símbolos de depuración, lo que reduce el binario y mantiene las rutas de construcción fuera de la imagen. Con BuildKit también puedes cachear los módulos y las cachés de construcción entre construcciones: `RUN --mount=type=cache,uid=1001,gid=1001,target=/tmp/gocache --mount=type=cache,uid=1001,gid=1001,target=/tmp/gomodcache ["go", "build", ...]`.
 </Notice>
 
 <Notice type="warning">

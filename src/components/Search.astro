@@ -220,23 +220,29 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
           type: d.meta?.type || s.page,
         }));
       const picked = activeIndex;
-      render([...apps, ...pages.filter((p) => !seen.has(p.url))]);
+      const rest = pages.filter((p) => !seen.has(p.url));
+      const docs = rest.filter((p) => /\/docs(\/|$)/.test(p.url));
+      // someone reading the docs is looking for docs first; elsewhere the apps lead
+      render(/^(\/\w\w)?\/docs(\/|$)/.test(location.pathname) ? [...docs, ...apps, ...rest.filter((p) => !docs.includes(p))] : [...apps, ...rest]);
       if (picked >= 0) { activeIndex = picked; highlight(); } // the apps keep their place
     }
 
-    function openModal() {
-        input!.value = '';
+    function openModal(query = '') {
+        input!.value = query;
         clearResults();
         setStatus(s.prompt, true);
         modal!.showModal();
+        if (query) void runSearch(query);
         // Warm up the index in the background.
         if (!loadAttempted) loadPagefind();
         void loadApps();
       }
 
       for (const btn of document.querySelectorAll('[data-search-open]')) {
-      btn.addEventListener('click', openModal);
+      btn.addEventListener('click', () => openModal());
     }
+    // the home page's search box hands over what is no app's name ("bitnami", "verify")
+    document.addEventListener('qw:search', (e) => openModal((e as CustomEvent<string>).detail));
     // a press on the backdrop lands on the dialog element itself
       modal.addEventListener('pointerdown', (e) => {
         if (e.target === modal) modal.close();

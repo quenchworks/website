@@ -251,6 +251,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   <p class="hidden flex items-center gap-3 text-sm text-ash" id="no-results">
     <span>{isImages ? t('catalog.list.noMatchImages') : t('catalog.list.noMatchCharts')}</span>
     <button type="button" id="clear-filters" class="rounded border border-line px-2 py-0.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('catalog.list.clearFilters')}</button>
+    <button type="button" id="search-site" class="rounded border border-line px-2 py-0.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('catalog.list.searchSite')}</button>
   </p>
 </div>
 
@@ -322,6 +323,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   const filterPager = document.getElementById('filter-pager');
   const realPager = document.getElementById('real-pager');
   const noResults = document.getElementById('no-results');
+  document.getElementById('search-site')?.addEventListener('click', () => document.dispatchEvent(new CustomEvent('qw:search', { detail: document.querySelector<HTMLInputElement>('#image-search, #chart-search')?.value.trim() ?? '' })));
   const count = document.getElementById('result-count');
   const clearFiltersBtn = document.getElementById('clear-filters');
 

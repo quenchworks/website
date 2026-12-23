@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse as parseYaml } from 'yaml';
+import { parse as parseYaml, parseDocument, isMap, isScalar } from 'yaml';
 
 // A Chart.yaml source that points at our own GitHub org. Parsed rather than
 // regex-matched, so a URL that merely contains the text elsewhere is not dropped.
@@ -32,6 +32,7 @@ const websiteRoot = resolve(here, '..');
 const repoRoot = resolve(websiteRoot, '..'); // __QuenchWorks__
 const catalogLock = resolve(repoRoot, 'images', 'catalog.lock.yaml');
 const chartsDir = resolve(repoRoot, 'charts', 'quench');
+const appsDir = resolve(repoRoot, 'images', 'apps');
 const outDir = resolve(websiteRoot, 'src', 'data');
 const ghcr = 'ghcr.io/quenchworks';
 
@@ -97,6 +98,53 @@ function valuesKeys(values) {
     if (isMap(v)) for (const c of Object.keys(v)) keys.push(`${k}.${c}`);
   }
   return keys.length ? [...new Set(keys)].slice(0, 300) : undefined;
+}
+
+// The uid the image is configured to run as, from its apko.yaml (`run-as`). No run-as means root.
+function imageUid(slug) {
+  const f = resolve(appsDir, slug, 'apko.yaml');
+  if (!existsSync(f)) return undefined;
+  const m = readFileSync(f, 'utf8').match(/^\s+run-as:\s*"?(\d+)/m);
+  return m ? Number(m[1]) : 0;
+}
+
+// What the chart's own pods run as: its values win, then the image. Undefined when the chart names no single image.
+function chartSecurity(dir, values, uid) {
+  const ctx = { ...values?.podSecurityContext, ...values?.containerSecurityContext };
+  const tplDir = resolve(dir, 'templates');
+  const tpl = existsSync(tplDir) ? readdirSync(tplDir, { recursive: true }).filter((f) => /\.(ya?ml|tpl)$/.test(f)).map((f) => readFileSync(resolve(tplDir, f), 'utf8')).join('\n') : '';
+  return {
+    runsAs: typeof ctx.runAsUser === 'number' ? ctx.runAsUser : uid,
+    // quench-common's container security context sets it; anything else is not claimed
+    readOnlyRoot: ctx.readOnlyRootFilesystem !== false && !/readOnlyRootFilesystem:\s*false/.test(tpl) && /quench-common\.containerSecurityContext/.test(tpl) || undefined,
+  };
+}
+
+// values.yaml as a reference table: every leaf with its default and the comment beside or above it.
+function valuesTable(file) {
+  if (!existsSync(file)) return undefined;
+  const rows = [];
+  // a commented-out setting (`# storageClass: ""`) is not a comment about the key above it
+  const clean = (c) => c?.split('\n').map((l) => l.replace(/^[\s#-]+/, '').trim()).filter((l) => l && !/^[\w.]+:(\s*$|\s*["'[{\d]|\s*(true|false)\b)/.test(l)).join(' ').slice(0, 220) || undefined;
+  const walk = (map, path) => {
+    map.items.forEach((it, i) => {
+      const key = [...path, String(it.key?.value ?? it.key)].join('.');
+      // the first key's comment hangs on the map itself
+      const note = clean(it.value?.comment) ?? clean(it.key?.commentBefore) ?? (i === 0 ? clean(map.commentBefore) : undefined);
+      if (isMap(it.value) && it.value.items.length && path.length < 3) {
+        if (note) rows.push([key, null, note]);
+        walk(it.value, [...path, String(it.key?.value ?? it.key)]);
+      } else {
+        const js = it.value?.toJSON?.() ?? null;
+        rows.push([key, isScalar(it.value) ? (typeof js === 'string' ? JSON.stringify(js) : String(js)) : JSON.stringify(js), note].slice(0, note ? 3 : 2));
+        // the one commented-out key people need, and every chart template reads
+        if (/(^|\n)\s*storageClass:/.test(`${it.value?.comment ?? ''}\n${it.key?.commentBefore ?? ''}`)) rows.push([[...path, 'storageClass'].join('.'), '""', 'unset: the cluster default class']);
+      }
+    });
+  };
+  const doc = parseDocument(readFileSync(file, 'utf8'));
+  if (isMap(doc.contents)) walk(doc.contents, []);
+  return rows.length ? rows.slice(0, 300).map(([k, d, n]) => [k, d && d.length > 80 ? `${d.slice(0, 80)}…` : d, ...(n ? [n] : [])]) : undefined;
 }
 
 function servicePort(values) {
@@ -184,6 +232,7 @@ for (const [slug, a] of Object.entries(lockApps)) {
     version: versions.length ? versions.map((v) => v.version).join(', ') : undefined,
     versions: versions.length ? versions : undefined,
     arches: Array.isArray(a.arches) ? a.arches : undefined,
+    runsAs: imageUid(slug),
     upstream: a.upstream || a.source || '',
     source: a.source || '',
     image: a.image || `${ghcr}/images/${slug}`,
@@ -200,6 +249,7 @@ for (const [slug, a] of Object.entries(lockApps)) {
 // 2) charts.json, chart dirs + per-app editorial/license from the lock
 // ──────────────────────────────────────────────────────────────────────────
 const charts = [];
+const chartValues = {};
 // A chart version is listed only once GHCR serves it: the charts repo holds a
 // bumped Chart.yaml for the minutes (or days, if its gate fails) before the
 // release workflow publishes it. Charts whose version matches the current
@@ -330,7 +380,10 @@ for (const slug of chartDirs.sort()) {
     images: chartImages && chartImages.length ? chartImages : undefined,
     upstreams: upstreams && upstreams.length ? upstreams : undefined,
     valuesKeys: valuesKeys(valuesYaml),
+    ...(isStack ? {} : chartSecurity(dir, valuesYaml, img.repository ? imageUid(String(img.repository).split('/').pop()) : undefined)),
   };
+  const table = valuesTable(resolve(dir, 'values.yaml'));
+  if (table) chartValues[slug] = table;
   if (licenseClean === 'caution') {
     entry.caution = true;
     if (a.cleanAlternative) entry.cleanAlternative = a.cleanAlternative;
@@ -371,13 +424,14 @@ charts.sort((a, b) => a.name.localeCompare(b.name));
 
 writeFileSync(resolve(outDir, 'images.json'), JSON.stringify(images, null, 2) + '\n');
 writeFileSync(resolve(outDir, 'charts.json'), JSON.stringify(charts, null, 2) + '\n');
+// one chart per line: readable diffs without a line per value
+writeFileSync(resolve(outDir, 'chart-values.json'), `{\n${Object.entries(chartValues).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
 
 // Apps held in the image factory: BLOCKED=1 (state held) or EOL=1 (state eol, support dropped)
 // in images/apps/<slug>/build.conf; src/data/support.ts badges them and keeps their CVEs out of
 // the catalog totals. The reason is
 // the leading comment block (its STATUS header), the date the newest one it mentions, so the
 // page shows when each hold was last re-measured without anyone copying it by hand.
-const appsDir = resolve(repoRoot, 'images', 'apps');
 const blocked = readdirSync(appsDir)
   .filter((slug) => existsSync(resolve(appsDir, slug, 'build.conf')))
   .map((slug) => ({ slug, conf: readFileSync(resolve(appsDir, slug, 'build.conf'), 'utf8') }))

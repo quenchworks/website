@@ -3,7 +3,7 @@ export default {
   // خاص ببيئة التشغيل
   'runtime.base.heading': 'استخدمها كصورة أساس',
   'runtime.base.intro':
-    'أشِر إليها في سطر FROM داخل ملف Dockerfile. تعمل بدون صلاحيات الجذر، بنظام ملفات جذر للقراءة فقط، ومبنية لـ amd64 و arm64.',
+    'أشِر إليها في سطر FROM داخل ملف Dockerfile. مبنية لـ amd64 و arm64، وتعمل بنظام ملفات جذر للقراءة فقط.',
   'runtime.base.orPull': 'أو اسحبها مباشرة',
   'runtime.field.versionLine': 'خط الإصدار',
   'runtime.field.latestLine': 'الخط الأحدث',

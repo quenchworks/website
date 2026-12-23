@@ -63,7 +63,7 @@ ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 </Steps>
 
 <Notice type="tip">
-مع BuildKit يمكنك الإبقاء على ذاكرة المستودع المحلي بين عمليات البناء عبر تركيب ذاكرة، بدلًا من إعادة تنزيل الاعتماديات في كل مرة. لـ Maven: `RUN --mount=type=cache,target=/root/.m2 mvn -B package -DskipTests`. ولـ Gradle، ركّب `/home/gradle/.gradle`. تركيب الذاكرة وقت بناء فقط ولا ينتهي في الصورة.
+مع BuildKit يمكنك الاحتفاظ بذاكرة الاعتماديات بين عمليات البناء. يجب أن يملك المستخدم uid 1001 نقطة التركيب لأن البناء يعمل به. لـ Maven: `RUN --mount=type=cache,uid=1001,gid=1001,target=/home/nonroot/.m2 ["mvn", "-B", "package", "-DskipTests"]`. ولـ Gradle ركّب `/tmp/.gradle`. لا تنتهي الذاكرة في الصورة أبدًا.
 </Notice>
 
 <Notice type="warning">

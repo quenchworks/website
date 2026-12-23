@@ -50,6 +50,7 @@ export default {
   'catalog.list.resultMany': 'نتائج',
   'catalog.list.chartV': 'مخطط v',
   'catalog.list.appV': 'تطبيق v',
+  'catalog.list.searchSite': 'ابحث في الموقع كله',
   'catalog.list.clearFilters': 'مسح عوامل التصفية',
   // مبدّل الإصدارات
   'versions.label': 'الإصدار',

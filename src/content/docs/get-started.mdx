@@ -31,10 +31,10 @@ Each chart documents its values on its [chart](/charts) page, and ships a `value
 The images are usable on their own, outside the charts. They are tagged by app version (there is no `:latest`), so always pull a version tag, shown on each [image](/images) page:
 
 ```bash
-docker pull ghcr.io/quenchworks/images/redis:8.10.3
+docker pull ghcr.io/quenchworks/images/redis:VERSION
 ```
 
-Each image runs as a nonroot user (uid 1001) on a read-only root filesystem with all Linux capabilities dropped, so it sits cleanly under a restricted PodSecurity policy. Both amd64 and arm64 are built.
+Nearly every image runs as a nonroot user, uid 1001 for most. A few that manage the host or build other images, such as CNI and storage agents, need root, and the image page says so. The images work with a read-only root filesystem and no Linux capabilities, which is how our charts run them, so they fit a restricted PodSecurity policy. Both amd64 and arm64 are built.
 
 ## Next steps
 

@@ -2,20 +2,20 @@
   {
     "slug": "apache-polaris",
     "state": "held",
-    "measured": "2026-11-30",
-    "status": "STATUS 2026-11-30: still HELD. 1.8.0 gates red on opentelemetry-api 1.62.0 (CVE-2026-118259)\n  and kerby-asn1 2.0.3 (CVE-2026-57914, fixed 2.1.2). 1.9.0 still ships Quarkus 3.40.1.2 on\n  OTel 1.62.0, and a 1.67 swap breaks quarkus-opentelemetry at startup (NoSuchMethodError).\n  UNBLOCK when a Polaris release's Quarkus BOM pins opentelemetry-api >= 1.67.0.\nApache Polaris from the polaris-bin fast-jar dist on openjdk-21-jre, newest only.\nRecipe swaps: jackson, lz4-java, commons-configuration2, guava (with relocated copies),\nsnappy-java; jackson-core adds a package, so quarkus-application.dat is re-indexed.\njetty-http 9.4.56 is emptied (9.4.60 is not on Maven Central). hadoop-client-runtime loses\nits shaded jackson, jetty and jline; metrics2 loads from unshaded hadoop-common."
+    "measured": "2026-12-23",
+    "status": "STATUS 2026-11-30: still HELD. 1.8.0 gates red on opentelemetry-api 1.62.0 (CVE-2026-118259)\n  and kerby-asn1 2.0.3 (CVE-2026-57914, fixed 2.1.2). 1.9.0 still ships Quarkus 3.40.1.2 on\n  OTel 1.62.0, and a 1.67 swap breaks quarkus-opentelemetry at startup (NoSuchMethodError).\n  UNBLOCK when a Polaris release's Quarkus BOM pins opentelemetry-api >= 1.67.0.\nRECHECK 2026-12-23: 1.9.1 is the newest; still Quarkus 3.40.1.2. Held.\nApache Polaris from the polaris-bin fast-jar dist on openjdk-21-jre, newest only.\nRecipe swaps: jackson, lz4-java, commons-configuration2, guava (with relocated copies),\nsnappy-java; jackson-core adds a package, so quarkus-application.dat is re-indexed.\njetty-http 9.4.56 is emptied (9.4.60 is not on Maven Central). hadoop-client-runtime loses\nits shaded jackson, jetty and jline; metrics2 loads from unshaded hadoop-common."
   },
   {
     "slug": "cockroachdb",
     "state": "held",
-    "measured": "2026-12-07",
-    "status": "STATUS 2026-12-07: HELD on 26.3.4. 26.3.6, 26.3.7, 26.4.1 and 26.4.2 binaries are built with go1.26.10, and\n  CVE-2026-97054 needs go >= 1.26.11. UNBLOCK on a release whose binary reports a fixed Go:\n  curl -sSL https://binaries.cockroachdb.com/cockroach-vX.Y.Z.linux-amd64.tgz \\\n    | tar -xzO --wildcards '*/cockroach' > /tmp/cr && go version /tmp/cr\nA source build is not feasible (Bazel-only codegen, cockroachdb/go runtime fork, no public tags\nfor newer lines). Ships upstream's per-arch binary, verified against its .sha256sum."
+    "measured": "2026-12-23",
+    "status": "STATUS 2026-12-23: HELD on 26.3.4. The newest binaries, 26.3.8 and 26.4.3, are built with go1.26.11 and fail the\n  gate on 5 stdlib CVEs fixed in go 1.26.12 (CVE-2026-97044, 97048, 97049, 97053 HIGH, 97047). They do clear\n  CVE-2026-97054, the earlier reason. UNBLOCK on a release whose binary reports go >= 1.26.12:\n  curl -sSL https://binaries.cockroachdb.com/cockroach-vX.Y.Z.linux-amd64.tgz \\\n    | tar -xzO --wildcards '*/cockroach' > /tmp/cr && go version /tmp/cr\nA source build is not feasible (Bazel-only codegen, cockroachdb/go runtime fork, no public tags\nfor newer lines). Ships upstream's per-arch binary, verified against its .sha256sum."
   },
   {
     "slug": "deno",
     "state": "held",
-    "measured": "2026-11-30",
-    "status": "STATUS 2026-11-30: BLOCKED and FROZEN at the published 2.9.7 (user decision 2026-10-14; Deno's\n  team joined Cloudflare and runtime work winds down; the tools/qw deno check caps at 2.9.7).\nThe release binary has no cargo-auditable data, so the recipe installs the tag's Cargo.lock for\nTrivy to scan. 2.9.7 holds 13 fixable, incl. zip 2.4.1 (CVE-2026-115905 CRITICAL), hickory\n0.25.2, rustls 0.23.40, rand 0.8.5/0.9.2, xxhash-rust 0.8.15. The hickory CNAME/compression and\nrustls bugs are reachable in a general runtime, so this is no VEX; hickory 0.26 is a breaking\nAPI change, so no cargo update. Unblock on a release past those floors: add its zip and\nCargo.lock sha256s, set BLOCKED=0, dispatch.\ndeno: the official upstream prebuilt binary (per-arch zip, pinned sha256), not the lagging Wolfi apk."
+    "measured": "2026-12-23",
+    "status": "STATUS 2026-11-30: BLOCKED and FROZEN at the published 2.9.7 (user decision 2026-10-14; Deno's\n  team joined Cloudflare and runtime work winds down; the tools/qw deno check caps at 2.9.7).\nRECHECK 2026-12-23: 2.9.10 is the newest; its lock still has zip 2.6.1 (CVE-2026-115905 CRITICAL, fixed 9.0.5) and hickory-resolver 0.25.2 (HIGH, fixed 0.26.2), both breaking moves. Held.\nThe release binary has no cargo-auditable data, so the recipe installs the tag's Cargo.lock for\nTrivy to scan. 2.9.7 holds 13 fixable, incl. zip 2.4.1 (CVE-2026-115905 CRITICAL), hickory\n0.25.2, rustls 0.23.40, rand 0.8.5/0.9.2, xxhash-rust 0.8.15. The hickory CNAME/compression and\nrustls bugs are reachable in a general runtime, so this is no VEX; hickory 0.26 is a breaking\nAPI change, so no cargo update. Unblock on a release past those floors: add its zip and\nCargo.lock sha256s, set BLOCKED=0, dispatch.\ndeno: the official upstream prebuilt binary (per-arch zip, pinned sha256), not the lagging Wolfi apk."
   },
   {
     "slug": "filebrowser",
@@ -26,14 +26,14 @@
   {
     "slug": "gotenberg",
     "state": "held",
-    "measured": "2026-11-11",
-    "status": "STATUS: BLOCKED 2026-09-26, long-term since 2026-11-11. The only gate finding is chromium\n  CVE-2026-13032 (CRITICAL), fixed in 149.0.7827.200. Public Wolfi chromium is frozen at\n  149.0.7827.53-r0 (no update since wolfi-dev/os #111720), prebuilt Chrome hides its libs, and\n  from-source Chromium is beyond free runners. UNBLOCK when a scannable chromium exists.\nGotenberg from source (cmd/gotenberg-chromium), Chromium variant only: Wolfi has no\nLibreOffice, so the /forms/libreoffice routes are absent. Latest only."
+    "measured": "2026-12-23",
+    "status": "STATUS: BLOCKED 2026-09-26, long-term since 2026-11-11. The only gate finding is chromium\n  CVE-2026-13032 (CRITICAL), fixed in 149.0.7827.200. Public Wolfi chromium is frozen at\n  149.0.7827.53-r0 (no update since wolfi-dev/os #111720), prebuilt Chrome hides its libs, and\n  from-source Chromium is beyond free runners. UNBLOCK when a scannable chromium exists.\nRECHECK 2026-12-23: 9.16.0 is out; public Wolfi chromium is still 149.0.7827.53-r0. Held.\nGotenberg from source (cmd/gotenberg-chromium), Chromium variant only: Wolfi has no\nLibreOffice, so the /forms/libreoffice routes are absent. Latest only."
   },
   {
     "slug": "jellyfin",
     "state": "held",
-    "measured": "2026-11-11",
-    "status": "STATUS: BLOCKED 2026-09-29, re-checked 2026-11-11 on 12.4. /usr/lib/jellyfin/libSkiaSharp.so\n  is a prebuilt NuGet binary (SkiaSharp.NativeAssets.Linux 3.119.4) that statically links\n  libjpeg-turbo 2.1.5.1, libpng, freetype, harfbuzz, webp and zlib where the scanner cannot\n  see them. Wolfi's apk carries the same blob and Wolfi has no Skia package.\n  UNBLOCK when Skia builds against system libraries, here or upstream.\nJellyfin from Wolfi's jellyfin and jellyfin-web apks, newest line only. Transcoding uses\nWolfi's software ffmpeg; hardware acceleration needs node GPU drivers."
+    "measured": "2026-12-23",
+    "status": "STATUS: BLOCKED 2026-09-29, re-checked 2026-11-11 on 12.4. /usr/lib/jellyfin/libSkiaSharp.so\n  is a prebuilt NuGet binary (SkiaSharp.NativeAssets.Linux 3.119.4) that statically links\n  libjpeg-turbo 2.1.5.1, libpng, freetype, harfbuzz, webp and zlib where the scanner cannot\n  see them. Wolfi's apk carries the same blob and Wolfi has no Skia package.\n  UNBLOCK when Skia builds against system libraries, here or upstream.\nRECHECK 2026-12-23: 12.4 is out (Wolfi 12.4-r1); the prebuilt Skia library is still not visible to a scanner. Held.\nJellyfin from Wolfi's jellyfin and jellyfin-web apks, newest line only. Transcoding uses\nWolfi's software ffmpeg; hardware acceleration needs node GPU drivers."
   },
   {
     "slug": "kavita",
@@ -44,8 +44,8 @@
   {
     "slug": "linkwarden",
     "state": "held",
-    "measured": "2026-11-17",
-    "status": "Linkwarden from the release tag (yarn 4 workspaces, prisma, Next.js build), latest only.\nThe worker drives Wolfi chromium through Playwright, and monolith is built with cargo auditable.\nHELD 2026-11-17: every archive format goes through Chromium, and public Wolfi chromium is frozen\n  at 149.0.7827.53-r0 with ~1600 fixable findings. Playwright's headless shell hides its libs:\n  rejected. Also open, solvable: tsx's bundled esbuild and 9 npm packages. Same wall as gotenberg."
+    "measured": "2026-12-23",
+    "status": "RECHECK 2026-12-23: 2.18.0 is out; public Wolfi chromium is still 149.0.7827.53-r0. Held.\nLinkwarden from the release tag (yarn 4 workspaces, prisma, Next.js build), latest only.\nThe worker drives Wolfi chromium through Playwright, and monolith is built with cargo auditable.\nHELD 2026-11-17: every archive format goes through Chromium, and public Wolfi chromium is frozen\n  at 149.0.7827.53-r0 with ~1600 fixable findings. Playwright's headless shell hides its libs:\n  rejected. Also open, solvable: tsx's bundled esbuild and 9 npm packages. Same wall as gotenberg."
   },
   {
     "slug": "ml-metadata-store-server",
@@ -54,16 +54,10 @@
     "status": "STATUS: BLOCKED 2026-10-20 on C/C++ libraries statically linked into the server, which the\nscanner cannot see. KFP v2 records every run in ML Metadata, so the kubeflow-pipelines chart\nis held on this too. Wolfi dropped the apk from its index on 2026-11-02, so unblocking needs a\nfrom-source build of upstream v1.21.0 (2026-06-09, newest).\n1.17.1 compiles in sqlite 3.39.2, zlib 1.2.12, gRPC 1.46.3, protobuf 3.21.9, mariadb\nconnector-c 3.0.8 and libpq from PostgreSQL 12.1 (zlib CVE-2022-37434, sqlite CVE-2025-6965,\nconnector/C CVE-2020-13249, gRPC CVE-2023-32731 among others); 1.21.0 still pins connector-c\n3.0.8 and PostgreSQL 12.1. Unblock when a release moves those, or with a bazel build that links\nWolfi's zlib, sqlite-libs, mariadb-connector-c and libpq via new_local_repository.\nThe CVE gate passes (it sees one Wolfi apk), so recheck-blocked skips it."
   },
   {
-    "slug": "node",
-    "state": "held",
-    "measured": "2026-12-23",
-    "status": "STATUS 2026-12-10: HELD (BLOCKED=1 since 2026-12-10, so its CVEs leave catalog totals as held; 2026-12-03 first held) on tar CVE-2026-140231 (npm's bundled tar 7.x; fixed only by da66090c in the tar 8\nrewrite, which npm has not adopted; images#186). CVE-2026-140230 is VEXed (73b352e0 is in our 2b84c67b backport).\nRe-checked 2026-12-10: unmet (npm 12.2.3 still requires tar ^7.5.22; newest 7.x is 7.5.24). node-gyp 13.2.0\nmoved to tar ^8.0.2. Re-checked 2026-12-16: still unmet. da66090c (OSV's 7.5.24 \"fix\") only adds src/next/; the\nadvisory names src/parse.ts, which it leaves unchanged, so a build from it fixes nothing npm runs. Unblocks on\na Wolfi npm that bundles tar >= 8, or a 7.x release whose src/parse.ts carries the backpressure fix.\nRe-checked 2026-12-23: still unmet (npm 12.2.3 requires tar ^7.5.22, newest 7.x is 7.5.24, tar 8.1.12 is newest). Next check in a week.\nnode: apko-runtime. Wolfi packages Node by MAJOR (nodejs-<major>); the tag is the FULL version\nWolfi currently resolves. __VER__ = full version (tag + label); __VERMAJOR__ = major."
-  },
-  {
     "slug": "quickwit",
     "state": "held",
-    "measured": "2026-11-30",
-    "status": "STATUS 2026-11-30: BLOCKED on thrift 0.17.0 (CVE-2026-43868, reachable through the parquet page\n  header decode, no VEX) and rustls 0.21.12 in the upstream lock; 0.9.3 still locks thrift 0.17.0.\n  main dropped it on 2026-11-11. UNBLOCK on the next release: set BLOCKED=0, bump, dispatch.\nquickwit-cli from the tag source with cargo; the React UI (nodejs-20 + yarn) is embedded. Newest only."
+    "measured": "2026-12-23",
+    "status": "STATUS 2026-11-30: BLOCKED on thrift 0.17.0 (CVE-2026-43868, reachable through the parquet page\n  header decode, no VEX) and rustls 0.21.12 in the upstream lock; 0.9.3 still locks thrift 0.17.0.\n  main dropped it on 2026-11-11. UNBLOCK on the next release: set BLOCKED=0, bump, dispatch.\nRECHECK 2026-12-23: 0.9.3 is the newest; main still locks rustls 0.21.12, rustls-webpki 0.101.7 (HIGH) and jsonwebtoken 9.3.1. Held.\nquickwit-cli from the tag source with cargo; the React UI (nodejs-20 + yarn) is embedded. Newest only."
   },
   {
     "slug": "spegel",
@@ -74,7 +68,7 @@
   {
     "slug": "xwiki",
     "state": "held",
-    "measured": "2026-11-11",
-    "status": "STATUS: BLOCKED 2026-10-14 on Solr 9.4.1 and the Jetty 10.0.26 client bundled in the XWiki WAR\n  (re-checked 2026-11-11 on 17.10.15 and 18.9.0: unchanged).\nUnswappable: solr-core 9.4.1 (3 HIGH, fixed in 9.10.1, which moves every solr and lucene jar),\n  jetty-http 10.0.26 (last 10.x; solrj's Http2SolrClient needs it at startup), opennlp-tools 1.9.5\n  (fixed only in 2.5.9). melange.yaml swaps close jackson, netty epoll, opennlp CRITICALs, jsoup,\n  junrar and logback; on unblock also move snappy-java to 1.1.10.9 and the OTel set to 1.67.0.\nThe recipe has never run in CI. UNBLOCK when a release ships Solr >= 9.10.1 with a fixed Jetty\n  client: set BLOCKED=0, bump VERSIONS and the WAR shas, re-scan, dispatch.\nxwiki: the official distribution WAR from maven.xwiki.org, exploded at /xwiki on Tomcat 10.1\n(Jakarta Servlet 5, as upstream's image) and openjdk-21. Lines: 17.10 LTS and 18.x stable."
+    "measured": "2026-12-23",
+    "status": "STATUS: BLOCKED 2026-10-14 on Solr 9.4.1 and the Jetty 10.0.26 client bundled in the XWiki WAR\n  (re-checked 2026-11-11 on 17.10.15 and 18.9.0: unchanged).\nRECHECK 2026-12-23: 17.10.16, 18.4.10 and 18.10.1 still bundle Solr 9.4.1 and Jetty 10.0.26. Held.\nUnswappable: solr-core 9.4.1 (3 HIGH, fixed in 9.10.1, which moves every solr and lucene jar),\n  jetty-http 10.0.26 (last 10.x; solrj's Http2SolrClient needs it at startup), opennlp-tools 1.9.5\n  (fixed only in 2.5.9). melange.yaml swaps close jackson, netty epoll, opennlp CRITICALs, jsoup,\n  junrar and logback; on unblock also move snappy-java to 1.1.10.9 and the OTel set to 1.67.0.\nThe recipe has never run in CI. UNBLOCK when a release ships Solr >= 9.10.1 with a fixed Jetty\n  client: set BLOCKED=0, bump VERSIONS and the WAR shas, re-scan, dispatch.\nxwiki: the official distribution WAR from maven.xwiki.org, exploded at /xwiki on Tomcat 10.1\n(Jakarta Servlet 5, as upstream's image) and openjdk-21. Lines: 17.10 LTS and 18.x stable."
   }
 ]

@@ -1,23 +1,21 @@
-# Build stage: uv resolves and installs into a project venv, fast.
+# Build stage: uv resolves and installs into /app/.venv, fast.
 FROM ghcr.io/quenchworks/images/uv:0.14.0 AS build
-USER root
 WORKDIR /app
-ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
-    UV_COMPILE_BYTECODE=1 \
-    UV_CACHE_DIR=/tmp/uv
+ENV UV_COMPILE_BYTECODE=1
 
 COPY pyproject.toml uv.lock ./
 RUN ["uv", "sync", "--frozen", "--no-install-project", "--no-dev"]
 COPY . .
 RUN ["uv", "sync", "--frozen", "--no-dev"]
 
-# Runtime stage: copy the venv + app onto a clean python base, nonroot.
-FROM ghcr.io/quenchworks/images/python:3.15.3 AS runtime
+# Runtime stage: the app and its venv on a clean python base, nonroot.
+# The uv and poetry images carry Python 3.13, so the runtime must be 3.13 too.
+FROM ghcr.io/quenchworks/images/python:3.13.18 AS runtime
 WORKDIR /app
-ENV PATH="/opt/venv/bin:$PATH" \
+ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
-COPY --from=build /opt/venv /opt/venv
 COPY --from=build /app /app
 USER 1001
 EXPOSE 8000
-CMD ["python", "-m", "app"]
+ENTRYPOINT ["python"]
+CMD ["-m", "app"]

@@ -63,7 +63,7 @@ ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 </Steps>
 
 <Notice type="tip">
-Con BuildKit puedes mantener caliente la caché del repositorio local entre construcciones con un montaje de caché, en lugar de volver a descargar las dependencias cada vez. Para Maven: `RUN --mount=type=cache,target=/root/.m2 mvn -B package -DskipTests`. Para Gradle, monta `/home/gradle/.gradle`. El montaje de caché es solo de tiempo de construcción y no acaba en la imagen.
+Con BuildKit puedes conservar la caché de dependencias entre construcciones. El montaje debe pertenecer al uid 1001, el usuario con el que corre la construcción. Para Maven: `RUN --mount=type=cache,uid=1001,gid=1001,target=/home/nonroot/.m2 ["mvn", "-B", "package", "-DskipTests"]`. Para Gradle, monta `/tmp/.gradle`. La caché nunca acaba en la imagen.
 </Notice>
 
 <Notice type="warning">

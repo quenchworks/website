@@ -1,11 +1,7 @@
-# Build stage: fetch deps and assemble a prod mix release.
+# Build stage: mix assembles a release with the BEAM inside it.
 FROM ghcr.io/quenchworks/images/elixir:1.19.7 AS build
-USER root
 WORKDIR /app
-ENV MIX_ENV=prod \
-    MIX_HOME=/tmp/mix \
-    HEX_HOME=/tmp/hex
-
+ENV MIX_ENV=prod
 RUN ["mix", "local.hex", "--force"]
 RUN ["mix", "local.rebar", "--force"]
 COPY mix.exs mix.lock ./
@@ -14,11 +10,12 @@ RUN ["mix", "deps.compile"]
 COPY . .
 RUN ["mix", "release"]
 
-# Runtime stage: copy the self-contained release onto a clean elixir base.
+# Runtime stage: only the release, nonroot. Its start script needs the small shell this image carries.
 FROM ghcr.io/quenchworks/images/elixir:1.19.7 AS runtime
 WORKDIR /app
-ENV HOME=/tmp
+ENV RELEASE_TMP=/tmp
 COPY --from=build /app/_build/prod/rel/app ./
 USER 1001
 EXPOSE 4000
-CMD ["bin/app", "start"]
+ENTRYPOINT ["bin/app"]
+CMD ["start"]

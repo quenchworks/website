@@ -14,58 +14,57 @@ These build on `ghcr.io/quenchworks/images/python:3.13`. For dependency resoluti
 <Tabs>
 <Tab label="pip">
 ```dockerfile
-# Build stage: build a venv with everything installed into it.
-FROM ghcr.io/quenchworks/images/python:3.13 AS build
+# Build stage: a venv with every dependency installed into it.
+FROM ghcr.io/quenchworks/images/python:3.14 AS build
 WORKDIR /app
-ENV VIRTUAL_ENV=/opt/venv \
-    PATH="/opt/venv/bin:$PATH"
+ENV PATH="/app/.venv/bin:$PATH"
 
-RUN ["python", "-m", "venv", "/opt/venv"]
+RUN ["python3", "-m", "venv", "/app/.venv"]
 COPY requirements.txt ./
 RUN ["pip", "install", "--no-cache-dir", "-r", "requirements.txt"]
 COPY . .
 
-# Runtime stage: copy the venv onto a clean python base, run nonroot.
-FROM ghcr.io/quenchworks/images/python:3.13 AS runtime
+# Runtime stage: the app and its venv on a clean python base, nonroot.
+# Same Python line and same path as the build stage: a venv does not move.
+FROM ghcr.io/quenchworks/images/python:3.14 AS runtime
 WORKDIR /app
-ENV VIRTUAL_ENV=/opt/venv \
-    PATH="/opt/venv/bin:$PATH" \
+ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
-COPY --from=build /opt/venv /opt/venv
 COPY --from=build /app /app
 USER 1001
 EXPOSE 8000
-CMD ["python", "-m", "app"]
+ENTRYPOINT ["python"]
+CMD ["-m", "app"]
 ```
 </Tab>
 <Tab label="uv">
 ```dockerfile
-# Build stage: uv resolves and installs into a project venv, fast.
-FROM ghcr.io/quenchworks/images/uv:0.11 AS build
+# Build stage: uv resolves and installs into /app/.venv, fast.
+FROM ghcr.io/quenchworks/images/uv:VERSION AS build
 WORKDIR /app
-ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
-    UV_COMPILE_BYTECODE=1
+ENV UV_COMPILE_BYTECODE=1
 
-# Install dependencies first (cached) from the lockfile, then the project.
 COPY pyproject.toml uv.lock ./
 RUN ["uv", "sync", "--frozen", "--no-install-project", "--no-dev"]
 COPY . .
 RUN ["uv", "sync", "--frozen", "--no-dev"]
 
+# Runtime stage: the app and its venv on a clean python base, nonroot.
+# The uv and poetry images carry Python 3.13, so the runtime must be 3.13 too.
 FROM ghcr.io/quenchworks/images/python:3.13 AS runtime
 WORKDIR /app
-ENV PATH="/opt/venv/bin:$PATH" \
+ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
-COPY --from=build /opt/venv /opt/venv
 COPY --from=build /app /app
 USER 1001
 EXPOSE 8000
-CMD ["python", "-m", "app"]
+ENTRYPOINT ["python"]
+CMD ["-m", "app"]
 ```
 </Tab>
 <Tab label="poetry">
 ```dockerfile
-# Build stage: Poetry installs into a venv at a known path.
+# Build stage: Poetry installs into /app/.venv.
 FROM ghcr.io/quenchworks/images/poetry:2 AS build
 WORKDIR /app
 ENV POETRY_VIRTUALENVS_IN_PROJECT=true \
@@ -76,15 +75,17 @@ RUN ["poetry", "install", "--only", "main", "--no-root"]
 COPY . .
 RUN ["poetry", "install", "--only", "main"]
 
+# Runtime stage: the app and its venv on a clean python base, nonroot.
+# The uv and poetry images carry Python 3.13, so the runtime must be 3.13 too.
 FROM ghcr.io/quenchworks/images/python:3.13 AS runtime
 WORKDIR /app
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
-COPY --from=build /app/.venv /app/.venv
 COPY --from=build /app /app
 USER 1001
 EXPOSE 8000
-CMD ["python", "-m", "app"]
+ENTRYPOINT ["python"]
+CMD ["-m", "app"]
 ```
 </Tab>
 </Tabs>
