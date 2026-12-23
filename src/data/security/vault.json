@@ -3,15 +3,34 @@
   "version": "2.2.3",
   "tag": "ghcr.io/quenchworks/images/vault:2.2.3",
   "critical": 0,
-  "high": 0,
+  "high": 1,
   "medium": 1,
   "low": 0,
   "unknown": 0,
-  "total": 1,
+  "total": 2,
   "fixable": 0,
-  "grade": "C",
-  "score": 96,
+  "grade": "D",
+  "score": 86,
   "cves": [
+    {
+      "id": "CVE-2026-86600",
+      "severity": "HIGH",
+      "pkg": "github.com/snowflakedb/gosnowflake",
+      "installed": "v1.19.0",
+      "fixed": null,
+      "title": "Snowflake drivers: Workload identity attestation generated before login host validation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-86600",
+      "desc": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitation requires WORKLOAD_IDENTITY authentication on a workload that already has an ambient cloud identi…",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N",
+        "score": 8.2
+      },
+      "modified": "2026-09-10",
+      "targets": [
+        "usr/bin/vault"
+      ]
+    },
     {
       "id": "CVE-2026-86597",
       "severity": "MEDIUM",
@@ -37,15 +56,34 @@
       "version": "2.2.3",
       "tag": "ghcr.io/quenchworks/images/vault:2.2.3",
       "critical": 0,
-      "high": 0,
+      "high": 1,
       "medium": 1,
       "low": 0,
       "unknown": 0,
-      "total": 1,
+      "total": 2,
       "fixable": 0,
-      "grade": "C",
-      "score": 96,
+      "grade": "D",
+      "score": 86,
       "cves": [
+        {
+          "id": "CVE-2026-86600",
+          "severity": "HIGH",
+          "pkg": "github.com/snowflakedb/gosnowflake",
+          "installed": "v1.19.0",
+          "fixed": null,
+          "title": "Snowflake drivers: Workload identity attestation generated before login host validation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-86600",
+          "desc": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitation requires WORKLOAD_IDENTITY authentication on a workload that already has an ambient cloud identi…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N",
+            "score": 8.2
+          },
+          "modified": "2026-09-10",
+          "targets": [
+            "usr/bin/vault"
+          ]
+        },
         {
           "id": "CVE-2026-86597",
           "severity": "MEDIUM",
@@ -71,15 +109,34 @@
       "version": "2.1.2",
       "tag": "ghcr.io/quenchworks/images/vault:2.1.2",
       "critical": 0,
-      "high": 0,
+      "high": 1,
       "medium": 1,
       "low": 0,
       "unknown": 0,
-      "total": 1,
+      "total": 2,
       "fixable": 0,
-      "grade": "C",
-      "score": 96,
+      "grade": "D",
+      "score": 86,
       "cves": [
+        {
+          "id": "CVE-2026-86600",
+          "severity": "HIGH",
+          "pkg": "github.com/snowflakedb/gosnowflake",
+          "installed": "v1.19.0",
+          "fixed": null,
+          "title": "Snowflake drivers: Workload identity attestation generated before login host validation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-86600",
+          "desc": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitation requires WORKLOAD_IDENTITY authentication on a workload that already has an ambient cloud identi…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N",
+            "score": 8.2
+          },
+          "modified": "2026-09-10",
+          "targets": [
+            "usr/bin/vault"
+          ]
+        },
         {
           "id": "CVE-2026-86597",
           "severity": "MEDIUM",
@@ -105,14 +162,14 @@
       "version": "2.0.4",
       "tag": "ghcr.io/quenchworks/images/vault:2.0.4",
       "critical": 1,
-      "high": 0,
+      "high": 1,
       "medium": 1,
       "low": 0,
       "unknown": 0,
-      "total": 2,
+      "total": 3,
       "fixable": 1,
       "grade": "F",
-      "score": 66,
+      "score": 56,
       "cves": [
         {
           "id": "CVE-2026-37236",
@@ -129,6 +186,25 @@
             "score": 9.8
           },
           "modified": "2026-09-08",
+          "targets": [
+            "usr/bin/vault"
+          ]
+        },
+        {
+          "id": "CVE-2026-86600",
+          "severity": "HIGH",
+          "pkg": "github.com/snowflakedb/gosnowflake",
+          "installed": "v1.19.0",
+          "fixed": null,
+          "title": "Snowflake drivers: Workload identity attestation generated before login host validation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-86600",
+          "desc": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitation requires WORKLOAD_IDENTITY authentication on a workload that already has an ambient cloud identi…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N",
+            "score": 8.2
+          },
+          "modified": "2026-09-10",
           "targets": [
             "usr/bin/vault"
           ]

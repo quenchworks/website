@@ -32,14 +32,53 @@
       "tag": "ghcr.io/quenchworks/images/airflow:3.3.2",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 2,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 2,
+      "fixable": 2,
+      "grade": "C",
+      "score": 82,
+      "cves": [
+        {
+          "id": "CVE-2026-107474",
+          "severity": "MEDIUM",
+          "pkg": "apache-airflow",
+          "installed": "3.3.2",
+          "fixed": "3.4.0",
+          "title": "Apache Airflow connections API exposes Apprise configuration credentials",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-107474",
+          "desc": "The Apache Airflow connections API did not mask the apprise provider's `config` connection extra, which can embed notification-service credentials. A user with permission to read connections could retrieve it in cleartext, although Airflow 3 treats connection credentials as write-only.\n\nUsers are advised to upgrade to apache-airflow 3.4.0 or later. Airflow 2.x is also affected; Airflow 2 has reached end of life and will not receive a fix, so Airflow 2 users should upgrade to Apache Airflow 3.4.0 or later.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+            "score": 6.5
+          },
+          "modified": "2026-11-12",
+          "targets": [
+            "Python"
+          ]
+        },
+        {
+          "id": "CVE-2026-107474",
+          "severity": "MEDIUM",
+          "pkg": "apache-airflow-core",
+          "installed": "3.3.2",
+          "fixed": "3.4.0",
+          "title": "Apache Airflow connections API exposes Apprise configuration credentials",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-107474",
+          "desc": "The Apache Airflow connections API did not mask the apprise provider's `config` connection extra, which can embed notification-service credentials. A user with permission to read connections could retrieve it in cleartext, although Airflow 3 treats connection credentials as write-only.\n\nUsers are advised to upgrade to apache-airflow 3.4.0 or later. Airflow 2.x is also affected; Airflow 2 has reached end of life and will not receive a fix, so Airflow 2 users should upgrade to Apache Airflow 3.4.0 or later.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+            "score": 6.5
+          },
+          "modified": "2026-11-12",
+          "targets": [
+            "Python"
+          ]
+        }
+      ]
     }
   ]
 }
