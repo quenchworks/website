@@ -159,6 +159,32 @@
     }
   },
   {
+    "slug": "argo-rollouts",
+    "path": "vex/argo-rollouts/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/argo-rollouts/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-37236"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway@v1.16.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The flaw is the X-HTTP-Method-Override handling in ServeMux.ServeHTTP (runtime/mux.go:222 in v1.16.0). Measured 2026-12-23 on the published linux/amd64 image, version 1.10.2 and 1.11.0: usr/bin/rollouts-controller lists grpc-gateway v1.16.0 as a dependency, but its function table holds neither runtime.(*ServeMux).ServeHTTP nor runtime.NewServeMux, so the Go linker dropped the mux and no request can reach it. The build fails if the function is ever linked (guard step in melange.yaml). There is no fixed v1 release. Revisit if the binary starts to serve a v1 gateway."
+        }
+      ]
+    }
+  },
+  {
     "slug": "argo-workflows",
     "path": "vex/argo-workflows/2026-11-11",
     "doc": {
@@ -479,6 +505,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy in the audiobookshelf tree is not the npm release 7.5.24: apps/audiobookshelf/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 (this CVE added 2026-12-08 from its OSV record, which lists the same commit) with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "bazarr",
+    "path": "vex/bazarr/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/bazarr/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-85394"
+          },
+          "products": [
+            {
+              "@id": "pkg:pypi/python-jose@3.5.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw lets a DER-encoded public key serve as an HMAC secret, so a forged HS256 token passes when the caller does not restrict algorithms. Verified 2026-12-23 by grep over every Python file of the published 1.6.3 image: bazarr/app/oidc.py is the only code outside the library that imports jose. It rejects any token whose alg is not in _SIGNING_ALGORITHMS (oidc.py:29, RS256 to ES512, no HS*) at oidc.py:148 and passes only that one algorithm to jwt.decode at oidc.py:157, so the HMAC path never runs. The build fails if another module imports jose or an HS algorithm is added (guard in melange.yaml). There is no fixed python-jose release."
         }
       ]
     }
@@ -4842,6 +4894,32 @@
     }
   },
   {
+    "slug": "hubble-ui-backend",
+    "path": "vex/hubble-ui-backend/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/hubble-ui-backend/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-37236"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway@v1.16.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The flaw is the X-HTTP-Method-Override handling in ServeMux.ServeHTTP (runtime/mux.go:222 in v1.16.0). Measured 2026-12-23 on the published linux/amd64 image, version 0.13.7: usr/bin/hubble-ui-backend lists grpc-gateway v1.16.0 as a dependency, but its function table holds neither runtime.(*ServeMux).ServeHTTP nor runtime.NewServeMux, so the Go linker dropped the mux and no request can reach it. The build fails if the function is ever linked (guard step in melange.yaml). There is no fixed v1 release. Revisit if the binary starts to serve a v1 gateway."
+        }
+      ]
+    }
+  },
+  {
     "slug": "ingress-nginx",
     "path": "vex/ingress-nginx/2026-12-10",
     "doc": {
@@ -5256,6 +5334,136 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Measured 2026-11-09 on a local build of keycloak 26.7.5. The image ships lib/lib/main/com.microsoft.sqlserver.mssql-jdbc-13.2.1.jre11.jar, whose sha1 (406aa00b60c1b30e1bb02e469530dd2e21f2eace) is identical to Maven Central's mssql-jdbc 13.2.1.jre11 artifact. GHSA-m494-w24q-6f7w names 13.2.1.jre11 as the fixed release of the 13.2 line (>= 13.2.0.jre11, < 13.2.1.jre11). Trivy reads the jar's Bundle-Version and pom.properties version, 13.2.1 without the .jre11 qualifier, and so does not match it against the qualified fixed versions; the code that ships is the fixed release. The jar is kept, not deleted, because kc.sh build (the custom-provider flow) needs every jar in the Quarkus application model; the --db=postgres build never loads the SQL Server driver at runtime."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kfp-api-server",
+    "path": "vex/kfp-api-server/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kfp-api-server/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-37236"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway@v1.16.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The flaw is the X-HTTP-Method-Override handling in ServeMux.ServeHTTP (runtime/mux.go:222 in v1.16.0). Measured 2026-12-23 on the published linux/amd64 image, version 2.18.3: usr/bin/apiserver lists grpc-gateway v1.16.0 as a dependency, but its function table holds neither runtime.(*ServeMux).ServeHTTP nor runtime.NewServeMux, so the Go linker dropped the mux and no request can reach it. The build fails if the function is ever linked (guard step in melange.yaml). There is no fixed v1 release. Revisit if the binary starts to serve a v1 gateway."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kfp-driver",
+    "path": "vex/kfp-driver/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kfp-driver/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-37236"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway@v1.16.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The flaw is the X-HTTP-Method-Override handling in ServeMux.ServeHTTP (runtime/mux.go:222 in v1.16.0). Measured 2026-12-23 on the published linux/amd64 image, version 2.18.3: usr/bin/driver lists grpc-gateway v1.16.0 as a dependency, but its function table holds neither runtime.(*ServeMux).ServeHTTP nor runtime.NewServeMux, so the Go linker dropped the mux and no request can reach it. The build fails if the function is ever linked (guard step in melange.yaml). There is no fixed v1 release. Revisit if the binary starts to serve a v1 gateway."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kfp-launcher",
+    "path": "vex/kfp-launcher/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kfp-launcher/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-37236"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway@v1.16.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The flaw is the X-HTTP-Method-Override handling in ServeMux.ServeHTTP (runtime/mux.go:222 in v1.16.0). Measured 2026-12-23 on the published linux/amd64 image, version 2.18.3: usr/bin/launcher-v2 lists grpc-gateway v1.16.0 as a dependency, but its function table holds neither runtime.(*ServeMux).ServeHTTP nor runtime.NewServeMux, so the Go linker dropped the mux and no request can reach it. The build fails if the function is ever linked (guard step in melange.yaml). There is no fixed v1 release. Revisit if the binary starts to serve a v1 gateway."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kfp-persistence-agent",
+    "path": "vex/kfp-persistence-agent/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kfp-persistence-agent/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-37236"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway@v1.16.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The flaw is the X-HTTP-Method-Override handling in ServeMux.ServeHTTP (runtime/mux.go:222 in v1.16.0). Measured 2026-12-23 on the published linux/amd64 image, version 2.18.3: usr/bin/persistence_agent lists grpc-gateway v1.16.0 as a dependency, but its function table holds neither runtime.(*ServeMux).ServeHTTP nor runtime.NewServeMux, so the Go linker dropped the mux and no request can reach it. The build fails if the function is ever linked (guard step in melange.yaml). There is no fixed v1 release. Revisit if the binary starts to serve a v1 gateway."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kfp-scheduled-workflow-controller",
+    "path": "vex/kfp-scheduled-workflow-controller/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kfp-scheduled-workflow-controller/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-37236"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway@v1.16.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The flaw is the X-HTTP-Method-Override handling in ServeMux.ServeHTTP (runtime/mux.go:222 in v1.16.0). Measured 2026-12-23 on the published linux/amd64 image, version 2.18.3: usr/bin/controller lists grpc-gateway v1.16.0 as a dependency, but its function table holds neither runtime.(*ServeMux).ServeHTTP nor runtime.NewServeMux, so the Go linker dropped the mux and no request can reach it. The build fails if the function is ever linked (guard step in melange.yaml). There is no fixed v1 release. Revisit if the binary starts to serve a v1 gateway."
         }
       ]
     }
@@ -9867,6 +10075,45 @@
     }
   },
   {
+    "slug": "suricata",
+    "path": "vex/suricata/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/suricata/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2019-25010"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/failure@0.1.8"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is type confusion when a type implements the hidden method __private_get_type_id__ of the Fail trait by hand and an error is then downcast. The advisory says that types which derive Fail are not affected. Verified 2026-12-23 by grep over every Rust source file of the 7.0.17, 8.0.8 and 8.0.9 release tarballs: failure 0.1.8 is used by the vendored bendy crate only, whose error types all use #[derive(Fail)] (vendor/bendy/src/encoding/error.rs:8, decoding/error.rs:19, state_tracker/structure_error.rs:14), and no source file outside the failure crate mentions __private_get_type_id__. The build fails if one ever does (guard in melange.yaml). The crate is no longer maintained and has no fixed release."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2020-25575"
+          },
+          "products": [
+            {
+              "@id": "pkg:cargo/failure@0.1.8"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is type confusion when a type implements the hidden method __private_get_type_id__ of the Fail trait by hand and an error is then downcast. The advisory says that types which derive Fail are not affected. Verified 2026-12-23 by grep over every Rust source file of the 7.0.17, 8.0.8 and 8.0.9 release tarballs: failure 0.1.8 is used by the vendored bendy crate only, whose error types all use #[derive(Fail)] (vendor/bendy/src/encoding/error.rs:8, decoding/error.rs:19, state_tracker/structure_error.rs:14), and no source file outside the failure crate mentions __private_get_type_id__. The build fails if one ever does (guard in melange.yaml). The crate is no longer maintained and has no fixed release."
+        }
+      ]
+    }
+  },
+  {
     "slug": "telegraf",
     "path": "vex/telegraf/2026-11-11",
     "doc": {
@@ -11382,6 +11629,32 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "CVE-2012-5783 is commons-httpclient 3.1's TLS socket factory not checking the server hostname against the certificate. In ZAP 2.17.0 only the legacy sender uses it: org.parosproxy.paros.network.HttpSender defaults to HttpSenderParos (commons-httpclient) and exposes setImpl (zaproxy zap/src/main/java/org/parosproxy/paros/network/HttpSender.java:165-182, tag v2.17.0). The bundled network add-on (plugin/network-beta-0.25.0.zap) replaces it on start with its own httpclient5-based sender (zap-extensions addOns/network/src/main/java/org/zaproxy/addon/network/ExtensionNetwork.java:254, HttpSender.setImpl(httpSenderNetwork), tag network-v0.25.0), so requests do not go through the vulnerable factory. Verified on 2026-11-22 by reading both files at those tags, and on every build by the smoke test, which requires the running daemon to serve the network add-on's API component. The deprecated Paros path also trusts every certificate on purpose, as an attack proxy must reach targets with any certificate (SSLConnector.java:271, RelaxedX509TrustManager). The melange recipe fails the build if a release stops bundling the network add-on. The only fixed line is the httpclient 4.x rewrite, which ZAP's core API still depends on."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "zitadel",
+    "path": "vex/zitadel/2026-12-23",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/zitadel/2026-12-23",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-23T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-37236"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway@v1.16.0"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The flaw is the X-HTTP-Method-Override handling in ServeMux.ServeHTTP (runtime/mux.go:222 in v1.16.0). Measured 2026-12-23 on the published linux/amd64 image, version 4.21.0, 4.22.0, 4.22.1 and 4.23.2: usr/bin/zitadel lists grpc-gateway v1.16.0 as a dependency, but its function table holds neither runtime.(*ServeMux).ServeHTTP nor runtime.NewServeMux, so the Go linker dropped the mux and no request can reach it. The build fails if the function is ever linked (guard step in melange.yaml). There is no fixed v1 release. Revisit if the binary starts to serve a v1 gateway."
         }
       ]
     }

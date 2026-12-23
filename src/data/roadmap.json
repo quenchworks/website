@@ -51,14 +51,6 @@
     "cleanAlternative": "Kafka or Pulsar (Apache-2.0), both already shipped."
   },
   {
-    "name": "nats-stack",
-    "category": "Stacks",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "NATS with JetStream, the controller that manages streams and consumers as Kubernetes resources, and the Prometheus exporter, in one install. Every component already has a QuenchWorks chart, so no new image. Added 2026-12-23."
-  },
-  {
     "name": "Consul",
     "category": "Coordination & mesh",
     "license": "BUSL-1.1",
@@ -502,6 +494,14 @@
     "licenseClean": "clean",
     "priority": "planned",
     "note": "Kubeflow Spark operator: SparkApplication and ScheduledSparkApplication resources. v2.6.0, Go. Added 2026-11-13 (operators track). Held 2026-11-14: the operator image must carry the Spark distribution (it runs spark-submit), and our Spark build is a long Maven build whose package other recipes cannot reuse yet. Re-checked 2026-12-16 (v2.6.1, built on Spark 4.2.1): Wolfi now packages spark-4.1 (4.1.2), but it scans with 62 fixable findings (jackson-databind 2.12, 2.19 and 2.21, netty 4.2.13, guava, lz4-java) and is a minor line behind, so it is no shortcut."
+  },
+  {
+    "name": "package-registry-stack",
+    "category": "Stacks",
+    "license": "Per component (all OSI)",
+    "licenseClean": "clean",
+    "priority": "next",
+    "note": "Private package registries for builds: Verdaccio (npm), Athens (Go modules), pypiserver (Python) and Reposilite (Maven) in one install. Every component already has a QuenchWorks chart, so no new image. Added 2026-12-23."
   },
   {
     "name": "Team Chat Stack",
