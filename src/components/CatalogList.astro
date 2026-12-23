@@ -59,7 +59,6 @@ const isHeldTab = tab === 'held';
 const isImages = kind === 'images';
 const noun = isImages ? 'images' : 'charts';
 const inputId = isImages ? 'image-search' : 'chart-search';
-const listboxId = `${inputId}-suggest`;
 
 // Keep links in the active locale: detail cards -> /<lang>/<noun>/<slug>, and the
 // pager base -> /<lang>/<base>. The client renderer gets the prefix via a data attr.
@@ -164,9 +163,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     <circle cx="11" cy="11" r="7"></circle>
     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
   </svg>
-  {/* ARIA 1.2 combobox: the input owns the popup, the popup is a listbox of
-      options, and the highlighted option is pointed at by aria-activedescendant
-      (set by the script) so DOM focus never leaves the input. */}
+  {/* no suggestions here: the list below is already the filtered result */}
   <input
     id={inputId}
     type="search"
@@ -175,23 +172,9 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     autocorrect="off"
     autocapitalize="off"
     spellcheck={false}
-    role="combobox"
-    aria-expanded="false"
-    aria-controls={listboxId}
-    aria-autocomplete="list"
+    aria-controls="filter-grid"
     class="w-full rounded-lg border border-line bg-graphite py-3 ps-10 pe-4 text-base text-paper placeholder:text-ash"
   />
-  {/* Suggestions popup. Options are real <a href> (middle-click / open-in-new-tab
-      still work) carrying role="option" + tabindex="-1", so they are exposed as
-      listbox options rather than as a second tab stop. Border + tonal step for
-      separation, never a shadow (DESIGN.md, The Border-Not-Shadow Rule). */}
-  <div
-    id={listboxId}
-    role="listbox"
-    aria-label={t('catalog.list.suggestions')}
-    class="absolute inset-x-0 top-full z-30 mt-2 hidden max-h-80 overflow-y-auto rounded-xl border border-line bg-graphite p-1.5"
-  >
-  </div>
 </div>
 
 <div class="mb-5 mt-4 flex flex-wrap gap-2" role="group" aria-label={isImages ? t('catalog.list.filterImages') : t('catalog.list.filterCharts')}>
@@ -282,17 +265,11 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   data-result-many={t('catalog.list.resultMany')}
   data-prev-page={t('a11y.prevPage')}
   data-next-page={t('a11y.nextPage')}
-  data-suggest={`/suggest/${lang}.json`}
-  data-image-base={localizeUrl(lang, '/images')}
-  data-chart-base={localizeUrl(lang, '/charts')}
-  data-type-images={t('catalog.list.typeImages')}
-  data-type-charts={t('catalog.list.typeCharts')}
   set:html={JSON.stringify(dataset)}
 />
 
 <script>
   import { esc, rowHTML, type CatalogEntry as Entry, type RowStrings } from '../lib/catalog-row';
-  import { attachSuggest } from '../lib/suggest-box';
   import { byMatch, suggestScore } from '../data/suggest';
 
   const dataEl = document.getElementById('catalog-data');
@@ -573,12 +550,8 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     const state: UrlState = { q: '', kind: 'all', filter: 'all', page: 1, sort: '' };
     syncControls(state);
     apply();
-    closeSuggest();
     writeURL(state, 'push');
   });
-
-  // Suggestions sit on top of the filter: typing still filters the list, and picking one opens that page.
-  const closeSuggest = search && dataEl ? attachSuggest(search, dataEl, isImages ? 0 : 1) : () => {};
 
   // Typing is a `replaceState` (debounced, so keystrokes don't flood history);
   // picking a button/select/page link above is a discrete `pushState` -- one
@@ -614,9 +587,6 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   window.addEventListener('popstate', () => {
     syncControls(stateFromURL());
     apply();
-    // syncControls writes search.value directly (no input event), so the popup
-    // would otherwise keep suggestions for the query we just navigated away from.
-    closeSuggest();
   });
 
   // Deep link on first load: adopt whatever q/status/cves/category/page the

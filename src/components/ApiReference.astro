@@ -32,7 +32,6 @@ const tr = (k: keyof typeof c.T) => c.T[k];
   <!-- Chrome (heading + links) inherits the page dir; the Swagger widget itself
        is forced LTR below so paths, methods, and JSON never mirror in Arabic. -->
   <main class="mx-auto max-w-7xl px-5 py-16">
-    <p class="font-mono text-xs uppercase tracking-widest text-ash">{tr('eyebrow')}</p>
     <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{tr('title')}</h1>
     <p class="mt-6 max-w-2xl leading-relaxed text-ash">{tr('intro')}</p>
 
@@ -78,6 +77,8 @@ const tr = (k: keyof typeof c.T) => c.T[k];
         docExpansion: 'list',
         defaultModelsExpandDepth: 0,
         syntaxHighlight: { activated: true, theme: 'agate' },
+        // Swagger UI leaves its server menu without a name
+        onComplete: () => document.querySelectorAll('#swagger select:not([aria-label])').forEach((s) => s.setAttribute('aria-label', 'Server')),
       });
     });
   </script>
