@@ -2,8 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import { productLabel, type VexEntry } from '../data/vex';
-import { images } from '../data/images';
+import { productLabel, type VexEntry, type VexStatement } from '../data/vex';
+import { canonicalVersions, images } from '../data/images';
+import { cveInfo } from '../data/cves';
+import CveDetail from './CveDetail.astro';
+import security from '../data/security.json';
 import { useTranslations, localizeUrl, type Lang } from '../i18n/ui';
 
 const { lang, e } = Astro.props as { lang: Lang; e: VexEntry };
@@ -13,7 +16,24 @@ const l = (p: string) => localizeUrl(lang, p);
 const tr = (key: string, raw: string) => (t(key as any) ?? raw.replaceAll('_', ' '));
 const n = e.statements.length;
 // a VEX record can exist for an image that is not in the catalog (yet)
-const hasImage = images.some((i) => i.slug === e.slug);
+const image = images.find((i) => i.slug === e.slug);
+const hasImage = !!image;
+const pkgOf = (s: VexStatement) => [...new Set(s.products.map((p) => productLabel(p['@id'])))].join(', ');
+const about = (s: VexStatement) => cveInfo.get(s.vulnerability.name);
+const stillOpen = (id: string) => (security as unknown as Record<string, { cves?: { id: string; pkg: string; installed?: string }[] }>)[e.slug]?.cves?.find((c) => c.id === id);
+// Statements about one package often open with the same evidence: that part is printed once, above them.
+const sentences = (s: VexStatement) => (s.impact_statement ?? '').split(/(?<=[.;]) (?=[A-Z])/);
+const groups = [...Map.groupBy(e.statements, (s) => `${pkgOf(s)}|${s.status}|${s.justification}|${sentences(s)[0]}`).values()].map((list) => {
+  const texts = list.map(sentences);
+  let same = 0;
+  while (list.length > 1 && texts[0][same] && texts.every((x) => x[same] === texts[0][same])) same++;
+  return { pkg: pkgOf(list[0]), shared: texts[0].slice(0, same).join(' '), items: list.map((s, i) => ({ s, text: texts[i].slice(same).join(' '), open: stillOpen(s.vulnerability.name) })) };
+});
+const openCount = groups.flatMap((g) => g.items).filter((x) => x.open).length;
+const newest = image && canonicalVersions(image.versions)[0]?.version;
+const use = newest && `curl -fsSL https://quench-works.com/${e.path} -o ${e.slug}.vex.json
+trivy image --detection-priority comprehensive \\
+  --vex ${e.slug}.vex.json ghcr.io/quenchworks/images/${e.slug}:${newest}`;
 ---
 
 <Base title={t('vex.metaTitle').replace('{name}', e.name)} description={t('vex.detailDesc').replace('{name}', e.name)}>
@@ -23,34 +43,70 @@ const hasImage = images.some((i) => i.slug === e.slug);
       <a href={l('/vex/')} class="transition-colors duration-200 hover:text-paper">VEX</a>
       <span class="text-line" aria-hidden="true"> / </span>{e.name}
     </p>
-    <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{e.name}</h1>
+    <h1 class="mt-3 text-4xl leading-none sm:text-6xl">{e.name}</h1>
     <p class="mt-4 leading-relaxed text-ash">
       <span class="tabular-nums">{n}</span> {n === 1 ? t('vex.statement') : t('vex.statements')}, {t('vex.issued')} <time datetime={e.date} class="tabular-nums">{e.date}</time>.
-      {t('vex.detailIntro')}
+      {t('vex.detailIntro')} {t('vex.versions')} <a class="plain-link" href={l('/security')}>{t('vex.toSecurity')}</a>
     </p>
+    {openCount > 0 && <p class="mt-3 font-semibold text-amber-400">{t('vex.someOpen').replace('{n}', String(openCount))}</p>}
     <div class="mt-6 flex flex-wrap gap-2 font-mono text-xs uppercase tracking-widest">
-      {hasImage && <a href={l(`/images/${e.slug}`)} class="rounded-lg border border-line px-3.5 py-1.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('vex.image')}</a>}
-      <a href={`/${e.path}`} class="rounded-lg border border-line px-3.5 py-1.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('vex.json')}</a>
+      {hasImage && <a href={l(`/images/${e.slug}`)} class="border border-line px-3.5 py-2.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('vex.image')}</a>}
+      <a href={`/${e.path}`} class="border border-line px-3.5 py-2.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('vex.json')}</a>
     </div>
     <p class="mt-3 break-all font-mono text-xs text-ash" dir="ltr">@id {e.id}</p>
 
-    <ol class="mt-10 space-y-4">
-      {e.statements.map((s) => (
-        <li class="rounded-xl border border-line bg-graphite p-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-mono text-sm font-semibold text-paper" dir="ltr">{s.vulnerability.name}</h2>
-            <span class="rounded border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-widest text-ash">
-              {tr(`vex.status.${s.status}`, s.status)}{s.justification ? ` · ${tr(`vex.just.${s.justification}`, s.justification)}` : ''}
-            </span>
-          </div>
-          <ul class="mt-3 flex flex-wrap gap-1.5 font-mono text-xs uppercase tracking-widest text-ash" dir="ltr">
-            {s.products.map((p) => <li class="rounded bg-ink px-2 py-0.5" title={p['@id']}>{productLabel(p['@id'])}</li>)}
-          </ul>
-          {s.impact_statement && <p class="mt-4 text-sm leading-relaxed text-ash" dir="ltr" lang="en">{s.impact_statement}</p>}
-          {s.action_statement && <p class="mt-3 text-sm leading-relaxed text-ash" dir="ltr" lang="en">{s.action_statement}</p>}
-        </li>
+    {use && (
+      <section class="mt-8">
+        <h2 class="text-xl">{t('vex.use')}</h2>
+        <pre class="mt-3 border border-line bg-graphite p-4 font-mono text-sm text-paper" dir="ltr"><code>{use}</code></pre>
+        <p class="mt-2 text-sm text-ash">{t('vex.useNote')}</p>
+      </section>
+    )}
+
+    {n > 6 && (
+      <nav class="mt-8 !max-w-none" aria-label={t('vex.jump')}>
+        <p class="text-sm font-semibold text-paper">{t('vex.jump')}</p>
+        <ul class="mt-2 flex flex-wrap gap-x-5 font-mono text-xs" dir="ltr">
+          {groups.flatMap((g) => g.items).map(({ s }) => <li><a class="inline-flex min-h-8 items-center text-ash underline decoration-line underline-offset-4 hover:text-route" href={`#${s.vulnerability.name}`}>{s.vulnerability.name}</a></li>)}
+        </ul>
+      </nav>
+    )}
+
+    <div class="mt-10 !max-w-none border-t border-keyline">
+      {groups.map((g) => (
+        <>
+          {g.shared && (
+            <div class="grid gap-x-12 gap-y-2 border-b border-line py-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
+              <p class="font-semibold text-paper">{t('vex.shared').replace('{n}', String(g.items.length - 1)).replace('{first}', g.items[0].s.vulnerability.name)}</p>
+              <p class="max-w-[72ch] text-sm leading-relaxed text-ash wrap-anywhere" dir="ltr" lang="en">{g.shared}</p>
+            </div>
+          )}
+          {g.items.map(({ s, text, open }) => (
+            <article id={s.vulnerability.name} class="grid scroll-mt-20 gap-x-12 gap-y-3 border-b border-line py-6 target:bg-graphite lg:grid-cols-[18rem_minmax(0,1fr)]">
+              <div>
+                <h2 class="font-mono text-base font-bold text-paper" dir="ltr"><a href={`#${s.vulnerability.name}`} class="hover:text-route">{s.vulnerability.name}</a></h2>
+                {s.vulnerability.aliases && <p class="mt-1 font-mono text-xs text-ash" dir="ltr">{s.vulnerability.aliases.join(', ')}</p>}
+                <p class="mt-2 font-mono text-xs text-ash wrap-anywhere" dir="ltr">{g.pkg}</p>
+              </div>
+              <div class="max-w-[72ch]">
+                {about(s)?.title && <p class="mb-2 text-lg font-semibold leading-snug text-paper" dir="ltr" lang="en">{about(s)!.title}</p>}
+                <p class="font-semibold text-paper"><bdi>{g.pkg}</bdi>: {tr(`vex.status.${s.status}`, s.status)}{s.justification ? `: ${tr(`vex.just.${s.justification}`, s.justification)}` : ''}</p>
+                {open && <p class="mt-1 text-sm font-semibold text-amber-400">{t('vex.openHere').replace('{pkg}', `${open.pkg} ${open.installed ?? ''}`.trim())}</p>}
+                {!about(s) && <p class="mt-2 text-sm text-ash">{t('vex.noAbout')}</p>}
+                {about(s) && (
+                  <details class="mt-2">
+                    <summary class="disclosure cursor-pointer py-1 text-sm text-paper">{t('vex.about')}</summary>
+                    <div class="pb-3 pt-1"><CveDetail id={s.vulnerability.name} cve={about(s)!} titled={false} /></div>
+                  </details>
+                )}
+                {text && <p class="mt-2 text-sm leading-relaxed text-ash wrap-anywhere" dir="ltr" lang="en">{text}</p>}
+                {s.action_statement && <p class="mt-2 text-sm leading-relaxed text-ash wrap-anywhere" dir="ltr" lang="en">{s.action_statement}</p>}
+              </div>
+            </article>
+          ))}
+        </>
       ))}
-    </ol>
+    </div>
   </main>
   <Footer />
 </Base>

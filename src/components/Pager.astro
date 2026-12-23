@@ -78,9 +78,9 @@ const t = useTranslations(getLangFromUrl(Astro.url));
       token === 'ellipsis' ? (
         <span class="inline-flex min-h-9 min-w-9 items-center justify-center font-mono text-xs text-ash/70" aria-hidden="true">…</span>
       ) : token === current ? (
-        <span class={`${BTN_BASE} tabular-nums ${BTN_ACTIVE}`} aria-current="page" aria-label={`Page ${token}`}>{token}</span>
+        <span class={`${BTN_BASE} tabular-nums ${BTN_ACTIVE}`} aria-current="page" aria-label={t('a11y.page').replace('{n}', String(token))}>{token}</span>
       ) : (
-        <a href={hrefFor(token)} class={`${BTN_BASE} tabular-nums ${BTN_IDLE}`} aria-label={`Page ${token}`}>{token}</a>
+        <a href={hrefFor(token)} class={`${BTN_BASE} tabular-nums ${BTN_IDLE}`} aria-label={t('a11y.page').replace('{n}', String(token))}>{token}</a>
       )
     )}
 

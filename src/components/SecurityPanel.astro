@@ -5,7 +5,8 @@ import SecurityHistory from './SecurityHistory.astro';
 import history from '../data/security-history.json';
 import { gradeTone, GRADE_CHIP } from '../data/grade';
 import type { SecuritySummary } from '../data/artifacthub';
-import { getLangFromUrl, useTranslations } from '../i18n/ui';
+import { vex } from '../data/vex';
+import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
 
 interface Props {
   sec: SecuritySummary;
@@ -16,6 +17,7 @@ interface Props {
 }
 const { sec, total, slug, subject, images } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
+const ruledOut = vex.find((e) => e.slug === slug)?.statements.length ?? 0;
 const sevs = (['critical', 'high', 'medium', 'low', 'unknown'] as const).map((k) => [t(`detail.security.${k}`), sec[k]] as const);
 const state = total === 0
   ? t('detail.security.none')
@@ -48,5 +50,6 @@ const since = sec.fixable && points.at(-1)?.[1] ? points[points.findLastIndex((p
       </div>
     ))}
   </dl>
+  {ruledOut > 0 && <p class="mt-4 text-sm"><a class="plain-link" href={localizeUrl(getLangFromUrl(Astro.url), `/vex/${slug}/`)}>{t(ruledOut === 1 ? 'vex.panelOne' : 'vex.panel').replace('{n}', String(ruledOut))}</a></p>}
   <SecurityHistory slug={slug} />
 </section>

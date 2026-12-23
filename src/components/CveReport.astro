@@ -5,6 +5,8 @@
 // so the script only opens/closes the native dialog: no data-* payloads, no innerHTML.
 // <dialog>.showModal() supplies the focus trap, Escape-to-close, and centering; the
 // open/backdrop animation is inherited from global.css.
+import CveDetail from './CveDetail.astro';
+import { cveInfo } from '../data/cves';
 import { getLangFromUrl, useTranslations } from '../i18n/ui';
 
 export interface CveRow {
@@ -73,28 +75,7 @@ const targetsOf = (im: { subject: string; cves: CveRow[] }) => {
   }
   return [...targets];
 };
-// CVSS v3 base metrics, each with its possible values in the order ArtifactHub shows them.
-const METRICS: { group: 'exploitability' | 'impact'; key: string; values: [string, string][] }[] = [
-  { group: 'exploitability', key: 'AV', values: [['P', 'vP'], ['L', 'vL'], ['A', 'vA'], ['N', 'vN']] },
-  { group: 'exploitability', key: 'AC', values: [['H', 'vH'], ['L', 'vLow']] },
-  { group: 'exploitability', key: 'PR', values: [['H', 'vH'], ['L', 'vLow'], ['N', 'vNone']] },
-  { group: 'exploitability', key: 'UI', values: [['R', 'vR'], ['N', 'vNone']] },
-  { group: 'exploitability', key: 'S', values: [['U', 'vU'], ['C', 'vCh']] },
-  { group: 'impact', key: 'C', values: [['N', 'vNone'], ['L', 'vLow'], ['H', 'vH']] },
-  { group: 'impact', key: 'I', values: [['N', 'vNone'], ['L', 'vLow'], ['H', 'vH']] },
-  { group: 'impact', key: 'A', values: [['N', 'vNone'], ['L', 'vLow'], ['H', 'vH']] },
-];
-const parseVector = (v: string) => Object.fromEntries(v.split('/').slice(1).map((p) => p.split(':')));
-const tk = (k: string) => t(`cvss.${k}` as Parameters<typeof t>[0]);
-const scoreSeverity = (n: number) => (n >= 9 ? 'CRITICAL' : n >= 7 ? 'HIGH' : n >= 4 ? 'MEDIUM' : 'LOW');
 const BAR = ['bg-red-500', 'bg-red-500/70', 'bg-amber-500', 'bg-ash/40', 'bg-sky-500'];
-// How bad each CVSS value is, for the underline under the selected one.
-const TONE: Record<string, Record<string, string>> = {
-  AV: { P: 'ok', L: 'warn', A: 'warn', N: 'bad' }, AC: { H: 'warn', L: 'bad' },
-  PR: { H: 'ok', L: 'warn', N: 'bad' }, UI: { R: 'warn', N: 'bad' }, S: { U: 'warn', C: 'bad' },
-  C: { N: 'ok', L: 'warn', H: 'bad' }, I: { N: 'ok', L: 'warn', H: 'bad' }, A: { N: 'ok', L: 'warn', H: 'bad' },
-};
-const UNDER: Record<string, string> = { ok: 'border-b-emerald-500', warn: 'border-b-amber-500', bad: 'border-b-red-500' };
 const th = 'border border-line px-3 py-2 font-mono text-xs font-semibold uppercase tracking-widest text-ash';
 const td = 'border border-line px-3 py-2 text-center font-mono text-sm tabular-nums text-paper';
 ---
@@ -214,48 +195,7 @@ const td = 'border border-line px-3 py-2 text-center font-mono text-sm tabular-n
                     </summary>
                     <div class="px-5 pb-6 pt-2 text-sm leading-relaxed text-ash">
                       <p class="mb-2 font-mono text-xs tabular-nums sm:hidden">{t('detail.security.colInstalled')} {r.installed ?? '-'} · {t('detail.security.colFixed')} {r.fixed ?? t('detail.security.notFixable')}</p>
-                      {r.title && <p class="text-base font-semibold text-paper">{r.title}</p>}
-                      {r.desc && r.desc !== r.title && <p class="mt-2">{r.desc}</p>}
-                      <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
-                        {r.url ? (
-                          <a href={r.url} target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-link underline-offset-4 hover:underline">{t('detail.security.advisory')}: {r.id}</a>
-                        ) : <span />}
-                        {r.modified && <p class="font-mono text-xs text-ash/70">{tk('updated')} <time datetime={r.modified} class="tabular-nums">{r.modified}</time></p>}
-                      </div>
-                      {r.cvss && (
-                        <div class="mt-5">
-                          <p class="text-base font-semibold text-paper">{tk('cvssSource').replace('{s}', r.cvss.source)}</p>
-                          {r.cvss.score != null && (
-                            <p class="mt-2 font-mono text-sm"><span class="uppercase tracking-widest text-ash">{tk('score')}:</span> <span class="font-bold tabular-nums text-paper">{r.cvss.score.toFixed(1)}</span></p>
-                          )}
-                          <code class="mt-1 block break-all font-mono text-xs text-ash/70">{r.cvss.vector}</code>
-                          <div class="mt-4 grid gap-6 lg:grid-cols-2">
-                            {(['exploitability', 'impact'] as const).map((g) => (
-                              <div>
-                                <p class="font-mono text-xs font-bold uppercase tracking-widest text-paper">{tk(g)}</p>
-                                <dl class="mt-2 grid gap-y-1.5">
-                                  {METRICS.filter((x) => x.group === g).map((x) => (
-                                    <div class="grid grid-cols-[10rem_minmax(0,1fr)] items-center gap-x-3">
-                                      <dt class="font-mono text-xs uppercase tracking-wider text-ash">{tk(x.key)}:</dt>
-                                      <dd class="grid grid-cols-4 gap-1">
-                                        {x.values.map(([code, label]) => {
-                                          const on = parseVector(r.cvss!.vector)[x.key] === code;
-                                          return (
-                                            <span
-                                              class:list={['border-b-2 bg-ink px-1.5 py-0.5 text-center text-xs', on ? ['font-bold text-paper', UNDER[TONE[x.key][code]]] : 'border-b-transparent text-ash/70']}
-                                              aria-current={on ? 'true' : undefined}
-                                            >{tk(label)}</span>
-                                          );
-                                        })}
-                                      </dd>
-                                    </div>
-                                  ))}
-                                </dl>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
+                      <CveDetail id={r.id} cve={cveInfo.get(r.id) ?? r} severity={r.severity} />
                     </div>
                   </details>
                 ))}

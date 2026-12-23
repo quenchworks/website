@@ -11,7 +11,8 @@ import securityHistory from '../../data/security-history.json';
 import snapshot from '../../data/security.json';
 import { counted } from '../../data/support';
 import { openFindings, fixableFindings, distinctCves, imagesToRebuild } from '../../data/totals';
-import CveTable from '../CveTable.astro';
+import { GRADE_CHIP } from '../../data/grade';
+import CveRows from '../CveRows.astro';
 import { catalogFixStats, type Point } from '../../lib/fix-episodes';
 
 const lang = getLangFromUrl(Astro.url);
@@ -42,6 +43,8 @@ const byImage = Map.groupBy(rows.filter((r) => r.images.size === 1), (r) => [...
 const alone = [...byImage].filter(([, own]) => own.length > 3).sort((a, b) => b[1].length - a[1].length);
 const folded = new Set(alone.flatMap(([, own]) => own));
 const rest = rows.filter((r) => !folded.has(r));
+const tally = (list: typeof rows) => RANK.map((sev) => [sev, list.filter((r) => r.severity === sev).length] as const).filter(([, n]) => n);
+const TONE = { CRITICAL: 'bad', HIGH: 'bad', MEDIUM: 'warn', LOW: 'warn', UNKNOWN: 'info' } as const;
 const waiting = Object.entries(snapshot as unknown as Record<string, { fixable: number }>).filter(([s, r]) => counted(s) && names.has(s) && r.fixable > 0).map(([s]) => s);
 const stats = [[openFindings, tx.findings], [fixableFindings, tx.withFix], [distinctCves, tx.distinct], [imagesToRebuild, tx.waiting]] as const;
 
@@ -54,7 +57,7 @@ const fix = catalogFixStats(Object.fromEntries(Object.entries(securityHistory.im
   <Header />
   <main class="mx-auto max-w-7xl px-5 py-16" data-pagefind-body data-pagefind-meta="type:Security">
     <h1 class="text-4xl leading-none sm:text-6xl">{tx.trustYouCanVerify}</h1>
-    <p class="mt-5 max-w-[62ch] leading-relaxed text-ash">{tx.intro}</p>
+    <p class="mt-5 max-w-[62ch] leading-relaxed text-ash">{tx.intro} <a class="plain-link" href={l('/vex')}>{tx.toVex}</a></p>
 
     <dl class="mt-10 grid grid-cols-2 gap-x-8 border-y border-keyline lg:grid-cols-4">
       {stats.map(([n, label]) => (
@@ -79,14 +82,17 @@ const fix = catalogFixStats(Object.fromEntries(Object.entries(securityHistory.im
           <label class="flex min-h-8 cursor-pointer items-center gap-2"><input type="radio" name="fix" value={v} checked={v === 'all'} />{label} <span class="font-mono text-xs tabular-nums text-ash">{n}</span></label>
         ))}
       </fieldset>
+      <p id="cves-said" class="sr-only" role="status"></p>
       {alone.map(([slug, own]) => (
-        <details data-with={own.filter((r) => r.fixed.size).length} data-without={own.filter((r) => !r.fixed.size).length} class="border-b border-line first-of-type:mt-4 first-of-type:border-t first-of-type:border-t-keyline">
-          <summary class="disclosure cursor-pointer py-3 text-paper hover:bg-graphite"><b>{names.get(slug)}</b> <span class="ms-3 text-sm text-ash">{tx.onlyHere({ n: own.length, fix: own.filter((r) => r.fixed.size).length })}</span></summary>
-          <CveTable rows={own} names={names} tx={tx} />
+        <details id={`own-${slug}`} data-with={own.filter((r) => r.fixed.size).length} data-without={own.filter((r) => !r.fixed.size).length} class="border-b border-line first-of-type:mt-4 first-of-type:border-t first-of-type:border-t-keyline">
+          <summary class="disclosure cursor-pointer py-3 text-paper hover:bg-graphite"><b>{names.get(slug)}</b> {([['all', own, tx.onlyHere({ n: own.length, fix: own.filter((r) => r.fixed.size).length })], ['fix', own.filter((r) => r.fixed.size), tx.onlyFix({ n: own.filter((r) => r.fixed.size).length })], ['none', own.filter((r) => !r.fixed.size), tx.onlyNone({ n: own.filter((r) => !r.fixed.size).length })]] as const).map(([when, list, text]) => (
+            <span data-when={when} class="ms-3 text-sm text-ash">{text} {tally(list).map(([sev, n]) => <span dir="ltr" class:list={['ms-2 inline-block whitespace-nowrap border px-1.5 font-mono text-xs font-bold', GRADE_CHIP[TONE[sev as keyof typeof TONE]]]}>{n} {sev}</span>)}</span>
+          ))}</summary>
+          <CveRows rows={own} names={names} tx={tx} />
         </details>
       ))}
-      <h3 class="mt-10 text-lg">{tx.shared}</h3>
-      <CveTable rows={rest} names={names} tx={tx} />
+      <h3 id="own-rest" class="mt-10 text-lg">{tx.shared}</h3>
+      <CveRows rows={rest} names={names} tx={tx} />
     </section>
 
     <div class="*:max-w-3xl">
@@ -146,6 +152,40 @@ docker buildx imagetools inspect ghcr.io/quenchworks/images/redis:{redis.appVers
 </Base>
 
 <style>
+  .cves[data-now] :global(details::details-content) { transition: none; }
+  .cves:not(:has(input[value='all']:checked)) [data-when='all'], .cves:not(:has(input[value='fix']:checked)) [data-when='fix'], .cves:not(:has(input[value='none']:checked)) [data-when='none'] { display: none; }
   .cves:has(input[value='fix']:checked) [data-with='0'], .cves:has(input[value='none']:checked) [data-without='0'] { display: none; }
-  .cves:has(input[value='fix']:checked) :global(tr[data-fix='none']), .cves:has(input[value='none']:checked) :global(tr[data-fix='fix']) { display: none; }
+  .cves:has(input[value='fix']:checked) :global([data-fix='none']), .cves:has(input[value='none']:checked) :global([data-fix='fix']) { display: none; }
 </style>
+
+<script>
+  import { moveRows, rowTops } from '../../lib/motion';
+
+  // The filter itself is CSS. This lets the rows that stay travel to their new place.
+  const box = document.querySelector('.cves')!;
+  const rows = [...box.querySelectorAll(':scope > details, :scope > h3, .cve-row')];
+  // a link to one CVE opens it, and the group it is folded in
+  const reveal = () => {
+    const row = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!row || !row.matches('.cve-row')) return;
+    box.toggleAttribute('data-now', true); // open at once: a row still growing would scroll to the wrong place
+    for (let d: Element | null | undefined = row; d; d = d.parentElement?.closest('details')) (d as HTMLDetailsElement).open = true;
+    if (!row.getClientRects().length) (last = box.querySelector<HTMLInputElement>('input[value=all]')!).checked = true; // the filter hid it
+    row.scrollIntoView();
+    requestAnimationFrame(() => requestAnimationFrame(() => box.removeAttribute('data-now')));
+  };
+  let last = box.querySelector<HTMLInputElement>('input:checked')!;
+  reveal();
+  addEventListener('hashchange', reveal);
+
+  for (const input of box.querySelectorAll<HTMLInputElement>('input[name=fix]')) {
+    input.addEventListener('change', () => {
+      last.checked = true; // for a moment, to see where everything stood
+      const from = rowTops(rows);
+      input.checked = true;
+      last = input;
+      moveRows(rows, from);
+      box.querySelector('#cves-said')!.textContent = `${input.closest('label')!.textContent!.trim().replace(/\s+/g, ' ')} CVE`;
+    });
+  }
+</script>

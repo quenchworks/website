@@ -6,7 +6,7 @@ import images from './images.json';
 import { PAGE_SIZE } from './images';
 
 export interface VexStatement {
-  vulnerability: { name: string };
+  vulnerability: { name: string; aliases?: string[] };
   products: { '@id': string }[];
   status: string;
   justification?: string;

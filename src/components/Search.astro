@@ -8,7 +8,7 @@ import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 // the dialog script runs in the browser, so it reads its strings from data-i18n
-const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none'), unavailable: t('search.unavailable'), page: t('search.page'), image: t('detail.breadcrumb.images'), chart: t('detail.breadcrumb.charts'), imageBase: localizeUrl(lang, '/images'), chartBase: localizeUrl(lang, '/charts'), index: `/suggest/${lang}.json` });
+const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none'), unavailable: t('search.unavailable'), page: t('search.page'), image: t('detail.breadcrumb.images'), chart: t('detail.breadcrumb.charts'), imageBase: localizeUrl(lang, '/images'), chartBase: localizeUrl(lang, '/charts'), index: `/suggest/${lang}.json`, vexBase: localizeUrl(lang, '/vex'), vexAsk: t('search.vexAsk') });
 ---
 
 <button
@@ -80,6 +80,7 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
       data: () => Promise<{
         url: string;
         excerpt: string;
+        content?: string;
         meta?: { title?: string; type?: string };
       }>;
     };
@@ -226,7 +227,9 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
           type: d.meta?.type || s.page,
         }));
       const picked = activeIndex;
-      const rest = pages.filter((p) => !seen.has(p.url));
+      const isId = /^(cve|ghsa|go)-[\w-]{6,}$/i.test(query);
+      const rest = pages.filter((p, i) => !seen.has(p.url) && (!isId || (data[i].content ?? '').toLowerCase().includes(query.toLowerCase())));
+      if (isId) rest.unshift({ url: `${s.vexBase}?q=${encodeURIComponent(query)}`, title: query.toUpperCase().replace(/^GHSA-.*/, query), excerpt: esc(s.vexAsk), type: 'VEX' });
       const docs = rest.filter((p) => /\/docs(\/|$)/.test(p.url));
       // someone reading the docs is looking for docs first; elsewhere the apps lead
       render(/^(\/\w\w)?\/docs(\/|$)/.test(location.pathname) ? [...docs, ...apps, ...rest.filter((p) => !docs.includes(p))] : [...apps, ...rest]);

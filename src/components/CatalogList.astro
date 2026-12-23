@@ -266,6 +266,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   data-result-one={t('catalog.list.resultOne')}
   data-result-many={t('catalog.list.resultMany')}
   data-prev-page={t('a11y.prevPage')}
+  data-page={t('a11y.page')}
   data-next-page={t('a11y.nextPage')}
   set:html={JSON.stringify(dataset)}
 />
@@ -282,6 +283,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   const tResultOne = dataEl?.getAttribute('data-result-one') ?? '';
   const tResultMany = dataEl?.getAttribute('data-result-many') ?? '';
   const tPrevPage = dataEl?.getAttribute('data-prev-page') ?? '';
+  const tPage = dataEl?.getAttribute('data-page') ?? '{n}';
   const tNextPage = dataEl?.getAttribute('data-next-page') ?? '';
   const isImages = kind === 'images';
   const hasAside = Number(dataEl?.getAttribute('data-aside')) > 0;
@@ -435,8 +437,8 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
         tok === 'ellipsis'
           ? `<span class="inline-flex min-h-9 min-w-9 items-center justify-center font-mono text-xs text-ash/70" aria-hidden="true">…</span>`
           : tok === cur
-            ? `<span class="${PAGER_BTN_BASE} tabular-nums ${PAGER_BTN_ACTIVE}" aria-current="page" aria-label="Page ${tok}">${tok}</span>`
-            : `<a href="${hrefFor(tok)}" data-page="${tok}" class="${PAGER_BTN_BASE} tabular-nums ${PAGER_BTN_IDLE}" aria-label="Page ${tok}">${tok}</a>`,
+            ? `<span class="${PAGER_BTN_BASE} tabular-nums ${PAGER_BTN_ACTIVE}" aria-current="page" aria-label="${esc(tPage.replace('{n}', String(tok)))}">${tok}</span>`
+            : `<a href="${hrefFor(tok)}" data-page="${tok}" class="${PAGER_BTN_BASE} tabular-nums ${PAGER_BTN_IDLE}" aria-label="${esc(tPage.replace('{n}', String(tok)))}">${tok}</a>`,
       )
       .join('');
     return `${prev}${numbers}${next}`;
@@ -466,10 +468,10 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   // `move`: rows travel from where they are to their new place. Off for a page change,
   // Back and the first render, where nothing on screen is being reordered.
   function apply(move = true) {
-    const from = move ? rowTops(serverGrid?.classList.contains('hidden') ? filterGrid : serverGrid) : null;
+    const from = move ? rowTops((serverGrid?.classList.contains('hidden') ? filterGrid : serverGrid)?.children) : null;
     render();
     const grid = serverGrid?.classList.contains('hidden') ? filterGrid : serverGrid;
-    if (from && grid) moveRows(grid, from);
+    if (from && grid) moveRows(grid.children, from);
   }
 
   let fold: Animation | undefined;

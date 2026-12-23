@@ -1,0 +1,72 @@
+---
+// One CVE explained: title, description, advisory, and the CVSS v3 vector spelled out. Used by the full report, the
+// security page and the VEX pages.
+import { band, type CveInfo } from '../data/cves';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+interface Props { id: string; cve: CveInfo; titled?: boolean; severity?: string }
+const { id, cve, titled = true, severity } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+const tk = (k: string) => t(`cvss.${k}` as Parameters<typeof t>[0]);
+// CVSS v3 base metrics: each value in ArtifactHub's order, with how bad it is
+const METRICS: [group: 'exploitability' | 'impact', key: string, values: [code: string, label: string, tone: string][]][] = [
+  ['exploitability', 'AV', [['P', 'vP', 'ok'], ['L', 'vL', 'warn'], ['A', 'vA', 'warn'], ['N', 'vN', 'bad']]],
+  ['exploitability', 'AC', [['H', 'vH', 'warn'], ['L', 'vLow', 'bad']]],
+  ['exploitability', 'PR', [['H', 'vH', 'ok'], ['L', 'vLow', 'warn'], ['N', 'vNone', 'bad']]],
+  ['exploitability', 'UI', [['R', 'vR', 'warn'], ['N', 'vNone', 'bad']]],
+  ['exploitability', 'S', [['U', 'vU', 'warn'], ['C', 'vCh', 'bad']]],
+  ...['C', 'I', 'A'].map((k): ['impact', string, [string, string, string][]] => ['impact', k, [['N', 'vNone', 'ok'], ['L', 'vLow', 'warn'], ['H', 'vH', 'bad']]]),
+];
+const picked = Object.fromEntries((cve.cvss?.vector ?? '').split('/').slice(1).map((p) => p.split(':')));
+// The same vector as a sentence: how someone gets in, then what they can do.
+const can = (['C', 'I', 'A'] as const).filter((k) => /[LH]/.test(picked[k] ?? '')).map((k) => tk(`say.${k}${picked[k]}`));
+const plainly = cve.cvss && picked.AV && [
+  `${[`AV${picked.AV}`, `PR${picked.PR}`, `UI${picked.UI}`, ...(picked.AC === 'H' ? ['ACH'] : [])].map((k) => tk(`say.${k}`)).join(tk('say.sep'))}.`,
+  can.length ? tk('say.can').replace('{list}', can.join(tk('say.sep'))) : '',
+].join(' ');
+const rated = severity && severity !== 'UNKNOWN' && cve.cvss?.score != null && band(cve.cvss.score) !== severity ? band(cve.cvss.score) : null;
+---
+
+<div class="cve-detail">
+  {titled && cve.title && <p class="text-base font-semibold text-paper" dir="ltr" lang="en">{cve.title}</p>}
+  {plainly && <p class="mt-1 max-w-[75ch] text-paper">{plainly}</p>}
+  {cve.desc && cve.desc !== cve.title && <p class="mt-2 max-w-[75ch] whitespace-pre-line wrap-anywhere" dir="ltr" lang="en">{cve.desc}</p>}
+  <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+    {cve.url && <a href={cve.url} target="_blank" rel="noopener noreferrer" class="plain-link">{t('detail.security.advisory')}: <bdi class="font-mono">{id}</bdi></a>}
+    {cve.modified && <span>{tk('updated')} <time datetime={cve.modified} class="font-mono tabular-nums" dir="ltr">{cve.modified}</time></span>}
+  </p>
+  {cve.cvss && (
+    <>
+      <p class="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <span class="font-semibold text-paper">{tk('cvssSource').replace('{s}', cve.cvss.source)}</span>
+        {cve.cvss.score != null && <span>{tk('score')} <b class="font-mono text-xl tabular-nums text-paper">{cve.cvss.score.toFixed(1)}</b></span>}
+        <code class="font-mono text-xs wrap-anywhere" dir="ltr">{cve.cvss.vector}</code>
+      </p>
+      {rated && <p class="mt-1">{tk('rated').replace('{ours}', severity!).replace('{source}', cve.cvss.source).replace('{theirs}', rated)}</p>}
+      <div class="mt-3 grid gap-x-12 gap-y-4 lg:grid-cols-2">
+        {(['exploitability', 'impact'] as const).map((g) => (
+          <dl class="cvss">
+            <div class="cvss-head">{tk(g)}</div>
+            {METRICS.filter(([group]) => group === g).map(([, key, values]) => (
+              <div><dt>{tk(key)}</dt><dd>{values.map(([code, label, tone]) => (picked[key] === code ? <b data-tone={tone}>{tk(label)}</b> : <span aria-hidden="true">{tk(label)}</span>))}</dd></div>
+            ))}
+          </dl>
+        ))}
+      </div>
+    </>
+  )}
+  {!cve.cvss && <p class="mt-3">{tk('noScore')}</p>}
+</div>
+
+<style is:global>
+  .cve-detail { font-size: 0.875rem; line-height: 1.6; color: var(--color-ash); }
+  .cvss-head { font-weight: 700; color: var(--color-paper); }
+  .cvss > div:not(.cvss-head) { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 0.75rem; align-items: center; padding-block: 0.25rem; }
+  .cvss dd { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+  .cvss dd > * { border-bottom: 2px solid transparent; }
+  .cvss b { color: var(--color-paper); }
+  .cvss b[data-tone='ok'] { border-color: var(--color-emerald-500); }
+  .cvss b[data-tone='warn'] { border-color: var(--color-amber-500); }
+  .cvss b[data-tone='bad'] { border-color: var(--color-red-500); }
+  @media (width < 40rem) { .cvss > div:not(.cvss-head) { grid-template-columns: 1fr 1fr; } .cvss dd > span { display: none; } }
+</style>

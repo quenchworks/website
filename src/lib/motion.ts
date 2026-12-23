@@ -29,14 +29,15 @@ export function slideHighlight(group: HTMLElement, selector: string) {
 }
 
 /** Where each row is now, mid-move included. */
-export const rowTops = (list: Element | null | undefined) =>
-  new Map([...(list?.children ?? [])].map((row) => [row.id, row.getBoundingClientRect().top]));
+export const rowTops = (rows: Iterable<Element> = []) =>
+  new Map([...rows].filter((row) => row.getClientRects().length).map((row) => [row.id, row.getBoundingClientRect().top]));
 
 /** Rows that stay travel from where they were; rows that are new fade in. */
-export function moveRows(list: Element, from: Map<string, number>) {
+export function moveRows(list: Iterable<Element>, from: Map<string, number>) {
   if (still.matches) return;
-  const rows = [...list.children].map((row) => ({ row, was: from.get(row.id), now: row.getBoundingClientRect().top }));
+  const rows = [...list].filter((row) => row.getClientRects().length).map((row) => ({ row, was: from.get(row.id), now: row.getBoundingClientRect().top }));
   for (const { row, was, now } of rows) {
+    if (now > innerHeight && (was ?? now) > innerHeight) continue; // nobody would see it
     if (was === undefined) row.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
     else if (Math.abs(was - now) > 1) {
       // opaque while it travels, so crossing rows do not print over each other

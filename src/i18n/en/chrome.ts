@@ -1,6 +1,7 @@
 // Header, footer, theme and language switch, skip link.
 export default {
   'a11y.skipToContent': 'Skip to content',
+  'a11y.page': 'Page {n}',
   'a11y.prevPage': 'Previous page',
   'a11y.nextPage': 'Next page',
   'a11y.pagination': 'Pagination',

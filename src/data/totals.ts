@@ -8,7 +8,7 @@ const recs = Object.entries(snapshot as unknown as Record<string, Rec>)
   .filter(([slug]) => counted(slug))
   .map(([, r]) => r);
 
-/** One finding is one CVE in one package of one image, so a glibc CVE counts many times. */
+/** One finding is one CVE in one image, so a glibc CVE counts once per image that carries it. */
 export const openFindings = recs.reduce((n, r) => n + r.total, 0);
 export const fixableFindings = recs.reduce((n, r) => n + r.fixable, 0);
 export const imagesToRebuild = recs.filter((r) => r.fixable > 0).length;

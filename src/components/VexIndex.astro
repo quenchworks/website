@@ -1,69 +1,142 @@
 ---
+// "My scanner flags CVE-X: is it real?" One field answers it from the statements and the last scan together.
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Pager from './Pager.astro';
-import { vex, statementCount, vexPages } from '../data/vex';
+import { statementCount, vexPages } from '../data/vex';
 import { PAGE_SIZE } from '../data/images';
+import history from '../data/security-history.json';
+import { ruledOut, vexIndex } from '../lib/vex-index';
+import { vexRow, type VexStrings } from '../lib/vex-row';
 import { useTranslations, localizeUrl, type Lang } from '../i18n/ui';
 
 const { lang, current = 1 } = Astro.props as { lang: Lang; current?: number };
 const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
-const entries = vex.toSorted((a, b) => a.name.localeCompare(b.name));
-const total = vexPages;
-const slice = entries.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+const strings: VexStrings = {
+  statement: t('vex.statement'), statements: t('vex.statements'), more: t('vex.more'), alsoOpen: t('vex.alsoOpen'),
+  reasons: vexIndex.reasons.map((r) => t(`vex.just.${r}` as any) ?? t(`vex.status.${r}` as any) ?? r.replaceAll('_', ' ')),
+};
+const slice = vexIndex.rows.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+const text = { found: t('vex.find.found'), none: t('vex.find.none'), unknown: t('vex.find.unknown').replace('{date}', history.to), open: t('vex.find.open'), offline: t('vex.find.offline') };
 ---
 
 <Base title={`${t('vex.title')}${current > 1 ? ` · ${current}` : ''} · QuenchWorks`} description={t('vex.metaDesc')}>
   <Header />
   <main class="mx-auto max-w-7xl px-5 py-16">
-    <header class="max-w-2xl" data-pagefind-body data-pagefind-meta={`title:${t('vex.title')}`}>
-      <div class="flex flex-wrap items-center gap-3">
-        <p class="font-mono text-xs uppercase tracking-widest text-ash">{t('vex.kicker')}</p>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-graphite px-3 py-1 font-mono text-xs uppercase tracking-widest text-ash">
-          <span class="text-base font-bold tabular-nums text-paper">{entries.length}</span> {t('vex.images')}
-          <span class="text-line" aria-hidden="true">·</span>
-          <span class="text-base font-bold tabular-nums text-paper">{statementCount}</span> {t('vex.statements')}
-        </span>
-      </div>
-      <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{t('vex.title')}</h1>
-      <p class="mt-4 leading-relaxed text-ash">{t('vex.intro1')}</p>
-      <p class="mt-3 leading-relaxed text-ash">
-        {t('vex.intro2')} <code class="font-mono text-paper" dir="ltr">@id</code>.
-      </p>
+    <header data-pagefind-body data-pagefind-meta={`title:${t('vex.title')}`}>
+      <h1 class="text-4xl leading-none sm:text-6xl">{t('vex.title')}</h1>
+      <p class="mt-5 max-w-[62ch] text-pretty leading-relaxed text-ash">{t('vex.intro1')}</p>
+      <p class="mt-3 max-w-[62ch] text-pretty leading-relaxed text-ash">{t('vex.intro2')} <code class="font-mono text-paper" dir="ltr">@id</code>. <a class="plain-link" href={l('/security')}>{t('vex.toSecurity')}</a></p>
     </header>
 
-    <ul class="mt-10 grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {slice.map((e, i) => {
-        const vulns = [...new Set(e.statements.map((s) => s.vulnerability.name))];
-        return (
-          <li class="card" data-reveal>
-            <a href={l(`/vex/${e.slug}/`)} class="group flex h-full flex-col gap-4 rounded-xl border border-line bg-graphite p-5 transition-colors duration-200 hover:border-paper/40">
-              <div class="flex items-start justify-between gap-3">
-                <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink">
-                  <img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" />
-                </span>
-                <span class="rounded border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-widest text-ash">
-                  <span class="text-paper tabular-nums">{e.statements.length}</span> {e.statements.length === 1 ? t('vex.statement') : t('vex.statements')}
-                </span>
-              </div>
-              <div class="flex-1">
-                <h2 class="text-base font-semibold leading-tight">{e.name}</h2>
-                <p class="mt-2 line-clamp-3 font-mono text-xs leading-relaxed text-ash" dir="ltr">
-                  {vulns.slice(0, 4).join(' · ')}{vulns.length > 4 ? ` · +${vulns.length - 4} ${t('vex.more')}` : ''}
-                </p>
-              </div>
-              <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-widest text-ash">
-                <span>{t('vex.status.not_affected')}</span>
-                {e.date && <><span class="text-line" aria-hidden="true">·</span><time datetime={e.date} class="tabular-nums">{e.date}</time></>}
-              </p>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-    <Pager base={l('/vex')} current={current} total={total} />
+    <section class="vex-find mt-10" data-base={l('/vex')} data-images={l('/images')} data-security={l('/security')} data-strings={JSON.stringify(strings)} data-text={JSON.stringify(text)}>
+      <label for="vex-q" class="block font-semibold text-paper">{t('vex.find.label')}</label>
+      <input id="vex-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" placeholder={`${slice[0][3][0][0]}, ${slice[0][1]}`} aria-controls="vex-list" aria-describedby="vex-count" class="mt-2 h-13 w-full max-w-2xl border border-keyline bg-graphite px-4 text-base text-paper placeholder:text-ash" />
+      <p id="vex-title" class="mt-4 max-w-[70ch] text-pretty text-lg font-semibold leading-snug text-paper" dir="ltr" lang="en" hidden></p>
+      <p id="vex-open" class="mt-3 max-w-[70ch] text-pretty text-paper" hidden></p>
+    </section>
+    <noscript><style is:inline>.vex-find { display: none; }</style></noscript>
+
+    <p class="mt-6 min-h-6 text-sm tabular-nums text-ash">
+      <span id="vex-count" class="sr-only" role="status"></span>
+      <span id="vex-shown">{t('vex.total').replace('{s}', String(statementCount)).replace('{c}', String(ruledOut.size)).replace('{i}', String(vexIndex.rows.length))}</span>
+    </p>
+    <ul id="vex-list" class="stations mt-3" set:html={slice.map((r) => vexRow(r, l('/vex'), strings)).join('')} />
+    <div id="vex-pager"><Pager base={l('/vex')} current={current} total={vexPages} /></div>
   </main>
   <Footer />
 </Base>
+
+<style is:global>
+  .vex-cves { grid-column: 1 / -1; grid-row: 2; }
+  .vex-date { grid-column: 2; grid-row: 1; }
+  .vex-row > :nth-child(3) { grid-column: 1 / -1; }
+  @media (width >= 64rem) {
+    .station.vex-row { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 8rem 6rem; align-items: baseline; }
+    .vex-row > * { grid-column: auto !important; grid-row: auto !important; }
+  }
+</style>
+
+<script>
+  import { names, vexRow, type VexIndex, type VexStrings } from '../lib/vex-row';
+  import { esc } from '../lib/catalog-row';
+  import { foldAway, moveRows, riseIn, rowTops } from '../lib/motion';
+
+  const find = document.querySelector<HTMLElement>('.vex-find')!;
+  const field = document.querySelector<HTMLInputElement>('#vex-q')!;
+  const list = document.querySelector<HTMLElement>('#vex-list')!;
+  const pager = document.querySelector<HTMLElement>('#vex-pager')!;
+  const note = document.querySelector<HTMLElement>('#vex-open')!;
+  const what = document.querySelector<HTMLElement>('#vex-title')!;
+  const status = document.querySelector<HTMLElement>('#vex-count')!, shown = document.querySelector<HTMLElement>('#vex-shown')!;
+  const s: VexStrings = JSON.parse(find.dataset.strings!);
+  const text: Record<string, string> = JSON.parse(find.dataset.text!);
+  const { base, images, security } = find.dataset;
+  const page = { rows: list.innerHTML, line: shown.textContent! };
+
+  let index: Promise<VexIndex | null> | undefined;
+  const load = () => (index ??= fetch('/vex-index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  field.addEventListener('focus', load, { once: true });
+
+  let fold: Animation | undefined;
+  /** Puts `html` in the list: rows that stay travel, an emptied list folds away first. */
+  function put(html: string) {
+    if (!html && list.children.length) {
+      if (fold?.playState !== 'running') fold = foldAway(list, () => { list.replaceChildren(); });
+      return;
+    }
+    const from = rowTops(list.children);
+    fold?.cancel();
+    list.innerHTML = html;
+    moveRows(list.children, from);
+  }
+
+  async function run() {
+    const q = field.value.trim().toLowerCase();
+    const url = new URL(location.href);
+    if (q) url.searchParams.set('q', field.value.trim()); else url.searchParams.delete('q');
+    history.replaceState(history.state, '', url);
+    const data = q ? await load() : null;
+    if (field.value.trim().toLowerCase() !== q) return; // typed on: that call draws
+    pager.hidden = !!q;
+    note.hidden = what.hidden = true;
+    if (!q || !data) {
+      put(page.rows);
+      shown.textContent = q ? text.offline : page.line;
+      status.textContent = q ? text.offline : '';
+      if (q) index = undefined; // the next key tries again
+      return;
+    }
+    const cves = (r: VexIndex['rows'][number]) => r[3].filter((x) => names(x, q)).length;
+    const hits = data.rows
+      .map((r) => ({ r, n: cves(r), named: `${r[1]} ${r[0]}`.toLowerCase().indexOf(q) }))
+      .filter((h) => h.n || h.named >= 0)
+      .sort((a, b) => Number(b.named === 0) - Number(a.named === 0));
+    put(hits.map((h) => vexRow(h.r, base!, s, h.n ? q : '', data.open)).join(''));
+
+    // the other half of the answer: a CVE that is real, in the images that still carry it
+    const id = Object.keys(data.open).find((c) => c.toLowerCase() === q);
+    if (id) {
+      const at = data.open[id];
+      const links = at.slice(0, 5).map(([slug, name]) => `<a class="plain-link" href="${images}/${slug}">${esc(name)}</a>`).join(', ') + (at.length > 5 ? ` +${at.length - 5}` : '');
+      note.innerHTML = `${esc(text.open).replace('{cve}', `<a class="plain-link font-mono" dir="ltr" href="${security}#${id}">${id}</a>`)} ${links}`;
+      note.hidden = false;
+    }
+    // one CVE in question, by any of its names: say what it is
+    const asked = new Set(hits.flatMap((h) => h.r[3].filter((x) => names(x, q)).map(([c]) => c)));
+    const one = id ?? (asked.size === 1 ? [...asked][0] : undefined);
+    if (one && data.titles[one]) { what.textContent = data.titles[one]; what.hidden = false; }
+    const whole = /^cve-\d{4}-\d{4,}$/.test(q);
+    const line = hits.length
+      ? text.found.replace('{i}', String(hits.length)).replace('{s}', String(hits.reduce((n, h) => n + (h.n || h.r[3].length), 0)))
+      : id ? '' : (whole ? text.unknown : text.none).replace('{q}', field.value.trim());
+    status.textContent = `${note.hidden ? '' : `${note.textContent} `}${line}`;
+    if (!hits.length && shown.textContent !== line) riseIn(shown, 200);
+    shown.textContent = line;
+  }
+  field.addEventListener('input', run);
+  const asked = new URLSearchParams(location.search).get('q');
+  if (asked) { field.value = asked; void run(); }
+</script>
