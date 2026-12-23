@@ -32,18 +32,18 @@ const hasImage = images.some((i) => i.slug === e.slug);
       {hasImage && <a href={l(`/images/${e.slug}`)} class="rounded-lg border border-line px-3.5 py-1.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('vex.image')}</a>}
       <a href={`/${e.path}`} class="rounded-lg border border-line px-3.5 py-1.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('vex.json')}</a>
     </div>
-    <p class="mt-3 break-all font-mono text-[11px] text-ash" dir="ltr">@id {e.id}</p>
+    <p class="mt-3 break-all font-mono text-xs text-ash" dir="ltr">@id {e.id}</p>
 
     <ol class="mt-10 space-y-4">
       {e.statements.map((s) => (
         <li class="rounded-xl border border-line bg-graphite p-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="font-mono text-sm font-semibold text-paper" dir="ltr">{s.vulnerability.name}</h2>
-            <span class="rounded border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-ash">
+            <span class="rounded border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-widest text-ash">
               {tr(`vex.status.${s.status}`, s.status)}{s.justification ? ` · ${tr(`vex.just.${s.justification}`, s.justification)}` : ''}
             </span>
           </div>
-          <ul class="mt-3 flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash" dir="ltr">
+          <ul class="mt-3 flex flex-wrap gap-1.5 font-mono text-xs uppercase tracking-widest text-ash" dir="ltr">
             {s.products.map((p) => <li class="rounded bg-ink px-2 py-0.5" title={p['@id']}>{productLabel(p['@id'])}</li>)}
           </ul>
           {s.impact_statement && <p class="mt-4 text-sm leading-relaxed text-ash" dir="ltr" lang="en">{s.impact_statement}</p>}

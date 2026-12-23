@@ -240,6 +240,14 @@ anywhere on the site is a private copy that needs deleting.
 - Don't add a hue outside the ten Jordanian Identity Colors (plus the derived surfaces
   and lifted night tones above).
 
+## Motion on state changes
+
+Theme: the new one opens as a circle from the button (`Header.astro`), 350ms, a plain swap with reduced motion. Emptied list: it folds away in 200ms, then the empty line rises (`foldAway`, `riseIn`). Inner lists: up to 18px of give at each end under the wheel (`elastic`); phones and Macs do this themselves. Format rules: checked beside the field's name while typing. No particles, swipes or hold-to-confirm: nothing here is completed, filed or deleted.
+
+## Scan wall
+
+The home page's first picture (`src/components/ScanWall.astro`, `src/lib/scan-wall.ts`): a column per image, a row per night, from `src/data/security-history.json`. Clean cells are a tint of the sheet, amber means 1 to 9 fixable CVEs, red 10 or more. One 2D canvas with a pixel per cell, scaled by CSS, no library. The heading and one sentence come first, and the empty corner says what it is. The lens widens the column being read; a click pins it so its link can be reached; Play runs the nights, only starts when pressed and ignores the mouse passing over. A canvas on this site has to show real data. Decoration does not earn one.
+
 ## Relief map
 
-The home page draws the catalog as terrain (`src/components/Catalog.astro`, `src/lib/relief.ts`): one hill per category, as high as its chart count, one contour line per five charts, every fifth line heavier. One WebGL2 fragment shader, no library, about 4 kB. It draws once when it scrolls into view, again when a hill is pointed at or focused (its apps are then named under the map), and is idle otherwise. Summits are neutral ink; red stays with the hill you point at. Reduced motion shows the finished map at once. Phones, and browsers without WebGL2, get the names and counts without the terrain. It is the only canvas on the site: a second one needs its own data to show.
+The home page draws the catalog as terrain (`src/components/Catalog.astro`, `src/lib/relief.ts`): one hill per category, as high as its chart count, one contour line per five charts, every fifth line heavier. One WebGL2 fragment shader, no library, about 4 kB. It draws once when it scrolls into view, again when a hill is pointed at or focused (its apps are then named under the map), and is idle otherwise. Summits are neutral ink; red stays with the hill you point at. Reduced motion shows the finished map at once. Phones, and browsers without WebGL2, get the names and counts without the terrain.

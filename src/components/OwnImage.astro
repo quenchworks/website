@@ -26,17 +26,17 @@ const label = 'block text-xs text-ash';
       <label class={label}>{t('chart.own.tag')}
         <input name="tag" class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="1.2.3" />
       </label>
-      <label class={label}>{t('chart.own.digest')}
-        <input name="digest" class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="sha256:…" pattern="sha256:[0-9a-f]{64}" />
+      <label class={label}><span class="flex justify-between gap-2"><span data-label>{t('chart.own.digest')}</span><span class="own-hint" id={`own-digest-${slug}`} data-rule={t('chart.own.needDigest')}></span></span>
+        <input name="digest" aria-describedby={`own-digest-${slug}`} class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="sha256:…" pattern="sha256:[0-9a-f]{64}" />
       </label>
-      <label class={label}>{t('chart.own.uid')}
-        <input name="uid" class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
+      <label class={label}><span class="flex justify-between gap-2"><span data-label>{t('chart.own.uid')}</span><span class="own-hint" id={`own-uid-${slug}`} data-rule={t('chart.own.needNumber')}></span></span>
+        <input name="uid" aria-describedby={`own-uid-${slug}`} class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
       </label>
-      <label class={label}>{t('chart.own.gid')}
-        <input name="gid" class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
+      <label class={label}><span class="flex justify-between gap-2"><span data-label>{t('chart.own.gid')}</span><span class="own-hint" id={`own-gid-${slug}`} data-rule={t('chart.own.needNumber')}></span></span>
+        <input name="gid" aria-describedby={`own-gid-${slug}`} class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
       </label>
-      <label class={label}>{t('chart.own.fsGroup')}
-        <input name="fsGroup" class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
+      <label class={label}><span class="flex justify-between gap-2"><span data-label>{t('chart.own.fsGroup')}</span><span class="own-hint" id={`own-fsGroup-${slug}`} data-rule={t('chart.own.needNumber')}></span></span>
+        <input name="fsGroup" aria-describedby={`own-fsGroup-${slug}`} class={field} dir="ltr" inputmode="numeric" pattern="[0-9]+" placeholder="1001" />
       </label>
       <label class={label}>{t('chart.own.serviceAccount')}
         <input name="serviceAccount" class={field} dir="ltr" autocomplete="off" spellcheck="false" placeholder="my-app" />
@@ -45,12 +45,19 @@ const label = 'block text-xs text-ash';
     <p class="own-error mt-3 hidden text-xs text-amber-400" role="alert"></p>
     <div class="mt-4 flex items-center justify-between gap-3">
       <p class="font-mono text-xs uppercase tracking-widest text-ash">{t('chart.own.command')}</p>
-      <button type="button" class="own-copy rounded border border-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-paper transition-colors hover:bg-graphite" data-done={t('chart.own.copied')}>{t('chart.own.copy')}</button>
+      <button type="button" class="own-copy rounded border border-line px-2.5 py-1 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-graphite" data-done={t('chart.own.copied')}>{t('chart.own.copy')}</button>
     </div>
     <pre class="mt-2 overflow-x-auto rounded-lg border border-line bg-graphite p-3 font-mono text-xs leading-relaxed text-paper" dir="ltr"><code class="own-out"></code></pre>
     <p class="mt-3 text-xs leading-relaxed text-ash">{t('chart.own.note')}</p>
   </div>
 </details>
+
+<style>
+  .own-hint { color: var(--color-ash); font-variant-numeric: tabular-nums; }
+  .own-hint[data-state='bad'] { color: var(--color-amber-400); }
+  .own-hint::after { content: ''; display: inline-block; width: 0.6rem; height: 0.35rem; margin-inline-start: 0.35rem; border: solid var(--color-paper); border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -0.15rem; scale: 0; opacity: 0; transition: scale 0.22s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.15s ease-out; }
+  .own-hint[data-state='ok']::after { scale: 1; opacity: 1; }
+</style>
 
 <script>
   // Shell-quote a value for the generated command; plain tokens stay unquoted.
@@ -63,11 +70,25 @@ const label = 'block text-xs text-ash';
     const copy = box.querySelector<HTMLButtonElement>('.own-copy')!;
     const { release, ref, version } = box.dataset;
 
+    // each format rule is checked while it is typed: how far the digest is, or what does not belong
+    const hint = (i: HTMLInputElement) => {
+      const el = i.closest('label')!.querySelector<HTMLElement>('.own-hint')!;
+      const v = i.value.trim();
+      const ok = !!v && i.checkValidity();
+      const hex = /^sha256:([0-9a-f]{0,64})$/.exec(v)?.[1];
+      const going = i.name === 'digest' && (hex !== undefined || 'sha256:'.startsWith(v));
+      el.dataset.state = ok ? 'ok' : !v || going ? '' : 'bad';
+      el.textContent = !v ? '' : hex !== undefined ? `${hex.length}/64` : ok ? '' : el.dataset.rule!;
+    };
+
     const render = () => {
       const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement).value || '').trim();
       const bad = [...form.querySelectorAll<HTMLInputElement>('input')].filter((i) => i.value.trim() && !i.checkValidity());
-      err.classList.toggle('hidden', bad.length === 0);
-      err.textContent = bad.map((i) => i.closest('label')?.firstChild?.textContent?.trim()).join(', ');
+      for (const i of form.querySelectorAll<HTMLInputElement>('input[pattern]')) hint(i);
+      // a field still being typed in speaks for itself, beside its name
+      const left = bad.filter((i) => i !== document.activeElement);
+      err.classList.toggle('hidden', left.length === 0);
+      err.textContent = left.map((i) => i.closest('label')?.querySelector('[data-label]')?.textContent).join(', ');
       const sets: string[] = [];
       const repo = v('repository');
       if (repo) {
@@ -85,6 +106,7 @@ const label = 'block text-xs text-ash';
     };
 
     form.addEventListener('input', render);
+    form.addEventListener('focusout', () => setTimeout(render));
     form.addEventListener('submit', (e) => e.preventDefault());
     copy.addEventListener('click', async () => {
       try {

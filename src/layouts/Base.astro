@@ -113,6 +113,8 @@ const jsonLd = {
     <meta name="color-scheme" content="light dark" />
     <!-- Apply a pinned theme before first paint. Only this line runs early; the toggle
          itself lives in Header.astro. No stored value means "follow the system". -->
+    {/* in the page itself: a page revealed before its stylesheet arrives would drop the transition */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <script is:inline>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('qw-color-scheme')||'light dark'}catch(e){}</script>
     <title>{title}</title>
     <meta name="description" content={description} />

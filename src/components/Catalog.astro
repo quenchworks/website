@@ -82,7 +82,8 @@ const hills = categories.slice(0, PLACES.length).map(([label, n], i) => ({ label
   .peak { translate: -50% -0.6rem; max-width: 11rem; }
   :global([dir='rtl']) .peak { translate: 50% -0.6rem; }
   /* a halo of the ground colour keeps the name readable over the lines, as map lettering does */
-  .peak span { text-shadow: 0 0 3px var(--qw-graphite), 0 0 3px var(--qw-graphite), 0 0 6px var(--qw-graphite), 0 0 6px var(--qw-graphite); }
+  /* the contours stop at a label, as on a printed sheet */
+  .peak span:not(.peak-mark) { padding-inline: 0.3rem; background: var(--qw-graphite); }
   .peak-mark { width: 0; height: 0; margin-bottom: 0.2rem; border: solid transparent; border-width: 0 0.3rem 0.5rem; border-bottom-color: var(--qw-paper); }
   .peak:is(:hover, :focus-visible) span { color: var(--qw-route); }
 </style>

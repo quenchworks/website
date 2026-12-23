@@ -1,0 +1,16 @@
+---
+// A draw.io export, inlined in the site's own ink and type so it follows the theme.
+interface Props { svg: string; alt: string }
+const { svg, alt } = Astro.props;
+const INK: Record<string, string> = { '#111111': 'paper', '#121212': 'paper', '#ffffff': 'ink', '#f4f4f4': 'graphite', '#6b6b6b': 'ash' };
+const html = svg
+  .slice(svg.indexOf('<svg'))
+  .replace(/ style="[^"]*"/g, '')
+  .replace(/ r[xy]="[^"]*"/g, '')
+  .replace(/#[0-9a-f]{6}/gi, (c) => (INK[c.toLowerCase()] ? `var(--color-${INK[c.toLowerCase()]})` : c))
+  .replace(/font-family="Helvetica"/g, 'font-family="var(--font-sans)"')
+  .replace(/font-family="'Courier New'"/g, 'font-family="var(--font-mono)"')
+  .replace(/<svg([^>]*?) width="[^"]*" height="[^"]*"/, '<svg$1 aria-hidden="true" class="mx-auto block h-auto w-full min-w-[760px] max-w-5xl"');
+---
+
+<div dir="ltr" role="img" aria-label={alt} tabindex="0" class="overflow-x-auto border border-line bg-ink p-4 sm:p-6" set:html={html} />

@@ -1,5 +1,11 @@
 // Catalog lists and version tables.
 export default {
+  'stack.parts': '{n} imágenes en una instalación',
+  'stack.optional': '{n} opcional',
+  'stack.off': 'desactivado por defecto',
+  'stack.shared': 'en {n} de nuestros stacks',
+  'stack.license': 'una por imagen',
+  'catalog.list.didYouMean': '¿Querías decir {name}?',
   'catalog.tabs.supported': 'Con soporte',
   'catalog.tabs.label': 'Secciones del catálogo',
   'catalog.tabs.eolDescImages': 'Imágenes que ya no actualizamos. Siguen disponibles para descargar y sus páginas siguen en línea, pero no recibirán versiones nuevas ni correcciones de CVE. Cada página indica el reemplazo.',

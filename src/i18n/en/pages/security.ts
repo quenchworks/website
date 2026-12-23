@@ -1,8 +1,8 @@
 // Copy for the security page.
 const copy = {
-  openCves: 'Open CVEs',
+  openCves: 'Open CVEs, each counted once',
   scanned: 'Trivy scan of',
-  findings: 'open findings',
+  findings: 'open findings (one per image and package)',
   withFix: 'have a fix available',
   distinct: 'different CVEs',
   waiting: 'images awaiting a rebuild',
@@ -15,6 +15,8 @@ const copy = {
   colPkg: 'Package',
   colImages: 'Images',
   colFix: 'Fixed in',
+  onlyHere: ({ n, fix }: { n: number; fix: number }) => `${n} CVEs, ${fix} with a fix`,
+  shared: 'Everything else',
   more: 'more',
   intro: 'Every open CVE in the catalog, from the nightly scan. You can check each claim on this page from your own terminal.',
   metaTitle: 'Security · QuenchWorks',

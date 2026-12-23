@@ -31,6 +31,8 @@ export default {
   'chart.own.repository': 'Image repository',
   'chart.own.tag': 'Tag',
   'chart.own.digest': 'Digest (overrides the tag)',
+  'chart.own.needDigest': 'sha256: then 64 hex digits',
+  'chart.own.needNumber': 'numbers only',
   'chart.own.uid': 'Run as user (UID)',
   'chart.own.gid': 'Run as group (GID)',
   'chart.own.fsGroup': 'Volume group (fsGroup)',

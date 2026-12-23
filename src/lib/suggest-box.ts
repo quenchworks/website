@@ -21,6 +21,7 @@ export function attachSuggest(input: HTMLInputElement, cfg: HTMLElement, here: S
   const isOpen = () => !box.classList.contains('hidden');
   const query = () => input.value.trim().toLowerCase();
 
+
   function close() {
     active = -1;
     input.setAttribute('aria-expanded', 'false');

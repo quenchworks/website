@@ -99,7 +99,7 @@ export function drawRelief(canvas: HTMLCanvasElement, hills: Hill[]) {
   io.observe(canvas);
   colours();
   const recolour = () => { colours(); redraw(); };
-  new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
+  new MutationObserver(recolour).observe(document.querySelector('meta[name="color-scheme"]')!, { attributes: true }); // the theme button
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour);
 
   return (i: number) => { want.fill(0); if (i >= 0) want[i] = 1; redraw(); };

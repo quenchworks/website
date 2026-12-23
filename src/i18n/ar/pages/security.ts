@@ -2,9 +2,9 @@
 import type { Copy } from '../../en/pages/security';
 
 const copy: Copy = {
-  openCves: 'الثغرات المفتوحة',
+  openCves: 'الثغرات المفتوحة، كل واحدة مرة واحدة',
   scanned: 'فحص Trivy بتاريخ',
-  findings: 'نتيجة مفتوحة',
+  findings: 'نتائج مفتوحة (واحدة لكل صورة وحزمة)',
   withFix: 'لها إصلاح متاح',
   distinct: 'ثغرة مختلفة',
   waiting: 'صور تنتظر إعادة البناء',
@@ -17,6 +17,8 @@ const copy: Copy = {
   colPkg: 'الحزمة',
   colImages: 'الصور',
   colFix: 'أُصلحت في',
+  onlyHere: ({ n, fix }: { n: number; fix: number }) => `${n} ثغرة، منها ${fix} لها إصلاح`,
+  shared: 'البقية',
   more: 'أخرى',
   intro: 'كل ثغرة مفتوحة في الكتالوج، من الفحص الليلي. يمكنك التحقق من كل ما في هذه الصفحة من طرفيتك.',
   metaTitle: 'الأمان · QuenchWorks',

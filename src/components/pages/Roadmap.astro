@@ -87,7 +87,7 @@ const parts = (text: string) => text.split('`');
               <dd class="font-mono text-2xl font-bold tabular-nums">
                 {n}<span class:list={['ml-1 text-sm font-medium', tone]}>{pct}%</span>
               </dd>
-              <dt class="mt-1 font-mono text-[10px] uppercase tracking-widest text-ash">{label}</dt>
+              <dt class="mt-1 font-mono text-xs uppercase tracking-widest text-ash">{label}</dt>
             </div>
           ))
         }
@@ -108,7 +108,7 @@ const parts = (text: string) => text.split('`');
       </p>
       <div class="overflow-x-auto rounded-xl border border-line">
         <table class="w-full min-w-[36rem] text-left text-sm">
-          <thead class="bg-graphite font-mono text-[10px] uppercase tracking-widest text-ash">
+          <thead class="bg-graphite font-mono text-xs uppercase tracking-widest text-ash">
             <tr>
               <th scope="col" class="px-4 py-3 font-normal">{tx.app}</th>
               <th scope="col" class="px-4 py-3 font-normal">{tx.from}</th>
@@ -124,7 +124,7 @@ const parts = (text: string) => text.split('`');
                   <td class="px-4 py-3 font-mono text-xs text-ash">{u.from}</td>
                   <td class="px-4 py-3 font-mono text-xs text-paper">{u.to}</td>
                   <td class="px-4 py-3">
-                    <span class={`rounded px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest ${u.status === 'shipped' || u.status === 'building' || u.status === 'queued' ? 'border border-paper/50 text-paper' : 'border border-dashed border-ash/50 text-ash'}`}>{tx.updateStatus[u.status as keyof typeof tx.updateStatus] ?? u.status}</span>
+                    <span class={`rounded px-2 py-0.5 font-mono text-xs uppercase tracking-widest ${u.status === 'shipped' || u.status === 'building' || u.status === 'queued' ? 'border border-paper/50 text-paper' : 'border border-dashed border-ash/50 text-ash'}`}>{tx.updateStatus[u.status as keyof typeof tx.updateStatus] ?? u.status}</span>
                     {u.note && <p class="mt-2 max-w-md text-xs text-ash">{u.note}</p>}
                   </td>
                 </tr>
@@ -189,7 +189,7 @@ const parts = (text: string) => text.split('`');
       (blockedCount > 0 || blockedApps.length > 0) && (
         <section class="mt-16 rounded-2xl border border-line bg-graphite p-6 sm:p-8" aria-label={tx.aboutBlockedApps} id="blocked">
           <div class="flex items-center gap-3">
-            <span class="rounded border border-red-500/40 bg-red-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-red-300">{tx.blocked3}</span>
+            <span class="rounded border border-red-500/40 bg-red-500/10 px-2 py-0.5 font-mono text-xs uppercase tracking-widest text-red-300">{tx.blocked3}</span>
             <h2 class="text-2xl sm:text-3xl">{tx.whySomeAppsAre}</h2>
           </div>
           <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ash">
@@ -209,7 +209,7 @@ const parts = (text: string) => text.split('`');
                         <span class="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
                           <span class="font-mono text-sm text-paper" dir="ltr">{b.slug}</span>
                           {b.measured && (
-                            <span class="font-mono text-[10px] uppercase tracking-widest text-ash" dir="ltr">
+                            <span class="font-mono text-xs uppercase tracking-widest text-ash" dir="ltr">
                               {tx.measured} <time datetime={b.measured}>{b.measured}</time>
                             </span>
                           )}

@@ -1,0 +1,49 @@
+---
+// What one install of a stack brings: every image, with its version and grade, hung on one line. It shows membership
+// only; which part talks to which is not recorded, so nothing here claims it.
+import charts from '../data/charts.json';
+import { gradeTone, GRADE_CHIP } from '../data/grade';
+import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
+
+interface Props { parts: { name: string; slug?: string; version?: string; grade?: string }[]; values?: readonly (readonly unknown[])[] }
+const { parts, values = [] } = Astro.props;
+// a part whose own switch is off in the chart's defaults is not in a plain install
+const off = (name: string) => values.some(([k, v]) => k === `${name}.enabled` && v === 'false');
+const optional = parts.filter((p) => off(p.name)).length;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const stacks = (charts as unknown as { stack?: boolean; images?: { name: string; image: string }[] }[]).filter((c) => c.stack);
+const inStacks = (slug?: string) => stacks.filter((c) => c.images?.some((i) => i.image.includes(`/images/${slug}@`))).length;
+---
+
+<section class="mt-10" aria-labelledby="stack-parts">
+  <h2 id="stack-parts" class="text-2xl">{t('stack.parts').replace('{n}', String(parts.length - optional))}{optional > 0 && <span class="text-base font-normal text-ash">, {t('stack.optional').replace('{n}', String(optional))}</span>}</h2>
+  <ul class="parts mt-6 grid gap-x-6 gap-y-8">
+    {parts.map((p) => (
+      <li class="part group relative">
+        <p class="font-semibold text-paper">
+          {p.slug ? <a href={localizeUrl(lang, `/images/${p.slug}`)} class="after:absolute after:inset-0 group-hover:text-route">{p.name}</a> : p.name}
+        </p>
+        <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ash">
+          {p.version && <span class="font-mono tabular-nums" dir="ltr">{p.version}</span>}
+          {p.grade && <span class:list={['border px-1.5 font-mono font-bold', GRADE_CHIP[gradeTone(p.grade)]]} dir="ltr">{p.grade}</span>}
+        </p>
+        {off(p.name) && <p class="mt-1 text-xs font-semibold text-paper">{t('stack.off')}</p>}
+        {inStacks(p.slug) > 1 && <p class="mt-1 text-xs text-ash">{t('stack.shared').replace('{n}', String(inStacks(p.slug)))}</p>}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  /* phones: the line runs down the side; wider: each row of parts hangs from it */
+  .parts { border-inline-start: 3px solid var(--color-route); }
+  .part { padding-inline-start: 1.5rem; }
+  .part::before { content: ''; position: absolute; inset: 0.65rem auto auto 0; inset-inline-start: 0; width: 1rem; height: 1px; background: var(--color-route); }
+  @media (min-width: 40rem) {
+    .parts { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); column-gap: 0; border: 0; }
+    .part { padding: 1.5rem 1.5rem 0 0; border-top: 3px solid var(--color-route); }
+    :global([dir='rtl']) .part { padding: 1.5rem 0 0 1.5rem; }
+    .part::before { inset: 0 auto auto 0; inset-inline-start: 0; width: 1px; height: 1rem; }
+  }
+</style>

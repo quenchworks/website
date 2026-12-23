@@ -234,6 +234,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   <p class="text-sm tabular-nums text-ash"><span class="sr-only" id="result-count" role="status"></span><span id="result-shown" aria-hidden="true"></span></p>
   <p class="hidden flex items-center gap-3 text-sm text-ash" id="no-results">
     <span>{isImages ? t('catalog.list.noMatchImages') : t('catalog.list.noMatchCharts')}</span>
+    <button type="button" id="did-you-mean" class="min-h-10 border border-keyline px-3 font-semibold text-paper hover:text-route" data-text={t('catalog.list.didYouMean')} hidden></button>
     <button type="button" id="clear-filters" class="rounded border border-line px-2 py-0.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('catalog.list.clearFilters')}</button>
     <button type="button" id="search-site" class="rounded border border-line px-2 py-0.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('catalog.list.searchSite')}</button>
   </p>
@@ -271,8 +272,8 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
 
 <script>
   import { esc, rowHTML, type CatalogEntry as Entry, type RowStrings } from '../lib/catalog-row';
-  import { byMatch, suggestScore } from '../data/suggest';
-  import { counter, moveRows, rowTops, slideHighlight } from '../lib/motion';
+  import { byMatch, nearest, suggestScore } from '../data/suggest';
+  import { counter, foldAway, moveRows, riseIn, rowTops, slideHighlight } from '../lib/motion';
 
   const dataEl = document.getElementById('catalog-data');
   const kind = dataEl?.getAttribute('data-kind') ?? 'charts';
@@ -309,6 +310,13 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
   const countTo = counter((n) => { if (countShown) countShown.textContent = `${n} ${noun}`; });
   const pressed = buttons[0]?.parentElement;
   if (pressed) slideHighlight(pressed, '[aria-pressed="true"]');
+  const meantBtn = document.getElementById('did-you-mean');
+  meantBtn?.addEventListener('click', () => {
+    if (!search) return;
+    search.value = meantBtn.dataset.name ?? '';
+    search.dispatchEvent(new Event('input'));
+    search.focus();
+  });
   const clearFiltersBtn = document.getElementById('clear-filters');
 
   let activeFilter = 'all';
@@ -464,11 +472,14 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     if (from && grid) moveRows(grid, from);
   }
 
+  let fold: Animation | undefined;
   function render() {
+    const list = [serverGrid, filterGrid].find((g) => g && !g.classList.contains('hidden'));
     const q = (search?.value ?? '').trim().toLowerCase();
     if (byName) byName.textContent = q ? tMatch : tName;
 
     if (!isFiltering(q)) {
+      fold?.cancel();
       // Restore the real, server-rendered slice + the real URL pager.
       filterGrid?.classList.add('hidden');
       if (filterGrid) filterGrid.innerHTML = '';
@@ -479,7 +490,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
       letters?.classList.remove('hidden');
       noResults?.classList.add('hidden');
       if (count) count.textContent = '';
-      countTo(all.length);
+      countTo(all.length, all.length);
       if (countShown) countShown.textContent = '';
       return;
     }
@@ -510,14 +521,28 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     const start = (currentPage - 1) * PAGE_SIZE;
     const pageMatches = matches.slice(start, start + PAGE_SIZE);
 
-    serverGrid?.classList.add('hidden');
+    // the last rows fold away before the empty line rises; typing on does not start it again
+    const emptied = !matches.length && !!list?.children.length;
+    if (!emptied) {
+      fold?.cancel();
+      serverGrid?.classList.add('hidden');
+    } else if (fold?.playState !== 'running') {
+      fold = foldAway(list, () => { list.classList.add('hidden'); if (list === filterGrid) list.innerHTML = ''; });
+      if (noResults) riseIn(noResults, 200);
+    }
     realPager?.classList.add('hidden');
     letters?.classList.add('hidden');
-    if (filterGrid) {
+    if (filterGrid && !emptied) {
       filterGrid.innerHTML = pageMatches.map((e) => rowHTML(e, itemBase, strings)).join('');
       filterGrid.classList.toggle('hidden', matches.length === 0);
     }
     noResults?.classList.toggle('hidden', matches.length !== 0);
+    const meant = matches.length || !q ? undefined : nearest(all.flatMap((e) => [e.slug, e.name]), q);
+    if (meantBtn) {
+      const hit = meant && all.find((e) => e.slug === meant || e.name.toLowerCase() === meant);
+      meantBtn.hidden = !hit;
+      if (hit) meantBtn.textContent = meantBtn.dataset.text!.replace('{name}', (meantBtn.dataset.name = hit.name));
+    }
     if (filterPager) {
       // No pager on the empty state (just the Clear-filters escape hatch), and
       // none at all when everything fits on one page.
@@ -526,7 +551,7 @@ const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['na
     }
     if (count) {
       noun = matches.length === 1 ? tResultOne : tResultMany;
-      count.textContent = matches.length === 0 ? '' : `${matches.length} ${noun}`;
+      count.textContent = matches.length === 0 ? (noResults?.querySelector('span')?.textContent ?? '') : `${matches.length} ${noun}`;
       countTo(matches.length);
     }
   }

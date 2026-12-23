@@ -190,7 +190,7 @@
 }
 
 /* ───────────────────────────────────────────────────────────────────────────
-   Motion, restrained. The scan profile is drawn once, pages cross-fade, and a few
+   Motion, restrained. Pages cross-fade, and a few
    real lists rise in on scroll. All of it sits behind no-preference, and nothing
    starts hidden without it.
    ─────────────────────────────────────────────────────────────────────────── */
@@ -198,21 +198,14 @@
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: none; }
 }
-@keyframes qw-survey {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 -1px 0 0); }
-}
 @keyframes qw-fade {
   from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The survey is drawn once: the profile is uncovered from its start to today. */
-  .profile-svg { animation: qw-survey 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
   /* Pages of the site cross-fade, the header stays put, and the name of the app that was
-     clicked travels to its page (Base.astro names it). Elsewhere it is a normal page load. */
-  @view-transition { navigation: auto; }
+     clicked travels to its page (Base.astro names it). Elsewhere it is a normal page load.
+     The opt-in itself is in the head of Base.astro. */
   ::view-transition-group(*) { animation-duration: 0.28s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; }
   ::view-transition { pointer-events: none; } /* a click during the cross-fade reaches the new page */
@@ -221,6 +214,12 @@
   .nav-link[aria-current]::after { view-transition-name: nav-now; }
   .tab-now::after { view-transition-name: tab-now; }
   .app-title { view-transition-name: app-title; }
+  /* Switching theme is one sheet opening over the other (Header.astro), so nothing on the page moves or fades by itself. */
+  :root[data-theming]::view-transition-old(root), :root[data-theming]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  :root[data-theming] body * { view-transition-name: none !important; }
+  :root[data-theming] :not(.morph *) { transition: none !important; }
+
+  .elastic { transition: translate 0.28s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
 
   /* Dialogs and menus open and close with transitions, so closing one that is still
      opening turns it around from where it is. */
@@ -424,12 +423,6 @@ mark { background: none; color: var(--color-paper); font-weight: 700; }
   .station-summary, .station-grade { grid-column: auto; grid-row: auto; }
   .station-license { text-align: start; }
 }
-
-/* The scan profile's slider is the chart itself: the native control, without its paint. */
-.profile-range { appearance: none; background: transparent; cursor: crosshair; margin: 0; touch-action: pan-y; }
-.profile-range::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; background: transparent; }
-.profile-range::-moz-range-thumb { width: 1px; height: 100%; border: 0; background: transparent; }
-.profile-range::-moz-range-track { background: transparent; }
 
 .plain-link { color: var(--color-paper); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 0.3em; }
 .plain-link:hover { color: var(--color-route); text-decoration-color: currentColor; }

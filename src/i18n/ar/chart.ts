@@ -31,6 +31,8 @@ export default {
   'chart.own.repository': 'مستودع الصورة',
   'chart.own.tag': 'الوسم',
   'chart.own.digest': 'البصمة (تتقدّم على الوسم)',
+  'chart.own.needDigest': 'sha256: ثم 64 رقمًا ست عشريًا',
+  'chart.own.needNumber': 'أرقام فقط',
   'chart.own.uid': 'التشغيل كمستخدم (UID)',
   'chart.own.gid': 'التشغيل كمجموعة (GID)',
   'chart.own.fsGroup': 'مجموعة الأقراص (fsGroup)',

@@ -1,5 +1,11 @@
 // Catalog lists and version tables.
 export default {
+  'stack.parts': '{n} images in one install',
+  'stack.optional': '{n} optional',
+  'stack.off': 'off by default',
+  'stack.shared': 'in {n} of our stacks',
+  'stack.license': 'one per image',
+  'catalog.list.didYouMean': 'Did you mean {name}?',
   'catalog.tabs.supported': 'Supported',
   'catalog.tabs.label': 'Catalog sections',
   'catalog.tabs.eolDescImages': 'Images we no longer update. They stay downloadable and their pages stay up, but no new versions or CVE fixes will ship. Each page names the replacement.',

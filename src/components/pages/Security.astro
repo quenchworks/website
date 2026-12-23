@@ -11,7 +11,7 @@ import securityHistory from '../../data/security-history.json';
 import snapshot from '../../data/security.json';
 import { counted } from '../../data/support';
 import { openFindings, fixableFindings, distinctCves, imagesToRebuild } from '../../data/totals';
-import { GRADE_CHIP } from '../../data/grade';
+import CveTable from '../CveTable.astro';
 import { catalogFixStats, type Point } from '../../lib/fix-episodes';
 
 const lang = getLangFromUrl(Astro.url);
@@ -24,7 +24,6 @@ const redis = charts.find((c) => c.slug === 'redis')!;
 type Cve = { id: string; severity: string; pkg?: string; fixed?: string | null; url?: string | null };
 const names = new Map(listedImages.map((i) => [i.slug, i.name]));
 const RANK = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN'];
-const TONE = { CRITICAL: 'bad', HIGH: 'bad', MEDIUM: 'warn', LOW: 'warn', UNKNOWN: 'info' } as const;
 const open = new Map<string, { id: string; severity: string; url?: string | null; pkgs: Set<string>; fixed: Set<string>; images: Set<string> }>();
 for (const [slug, rec] of Object.entries(snapshot as unknown as Record<string, { cves?: Cve[] }>)) {
   if (!counted(slug) || !names.has(slug)) continue;
@@ -38,6 +37,11 @@ for (const [slug, rec] of Object.entries(snapshot as unknown as Record<string, {
   }
 }
 const rows = [...open.values()].sort((a, b) => RANK.indexOf(a.severity) - RANK.indexOf(b.severity) || b.images.size - a.images.size || a.id.localeCompare(b.id));
+// a CVE that only one image carries is that image's own; four or more of them fold under its name
+const byImage = Map.groupBy(rows.filter((r) => r.images.size === 1), (r) => [...r.images][0]);
+const alone = [...byImage].filter(([, own]) => own.length > 3).sort((a, b) => b[1].length - a[1].length);
+const folded = new Set(alone.flatMap(([, own]) => own));
+const rest = rows.filter((r) => !folded.has(r));
 const waiting = Object.entries(snapshot as unknown as Record<string, { fixable: number }>).filter(([s, r]) => counted(s) && names.has(s) && r.fixable > 0).map(([s]) => s);
 const stats = [[openFindings, tx.findings], [fixableFindings, tx.withFix], [distinctCves, tx.distinct], [imagesToRebuild, tx.waiting]] as const;
 
@@ -75,27 +79,14 @@ const fix = catalogFixStats(Object.fromEntries(Object.entries(securityHistory.im
           <label class="flex min-h-8 cursor-pointer items-center gap-2"><input type="radio" name="fix" value={v} checked={v === 'all'} />{label} <span class="font-mono text-xs tabular-nums text-ash">{n}</span></label>
         ))}
       </fieldset>
-      <table class="mt-4 w-full border-t border-keyline text-start text-sm">
-        <thead class="max-md:sr-only"><tr class="border-b border-line text-ash">
-          {['CVE', tx.colPkg, tx.colFix, tx.colImages].map((h) => <th scope="col" class="py-2 pe-6 text-start font-medium">{h}</th>)}
-        </tr></thead>
-        <tbody>
-          {rows.map((r) => {
-            const im = [...r.images];
-            return (
-              <tr class="border-b border-line align-baseline max-md:grid max-md:gap-y-1 max-md:py-3" data-fix={r.fixed.size ? 'fix' : 'none'}>
-                <td class="pe-6 md:py-2.5"><span dir="ltr" class="inline-flex items-baseline gap-3"><span class:list={['w-20 border px-1.5 text-center font-mono text-[11px] font-bold', GRADE_CHIP[TONE[r.severity as keyof typeof TONE] ?? 'info']]}>{r.severity}</span>{r.url ? <a class="plain-link font-mono" href={r.url} rel="noopener">{r.id}</a> : <span class="font-mono text-paper">{r.id}</span>}</span></td>
-                <td class="pe-6 font-mono text-xs text-ash md:py-2.5"><bdi>{[...r.pkgs].slice(0, 2).join(', ')}{r.pkgs.size > 2 && ` +${r.pkgs.size - 2}`}</bdi></td>
-                <td class="pe-6 font-mono text-xs md:py-2.5">{r.fixed.size ? <bdi class="text-paper">{[...r.fixed].slice(0, 2).join(', ')}</bdi> : <span class="font-sans text-ash">{tx.noFix}</span>}</td>
-                <td class="md:py-2.5">
-                  {im.slice(0, 3).map((s, k) => <>{k > 0 && ', '}<a class="text-paper hover:text-route hover:underline" href={l(`/images/${s}`)}>{names.get(s)}</a></>)}
-                  {im.length > 3 && <details class="inline"><summary class="inline cursor-pointer whitespace-nowrap text-ash hover:text-route"> +{im.length - 3} {tx.more}</summary> {im.slice(3).map((s) => <><a class="text-paper hover:text-route hover:underline" href={l(`/images/${s}`)}>{names.get(s)}</a>{' '}</>)}</details>}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      {alone.map(([slug, own]) => (
+        <details data-with={own.filter((r) => r.fixed.size).length} data-without={own.filter((r) => !r.fixed.size).length} class="border-b border-line first-of-type:mt-4 first-of-type:border-t first-of-type:border-t-keyline">
+          <summary class="disclosure cursor-pointer py-3 text-paper hover:bg-graphite"><b>{names.get(slug)}</b> <span class="ms-3 text-sm text-ash">{tx.onlyHere({ n: own.length, fix: own.filter((r) => r.fixed.size).length })}</span></summary>
+          <CveTable rows={own} names={names} tx={tx} />
+        </details>
+      ))}
+      <h3 class="mt-10 text-lg">{tx.shared}</h3>
+      <CveTable rows={rest} names={names} tx={tx} />
     </section>
 
     <div class="*:max-w-3xl">
@@ -155,5 +146,6 @@ docker buildx imagetools inspect ghcr.io/quenchworks/images/redis:{redis.appVers
 </Base>
 
 <style>
-  .cves:has(input[value='fix']:checked) tr[data-fix='none'], .cves:has(input[value='none']:checked) tr[data-fix='fix'] { display: none; }
+  .cves:has(input[value='fix']:checked) [data-with='0'], .cves:has(input[value='none']:checked) [data-without='0'] { display: none; }
+  .cves:has(input[value='fix']:checked) :global(tr[data-fix='none']), .cves:has(input[value='none']:checked) :global(tr[data-fix='fix']) { display: none; }
 </style>

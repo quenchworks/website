@@ -5,61 +5,71 @@ import type { Copy } from '../../i18n/en/pages/how-it-works';
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
+import { listedImages } from '../../data/images';
+import charts from '../../data/charts.json';
+import security from '../../data/security.json';
+import history from '../../data/security-history.json';
 
 const lang = getLangFromUrl(Astro.url);
 const tx = pageCopy<Copy>('how-it-works', lang);
 const l = (p: string) => localizeUrl(lang, p);
 
-const layers = [
-  {
-    n: '01',
-    h: tx.theImageFactory,
-    p: tx.weCompileEachApplication,
-    tags: ['melange', 'apko', 'Wolfi', 'Trivy'],
-  },
-  {
-    n: '02',
-    h: tx.cleanRoomCharts,
-    p: tx.eachHelmChartIs,
-    tags: ['Helm', 'quench-common', 'nonroot', 'read-only rootfs'],
-  },
-  {
-    n: '03',
-    h: tx.signedDistribution,
-    p: tx.imagesAndChartsPublish,
-    tags: ['GHCR', 'cosign', 'OCI', 'ArtifactHub'],
-  },
+// One real image, followed through the three layers. Every value is read from the catalog.
+// The image is one whose chart really pins the build shown: Redis, or the next in line while Redis waits for its re-pin.
+const story = ['redis', 'valkey', 'postgresql', 'grafana', 'nats'].flatMap((slug) => {
+  const image = listedImages.find((x) => x.slug === slug);
+  const chart = charts.find((x) => x.slug === slug);
+  const built = image?.versions.find((v) => v.digest && v.digest === chart?.imageDigest);
+  const scan = (security as Record<string, { grade: string; total: number; digest?: string }>)[slug];
+  return image && chart && built && scan?.digest === built.digest ? [{ slug, image, chart, built, scan }] : [];
+})[0];
+if (!story) throw new Error('how-it-works: no example chart pins the image build in images.json; run the sync');
+const { slug, image, chart, built, scan } = story;
+const short = (d: string) => `${d.slice(0, 19)}…${d.slice(-6)}`;
+type Fact = [label: string, value: string, href?: string];
+const layers: { h: string; p: string; facts: Fact[]; digest: string; value: string }[] = [
+  { h: tx.theImageFactory, p: tx.weCompileEachApplication, digest: tx.digestOut, value: built.digest!, facts: [
+    [tx.source, image.upstream!.replace('https://', ''), image.upstream], [tx.version, built.version], [tx.built, built.published!.slice(0, 16).replace('T', ' ') + ' UTC'],
+    [tx.size, `${built.size}, ${image.arches.join(' + ')}`], [tx.lastScan, `${scan.grade}, ${scan.total} CVE, ${history.to}`, l(`/images/${slug}`)],
+  ] },
+  { h: tx.cleanRoomCharts, p: tx.eachHelmChartIs, digest: tx.digestPinned, value: chart.imageDigest!, facts: [[tx.chartVersion, chart.chartVersion, l(`/charts/${slug}`)], [tx.runsAs, `uid ${chart.runsAs}`]] },
+  { h: tx.signedDistribution, p: tx.imagesAndChartsPublish, digest: tx.digestSigned, value: chart.imageDigest!, facts: [[tx.image, `ghcr.io/quenchworks/images/${slug}`], [tx.chartRef, `ghcr.io/quenchworks/charts/${slug}`], [tx.signedBy, 'cosign, GitHub OIDC', l('/docs/verify')]] },
 ];
 ---
 
 <Base title={tx.metaTitle} description={tx.metaDescription}>
   <Header />
-  <main class="mx-auto max-w-7xl px-5 py-16 *:max-w-3xl">
+  <main class="mx-auto max-w-7xl px-5 py-16 [&>:not(ol)]:max-w-3xl">
     <h1 class="text-4xl leading-none sm:text-6xl">{tx.fromSourceToA}</h1>
     <p class="mt-4 leading-relaxed text-ash">
       {tx.threeIndependentLayersEach}
     </p>
 
-    <div class="mt-12 space-y-4">
-      {
-        layers.map((l) => (
-          <section class="rounded-2xl border border-line bg-graphite p-6 sm:p-8">
-            <div class="flex items-baseline gap-4">
-              <span class="font-mono text-sm tabular-nums text-ash" dir="ltr">{l.n}</span>
-              <h2 class="text-xl font-semibold tracking-tight">{l.h}</h2>
+    <p class="mt-10 border-t border-keyline pt-4 font-semibold text-paper">{tx.follow} <a class="plain-link" href={l(`/images/${slug}`)}>{image.name} <bdi>{built.version}</bdi></a></p>
+    <ol class="journey relative mt-8 ps-8">
+      {layers.map((x) => (
+        <li class="stage relative grid gap-x-16 gap-y-6 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div>
+            <h2 class="text-2xl sm:text-3xl">{x.h}</h2>
+            <p class="mt-3 max-w-[60ch] leading-relaxed text-ash">{x.p}</p>
+          </div>
+          <dl class="self-start border-t border-keyline text-sm">
+            {x.facts.map(([k, v, href]) => (
+              <div class="flex flex-wrap justify-between gap-x-6 border-b border-line py-2.5">
+                <dt class="text-ash">{k}</dt>
+                <dd class="font-mono text-paper"><bdi>{href ? <a class="plain-link" href={href}>{v}</a> : v}</bdi></dd>
+              </div>
+            ))}
+            <div class="border-b border-line bg-graphite px-3 py-3">
+              <dt class="text-ash">{x.digest}</dt>
+              <dd class="mt-1 font-mono font-bold text-route" title={x.value}><bdi>{short(x.value)}</bdi></dd>
             </div>
-            <p class="mt-3 leading-relaxed text-ash">{l.p}</p>
-            <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
-              {l.tags.map((t) => (
-                <span class="rounded bg-ink px-2 py-0.5">{t}</span>
-              ))}
-            </div>
-          </section>
-        ))
-      }
-    </div>
+          </dl>
+        </li>
+      ))}
+    </ol>
 
-    <section class="mt-10 rounded-2xl border border-line bg-graphite px-6 py-8 text-center">
+    <section class="mt-10 border-t border-line pt-6">
       <p class="text-ash">
         {tx.seeItInPractice}{' '}
         <a href={l('/charts')} class="font-medium text-paper underline-offset-4 hover:underline">{tx.chart}</a>{' '}
@@ -70,3 +80,15 @@ const layers = [
   </main>
   <Footer />
 </Base>
+
+<style>
+  /* the route from source to install, inked in as it is read */
+  .journey::before { content: ''; position: absolute; inset-block: 0.75rem 0; inset-inline-start: 0; width: 3px; background: var(--color-route); }
+  .stage::before { content: ''; position: absolute; inset-block-start: 0.75rem; inset-inline-start: calc(-2rem - 3px); width: 9px; height: 9px; background: var(--color-route); }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .journey::before { transform-origin: top; animation-name: ink; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 20% exit 0%; }
+    }
+  }
+  @keyframes ink { from { scale: 1 0; } }
+</style>

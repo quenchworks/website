@@ -1,5 +1,11 @@
 // Catalog lists and version tables.
 export default {
+  'stack.parts': '{n} صور في تثبيت واحد',
+  'stack.optional': '{n} اختيارية',
+  'stack.off': 'معطّلة افتراضيًا',
+  'stack.shared': 'في {n} من حزمنا',
+  'stack.license': 'رخصة لكل صورة',
+  'catalog.list.didYouMean': 'هل تقصد {name}؟',
   'catalog.tabs.supported': 'مدعومة',
   'catalog.tabs.label': 'أقسام الكتالوج',
   'catalog.tabs.eolDescImages': 'صور لم نعد نحدّثها. تبقى متاحة للتنزيل وتبقى صفحاتها، لكن لن تصدر لها إصدارات جديدة ولا إصلاحات للثغرات. تذكر كل صفحة البديل.',

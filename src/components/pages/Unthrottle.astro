@@ -1,4 +1,7 @@
 ---
+import Diagram from '../Diagram.astro';
+import architecture from '../../../public/unthrottle/architecture.svg?raw';
+import policy from '../../../public/unthrottle/policy.svg?raw';
 // The unthrottle project page, one layout for every language; copy in src/i18n/<lang>/pages/unthrottle.ts.
 import { getLangFromUrl, localizeUrl } from '../../i18n/ui';
 import { pageCopy } from '../../i18n/copy';
@@ -72,7 +75,7 @@ daemonset-agent  DaemonSet   0%         no CPU limit
 REASON            MESSAGE
 CPUThrottled      burn: remove limits.cpu, keep requests.cpu: burn
 <span class="text-emerald-300">CPULimitRemoved</span>   removed limits.cpu from burn<span class="qw-cursor" aria-hidden="true"></span></code></pre>
-        <figcaption dir="auto" class="border-t border-line px-4 py-2 font-mono text-[11px] text-ash">{t.termNote}</figcaption>
+        <figcaption dir="auto" class="border-t border-line px-4 py-2 font-mono text-xs text-ash">{t.termNote}</figcaption>
       </figure>
     </div>
   </section>
@@ -106,10 +109,8 @@ CPUThrottled      burn: remove limits.cpu, keep requests.cpu: burn
     <section class="border-t border-line py-16">
       <h2 class="text-2xl tracking-tight sm:text-3xl">{t.hArch}</h2>
       <figure class="mt-8">
-        <div dir="ltr" class="overflow-x-auto rounded-xl border border-line bg-white p-4 sm:p-6">
-          <img src="/unthrottle/architecture.svg" alt={t.archAlt} width="1141" height="490" class="mx-auto w-full min-w-[760px] max-w-5xl" loading="lazy" />
-        </div>
-        <figcaption class="mt-2 font-mono text-[11px] text-ash sm:hidden">{t.scroll}</figcaption>
+        <Diagram svg={architecture} alt={t.archAlt} />
+        <figcaption class="mt-2 font-mono text-xs text-ash sm:hidden">{t.scroll}</figcaption>
       </figure>
     </section>
 
@@ -128,9 +129,7 @@ CPUThrottled      burn: remove limits.cpu, keep requests.cpu: burn
     <section class="border-t border-line py-16">
       <h2 class="text-2xl tracking-tight sm:text-3xl">{t.hKeep}</h2>
       <p class="mt-4 max-w-3xl leading-relaxed text-ash text-pretty" set:html={t.keepLead} />
-      <div dir="ltr" class="mt-8 overflow-x-auto rounded-xl border border-line bg-white p-4 sm:p-6">
-        <img src="/unthrottle/policy.svg" alt={t.keepAlt} width="1311" height="329" class="mx-auto w-full min-w-[760px] max-w-5xl" loading="lazy" />
-      </div>
+      <div class="mt-8"><Diagram svg={policy} alt={t.keepAlt} /></div>
       <div class="mt-8 grid gap-6 lg:grid-cols-3" dir="ltr">
         {[[t.keepVap, keepVap], [t.keepKyverno, keepKyverno], [t.keepGatekeeper, keepGatekeeper]].map(([title, code]) => (
           <div class="overflow-hidden rounded-xl border border-line bg-graphite text-start">
@@ -209,7 +208,7 @@ CPUThrottled      burn: remove limits.cpu, keep requests.cpu: burn
             </tbody>
           </table>
         </div>
-        <p class="mt-3 font-mono text-[11px] text-ash">{t.fastNote}</p>
+        <p class="mt-3 font-mono text-xs text-ash">{t.fastNote}</p>
       </div>
     </section>
 

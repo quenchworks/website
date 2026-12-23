@@ -2,9 +2,9 @@
 import type { Copy } from '../../en/pages/security';
 
 const copy: Copy = {
-  openCves: 'CVE abiertos',
+  openCves: 'CVE abiertos, cada uno contado una vez',
   scanned: 'Análisis de Trivy del',
-  findings: 'hallazgos abiertos',
+  findings: 'hallazgos abiertos (uno por imagen y paquete)',
   withFix: 'tienen corrección disponible',
   distinct: 'CVE distintos',
   waiting: 'imágenes por recompilar',
@@ -17,6 +17,8 @@ const copy: Copy = {
   colPkg: 'Paquete',
   colImages: 'Imágenes',
   colFix: 'Corregido en',
+  onlyHere: ({ n, fix }: { n: number; fix: number }) => `${n} CVE, ${fix} con corrección`,
+  shared: 'Todo lo demás',
   more: 'más',
   intro: 'Todos los CVE abiertos del catálogo, según el análisis nocturno. Puedes comprobar cada afirmación de esta página desde tu terminal.',
   metaTitle: 'Seguridad · QuenchWorks',

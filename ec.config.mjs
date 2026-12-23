@@ -44,6 +44,7 @@ export default defineEcConfig({
   ],
   // Most blocks are shell/yaml; keep line numbers off for bash/text.
   defaultProps: {
+    wrap: true, // no command is cut off at the edge
     overridesByLang: {
       bash: { showLineNumbers: false },
       text: { showLineNumbers: false },

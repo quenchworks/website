@@ -1,0 +1,234 @@
+---
+// Every image on every night of scans, from src/data/security-history.json (lib/scan-wall.ts): a column is an image, a
+// row is a night, newest at the bottom. One canvas with a pixel per cell, scaled by CSS; no library. The counts are
+// images, not findings, because the way findings are counted changed over time.
+import history from '../data/security-history.json';
+import { openFindings, fixableFindings, imagesToRebuild, distinctCves } from '../data/totals';
+import { availableCount } from '../data/images';
+import { chartCount } from '../data/charts';
+import { catalogFixStats } from '../lib/fix-episodes';
+import { nights, series, wall } from '../lib/scan-wall';
+import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const date = (i: number) => new Date(Date.parse(history.from) + i * 86400000).toISOString().slice(0, 10);
+const months = Array.from({ length: nights }, (_, i) => i).filter((i) => date(i).endsWith('-01'));
+const monthName = (i: number) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-JO-u-nu-latn' : lang, { month: 'short', timeZone: 'UTC' }).format(new Date(date(i)));
+const stats = catalogFixStats(series);
+const nf = new Intl.NumberFormat('en-US');
+const comma = lang === 'ar' ? '،' : ',';
+const legend = [['bg-[color-mix(in_srgb,var(--color-line)_60%,var(--color-ink))]', t('wall.clean')], ['bg-amber-500', t('wall.few')], ['bg-red-500', t('wall.many')]];
+const text = { scanned: t('profile.scanned'), fixable: t('profile.fixable'), clean: t('wall.clean'), found: t('wall.found'), absent: t('wall.absent'), play: t('wall.play').replace('{n}', String(nights)), pause: t('wall.pause'), resume: t('wall.resume') };
+---
+
+<section class="border-b border-keyline" aria-labelledby="wall-title">
+  <div class="mx-auto max-w-7xl px-5 pb-14 sm:pb-20">
+    <div class="grid items-baseline gap-x-10 gap-y-2 border-t border-keyline pb-3 pt-4 lg:grid-cols-[auto_minmax(0,1fr)]">
+      <h2 id="wall-title" class="text-2xl">{t('profile.title')}</h2>
+      <p class="max-w-[90ch] text-pretty text-sm leading-relaxed text-ash">{t('profile.body')}</p>
+    </div>
+    <figure data-wall data-from={history.from} data-nights={nights} data-now={imagesToRebuild} data-base={localizeUrl(lang, '/images')} data-text={JSON.stringify(text)}>
+      <div class="flex min-h-14 items-center justify-between gap-4 py-2 max-sm:min-h-28">
+        <p class="flex min-w-0 flex-wrap items-baseline gap-x-4 font-mono text-sm tabular-nums text-ash">
+          <strong data-out="date" class="text-paper" dir="ltr">{history.to}</strong>
+          <a data-out="name" class="truncate font-semibold text-paper underline decoration-line underline-offset-4 hover:text-route" hidden></a>
+          <span data-out="state">{wall.length} {text.scanned}{comma} {imagesToRebuild} {text.fixable}</span>
+        </p>
+        <div class="flex shrink-0 items-center gap-2 max-sm:flex-col-reverse max-sm:items-end">
+        <!-- a column is narrower than a finger, so a picked image can be stepped to its neighbours -->
+        <span data-steps class="inline-flex border border-line bg-graphite" dir="ltr" hidden>
+          {([[-1, 'wall.prev', 'm10 3-5 5 5 5'], [1, 'wall.next', 'm6 3 5 5-5 5']] as const).map(([by, label, d]) => (
+            <button type="button" data-step={by} aria-label={t(label)} class="inline-flex size-11 items-center justify-center text-ash hover:text-paper"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={d} /></svg></button>
+          ))}
+        </span>
+        <button type="button" data-play aria-pressed="false" class="inline-flex min-h-11 shrink-0 items-center gap-2 border border-line bg-graphite px-3.5 text-sm font-semibold text-paper hover:border-keyline motion-reduce:hidden" hidden>
+          <svg class="play-icon size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2 9 5 9 11 4 14Z" /><path d="M9 5 14 8 14 8 9 11Z" /></svg>
+          <span data-play-label>{t('wall.play').replace('{n}', String(nights))}</span>
+        </button>
+        </div>
+      </div>
+
+      <!-- time runs down and images left to right in every language, like the plate itself -->
+      <div class="grid grid-cols-[2.25rem_minmax(0,1fr)] sm:grid-cols-[3rem_minmax(0,1fr)]" dir="ltr">
+        <div class="relative font-mono text-xs text-ash" aria-hidden="true">
+          {months.map((i) => <span class="absolute -translate-y-1/2" style={`top:${((i / nights) * 100).toFixed(2)}%`}>{monthName(i)}</span>)}
+        </div>
+        <div class="wall-field relative h-72 cursor-crosshair touch-pan-y border-b border-keyline sm:h-[22.25rem]" role="slider" tabindex="0" aria-orientation="vertical" aria-label={t('wall.label')} aria-valuemin="0" aria-valuemax={nights - 1} aria-valuenow={nights - 1} aria-valuetext={history.to}>
+          <canvas width={wall.length} height={nights} class="absolute inset-0 size-full [image-rendering:pixelated]"></canvas>
+          <span class="pointer-events-none absolute end-3 top-3 max-w-[24ch] text-end text-xs text-ash" dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-hidden="true">{t('wall.empty')}</span>
+          <span data-row class="pointer-events-none absolute inset-x-0 h-0.5 bg-paper" aria-hidden="true"></span>
+          <canvas data-lens width="1" height={nights} class="pointer-events-none absolute top-0 h-full w-3.5 -translate-x-1/2 border-x-2 border-paper bg-ink [image-rendering:pixelated]"></canvas>
+        </div>
+      </div>
+      <figcaption class="mt-3 flex flex-wrap gap-x-5 gap-y-1 ps-9 text-sm text-ash sm:ps-12">
+        {legend.map(([tone, name]) => <span class="inline-flex items-center gap-2"><span data-tone class:list={['size-3', tone]} aria-hidden="true"></span>{name}</span>)}
+        <span class="ms-auto max-sm:ms-0">{t('wall.axes')}</span>
+      </figcaption>
+    </figure>
+
+    {stats.median !== null && (
+      <p class="mt-8 font-semibold text-paper">{t('profile.median').replace('{n}', String(stats.median)).replace('{m}', nf.format(stats.episodes))}</p>
+    )}
+
+    <ul class="mt-10 grid grid-cols-2 border-t border-line text-sm text-ash sm:grid-cols-3 lg:grid-cols-6 [&_b]:block [&_b]:font-mono [&_b]:text-xl [&_b]:tabular-nums [&_b]:text-paper [&_li]:border-b [&_li]:border-line [&_li]:py-3 [&_li]:pe-4">
+      <li><b>{availableCount}</b> {t('hero.statImages')}</li>
+      <li><b>{chartCount}</b> {t('hero.statCharts')}</li>
+      <li><b>{openFindings}</b> {t('hero.statOpen')}{comma} {fixableFindings} {t('hero.statFixable')}</li>
+      <li><b>{distinctCves}</b> {t(distinctCves === 1 ? 'hero.statDistinctOne' : 'hero.statDistinct')}</li>
+      <li><b>{imagesToRebuild}</b> {t(imagesToRebuild === 1 ? 'hero.statRebuildOne' : 'hero.statRebuild')}</li>
+      <li><b class="whitespace-nowrap"><time datetime={history.to}>{history.to}</time></b> {t('hero.statScanned')}</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* the wall is cut at the night being read; the lens waits outside until an image is picked */
+  .wall-field canvas:first-child { clip-path: inset(0 0 var(--cut, 100%) 0); transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .wall-field[data-live] canvas:first-child { transition: none; }
+  [data-row] { top: var(--at, 100%); translate: 0 -50%; opacity: 0; transition: opacity 0.15s; }
+  [data-lens] { left: var(--x, 50%); opacity: 0; transition: opacity 0.15s, left 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+  .wall-field[data-live] [data-lens] { transition: opacity 0.15s; }
+  .wall-field[data-night] [data-row], .wall-field[data-image] [data-lens] { opacity: 1; }
+  .wall-field[data-image] canvas:first-child { opacity: 0.45; }
+  /* play turns into pause: the triangle's halves part into two bars */
+  .play-icon path { transition: d 0.28s ease-out; }
+  [data-play][aria-pressed='true'] .play-icon path:first-child { d: path('M3 2 7 2 7 14 3 14Z'); }
+  [data-play][aria-pressed='true'] .play-icon path:last-child { d: path('M9 2 13 2 13 14 9 14Z'); }
+</style>
+
+<script>
+  import type { WallImage } from '../lib/scan-wall';
+
+  const fig = document.querySelector<HTMLElement>('[data-wall]');
+  if (fig) void start(fig);
+
+  async function start(fig: HTMLElement) {
+    const rows: WallImage[] = await fetch('/scan-wall.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    if (!rows.length) return; // the totals and the text below say the same without the picture
+    const field = fig.querySelector<HTMLElement>('.wall-field')!;
+    const [sheet, lens] = fig.querySelectorAll('canvas');
+    const play = fig.querySelector<HTMLButtonElement>('[data-play]')!;
+    const out = (k: string) => fig.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const name = out('name') as HTMLAnchorElement;
+    const text: Record<string, string> = JSON.parse(fig.dataset.text!);
+    const comma = document.documentElement.lang === 'ar' ? '،' : ',';
+    const first = Date.parse(fig.dataset.from!);
+    const n = Number(fig.dataset.nights), w = rows.length, last = n - 1;
+
+    // -1 = not in the catalog yet, otherwise the fixable CVEs that night
+    const cells = new Int16Array(w * n).fill(-1);
+    const scanned = new Array<number>(n).fill(0), fixable = new Array<number>(n).fill(0);
+    rows.forEach(([, , ...runs], x) => {
+      for (let k = 0; k < runs.length; k += 2)
+        for (let y = runs[k]; y < (runs[k + 2] ?? n); y++) {
+          cells[y * w + x] = runs[k + 1];
+          scanned[y]++;
+          if (runs[k + 1] > 0) fixable[y]++;
+        }
+    });
+    fixable[last] = Number(fig.dataset.now); // the current scan, as in the totals below
+
+    const pen = sheet.getContext('2d')!, lensPen = lens.getContext('2d')!;
+    const paint = () => {
+      // the browser turns any CSS colour (light, dark, mixed) into bytes for us
+      const tones = [...fig.querySelectorAll('[data-tone]')].map((el) => {
+        pen.fillStyle = getComputedStyle(el).backgroundColor;
+        pen.fillRect(0, 0, 1, 1);
+        return pen.getImageData(0, 0, 1, 1).data;
+      });
+      const img = pen.createImageData(w, n);
+      cells.forEach((v, i) => { if (v >= 0) img.data.set(tones[v === 0 ? 0 : v < 10 ? 1 : 2], i * 4); });
+      pen.putImageData(img, 0, 0);
+    };
+
+    let y = last, x = -1, raf = 0;
+    let held = last; // the night to go back to: the newest, or where play was paused
+    let pinned = false; // a click, a tap or the keyboard keeps the image, so its link can be reached
+    const steps = fig.querySelector<HTMLElement>('[data-steps]')!, playLabel = fig.querySelector<HTMLElement>('[data-play-label]')!;
+    const show = (live = false) => {
+      const day = new Date(first + y * 86400000).toISOString().slice(0, 10);
+      const v = x < 0 ? 0 : cells[y * w + x];
+      const state = x < 0 ? `${scanned[y]} ${text.scanned}${comma} ${fixable[y]} ${text.fixable}` : v < 0 ? text.absent : v ? text.found.replace('{n}', String(v)) : text.clean;
+      out('date').textContent = day;
+      out('state').textContent = state;
+      name.hidden = x < 0;
+      steps.hidden = !pinned || x < 0;
+      playLabel.textContent = raf ? text.pause : held < last ? text.resume : text.play;
+      field.toggleAttribute('data-live', live);
+      field.toggleAttribute('data-image', x >= 0);
+      field.toggleAttribute('data-night', y < last || x >= 0);
+      field.style.setProperty('--at', `${((y + 0.5) / n) * 100}%`);
+      field.style.setProperty('--cut', `${raf || (held < last && x < 0) ? 100 - ((y + 1) / n) * 100 : 0}%`);
+      if (x >= 0) {
+        name.textContent = rows[x][1];
+        name.href = `${fig.dataset.base}/${rows[x][0]}`;
+        field.style.setProperty('--x', `${((x + 0.5) / w) * 100}%`);
+        lensPen.clearRect(0, 0, 1, n);
+        lensPen.drawImage(sheet, x, 0, 1, n, 0, 0, 1, n);
+      }
+      field.ariaValueNow = String(y);
+      field.ariaValueText = `${day}${comma} ${x < 0 ? '' : `${rows[x][1]}${comma} `}${state}`;
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      play.ariaPressed = 'false';
+    };
+    const rest = () => { stop(); pinned = false; y = held; x = -1; show(); };
+
+    paint();
+    for (const m of [matchMedia('(prefers-color-scheme: dark)'), matchMedia('(prefers-contrast: more)')]) m.addEventListener('change', paint);
+    new MutationObserver(paint).observe(document.querySelector('meta[name="color-scheme"]')!, { attributes: true });
+    // the nights are laid down once, when the wall is first seen
+    new IntersectionObserver((seen, watch) => { if (seen.some((s) => s.isIntersecting)) { watch.disconnect(); show(); } }).observe(field);
+
+    const read = (e: PointerEvent) => {
+      const box = field.getBoundingClientRect();
+      const at = (v: number, size: number, count: number) => Math.min(count - 1, Math.max(0, Math.floor((v / size) * count)));
+      stop();
+      x = at(e.clientX - box.left, box.width, w);
+      y = at(e.clientY - box.top, box.height, n);
+      show(true);
+    };
+    field.addEventListener('pointermove', (e) => { if (e.buttons || (e.pointerType === 'mouse' && !pinned && !raf)) read(e); });
+    field.addEventListener('pointerdown', (e) => { pinned = true; read(e); });
+    field.addEventListener('pointerleave', () => { if (!pinned && !raf) rest(); });
+    document.addEventListener('pointerdown', (e) => { if (pinned && !fig.contains(e.target as Node)) rest(); });
+    fig.addEventListener('keydown', (e) => { if (e.key === 'Escape') rest(); });
+    steps.addEventListener('click', (e) => {
+      const by = Number((e.target as Element).closest<HTMLElement>('[data-step]')?.dataset.step ?? 0);
+      x = Math.min(w - 1, Math.max(0, x + by));
+      show();
+    });
+    field.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], PageUp: [0, -30], PageDown: [0, 30], Home: [0, -n], End: [0, n] }[e.key];
+      if (e.key === 'Enter' && x >= 0) location.href = name.href;
+      if (!step) return;
+      e.preventDefault();
+      stop();
+      pinned = true;
+      x = step[0] ? Math.min(w - 1, Math.max(0, x < 0 ? (step[0] > 0 ? 0 : w - 1) : x + step[0])) : x;
+      y = Math.min(last, Math.max(0, y + step[1]));
+      show();
+    });
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      if (raf) { held = y; stop(); return show(); } // paused here; the next press goes on from this night
+      x = -1;
+      pinned = false;
+      const from = held >= last ? 0 : held;
+      held = last;
+      let begun = 0;
+      play.ariaPressed = 'true';
+      const step = (now: number) => {
+        begun ||= now;
+        y = Math.min(last, from + Math.floor((now - begun) / 50)); // 20 nights a second
+        raf = y < last ? requestAnimationFrame(step) : 0;
+        show(true);
+        if (!raf) play.ariaPressed = 'false';
+      };
+      raf = requestAnimationFrame(step);
+    });
+  }
+</script>

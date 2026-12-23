@@ -2,6 +2,20 @@
 import type { Copy } from '../../en/pages/how-it-works';
 
 const copy: Copy = {
+  follow: 'Sigue una imagen de principio a fin:',
+  source: 'Código fuente',
+  version: 'Versión',
+  built: 'Compilada',
+  size: 'Tamaño',
+  lastScan: 'Último escaneo nocturno',
+  chartVersion: 'Versión del chart',
+  runsAs: 'Se ejecuta como',
+  image: 'Imagen',
+  chartRef: 'Chart',
+  signedBy: 'Firmado con',
+  digestOut: 'La compilación termina en un digest',
+  digestPinned: 'El chart fija ese mismo digest',
+  digestSigned: 'La firma cubre ese mismo digest',
   theImageFactory: 'La fábrica de imágenes',
   weCompileEachApplication: 'Construimos cada aplicación con melange, desde el código fuente o desde la versión oficial del proyecto, y luego apko ensambla una imagen pequeña sin root sobre Wolfi. No hay Dockerfiles ni nada heredado de otra distribución, así que la imagen solo lleva lo que la aplicación necesita. Una puerta de control de Trivy hace fallar la compilación ante cualquier CVE corregible, y una reconstrucción programada mantiene el resultado limpio con el tiempo.',
   cleanRoomCharts: 'Charts de sala limpia',

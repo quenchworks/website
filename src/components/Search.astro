@@ -30,7 +30,7 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
   id="search-modal"
   aria-labelledby="search-label"
   data-i18n={i18n}
-  class="mx-auto mb-auto mt-[10dvh] max-h-[80dvh] w-[calc(100%-2rem)] max-w-2xl flex-col border border-keyline bg-graphite p-0 text-paper open:flex"
+  class="mx-auto mb-auto mt-[10dvh] max-h-[80dvh] overflow-hidden w-[calc(100%-2rem)] max-w-2xl flex-col border border-keyline bg-graphite p-0 text-paper open:flex"
 >
   <label id="search-label" for="search-input" class="sr-only">{t('search.dialog')}</label>
   <div class="flex shrink-0 items-center gap-3 border-b border-keyline ps-4 pe-2">
@@ -59,13 +59,14 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
       </button>
     </form>
   </div>
-  <ul id="search-results" role="listbox" aria-label={t('search.results')} class="min-h-0 flex-1 overflow-y-auto overscroll-contain"></ul>
+  <ul id="search-results" role="listbox" aria-label={t('search.results')} class="elastic min-h-0 flex-1 overflow-y-auto overscroll-contain"></ul>
   <p data-search-status class="px-4 py-8 text-ash" role="status">{t('search.prompt')}</p>
 </dialog>
 
 <script>
   import { rankSuggestions, suggestName, suggestScore, SUGGEST_MIN, type SuggestRow } from '../data/suggest';
   import { esc } from '../lib/catalog-row';
+  import { elastic, riseIn, still } from '../lib/motion';
 
   const modal = document.getElementById('search-modal') as HTMLDialogElement | null;
   const input = document.getElementById('search-input') as HTMLInputElement | null;
@@ -96,7 +97,9 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
     let loadFailed = false;
     let activeIndex = -1;
 
+    elastic(results);
     const setStatus = (text: string, show: boolean) => {
+      if (show && modal.open && status.textContent !== text) riseIn(status);
       status.textContent = text;
       status.style.display = show ? '' : 'none';
     };
@@ -139,6 +142,7 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
     }
 
     function render(items: { url: string; title: string; excerpt: string; type: string }[]) {
+      const before = new Set([...results!.querySelectorAll('a')].map((a) => a.href));
       clearResults();
       if (items.length === 0) {
         setStatus(s.none, true);
@@ -173,6 +177,8 @@ const i18n = JSON.stringify({ prompt: t('search.prompt'), none: t('search.none')
         a.append(top, ex);
         li.append(a);
         results!.append(li);
+        // rows already on screen stay put; only what just arrived fades in
+        if (!still.matches && !before.has(a.href)) li.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
       });
     }
 

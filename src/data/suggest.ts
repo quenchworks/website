@@ -60,6 +60,31 @@ export function suggestScore(r: SuggestRow, q: string): number {
   return each.includes(-1) ? -1 : Math.max(...each);
 }
 
+/** Edits between two words, a swap of neighbours counting as one. */
+function edits(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...new Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + Number(a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  return d[a.length][b.length];
+}
+
+/** What a misspelt query most likely meant ("postgers" -> postgresql), or undefined. One edit up to five letters, then two. */
+export function nearest(names: Iterable<string>, q: string): string | undefined {
+  if (q.length < 4) return;
+  let best: string | undefined, least = q.length > 5 ? 3 : 2;
+  for (const name of [...Object.keys(ALIAS), ...names]) {
+    const n = name.toLowerCase();
+    if (Math.abs(n.length - q.length) >= least) continue;
+    const e = edits(q, n);
+    if (e < least) [best, least] = [ALIAS[n] ?? n, e];
+  }
+  return best;
+}
+
 /** Names common enough to have a nickname: "postgre" means PostgreSQL, not PostgREST. */
 const KNOWN = new Set(Object.values(ALIAS));
 const known = (n: string) => (KNOWN.has(n.toLowerCase()) ? 0 : 1);
@@ -82,7 +107,7 @@ export function rankSuggestions(
   prefer: SuggestKind,
   limit = SUGGEST_MAX,
 ): SuggestRow[] {
-  return rows
+  const found = rows
     .map((r) => ({ r, s: suggestScore(r, q), n: suggestName(r) }))
     .filter((x) => x.s >= 0)
     .sort(
@@ -94,4 +119,6 @@ export function rankSuggestions(
     )
     .slice(0, limit)
     .map((x) => x.r);
+  const meant = found.length ? undefined : nearest(rows.map(suggestName), q);
+  return meant ? rankSuggestions(rows, meant, prefer, limit) : found;
 }

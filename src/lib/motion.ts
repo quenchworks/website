@@ -54,7 +54,7 @@ export function counter(draw: (n: number) => void) {
     cancelAnimationFrame(raf);
     const start = performance.now();
     const step = (now: number) => {
-      const x = still.matches ? 1 : Math.min(Math.max(now - start, 0) / 320, 1);
+      const x = still.matches || from === to ? 1 : Math.min(Math.max(now - start, 0) / 320, 1);
       shown = Math.round(from + (to - from) * (1 - (1 - x) ** 3));
       draw(shown);
       if (x < 1) raf = requestAnimationFrame(step);
@@ -89,4 +89,42 @@ export function lean(button: HTMLElement) {
     set((dx / d) * pull, (dy / d) * pull);
   });
   area.addEventListener('pointerleave', () => set(0, 0));
+}
+
+/** A line that takes the place of a list: it rises in, after `delay` when the list folds away first. */
+export function riseIn(el: Element, delay = 0) {
+  if (!still.matches) el.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 220, delay, easing: EASE, fill: 'backwards' });
+}
+
+/** Folds an emptied list shut, then `done`. Cancelling it puts the list back as it was. */
+export function foldAway(list: HTMLElement, done: () => void) {
+  const fold = list.animate(
+    [{ height: `${list.offsetHeight}px`, opacity: 1, overflow: 'clip' }, { height: '0px', opacity: 0, overflow: 'clip' }],
+    { duration: still.matches ? 0 : 200, easing: 'ease-out' },
+  );
+  fold.onfinish = done;
+  return fold;
+}
+
+/** The end of an inner list gives a little under the wheel and springs back. The wheel is never held up.
+    Phones and Macs already do this themselves. */
+export function elastic(list: HTMLElement) {
+  if (/Mac|iP/.test(navigator.platform)) return;
+  const MAX = 18;
+  let pushed = 0;
+  let release = 0;
+  const draw = (px: number) => {
+    list.style.translate = px ? `0 ${px}px` : '';
+    // what is pushed past the box stays hidden, so it never prints over the header above
+    list.style.clipPath = px ? `inset(${Math.max(-px, 0)}px 0 ${Math.max(px, 0)}px)` : '';
+  };
+  list.addEventListener('wheel', (e) => {
+    const room = list.scrollHeight - list.clientHeight;
+    const past = e.deltaY < 0 ? list.scrollTop <= 0 : list.scrollTop >= room - 1;
+    if (still.matches || room < 1 || !past || !e.deltaY || e.ctrlKey) return;
+    pushed -= e.deltaMode ? e.deltaY * 16 : e.deltaY;
+    draw(Math.sign(pushed) * MAX * (1 - Math.exp(-Math.abs(pushed) / 240))); // the further, the harder
+    clearTimeout(release);
+    release = window.setTimeout(() => { pushed = 0; draw(0); }, 90);
+  }, { passive: true });
 }

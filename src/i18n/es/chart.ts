@@ -31,6 +31,8 @@ export default {
   'chart.own.repository': 'Repositorio de la imagen',
   'chart.own.tag': 'Etiqueta',
   'chart.own.digest': 'Digest (tiene prioridad sobre la etiqueta)',
+  'chart.own.needDigest': 'sha256: y 64 dígitos hexadecimales',
+  'chart.own.needNumber': 'solo números',
   'chart.own.uid': 'Ejecutar como usuario (UID)',
   'chart.own.gid': 'Ejecutar como grupo (GID)',
   'chart.own.fsGroup': 'Grupo de volúmenes (fsGroup)',

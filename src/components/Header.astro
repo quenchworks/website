@@ -3,6 +3,7 @@ import Search from './Search.astro';
 import { localeLinks, siteNav } from '../data/nav';
 import { imagesToRebuild, openFindings, fixableFindings } from '../data/totals';
 import history from '../data/security-history.json';
+import charts from '../data/charts.json';
 import { getLangFromUrl, useTranslations, languages, localizeUrl } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
@@ -11,7 +12,11 @@ const l = (p: string) => localizeUrl(lang, p);
 const { bar, groups } = siteNav(lang);
 
 const path = Astro.url.pathname.replace(/\/$/, '');
-const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+// a stack's page lives under /charts, but it belongs to Stacks
+const inStack = charts.some((c) => 'stack' in c && c.stack && (path === l(`/charts/${c.slug}`) || path.startsWith(`${l(`/charts/${c.slug}`)}/`)));
+const isActive = (href: string) => (inStack ? href === l('/stacks') : path === href || path.startsWith(`${href}/`));
+
+const inExplore = !bar.some((i) => isActive(i.href)) && groups.some((g) => g.links.some((i) => isActive(i.href)));
 
 const locales = localeLinks(lang, Astro.url.pathname);
 
@@ -39,7 +44,7 @@ const ICON = 'inline-flex size-11 shrink-0 items-center justify-center text-ash 
           </li>
         ))}
         <li class="flex">
-          <button type="button" popovertarget="explore" class="nav-link cursor-pointer">
+          <button type="button" popovertarget="explore" aria-current={inExplore ? 'true' : undefined} class="nav-link cursor-pointer">
             {t('nav.explore')}
             <svg class="size-3 self-center" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
           </button>
@@ -157,6 +162,30 @@ const ICON = 'inline-flex size-11 shrink-0 items-center justify-center text-ash 
   // target is the opposite of what is on screen; choosing the system's own scheme
   // clears the stored value instead of pinning it. A stored value is never cleared
   // later just because the system came to match it.
+  import { still } from '../lib/motion';
+
+  const root = document.documentElement;
+  let reveal: ViewTransition | undefined;
+  /** The new theme opens as a circle from the middle of the button that was pressed. */
+  function open(button: Element, swap: () => void) {
+    if (still.matches) return swap();
+    if (!document.startViewTransition) {
+      swap();
+      document.body.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
+      return;
+    }
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2, y = box.top + box.height / 2;
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.dataset.theming = '';
+    const mine = (reveal = document.startViewTransition(swap));
+    mine.ready.then(() => root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+      { duration: 350, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+    )).catch(() => {}); // pressed again before it began: the theme has still changed
+    mine.finished.finally(() => { if (reveal === mine) delete root.dataset.theming; });
+  }
+
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const KEY = 'qw-color-scheme';
@@ -172,7 +201,7 @@ const ICON = 'inline-flex size-11 shrink-0 items-center justify-center text-ash 
       } catch {
         // storage blocked: the switch still applies for this page view
       }
-      meta.content = target === system ? 'light dark' : target;
+      open(button, () => { meta.content = target === system ? 'light dark' : target; });
     });
   }
   // another tab changed it
