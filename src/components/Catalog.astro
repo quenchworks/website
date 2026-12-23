@@ -1,75 +1,37 @@
 ---
-// Catalog-breadth band: shows how wide the catalog is by category, with live
-// counts derived from the synced data so it never drifts from what shipped.
-import { charts, chartCount } from '../data/charts';
+// Home: the index of the catalog. Every chart category with its count, each one a link.
+import { listedCharts, chartCount } from '../data/charts';
 import { availableCount } from '../data/images';
+import { slugify } from '../data/slugify';
 import { getLangFromUrl, useTranslations, localizeUrl } from '../i18n/ui';
 import { categoryName } from '../i18n/categories';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const l = (p: string) => localizeUrl(lang, p);
-
-const counts = charts.reduce<Record<string, number>>((acc, c) => {
-  acc[c.category] = (acc[c.category] ?? 0) + 1;
-  return acc;
-}, {});
-
-const categories = Object.entries(counts)
-  .map(([label, count]) => ({ label, count }))
-  .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-
-// Cap the grid to the most-populated categories so it stays scannable; when there
-// are more, the last cell becomes a "+N more categories" link to /images instead
-// of a flat wall of ~28 tiles. 11 shown + the more-tile fills a clean 3×4 grid.
-const CATEGORY_CAP = 12;
-const hasOverflow = categories.length > CATEGORY_CAP;
-const shownCategories = hasOverflow ? categories.slice(0, CATEGORY_CAP - 1) : categories;
-const overflowCount = categories.length - shownCategories.length;
+const counts = new Map<string, number>();
+for (const c of listedCharts) counts.set(c.category, (counts.get(c.category) ?? 0) + 1);
+const categories = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
-<section class="mx-auto max-w-5xl px-5 pb-8">
-  <div class="mb-10 text-center">
-    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{t('catalog.title')}</h2>
-    <p class="mx-auto mt-4 max-w-xl text-pretty text-sm leading-relaxed text-ash sm:text-base">
-      <span class="font-semibold text-paper tabular-nums">{availableCount}</span> {t('catalog.bodyPre')}
-      <span class="font-semibold text-paper tabular-nums">{chartCount}</span> {t('catalog.bodyMid')}
-      <span class="font-semibold text-paper tabular-nums">{categories.length}</span> {t('catalog.bodyPost')}
-      <a href={l('/images')} class="text-paper underline-offset-4 hover:underline">{t('catalog.bodyImages')}</a>.
+<section class="mx-auto max-w-7xl px-5 py-20 sm:py-28">
+  <div class="grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+    <h2 class="max-w-[14ch] text-balance text-3xl leading-[1.05] sm:text-5xl">{t('catalog.title')}</h2>
+    <p class="max-w-[65ch] text-pretty leading-relaxed text-ash">
+      <span class="font-semibold tabular-nums text-paper">{availableCount}</span> {t('catalog.bodyPre')}
+      <span class="font-semibold tabular-nums text-paper">{chartCount}</span> {t('catalog.bodyMid')}
+      <span class="font-semibold tabular-nums text-paper">{categories.length}</span> {t('catalog.bodyPost')}
+      <a href={l('/images')} class="plain-link">{t('catalog.bodyImages')}</a>.
     </p>
   </div>
-
-  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-    {
-      shownCategories.map((c, i) => (
-        <li data-reveal class="flex items-center justify-between gap-3 rounded-xl border border-line bg-graphite px-4 py-3">
-          <span class="text-sm font-medium text-paper">{categoryName(lang, c.label)}</span>
-          <span class="font-mono text-xs tabular-nums text-ash">{c.count}</span>
-        </li>
-      ))
-    }
-    {
-      hasOverflow && (
-        <li data-reveal>
-          <a
-            href={l('/images')}
-            class="flex h-full items-center justify-between gap-3 rounded-xl border border-line bg-graphite px-4 py-3 transition-colors duration-200 hover:border-paper/40"
-          >
-            <span class="text-sm font-medium text-ash">+{overflowCount} {t('catalog.moreCategories')}</span>
-            <span aria-hidden="true" class="text-ash">&rarr;</span>
-          </a>
-        </li>
-      )
-    }
+  <ul class="mt-10 gap-x-10 border-t border-keyline sm:columns-2 lg:columns-4">
+    {categories.map(([label, count]) => (
+      <li class="break-inside-avoid border-b border-line">
+        <a href={l(`/charts/category/${slugify(label)}`)} class="flex items-baseline justify-between gap-4 py-2.5 text-[15px] font-medium text-paper transition-colors duration-150 hover:bg-graphite hover:text-route">
+          {categoryName(lang, label)}
+          <span class="font-mono text-sm tabular-nums text-ash">{count}</span>
+        </a>
+      </li>
+    ))}
   </ul>
-
-  <div class="mt-8 text-center">
-    <a
-      href={l('/charts')}
-      class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:text-paper"
-    >
-      {t('catalog.browsePre')} {chartCount} {t('catalog.browsePost')}
-      <span aria-hidden="true">&rarr;</span>
-    </a>
-  </div>
 </section>

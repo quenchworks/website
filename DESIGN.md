@@ -129,7 +129,9 @@ everywhere and a fake terminal prompt. It also refuses the generic-SaaS playbook
 Tokens live in `src/styles/global.css`. The utility names predate the plate and are
 kept: `ink` is the ground, `graphite` a surface, `line` a hairline, `ash` running copy,
 `paper` headings and keylines, `route` the accent, `keyline` the heavy rule, `link` links.
-Day follows `prefers-color-scheme: light`, night follows dark. There is no toggle.
+Day follows `prefers-color-scheme: light`, night follows dark, until a visitor pins one with the
+navbar toggle (stored as `qw-color-scheme`). `scheme-dark` on an element gives it the night
+tokens in both themes; the footer uses it.
 
 | Token | Day | Night |
 |---|---|---|
@@ -201,12 +203,22 @@ anywhere on the site is a private copy that needs deleting.
 - **Position states**: the active nav underline, the selected version, a pressed filter
   and the current page take route ink, because they mark where you are.
 - **The plate (`.plate-grid`)**: a 16px fine rule and a 96px heavy division behind the
-  hero, masked away below so the surveyed area is ruled and the margin stays paper.
+  scan profile, masked away below so the surveyed area is ruled and the margin stays paper.
 - **The route**: the build pipeline is a 3px line of route ink with a square milepost
   per stage.
-- **The header**: a 1px keyline rule along its bottom edge; the current section sits on it as a 3px route bar. No blur.
+- **The header**: one bar with a 1px keyline rule; the current section sits on it as a 3px route bar. No blur.
+  Explore, the languages and the phone menu are native popovers. Every link comes from `src/data/nav.ts`,
+  which the footer reads too.
+- **The footer**: the night sheet, always on Black Iris, closing with the drawing's title block.
+- **The scan profile (`ScanProfile.astro`)**: images scanned per day as a line, images with a fixable CVE as
+  filled steps. It is drawn once on load and read with a range input laid over it.
+- **The station table (`.stations`, `src/lib/catalog-row.ts`)**: one ruled row per app. The server and the
+  browser render it with the same function. No icon, because every icon would be the same one.
+- **Detail pages**: `DetailHead` puts the one command at the top; facts sit in a ruled column beside the content.
+- **Dialogs**: native `<dialog>` with `showModal()`. The page behind an open dialog does not scroll (`global.css`).
 - **Cards**: graphite surface, 1px hairline, square. Never a card inside a card.
-- **Code blocks**: stay dark in both themes (a terminal surface), on Black Iris.
+- **Code blocks**: highlighted blocks in the docs stay dark in both themes, on Black Iris. A single command
+  sits on a graphite surface and wraps clear of its copy button.
 - **Marks**: `public/brand/logo-auto.svg` and `icon-auto.svg` carry both themes inside
   the SVG (`prefers-color-scheme`), so one file works everywhere.
 

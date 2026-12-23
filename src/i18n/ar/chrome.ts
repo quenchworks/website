@@ -40,4 +40,10 @@ export default {
   'footer.built': 'تاريخ البناء',
   'footer.sheet': 'اللوحة',
   'footer.feed': 'الخلاصة',
+  'nav.explore': 'استكشف',
+  'nav.tools': 'الأدوات',
+  'nav.help': 'المساعدة',
+  'nav.github': 'QuenchWorks على GitHub',
+  'footer.contact': 'تواصل',
+  'footer.lastScan': 'آخر فحص للثغرات',
 } as const;

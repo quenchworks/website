@@ -40,4 +40,10 @@ export default {
   'footer.built': 'Built',
   'footer.sheet': 'Sheet',
   'footer.feed': 'Feed',
+  'nav.explore': 'Explore',
+  'nav.tools': 'Tools',
+  'nav.help': 'Help',
+  'nav.github': 'QuenchWorks on GitHub',
+  'footer.contact': 'Contact',
+  'footer.lastScan': 'Last CVE scan',
 } as const;

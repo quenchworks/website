@@ -26,7 +26,7 @@ export default {
   'catalog.list.titleImages': 'صور حاويات مُحصّنة',
   'catalog.list.titleCharts': 'مخططات Helm مُحصّنة',
   'catalog.list.descImages':
-    'كل صورة مبنية من المصدر على Wolfi، ومفحوصة حتى صفر ثغرات قابلة للإصلاح، وموقّعة بـ cosign، ومثبّتة بالبصمة الرقمية، مع قائمة مكوّنات SPDX SBOM وشهادة منشأ بناء SLSA يمكنك التحقق منها. تعمل بدون صلاحيات الجذر، بنظام ملفات جذر للقراءة فقط، amd64 + arm64.',
+    'كل صورة مبنية من المصدر على Wolfi، ولا يمرّ بناؤها وفيه ثغرة قابلة للإصلاح، وموقّعة بـ cosign، ومثبّتة بالبصمة الرقمية، مع قائمة مكوّنات SPDX SBOM وشهادة منشأ بناء SLSA يمكنك التحقق منها. تعمل بدون صلاحيات الجذر، بنظام ملفات جذر للقراءة فقط، amd64 + arm64.',
   'catalog.list.descImagesAvailable': 'متاحة الآن.',
   'catalog.list.descCharts':
     'يَنشُر كل مخطط صورتنا المُحصّنة المثبّتة ببصمتها الموقّعة، مع إعدادات إنتاجية افتراضية معقولة. موقّعة بـ cosign ومنشورة كناشر موثّق على ArtifactHub.',
@@ -62,4 +62,13 @@ export default {
   "catalog.tier.critical": "حرجة",
   "catalog.tier.standard": "قياسية",
   "catalog.tier.low": "منخفضة",
+  'catalog.sort.label': 'الترتيب حسب',
+  'catalog.sort.name': 'الترتيب: الاسم',
+  'catalog.sort.updated': 'الترتيب: الأحدث بناءً',
+  'catalog.sort.findings': 'الترتيب: الأكثر نتائج',
+  'catalog.sort.size': 'الترتيب: الأصغر حجمًا',
+  'catalog.letters': 'انتقل إلى حرف',
+  'catalog.categories': 'الفئات',
+  'catalog.noun.images': 'صورة',
+  'catalog.noun.charts': 'مخطط',
 } as const;

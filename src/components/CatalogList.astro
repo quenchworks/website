@@ -1,26 +1,17 @@
 ---
 /**
- * Shared catalog browser used by the charts + images index and the static
- * paginated /page/[n] routes. Renders the header, instant-search box, tier/
- * category (and, for images, status) filter controls, the SERVER-RENDERED
- * 12-card slice for the current page, and a real <a href> pager (Pager.astro).
+ * The catalog browser behind /images, /charts, their /page/[n] routes and /operators: heading, search, filters,
+ * sorting, an A to Z rail, and a station table (one ruled row per app, src/lib/catalog-row.ts).
  *
- * Filter/search is layered on top WITHOUT fake pagination: the full lightweight
- * dataset is embedded as JSON. When a query or a non-"All" filter is active, the
- * client hides the server slice + the real pager and renders ALL matching cards
- * into a results grid (the whole matching set, not a slice). Cleared back to All
- * + empty query restores the server slice + the real pager (visibility toggle,
- * no reload). The only URL-based pagination on the site is the real Pager.
+ * The page's own rows are in the HTML with a real pager. As soon as somebody searches, filters or sorts, the browser
+ * shows the matching rows of the WHOLE catalog instead, from the dataset embedded below. The URL holds that state.
  */
 import Pager from './Pager.astro';
 import type { AhFacts } from '../data/artifacthub';
-import CveStatus from '../components/CveStatus.astro';
-import { supportOf, supportKey } from '../data/support';
-import { canonicalVersions } from '../data/images';
 import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
-import { localizedSummary } from '../i18n/content';
 import { categoryName } from '../i18n/categories';
-import { cardSummary } from '../data/truncate';
+import { toEntry, rowStrings } from '../lib/catalog-entry';
+import { rowHTML } from '../lib/catalog-row';
 
 type ArtifactHubMap = Record<string, AhFacts>;
 
@@ -80,82 +71,52 @@ const headerType = view?.type ?? (isImages ? t('catalog.list.typeImages') : t('c
 const itemBase = localizeUrl(lang, `/${noun}`);
 const pagerBase = localizeUrl(lang, base);
 
-// Lightweight dataset embedded for client-side filtering across the WHOLE
-// catalog (small: a handful of string fields per entry).
-// Canonical versions for an image entry (semver order, alias tags dropped).
-const canon = (e: any) => canonicalVersions(e.versions);
+// Embedded for filtering and sorting in the browser, across the whole catalog.
+const dataset = all.map((e) => toEntry(e, kind, ah[e.slug], lang));
+const strings = rowStrings(lang);
+const bySlug = new Map(dataset.map((e) => [e.slug, e]));
+const hasPlanned = isImages && dataset.some((e) => e.status !== 'available');
 
-const dataset = all.map((e) => {
-  const live = ah[e.slug];
-  const version = isImages
-    ? (live?.appVersion ?? e.version ?? null)
-    : (live?.version ?? e.chartVersion ?? null);
-  return {
-    slug: e.slug,
-    name: e.name,
-    category: e.category,
-    categoryLabel: categoryName(lang, e.category),
-    tier: e.tier,
-    license: e.license,
-    status: e.status ?? 'available',
-    summary: localizedSummary(lang, kind, e.slug),
-    version,
-    caution: !!e.caution,
-    // charts only: installs CRDs, its own or a component's (stacks pass it in precomputed).
-    operator: !isImages && !!(e.operator || e.crds?.length),
-    // images only: newest canonical tag (semver, alias tags dropped), its size,
-    // and how many canonical tags exist.
-    latest: isImages ? (canon(e)[0]?.version ?? null) : null,
-    size: isImages ? (canon(e)[0]?.size ?? null) : null,
-    versionCount: isImages ? canon(e).length : 0,
-    // Trivy scan marker (security.json): total + grade/score/fixable for the badge.
-    cveTotal: live?.securityTotal ?? null,
-    cveGrade: live?.security?.grade ?? null,
-    cveScore: live?.security?.score ?? null,
-    cveFixable: live?.security?.fixable ?? null,
-    // held / end-of-life (src/data/support.ts): the card shows the support chip, not a grade.
-    supportLabel: supportOf(e.slug) ? t(supportKey(supportOf(e.slug)!.state).label) : null,
-    supportNote: supportOf(e.slug) ? t(supportKey(supportOf(e.slug)!.state).note) : null,
-  };
-});
-
-// Card class helpers reused by server slice + client renderer (kept in sync via
-// a data attribute the script reads).
+// A to Z: each letter links to the page that holds its first entry.
+const letters = new Map<string, string>();
+if (page.total > 1) {
+  all.forEach((e, i) => {
+    const c = e.name[0].toUpperCase();
+    const key = /[A-Z]/.test(c) ? c : '#';
+    const n = Math.floor(i / pageSize) + 1;
+    if (!letters.has(key)) letters.set(key, `${n === 1 ? pagerBase : `${pagerBase}/page/${n}`}/#${e.slug}`);
+  });
+}
+const sorts = isImages ? ['name', 'updated', 'findings', 'size'] as const : ['name', 'findings'] as const;
 ---
 
 <header class="max-w-2xl" data-pagefind-body data-pagefind-meta={`title:${headerTitle}`}>
     <span hidden data-pagefind-meta={`type:${headerType}`}></span>
-  <div class="flex flex-wrap items-center gap-3">
-    <p class="font-mono text-xs uppercase tracking-widest text-ash">{headerType}</p>
-    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-graphite px-3 py-1 font-mono text-xs uppercase tracking-widest text-ash">
-      <span class="text-base font-bold tabular-nums text-paper">{count}</span> {view?.noun ?? noun}
-    </span>
-  </div>
   {view ? (
     <>
-      <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{view.title}</h1>
-      <p class="mt-4 leading-relaxed text-ash">{view.lede}</p>
+      <h1 class="text-4xl sm:text-5xl">{view.title}</h1>
+      <p class="mt-4 leading-relaxed text-ash">{view.lede} <span class="whitespace-nowrap font-mono text-sm tabular-nums text-paper">{count} {view.noun}</span></p>
     </>
   ) : isHeldTab ? (
     <>
-      <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{t('support.held')}</h1>
+      <h1 class="text-4xl sm:text-5xl">{t('support.held')}</h1>
       <p class="mt-4 leading-relaxed text-ash">{t(isImages ? 'catalog.tabs.heldDescImages' : 'catalog.tabs.heldDescCharts')}</p>
     </>
   ) : isEolTab ? (
     <>
-      <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{t('support.eol')}</h1>
+      <h1 class="text-4xl sm:text-5xl">{t('support.eol')}</h1>
       <p class="mt-4 leading-relaxed text-ash">{t(isImages ? 'catalog.tabs.eolDescImages' : 'catalog.tabs.eolDescCharts')}</p>
     </>
   ) : isImages ? (
     <>
-      <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{t('catalog.list.titleImages')}</h1>
+      <h1 class="text-4xl sm:text-5xl">{t('catalog.list.titleImages')}</h1>
       <p class="mt-4 leading-relaxed text-ash">
         {t('catalog.list.descImages')} {count} {t('catalog.list.descImagesAvailable')}
       </p>
     </>
   ) : (
     <>
-      <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{t('catalog.list.titleCharts')}</h1>
+      <h1 class="text-4xl sm:text-5xl">{t('catalog.list.titleCharts')}</h1>
       <p class="mt-4 leading-relaxed text-ash">
         {t('catalog.list.descCharts')} {count} {t('catalog.list.descChartsCount')}
       </p>
@@ -173,7 +134,7 @@ const dataset = all.map((e) => {
       <a
         href={x.href}
         aria-current={x.key === tab ? 'page' : undefined}
-        class={`-mb-px border-b-2 px-4 py-2 font-mono text-xs uppercase tracking-widest transition-colors duration-200 ${x.key === tab ? 'border-paper text-paper' : 'border-transparent text-ash hover:text-paper'}`}
+        class={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold max-sm:px-2.5 transition-colors duration-200 ${x.key === tab ? 'border-paper text-paper' : 'border-transparent text-ash hover:text-paper'}`}
       >{x.label}</a>
     ))}
   </nav>
@@ -216,7 +177,7 @@ const dataset = all.map((e) => {
     aria-expanded="false"
     aria-controls={listboxId}
     aria-autocomplete="list"
-    class="w-full rounded-lg border border-line bg-graphite py-2.5 ps-10 pe-4 font-mono text-sm text-paper placeholder:text-ash focus:border-paper/40 focus:outline-none"
+    class="w-full rounded-lg border border-line bg-graphite py-3 ps-10 pe-4 text-base text-paper placeholder:text-ash"
   />
   {/* Suggestions popup. Options are real <a href> (middle-click / open-in-new-tab
       still work) carrying role="option" + tabindex="-1", so they are exposed as
@@ -231,24 +192,24 @@ const dataset = all.map((e) => {
   </div>
 </div>
 
-<div class="mb-8 mt-4 flex flex-wrap gap-2" role="group" aria-label={isImages ? t('catalog.list.filterImages') : t('catalog.list.filterCharts')}>
+<div class="mb-5 mt-4 flex flex-wrap gap-2" role="group" aria-label={isImages ? t('catalog.list.filterImages') : t('catalog.list.filterCharts')}>
   <button
     data-filter="all"
     data-kind="all"
-    class="filter-btn rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
+    class="filter-btn min-h-10 border border-line px-3.5 text-sm font-medium text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
     aria-pressed="true">{t('catalog.list.filterAll')}</button>
-  {isImages && (
+  {hasPlanned && (
     <button
       data-filter="available"
       data-kind="status"
-      class="filter-btn rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
+      class="filter-btn min-h-10 border border-line px-3.5 text-sm font-medium text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
       aria-pressed="false">{t('catalog.list.filterAvailable')}</button>
   )}
   {tierFilters.map((f) => (
     <button
       data-filter={f.key}
       data-kind="tier"
-      class="filter-btn rounded-lg border border-line px-3.5 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
+      class="filter-btn min-h-10 border border-line px-3.5 text-sm font-medium text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper aria-pressed:border-paper aria-pressed:bg-route aria-pressed:text-on-route"
       aria-pressed="false">{f.label}</button>
   ))}
   {/* 28-35 categories is a button wall; a native select stays scannable and gets
@@ -256,113 +217,45 @@ const dataset = all.map((e) => {
   <label for="cat-filter" class="sr-only">{isImages ? t('catalog.list.filterImages') : t('catalog.list.filterCharts')}</label>
   <select
     id="cat-filter"
-    class="rounded-lg border border-line bg-graphite px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-ash transition-colors duration-200 hover:border-paper/40 focus:border-paper/40 focus:outline-none"
+    class="min-h-10 min-w-0 border border-line bg-graphite px-3 text-sm text-ash transition-colors duration-200 hover:border-paper/40 max-sm:w-[calc(50%-0.25rem)]"
   >
     <option value="">{t('catalog.list.filterCategory')}</option>
     {categories.map((c) => (
       <option value={c}>{categoryName(lang, c)}</option>
     ))}
   </select>
+  <label for="sort-by" class="sr-only">{t('catalog.sort.label')}</label>
+  <select
+    id="sort-by"
+    class="min-h-10 min-w-0 border border-line bg-graphite px-3 text-sm text-ash transition-colors duration-200 hover:border-paper/40 max-sm:w-[calc(50%-0.25rem)] sm:ms-auto"
+  >
+    {sorts.map((k) => <option value={k === 'name' ? '' : k}>{t(`catalog.sort.${k}`)}</option>)}
+  </select>
 </div>
+
+{letters.size > 1 && (
+  <nav id="letters" class="mb-2 flex flex-wrap gap-x-1 max-sm:hidden border-y border-line font-mono text-xs" aria-label={t('catalog.letters')} dir="ltr">
+    {[...letters].map(([c, href]) => (
+      <a href={href} class="inline-flex min-h-9 min-w-7 items-center justify-center text-ash transition-colors duration-150 hover:bg-graphite hover:text-route">{c}</a>
+    ))}
+  </nav>
+)}
 
 <div class="mb-4 flex min-h-5 flex-wrap items-center justify-between gap-4">
   {/* role="status" (implicit aria-live="polite") so the match count is announced
       when typing/filtering changes it, instead of updating silently. */}
-  <p class="font-mono text-xs uppercase tracking-widest text-ash" id="result-count" role="status"></p>
-  <p class="hidden flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-ash" id="no-results">
+  <p class="text-sm text-ash" id="result-count" role="status"></p>
+  <p class="hidden flex items-center gap-3 text-sm text-ash" id="no-results">
     <span>{isImages ? t('catalog.list.noMatchImages') : t('catalog.list.noMatchCharts')}</span>
     <button type="button" id="clear-filters" class="rounded border border-line px-2 py-0.5 text-ash transition-colors duration-200 hover:border-paper/40 hover:text-paper">{t('catalog.list.clearFilters')}</button>
   </p>
 </div>
 
-{/* SERVER slice: the real, crawlable 12-card page. Hidden by the client when filtering. */}
-<ul id="server-grid" class="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-  {page.data.map((e, i) => {
-    const live = ah[e.slug];
-    if (isImages) {
-      const Tag = e.status === 'available' ? 'a' : 'div';
-      const cv = canon(e);
-      const latest = cv[0]?.version ?? live?.appVersion ?? e.version;
-      const size = cv[0]?.size;
-      const count = cv.length;
-      return (
-        <li class="card" data-reveal data-status={e.status} data-tier={e.tier} data-category={e.category}>
-          <Tag
-            {...(e.status === 'available' ? { href: `${itemBase}/${e.slug}` } : {})}
-            class:list={[
-              'group flex h-full flex-col gap-4 rounded-xl border bg-graphite p-5 transition-colors duration-200',
-              e.status === 'available' ? 'border-line hover:border-paper/40' : 'border-line/70 bg-graphite/50',
-            ]}
-          >
-            <div class="flex items-start justify-between gap-3">
-              <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink">
-                {e.status === 'available' ? (
-                  <img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" />
-                ) : (
-                  <span class="size-2 rounded-full border border-ash" aria-hidden="true" />
-                )}
-              </span>
-              {e.status === 'available' ? (
-                <CveStatus total={live?.securityTotal} sec={live?.security} cleanLabel={t('catalog.list.badgeCve')} slug={e.slug} />
-              ) : (
-                <span class="rounded border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-ash">{t('catalog.list.badgePlanned')}</span>
-              )}
-            </div>
-            <div class="flex-1">
-              <h2 class:list={['text-base font-semibold leading-tight', e.status === 'available' ? '' : 'text-paper/80']}>{e.name}</h2>
-              <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">{cardSummary(localizedSummary(lang, kind, e.slug))}</p>
-            </div>
-            {e.status === 'available' && latest && (
-              <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-widest text-ash">
-                <span class="text-paper">v{latest}</span>
-                {size && <><span class="text-line" aria-hidden="true">·</span><span class="tabular-nums">{size}</span></>}
-                {count > 1 && <><span class="text-line" aria-hidden="true">·</span><span class="tabular-nums">{count} {t('catalog.list.versions')}</span></>}
-              </p>
-            )}
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
-              <span class="rounded bg-ink px-2 py-0.5">{categoryName(lang, e.category)}</span>
-              <span class="rounded bg-ink px-2 py-0.5">{e.tier}</span>
-              <span class:list={['rounded bg-ink px-2 py-0.5', e.caution ? 'text-amber-400' : '']}>{e.license}</span>
-            </div>
-          </Tag>
-        </li>
-      );
-    }
-    const chartVer = live?.version ?? e.chartVersion;
-    const appVer = live?.appVersion ?? e.appVersion;
-    return (
-      <li class="card" data-reveal data-tier={e.tier} data-category={e.category}>
-        <a
-          href={`${itemBase}/${e.slug}`}
-          class="group flex h-full flex-col gap-4 rounded-xl border border-line bg-graphite p-5 transition-colors duration-200 hover:border-paper/40"
-        >
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink">
-              <img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" />
-            </span>
-            <CveStatus total={live?.securityTotal} sec={live?.security} cleanLabel={t('catalog.list.badgeCve')} slug={e.slug} />
-          </div>
-          <div class="flex-1">
-            <h2 class="text-base font-semibold leading-tight">{e.name}</h2>
-            <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">{cardSummary(localizedSummary(lang, kind, e.slug))}</p>
-          </div>
-          <p class="font-mono text-[10px] uppercase tracking-widest text-ash">
-            {t('catalog.list.chartV')}{chartVer ?? '?'}{appVer ? ` · ${t('catalog.list.appV')}${appVer}` : ''}
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
-            <span class="rounded bg-ink px-2 py-0.5">{categoryName(lang, e.category)}</span>
-            <span class="rounded bg-ink px-2 py-0.5">{e.tier}</span>
-            {e.license !== 'Unknown' && <span class:list={['rounded bg-ink px-2 py-0.5', e.caution ? 'text-amber-400' : '']}>{e.license}</span>}
-            {(e.operator || e.crds?.length) && <span class="rounded border border-line px-2 py-0.5">{t('catalog.list.badgeOperator')}</span>}
-          </div>
-        </a>
-      </li>
-    );
-  })}
+{/* The page of the catalog that this URL stands for. Hidden while the browser shows filtered or sorted results. */}
+<ul id="server-grid" class="stations">
+  <Fragment set:html={page.data.map((e) => rowHTML(bySlug.get(e.slug)!, itemBase, strings)).join('')} />
 </ul>
-
-{/* CLIENT results: filled with the full matching set when filtering. Hidden otherwise. */}
-<ul id="filter-grid" class="hidden grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></ul>
+<ul id="filter-grid" class="stations hidden"></ul>
 
 {/* CLIENT pager for the filtered set: same page size + button markup as Pager.astro
     below, rendered/hidden by the client script (real <a href> links, JS-intercepted
@@ -378,11 +271,7 @@ const dataset = all.map((e) => {
   data-kind={kind}
   data-itembase={itemBase}
   data-page-size={pageSize}
-  data-planned={t('catalog.list.badgePlanned')}
-  data-operator={t('catalog.list.badgeOperator')}
-  data-unscanned={t('catalog.list.badgeCve')}
-  data-versions={t('catalog.list.versions')}
-  data-chartv={t('catalog.list.chartV')}
+  data-strings={JSON.stringify(strings)}
   data-result-one={t('catalog.list.resultOne')}
   data-result-many={t('catalog.list.resultMany')}
   data-prev-page={t('a11y.prevPage')}
@@ -396,41 +285,13 @@ const dataset = all.map((e) => {
 />
 
 <script>
-  import { gradeTone, gradeNote, GRADE_CHIP } from '../data/grade';
-  import { cardSummary } from '../data/truncate';
-  import {
-    rankSuggestions,
-    suggestName,
-    SUGGEST_MIN,
-    type SuggestKind,
-    type SuggestRow,
-  } from '../data/suggest';
-
-  type Entry = {
-    slug: string;
-    name: string;
-    category: string;
-    categoryLabel: string;
-    tier: string;
-    license: string;
-    status: string;
-    summary: string;
-    version: string | null;
-    caution: boolean;
-    operator: boolean;
-    latest: string | null;
-    size: string | null;
-    versionCount: number;
-  };
+  import { esc, rowHTML, type CatalogEntry as Entry, type RowStrings } from '../lib/catalog-row';
+  import { attachSuggest } from '../lib/suggest-box';
 
   const dataEl = document.getElementById('catalog-data');
   const kind = dataEl?.getAttribute('data-kind') ?? 'charts';
   const itemBase = dataEl?.getAttribute('data-itembase') ?? `/${kind}`;
-  const tPlanned = dataEl?.getAttribute('data-planned') ?? '';
-  const tOperator = dataEl?.getAttribute('data-operator') ?? '';
-  const tUnscanned = dataEl?.getAttribute('data-unscanned') ?? '';
-  const tVersions = dataEl?.getAttribute('data-versions') ?? '';
-  const tChartV = dataEl?.getAttribute('data-chartv') ?? '';
+  const strings = JSON.parse(dataEl?.getAttribute('data-strings') ?? '{}') as RowStrings;
   const tResultOne = dataEl?.getAttribute('data-result-one') ?? '';
   const tResultMany = dataEl?.getAttribute('data-result-many') ?? '';
   const tPrevPage = dataEl?.getAttribute('data-prev-page') ?? '';
@@ -443,6 +304,8 @@ const dataset = all.map((e) => {
 
   const search = document.querySelector<HTMLInputElement>(isImages ? '#image-search' : '#chart-search');
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const sortSelect = document.querySelector<HTMLSelectElement>('#sort-by');
+  const letters = document.getElementById('letters');
   const catSelect = document.querySelector<HTMLSelectElement>('#cat-filter');
   const serverGrid = document.getElementById('server-grid');
   const filterGrid = document.getElementById('filter-grid');
@@ -455,6 +318,7 @@ const dataset = all.map((e) => {
   let activeFilter = 'all';
   let activeKind = 'all';
   let currentPage = 1;
+  let sort = '';
 
   // --- URL as source of truth for q / status / tier / category / page ------
   // Buttons + the category select are one mutually-exclusive facet (see the
@@ -462,7 +326,7 @@ const dataset = all.map((e) => {
   // the URL alongside q. Priority on read mirrors that: status > tier > category.
   // Changing q/status/tier/category always resets page back to 1 (a stale page
   // number from a previous, larger result set would otherwise render blank).
-  type UrlState = { q: string; kind: string; filter: string; page: number };
+  type UrlState = { q: string; kind: string; filter: string; page: number; sort: string };
 
   function stateFromURL(): UrlState {
     const p = new URLSearchParams(location.search);
@@ -472,10 +336,11 @@ const dataset = all.map((e) => {
     const category = p.get('category');
     const rawPage = parseInt(p.get('page') ?? '1', 10);
     const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
-    if (isImages && status) return { q, kind: 'status', filter: status, page };
-    if (tier) return { q, kind: 'tier', filter: tier, page };
-    if (category) return { q, kind: 'category', filter: category, page };
-    return { q, kind: 'all', filter: 'all', page };
+    const sort = p.get('sort') ?? '';
+    if (isImages && status) return { q, kind: 'status', filter: status, page, sort };
+    if (tier) return { q, kind: 'tier', filter: tier, page, sort };
+    if (category) return { q, kind: 'category', filter: category, page, sort };
+    return { q, kind: 'all', filter: 'all', page, sort };
   }
 
   // Reflect a state into the controls (search box, pressed buttons, select)
@@ -485,6 +350,8 @@ const dataset = all.map((e) => {
     activeKind = state.kind;
     activeFilter = state.filter;
     currentPage = state.page;
+    sort = ORDER[state.sort] ? state.sort : '';
+    if (sortSelect) sortSelect.value = sort;
     if (search) search.value = state.q;
     buttons.forEach((b) => {
       const pressed = state.kind === 'all' ? b.dataset.filter === 'all' : b.dataset.kind === state.kind && b.dataset.filter === state.filter;
@@ -494,7 +361,7 @@ const dataset = all.map((e) => {
   }
 
   function currentState(): UrlState {
-    return { q: (search?.value ?? '').trim(), kind: activeKind, filter: activeFilter, page: currentPage };
+    return { q: (search?.value ?? '').trim(), kind: activeKind, filter: activeFilter, page: currentPage, sort };
   }
 
   // Builds the URL for a state, dropping any param that's back to its default
@@ -506,6 +373,7 @@ const dataset = all.map((e) => {
     if (state.kind === 'status') p.set('status', state.filter);
     else if (state.kind === 'tier') p.set('tier', state.filter);
     else if (state.kind === 'category') p.set('category', state.filter);
+    if (state.sort) p.set('sort', state.sort);
     if (state.page > 1) p.set('page', String(state.page));
     const qs = p.toString();
     return `${location.pathname}${qs ? `?${qs}` : ''}`;
@@ -517,30 +385,6 @@ const dataset = all.map((e) => {
     if (mode === 'push') history.pushState(state, '', url);
     else history.replaceState(state, '', url);
   }
-
-  const esc = (s: string) =>
-    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-  // Security badge (matches CveStatus.astro): leads with the Trivy grade (A+ clean →
-  // F critical), count tags along. Colours come from the ONE shared map in
-  // src/data/grade.ts so this client-side copy can never drift from the SSR one.
-  const cveBadge = (e: Entry): string => {
-    const sl: string | null = (e as any).supportLabel;
-    if (sl) {
-      const sn = esc((e as any).supportNote ?? '');
-      return `<span class="inline-flex items-center rounded border border-line px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-ash" role="img" aria-label="${sn}" title="${sn}">${esc(sl)}</span>`;
-    }
-    const tot = (e as any).cveTotal;
-    const grade: string | null = (e as any).cveGrade;
-    const fixable: number | null = (e as any).cveFixable;
-    const has = typeof tot === 'number' && tot > 0;
-    const g = grade ?? (typeof tot === 'number' ? (has ? null : 'A+') : null);
-    const cls = GRADE_CHIP[gradeTone(g, has)];
-    const label = g ? `${g}${has ? '&nbsp;' + tot : ''}` : (has ? `${tot}&nbsp;CVE${tot === 1 ? '' : 's'}` : esc(tUnscanned));
-    const note = gradeNote(g);
-    const title = esc(`Trivy scan: grade ${g ?? (has ? '-' : 'A+')}${has ? ` · ${tot} CVE${tot === 1 ? '' : 's'}` : typeof tot === 'number' ? ' · no CVEs' : ' · not scanned'}${fixable ? ` · ${fixable} fixable` : ''}${note ? ` · ${note}` : ''}`);
-    return `<span class="inline-flex items-center rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest tabular-nums ${cls}" role="img" aria-label="${title}" title="${title}">${label}</span>`;
-  };
 
   // Mirrors Pager.astro's markup/classes exactly (BTN_BASE/IDLE/ACTIVE/DISABLED,
   // the same delta-1 ellipsis page list, the same prev/next chevrons) so the
@@ -594,71 +438,18 @@ const dataset = all.map((e) => {
     return `${prev}${numbers}${next}`;
   }
 
-  function cardHTML(e: Entry): string {
-    if (isImages) {
-      const available = e.status === 'available';
-      const tag = available ? 'a' : 'div';
-      const href = available ? ` href="${itemBase}/${e.slug}"` : '';
-      const cls = available
-        ? 'group flex h-full flex-col gap-4 rounded-xl border bg-graphite p-5 transition-colors duration-200 border-line hover:border-paper/40'
-        : 'group flex h-full flex-col gap-4 rounded-xl border bg-graphite p-5 transition-colors duration-200 border-line/70 bg-graphite/50';
-      const icon = available
-        ? '<img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" />'
-        : '<span class="size-2 rounded-full border border-ash" aria-hidden="true"></span>';
-      const badge = available
-        ? cveBadge(e)
-        : `<span class="rounded border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-ash">${esc(tPlanned)}</span>`;
-      const latest = e.latest ?? e.version;
-      const verParts = available && latest
-        ? [`<span class="text-paper">v${esc(latest)}</span>`]
-            .concat(e.size ? [`<span class="text-line">·</span><span class="tabular-nums">${esc(e.size)}</span>`] : [])
-            .concat(e.versionCount > 1 ? [`<span class="text-line">·</span><span class="tabular-nums">${e.versionCount} ${esc(tVersions)}</span>`] : [])
-        : [];
-      const ver = verParts.length
-        ? `<p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-widest text-ash">${verParts.join('')}</p>`
-        : '';
-      const h2cls = available ? 'text-base font-semibold leading-tight' : 'text-base font-semibold leading-tight text-paper/80';
-      const licCls = e.caution ? 'rounded bg-ink px-2 py-0.5 text-amber-400' : 'rounded bg-ink px-2 py-0.5';
-      return `<li class="card"><${tag}${href} class="${cls}">
-        <div class="flex items-start justify-between gap-3">
-          <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink">${icon}</span>
-          ${badge}
-        </div>
-        <div class="flex-1">
-          <h2 class="${h2cls}">${esc(e.name)}</h2>
-          <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">${esc(cardSummary(e.summary))}</p>
-        </div>
-        ${ver}
-        <div class="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
-          <span class="rounded bg-ink px-2 py-0.5">${esc(e.categoryLabel)}</span>
-          <span class="rounded bg-ink px-2 py-0.5">${esc(e.tier)}</span>
-          <span class="${licCls}">${esc(e.license)}</span>
-        </div>
-      </${tag}></li>`;
-    }
-    const licCls = e.caution ? 'rounded bg-ink px-2 py-0.5 text-amber-400' : 'rounded bg-ink px-2 py-0.5';
-    const ver = e.version ? `${esc(tChartV)}${esc(e.version)}` : `${esc(tChartV)}?`;
-    return `<li class="card"><a href="${itemBase}/${e.slug}" class="group flex h-full flex-col gap-4 rounded-xl border border-line bg-graphite p-5 transition-colors duration-200 hover:border-paper/40">
-      <div class="flex items-start justify-between gap-3">
-        <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink"><img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" /></span>
-        ${cveBadge(e)}
-      </div>
-      <div class="flex-1">
-        <h2 class="text-base font-semibold leading-tight">${esc(e.name)}</h2>
-        <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">${esc(cardSummary(e.summary))}</p>
-      </div>
-      <p class="font-mono text-[10px] uppercase tracking-widest text-ash">${ver}</p>
-      <div class="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
-        <span class="rounded bg-ink px-2 py-0.5">${esc(e.categoryLabel)}</span>
-        <span class="rounded bg-ink px-2 py-0.5">${esc(e.tier)}</span>
-        ${e.license !== 'Unknown' ? `<span class="${licCls}">${esc(e.license)}</span>` : ''}
-        ${e.operator ? `<span class="rounded border border-line px-2 py-0.5">${esc(tOperator)}</span>` : ''}
-      </div>
-    </a></li>`;
-  }
+  const mb = (e: Entry) => {
+    const [n, unit] = (e.size ?? '').split(' ');
+    return n ? parseFloat(n) * (unit === 'GB' ? 1000 : unit === 'KB' ? 0.001 : 1) : Infinity;
+  };
+  const ORDER: Record<string, (a: Entry, b: Entry) => number> = {
+    updated: (a, b) => (b.updated ?? '').localeCompare(a.updated ?? ''),
+    findings: (a, b) => (b.cveTotal ?? 0) - (a.cveTotal ?? 0),
+    size: (a, b) => mb(a) - mb(b),
+  };
 
   function isFiltering(q: string): boolean {
-    return q !== '' || activeKind !== 'all';
+    return q !== '' || activeKind !== 'all' || !!ORDER[sort];
   }
 
   function apply() {
@@ -672,6 +463,7 @@ const dataset = all.map((e) => {
       if (filterPager) filterPager.innerHTML = '';
       serverGrid?.classList.remove('hidden');
       realPager?.classList.remove('hidden');
+      letters?.classList.remove('hidden');
       noResults?.classList.add('hidden');
       if (count) count.textContent = '';
       return;
@@ -690,6 +482,7 @@ const dataset = all.map((e) => {
       const matchSearch = q === '' || haystack.includes(q);
       return matchFilter && matchSearch;
     });
+    if (ORDER[sort]) matches.sort(ORDER[sort]);
 
     // Clamp a stale/out-of-range page (e.g. a deep link to page 9 of a set
     // that now only has 2 pages) to the last valid page instead of rendering blank.
@@ -701,8 +494,9 @@ const dataset = all.map((e) => {
 
     serverGrid?.classList.add('hidden');
     realPager?.classList.add('hidden');
+    letters?.classList.add('hidden');
     if (filterGrid) {
-      filterGrid.innerHTML = pageMatches.map(cardHTML).join('');
+      filterGrid.innerHTML = pageMatches.map((e) => rowHTML(e, itemBase, strings)).join('');
       filterGrid.classList.toggle('hidden', matches.length === 0);
     }
     noResults?.classList.toggle('hidden', matches.length !== 0);
@@ -746,177 +540,22 @@ const dataset = all.map((e) => {
     apply();
     writeURL(currentState(), 'push');
   });
+  sortSelect?.addEventListener('change', () => {
+    sort = sortSelect.value;
+    currentPage = 1;
+    apply();
+    writeURL(currentState(), 'push');
+  });
   clearFiltersBtn?.addEventListener('click', () => {
-    const state: UrlState = { q: '', kind: 'all', filter: 'all', page: 1 };
+    const state: UrlState = { q: '', kind: 'all', filter: 'all', page: 1, sort: '' };
     syncControls(state);
     apply();
     closeSuggest();
     writeURL(state, 'push');
   });
 
-  // ── Suggestions (autocomplete) ─────────────────────────────────────────────
-  // Layered ON TOP of the filtering above, which is untouched: typing still
-  // filters the grid and still rewrites ?q= exactly as before. The popup is an
-  // extra way OUT of this page, picking a suggestion navigates straight to that
-  // item's detail page, and it spans BOTH kinds, so "redis" on /images also
-  // offers the redis chart.
-  //
-  // The index is the build-time file at /suggest/<lang>.json
-  // (src/pages/suggest/[lang].json.ts), fetched once on first use and then
-  // browser-cached, deliberately NOT inlined, so no catalog page pays for it.
-  // The row layout and the match ranking come from the ONE shared module in
-  // src/data/suggest.ts (same trick as grade.ts above), so this client copy can
-  // never drift from the index the endpoint emits.
-  const suggestUrl = dataEl?.getAttribute('data-suggest') ?? '';
-  // Indexed by row[0]: 0 = image, 1 = chart.
-  const suggestBase = [
-    dataEl?.getAttribute('data-image-base') ?? '/images',
-    dataEl?.getAttribute('data-chart-base') ?? '/charts',
-  ];
-  const suggestKindLabel = [
-    dataEl?.getAttribute('data-type-images') ?? 'Images',
-    dataEl?.getAttribute('data-type-charts') ?? 'Charts',
-  ];
-  // Derived from the input itself so the markup stays the single source of truth.
-  const listbox = document.getElementById(search?.getAttribute('aria-controls') ?? '');
-
-  let suggestIndex: SuggestRow[] | null = null;
-  let suggestFetch: Promise<SuggestRow[]> | null = null;
-  let sgRows: SuggestRow[] = [];
-  let sgActive = -1;
-
-  function loadSuggestIndex(): Promise<SuggestRow[]> {
-    if (suggestIndex) return Promise.resolve(suggestIndex);
-    // A failed fetch degrades to "no suggestions"; the filter grid still works.
-    suggestFetch ??= fetch(suggestUrl)
-      .then((r) => (r.ok ? (r.json() as Promise<SuggestRow[]>) : []))
-      .catch(() => [] as SuggestRow[])
-      .then((rows) => (suggestIndex = Array.isArray(rows) ? rows : []));
-    return suggestFetch;
-  }
-
-  function closeSuggest() {
-    sgRows = [];
-    sgActive = -1;
-    search?.setAttribute('aria-expanded', 'false');
-    search?.removeAttribute('aria-activedescendant');
-    if (!listbox) return;
-    listbox.classList.add('hidden');
-    listbox.replaceChildren();
-  }
-
-  /** Move the VIRTUAL cursor: aria-activedescendant + the highlight class. */
-  function markActive() {
-    const opts = Array.from(listbox?.querySelectorAll<HTMLElement>('[role="option"]') ?? []);
-    opts.forEach((el, i) => {
-      const on = i === sgActive;
-      el.setAttribute('aria-selected', String(on));
-      el.classList.toggle('bg-ink', on);
-      if (on) el.scrollIntoView({ block: 'nearest' });
-    });
-    const active = sgActive >= 0 ? opts[sgActive] : undefined;
-    if (active) search?.setAttribute('aria-activedescendant', active.id);
-    else search?.removeAttribute('aria-activedescendant');
-  }
-
-  function renderSuggest(q: string) {
-    if (!listbox || !search || !suggestIndex) return;
-    const here: SuggestKind = isImages ? 0 : 1;
-    sgRows = rankSuggestions(suggestIndex, q, here);
-
-    if (sgRows.length === 0) {
-      closeSuggest();
-      return;
-    }
-    listbox.innerHTML = sgRows
-      .map(
-        (r, i) => `<a id="${search.id}-opt-${i}" role="option" aria-selected="false" tabindex="-1"
-        href="${esc(suggestBase[r[0]])}/${esc(r[1])}"
-        class="flex flex-col gap-0.5 rounded-lg px-3 py-2 no-underline transition-colors duration-150 hover:bg-ink">
-        <span class="flex items-center justify-between gap-3">
-          <span class="text-sm font-medium text-paper">${esc(suggestName(r))}</span>
-          <span class="shrink-0 rounded bg-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-ash">${esc(suggestKindLabel[r[0]])}</span>
-        </span>
-        <span class="line-clamp-1 text-xs leading-relaxed text-ash">${esc(r[3])} · ${esc(r[4])}</span>
-      </a>`,
-      )
-      .join('');
-    listbox.classList.remove('hidden');
-    search.setAttribute('aria-expanded', 'true');
-    sgActive = -1;
-    markActive();
-  }
-
-  const suggestQuery = () => (search?.value ?? '').trim().toLowerCase();
-
-  async function suggest() {
-    if (!listbox || !suggestUrl) return;
-    const q = suggestQuery();
-    if (q.length < SUGGEST_MIN) {
-      closeSuggest();
-      return;
-    }
-    await loadSuggestIndex();
-    // Another keystroke landed while the index was in flight: that call renders.
-    if (suggestQuery() !== q) return;
-    renderSuggest(q);
-  }
-
-  const suggestOpen = () => sgRows.length > 0 && listbox?.classList.contains('hidden') === false;
-
-  // Warm the index on focus so the first keystroke has it in hand.
-  search?.addEventListener('focus', () => {
-    if (suggestUrl) void loadSuggestIndex();
-  });
-
-  search?.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      if (!suggestOpen()) {
-        // Re-open a dismissed popup without needing another keystroke.
-        if (e.key === 'ArrowDown') void suggest();
-        return;
-      }
-      e.preventDefault(); // don't move the caret / scroll the page
-      const step = e.key === 'ArrowDown' ? 1 : -1;
-      sgActive =
-        sgActive < 0
-          ? step === 1
-            ? 0
-            : sgRows.length - 1
-          : (sgActive + step + sgRows.length) % sgRows.length;
-      markActive();
-    } else if (e.key === 'Enter') {
-      const opts = listbox?.querySelectorAll<HTMLAnchorElement>('[role="option"]');
-      const pick = suggestOpen() && sgActive >= 0 ? opts?.[sgActive] : undefined;
-      if (pick) {
-        e.preventDefault();
-        window.location.href = pick.href;
-        return;
-      }
-      // Enter with nothing highlighted commits the plain filter: dismiss only.
-      closeSuggest();
-    } else if (e.key === 'Escape') {
-      // Only swallow Escape when there is a popup to dismiss, so the browser's
-      // native clear-the-search-field behaviour survives otherwise.
-      if (suggestOpen()) {
-        e.preventDefault();
-        e.stopPropagation();
-        closeSuggest();
-      }
-    } else if (e.key === 'Tab') {
-      closeSuggest();
-    }
-  });
-
-  // Keep DOM focus on the input when an option is clicked, so `blur` doesn't tear
-  // the popup down before the click lands on the link.
-  listbox?.addEventListener('mousedown', (e) => e.preventDefault());
-  search?.addEventListener('blur', () => closeSuggest());
-  document.addEventListener('click', (e) => {
-    if (!suggestOpen()) return;
-    const target = e.target as Node | null;
-    if (target && target !== search && !listbox?.contains(target)) closeSuggest();
-  });
+  // Suggestions sit on top of the filter: typing still filters the list, and picking one opens that page.
+  const closeSuggest = search && dataEl ? attachSuggest(search, dataEl, isImages ? 0 : 1) : () => {};
 
   // Typing is a `replaceState` (debounced, so keystrokes don't flood history);
   // picking a button/select/page link above is a discrete `pushState` -- one
@@ -925,7 +564,6 @@ const dataset = all.map((e) => {
   search?.addEventListener('input', () => {
     currentPage = 1; // a filter change always lands back on page 1
     apply();
-    void suggest();
     clearTimeout(searchDebounce);
     searchDebounce = setTimeout(() => writeURL(currentState(), 'replace'), 300);
   });

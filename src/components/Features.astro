@@ -13,22 +13,22 @@ const stages = [
 ];
 ---
 
-<section id="how" class="mx-auto max-w-5xl px-5 py-16 sm:py-24">
-  <h2 class="mb-12 text-balance text-center text-3xl font-bold tracking-tight sm:text-4xl">{t('features.title')}</h2>
+<section id="how" class="mx-auto max-w-7xl px-5 pt-20 sm:pt-28">
+  <h2 class="mb-10 text-balance text-3xl leading-[1.05] sm:text-5xl">{t('features.title')}</h2>
 
-  <!-- The route: a 3px line of route ink with a milepost per stage. Mobile runs
-       it down the start edge; sm and up runs it across the top. -->
-  <ol class="grid gap-10 border-s-[3px] border-route ps-6 sm:grid-cols-4 sm:gap-6 sm:border-s-0 sm:border-t-[3px] sm:ps-0 sm:pt-0">
+  <!-- The route: a 3px line of route ink with a milepost per stage. Small screens run
+       it down the start edge, large ones across the top. -->
+  <ol class="grid gap-10 border-s-[3px] border-route ps-6 sm:grid-cols-2 lg:grid-cols-4 sm:gap-8 lg:border-s-0 lg:border-t-[3px] lg:ps-0">
     {
       stages.map((s, i) => (
-        <li data-reveal class="relative sm:pt-8">
+        <li data-reveal class="relative lg:pt-8">
           <span
-            class="absolute -start-[30px] top-1.5 size-[9px] bg-route sm:start-0 sm:-top-[6px]"
+            class="absolute -start-[30px] top-1.5 size-[9px] bg-route sm:max-lg:hidden lg:start-0 lg:-top-[6px]"
             aria-hidden="true"
           />
           <p class="font-mono text-xs tabular-nums text-ash">{i + 1}</p>
-          <h3 class="mt-1 text-pretty text-lg font-semibold leading-snug tracking-tight">{s.title}</h3>
-          <p class="mt-2 text-pretty text-sm leading-relaxed text-ash">{s.body}</p>
+          <h3 class="mt-1 text-pretty text-xl leading-snug">{s.title}</h3>
+          <p class="mt-2 max-w-[40ch] text-pretty text-[15px] leading-relaxed text-ash">{s.body}</p>
         </li>
       ))
     }

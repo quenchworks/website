@@ -50,9 +50,9 @@ const hrefFor = (v: string) =>
 ---
 
 {shown.length > 1 && (
-  <section class="mt-6 rounded-xl border border-line bg-graphite p-5">
-    <p class="font-mono text-xs uppercase tracking-widest text-ash">{label}</p>
-    <div class="mt-2 flex flex-wrap gap-1.5 font-mono text-[11px]">
+  <nav class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2" aria-label={label}>
+    <p class="text-sm font-semibold text-paper">{label}</p>
+    <div class="flex flex-wrap gap-1.5 font-mono text-sm" dir="ltr">
       {shown.map((v) => {
         const isCurrent = v === current;
         return (
@@ -60,18 +60,18 @@ const hrefFor = (v: string) =>
             href={hrefFor(v)}
             aria-current={isCurrent ? 'page' : undefined}
             class:list={[
-              'rounded px-2 py-1 transition-colors',
+              'px-3 py-1.5 transition-colors',
               isCurrent
                 ? 'border border-paper bg-route text-on-route'
-                : 'border border-line bg-ink text-paper hover:border-paper/40',
+                : 'border border-line bg-graphite text-paper hover:border-keyline',
             ]}
           >{v}{v === latest ? t('versions.latestSuffix') : ''}</a>
         );
       })}
     </div>
-    <p class="mt-2 text-xs text-ash">
+    <p class="w-full text-sm text-ash">
       {t('versions.note')}
       {hidden > 0 && ` ${t('versions.olderHidden')}`}
     </p>
-  </section>
+  </nav>
 )}

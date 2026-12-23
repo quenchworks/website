@@ -1,8 +1,11 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { siteNav } from '../data/nav';
 import { availableCount } from '../data/images';
 import { chartCount } from '../data/charts';
+import history from '../data/security-history.json';
 import { githubStars } from '../data/github';
-import { getLangFromUrl, useTranslations, localizeUrl } from '../i18n/ui';
+import { getLangFromUrl, useTranslations, localizeUrl, languages } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -10,6 +13,7 @@ const l = (p: string) => localizeUrl(lang, p);
 // The day this page was generated: the site is static, so this is when its numbers were read.
 const built = new Date().toISOString().slice(0, 10);
 const year = built.slice(0, 4);
+const basePath = Astro.url.pathname.replace(/^\/(ar|es)(?=\/|$)/, '') || '/';
 const sheet = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 // Only show the star count once it clears a credibility threshold; a tiny count
@@ -17,90 +21,52 @@ const sheet = Astro.url.pathname.replace(/\/$/, '') || '/';
 const STAR_THRESHOLD = 25;
 const showStars = githubStars !== null && githubStars >= STAR_THRESHOLD;
 
-// Split by what the reader came to do. /rss.xml is global (English only), so it is not localized.
-const columns = [
-  {
-    title: t('nav.catalog'),
-    links: [
-      { label: t('nav.charts'), href: l('/charts') },
-      { label: t('nav.images'), href: l('/images') },
-      { label: t('nav.stacks'), href: l('/stacks') },
-      { label: t('nav.operators'), href: l('/operators') },
-      { label: t('nav.vex'), href: l('/vex') },
-      { label: t('nav.compare'), href: l('/compare') },
-      { label: t('nav.alternatives'), href: l('/alternative') },
-    ],
-  },
-  {
-    title: t('footer.developers'),
-    links: [
-      { label: t('nav.docs'), href: l('/docs') },
-      { label: t('nav.api'), href: l('/api/docs') },
-      { label: t('nav.apiReference'), href: l('/api/reference') },
-      { label: t('nav.extension'), href: l('/extension') },
-      { label: t('nav.projects'), href: l('/projects') },
-      { label: t('nav.howItWorks'), href: l('/how-it-works') },
-    ],
-  },
-  {
-    title: t('footer.project'),
-    links: [
-      { label: t('nav.security'), href: l('/security') },
-      { label: t('nav.roadmap'), href: l('/roadmap') },
-      { label: t('nav.changelog'), href: l('/changelog') },
-      { label: t('nav.faq'), href: l('/faq') },
-      { label: t('nav.about'), href: l('/about') },
-      { label: t('nav.identity'), href: l('/identity') },
-    ],
-  },
-];
+const { groups } = siteNav(lang);
 ---
 
-<footer class="border-t border-keyline">
-  <div class="mx-auto grid max-w-7xl gap-x-10 gap-y-10 px-5 pb-12 pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-    <div class="flex flex-col items-start gap-5">
-      <a href={l('/')} class="inline-flex shrink-0 items-center" aria-label="QuenchWorks home">
-        <img src="/brand/logo-auto.svg" alt="QuenchWorks" class="h-8 w-auto" width="200" height="51" />
-      </a>
-      <p class="max-w-sm text-sm leading-relaxed text-ash">{t('footer.tagline')}</p>
-      <dl class="flex flex-wrap items-baseline gap-x-5 gap-y-2 font-mono text-xs text-ash">
-        <div class="flex items-baseline gap-1.5">
-          <dd class="font-bold tabular-nums text-paper">{availableCount}</dd>
-          <dt>{t('hero.statImages')}</dt>
-        </div>
-        <div class="flex items-baseline gap-1.5">
-          <dd class="font-bold tabular-nums text-paper">{chartCount}</dd>
-          <dt>{t('hero.statCharts')}</dt>
-        </div>
-        {showStars && (
-          <div class="flex items-baseline gap-1.5">
-            <dd class="font-bold tabular-nums text-paper">{githubStars}</dd>
-            <dt class="inline-flex items-center gap-1">
-              <svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.06 6.6.86-4.85 4.6 1.2 6.55L12 17.44l-5.85 3.13 1.2-6.55L2.5 9.42l6.6-.86L12 2.5Z" /></svg>
-              GitHub
-            </dt>
-          </div>
-        )}
+{/* The night sheet: the footer always uses the dark tokens (scheme-dark), so the page ends on ink. */}
+<footer class="scheme-dark border-t border-keyline bg-ink text-paper">
+  <div class="mx-auto max-w-7xl px-5 pb-14 pt-16 sm:pt-20">
+    <div class="grid items-end gap-x-16 gap-y-8 border-b border-line pb-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div>
+        <a href={l('/')} class="inline-block" aria-label="QuenchWorks">
+          <img src="/brand/logo-auto.svg" alt="" class="h-14 w-auto sm:h-20" width="200" height="51" loading="lazy" />
+        </a>
+        <p class="mt-6 max-w-[52ch] text-pretty leading-relaxed text-ash">{t('footer.tagline')}</p>
+      </div>
+      <dl class="grid grid-cols-2 gap-x-8 gap-y-6 text-sm text-ash sm:grid-cols-3 [&_dd]:font-mono [&_dd]:text-xl [&_dd]:font-bold [&_dd]:tabular-nums [&_dd]:text-paper [&>div]:flex [&>div]:flex-col-reverse [&>div]:justify-end">
+        <div><dt>{t('hero.statImages')}</dt><dd>{availableCount}</dd></div>
+        <div><dt>{t('hero.statCharts')}</dt><dd>{chartCount}</dd></div>
+        {showStars
+          ? <div><dt>GitHub</dt><dd>{githubStars} ★</dd></div>
+          : <div><dt>{t('footer.lastScan')}</dt><dd class="whitespace-nowrap"><time datetime={history.to}>{history.to}</time></dd></div>}
       </dl>
     </div>
 
-    <div class="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
-      {
-        columns.map((col) => (
-          <nav aria-label={col.title}>
-            <p class="border-b border-line pb-2 font-mono text-[11px] uppercase tracking-widest text-ash/70">{col.title}</p>
-            <ul class="mt-3 flex flex-col gap-2.5">
-              {col.links.map((x) => (
-                <li>
-                  <a href={x.href} class="text-sm text-ash underline-offset-4 transition-colors duration-200 hover:text-paper hover:underline">
-                    {x.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))
-      }
+    <div class="grid grid-cols-2 gap-x-8 gap-y-10 pt-10 md:grid-cols-4">
+      {groups.map((col) => (
+        <nav aria-label={col.title}>
+          <p class="text-lg font-bold text-paper [font-family:var(--font-display)]">{col.title}</p>
+          <ul class="mt-3">
+            {col.links.map((x) => (
+              <li><a href={x.href} class="inline-block py-1.5 text-[15px] text-ash underline-offset-4 hover:text-route hover:underline">{x.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-[15px]">
+      <p class="flex flex-wrap gap-x-6 gap-y-2">
+        <a href="https://github.com/quenchworks" class="py-1.5 text-paper underline-offset-4 hover:text-route hover:underline">GitHub</a>
+        <a href="https://artifacthub.io/packages/search?org=quenchworks" class="py-1.5 text-paper underline-offset-4 hover:text-route hover:underline">ArtifactHub</a>
+        <a href="mailto:info@quench-works.com" class="py-1.5 text-paper underline-offset-4 hover:text-route hover:underline">info@quench-works.com</a>
+      </p>
+      <nav class="flex flex-wrap gap-x-6" aria-label={t('lang.label')}>
+        {(Object.keys(languages) as (keyof typeof languages)[]).map((code) => (
+          <a href={getRelativeLocaleUrl(code, basePath)} hreflang={code} lang={code} aria-current={code === lang ? 'true' : undefined} class="py-1.5 text-ash hover:text-route aria-[current]:font-semibold aria-[current]:text-paper">{languages[code]}</a>
+        ))}
+      </nav>
     </div>
   </div>
 
@@ -109,23 +75,23 @@ const columns = [
   <div class="border-t border-line">
     <dl class="mx-auto grid max-w-7xl grid-cols-2 font-mono text-xs sm:grid-cols-3 lg:grid-cols-[auto_auto_auto_minmax(0,1fr)_auto]">
       <div class="border-b border-e border-line px-5 py-3 lg:border-b-0">
-        <dt class="text-[11px] uppercase tracking-widest text-ash/70">{t('footer.drawnBy')}</dt>
+        <dt class="text-xs text-ash">{t('footer.drawnBy')}</dt>
         <dd class="mt-1"><a href="https://mkabumattar.com/" class="text-paper hover:underline underline-offset-4">Mohammad Abu Mattar</a></dd>
       </div>
       <div class="border-b border-line px-5 py-3 sm:border-e lg:border-b-0">
-        <dt class="text-[11px] uppercase tracking-widest text-ash/70">{t('footer.licence')}</dt>
+        <dt class="text-xs text-ash">{t('footer.licence')}</dt>
         <dd class="mt-1 text-paper">MIT · © {year} QuenchWorks</dd>
       </div>
       <div class="border-b border-e border-line px-5 py-3 sm:border-e-0 lg:border-b-0 lg:border-e">
-        <dt class="text-[11px] uppercase tracking-widest text-ash/70">{t('footer.built')}</dt>
+        <dt class="text-xs text-ash">{t('footer.built')}</dt>
         <dd class="mt-1 tabular-nums text-paper"><time datetime={built}>{built}</time></dd>
       </div>
       <div class="min-w-0 border-b border-line px-5 py-3 sm:border-e lg:border-b-0">
-        <dt class="text-[11px] uppercase tracking-widest text-ash/70">{t('footer.sheet')}</dt>
+        <dt class="text-xs text-ash">{t('footer.sheet')}</dt>
         <dd class="mt-1 truncate text-paper" dir="ltr">{sheet}</dd>
       </div>
       <div class="col-span-2 px-5 py-3 sm:col-span-2 lg:col-span-1">
-        <dt class="text-[11px] uppercase tracking-widest text-ash/70">{t('footer.feed')}</dt>
+        <dt class="text-xs text-ash">{t('footer.feed')}</dt>
         <dd class="mt-1">
           <a href="/rss.xml" class="inline-flex items-center gap-1.5 text-paper hover:underline underline-offset-4">
             <svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true">

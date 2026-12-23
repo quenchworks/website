@@ -41,4 +41,11 @@ export default {
   'Wide-column': 'Columna ancha',
   'Workflow': 'Flujo de trabajo',
   'Workflow & data': 'Flujo de trabajo y datos',
+  'CI': 'Integración continua',
+  'Database': 'Base de datos',
+  'Developer tools': 'Herramientas de desarrollo',
+  'Developer tools / IDE': 'Herramientas de desarrollo / IDE',
+  'Machine learning & AI': 'Aprendizaje automático e IA',
+  'Networking': 'Redes',
+  'Stacks': 'Stacks',
 } as Record<string, string>;

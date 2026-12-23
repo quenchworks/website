@@ -10,7 +10,8 @@ import { ghcr, CHART_VERSION_PAGES, type ChartEntry } from '../data/charts';
 import chartVersions from '../data/chart-versions.json';
 import { images } from '../data/images';
 import security from '../data/security.json';
-import CveReport from '../components/CveReport.astro';
+import DetailHead from '../components/DetailHead.astro';
+import SecurityPanel from '../components/SecurityPanel.astro';
 import OwnImage from '../components/OwnImage.astro';
 import { resolveAlternatives } from '../data/alternatives';
 import { slugify } from '../data/slugify';
@@ -167,38 +168,16 @@ const ld = {
   <Header />
   {/* Only the newest version is indexed: ~2,000 older-version pages per locale
       doubled the Pagefind fragments past Cloudflare Pages' 20,000-file cap. */}
-  <main class="mx-auto max-w-5xl px-5 py-16" data-pagefind-body={isLatest ? '' : undefined} data-pagefind-meta={isLatest ? `title:${entry.name} chart` : undefined}>
+  <main class="mx-auto max-w-7xl px-5 py-16" data-pagefind-body={isLatest ? '' : undefined} data-pagefind-meta={isLatest ? `title:${entry.name} chart` : undefined}>
     {isLatest && <span hidden data-pagefind-meta="type:Chart"></span>}
-    <nav class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-ash" aria-label="Breadcrumb">
-      <a href={l('/charts')} class="transition-colors hover:text-paper">{t('detail.breadcrumb.charts')}</a>
-      <span class="text-line" aria-hidden="true">/</span>
-      <a href={l(`/charts/category/${categorySlug}`)} class="rounded border border-line bg-graphite px-2 py-0.5 text-paper transition-colors hover:border-paper/40">{entry.category}</a>
-      <span class="text-line" aria-hidden="true">/</span>
-      <span class="text-paper">{entry.name}{isLatest ? '' : ` ${version}`}</span>
-    </nav>
-
-    <header class="mt-6 flex items-center gap-4">
-      <img src="/brand/icon-auto.svg" alt="" class="size-12" width="48" height="48" />
-      <div>
-        <h1 class="text-4xl font-bold tracking-tight">{entry.name}{isLatest ? '' : ` ${version}`}</h1>
-        <p class="mt-1 font-mono text-xs uppercase tracking-widest text-ash">
-          {t('detail.label.chart')} · <a href={l(`/charts/category/${categorySlug}`)} class="underline-offset-4 transition-colors hover:text-paper hover:underline">{entry.category}</a> · {entry.tier} · v{version}
-        </p>
-      </div>
-    </header>
-
-    <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
-      <span class="rounded border border-line bg-graphite px-2 py-0.5 text-paper">{t('detail.badge.digestPinned')}</span>
-      <span class="rounded border border-line bg-graphite px-2 py-0.5">{t('detail.badge.cosignSigned')}</span>
-      <span class="rounded border border-line bg-graphite px-2 py-0.5">{t('detail.badge.spdxSbom')}</span>
-      <span class="rounded border border-line bg-graphite px-2 py-0.5">{t('detail.badge.slsaProvenance')}</span>
-      <span class="rounded border border-line bg-graphite px-2 py-0.5">{t('detail.badge.arch')}</span>
-      {fresh && (
-        <span class="rounded border border-line bg-graphite px-2 py-0.5 text-paper" title={`${t('detail.rebuiltTitle')} ${fresh.rel}`}>{t('detail.badge.rebuilt')}{fresh.abs}</span>
-      )}
-    </div>
-
-    <p class="mt-6 max-w-2xl text-ash">{summary}</p>
+    <DetailHead section="charts" label={isLatest ? t('chart.install.heading') : `${t('chart.install.labelPinnedPre')} ${version})`} name={entry.name} suffix={isLatest ? '' : ` ${version}`} category={entry.category} summary={summary} command={`helm install my-${entry.slug} ${installRef} \\\n  --version ${version}`}>
+      <span>{t('detail.badge.digestPinned')}</span>
+      <span>{t('detail.badge.cosignSigned')}</span>
+      <span>{t('detail.badge.spdxSbom')}</span>
+      <span>{t('detail.badge.slsaProvenance')}</span>
+      <span dir="ltr">{t('detail.badge.arch')}</span>
+      {fresh && <span title={`${t('detail.rebuiltTitle')} ${fresh.rel}`}>{t('detail.badge.rebuilt')}<bdi>{fresh.abs}</bdi></span>}
+    </DetailHead>
     <SupportNotice slug={entry.slug} />
 
     <VersionSwitcher section="charts" slug={entry.slug} versions={versions} current={version} max={CHART_VERSION_PAGES} />
@@ -213,50 +192,6 @@ const ld = {
         </p>
       </section>
     )}
-
-    {isLatest && (imageDigest || version) && (
-      <section class="mt-6 rounded-xl border border-line bg-graphite p-5">
-        {imageDigest && (
-          <>
-            <p class="font-mono text-xs uppercase tracking-widest text-ash">{t('chart.deployedDigest.heading')}</p>
-            <pre class="mt-2 overflow-x-auto rounded-lg border border-line bg-ink p-3 font-mono text-xs text-paper"><code>{imageDigest}</code></pre>
-          </>
-        )}
-        <p class="mt-4 font-mono text-xs uppercase tracking-widest text-ash">{t('chart.ociVersion.heading')}</p>
-        <pre class="mt-2 overflow-x-auto rounded-lg border border-line bg-ink p-3 font-mono text-xs text-paper"><code>{installRef}:{version}</code></pre>
-        <p class="mt-2 text-xs text-ash">{t('chart.deployNote')}</p>
-      </section>
-    )}
-
-
-    {/* One ruled spec table in place of seven boxes and the key/value list that used to
-        sit inside Install the chart: every fact once, in the plate's station-table form. */}
-    <section class="mt-6 border-t border-keyline">
-      <dl class="grid text-sm sm:grid-cols-2 sm:gap-x-10">
-        {([
-          [t('chart.field.chartVersion'), version, 'mono'],
-          ...(isLatest ? [[t('chart.field.appVersion'), appVersion ?? 'n/a', 'mono']] : []),
-          // Rows ArtifactHub answers are left out when it did not answer, never guessed.
-          ...(ah?.chartLicense ? [[t('chart.field.chartLicense'), ah.chartLicense, '']] : []),
-          [t('chart.field.appLicense'), entry.license, entry.caution ? 'caution' : ''],
-          [t('chart.field.signed'), signed ? t('chart.field.signedKeyless') : t('chart.field.signedNo'), ''],
-          [t('detail.meta.provenance'), t('detail.meta.provenanceValue'), ''],
-          [t('detail.meta.sbom'), t('detail.meta.sbomOnImage'), ''],
-          ...(isLatest && ah?.hasValuesSchema !== undefined ? [[t('chart.field.valuesSchema'), ah.hasValuesSchema ? t('chart.field.yes') : t('chart.field.no'), '']] : []),
-          [t('detail.meta.architectures'), t('detail.meta.archValue'), 'mono'],
-          [t('detail.meta.runsAs'), 'nonroot (uid 1001)', 'mono'],
-          [t('detail.meta.rootFs'), t('detail.meta.rootFsValue'), ''],
-          ...(entry.port ? [[t('chart.field.servicePort'), String(entry.port), 'mono']] : []),
-          ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel, 'mono']] : []),
-          ...(releaseDate ? [[isLatest ? t('chart.field.lastPublished') : t('chart.field.released'), releaseDate, 'mono']] : []),
-        ] as [string, string, string][]).map(([k, v, kind]) => (
-          <div class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
-            <dt class="font-mono text-[11px] uppercase tracking-widest text-ash/70">{k}</dt>
-            <dd class:list={['text-end font-medium text-paper', kind === 'mono' && 'font-mono tabular-nums', kind === 'caution' && 'text-amber-400']}><bdi>{v}</bdi></dd>
-          </div>
-        ))}
-      </dl>
-    </section>
 
     {entry.caution && (
       <aside class="mt-6 rounded-xl border border-amber-500/50 bg-amber-500/5 p-5">
@@ -284,40 +219,14 @@ const ld = {
       </aside>
     )}
 
-    {secRec && (
-      <section class="mt-8 rounded-xl border border-line bg-graphite p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="font-mono text-xs uppercase tracking-widest text-ash">{t('detail.security.heading')}</h2>
-          <div class="flex flex-wrap items-center gap-2">
-            {secRec.grade && (
-              <span
-                class:list={['inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-widest tabular-nums',
-                  GRADE_CHIP[gradeTone(secRec.grade)]]}
-              >{secRec.grade}{secRec.score != null && <span class="text-ash/70">· {secRec.score}/100</span>}</span>
-            )}
-            {secRec.total === 0
-              ? <span class="font-mono text-[11px] uppercase tracking-widest text-emerald-300">{t('detail.security.zeroFixable')}</span>
-              : secRec.fixable
-                ? <span class="font-mono text-[11px] uppercase tracking-widest text-amber-300">{secRec.fixable} fixable · rebuild clears {secRec.fixable === 1 ? 'it' : 'them'}</span>
-                : <span class="font-mono text-[11px] uppercase tracking-widest text-ash">{secRec.total} open · no upstream fix yet</span>}
-            <CveReport cves={secRec.cves} subject={`${entry.slug} ${secRec.version ?? appVersion ?? ''}`.trim()} images={reportImages.length ? reportImages : undefined} />
-          </div>
-        </div>
-        <div class="mt-4 grid grid-cols-5 gap-3 text-center">
-          {sevs.map(([k, v]) => (
-            <div class="rounded-lg bg-ink p-3">
-              <div class="text-2xl font-bold tabular-nums">{v}</div>
-              <div class="mt-1 font-mono text-[10px] uppercase tracking-widest text-ash">{k}</div>
-            </div>
-          ))}
-        </div>
-        <p class="mt-3 font-mono text-[10px] uppercase tracking-widest text-ash/70">{t('detail.security.heading')} · image {entry.slug}{secRec.version ? ` ${secRec.version}` : ''}</p>
-      </section>
-    )}
+
+    <div class="mt-12 grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1fr)_21rem]">
+      <div class="min-w-0 space-y-14">
+    {secRec && <SecurityPanel sec={secRec} total={secRec.total} slug={entry.slug} subject={`${entry.slug} ${secRec.version ?? appVersion ?? ''}`.trim()} images={reportImages.length ? reportImages : undefined} />}
 
     {entry.crds && entry.crds.length > 0 && (
-      <section class="mt-8 rounded-xl border border-line bg-graphite p-5">
-        <h2 class="font-mono text-xs uppercase tracking-widest text-ash">{t('chart.crds.title')}</h2>
+      <section>
+        <h2 class="text-2xl">{t('chart.crds.title')}</h2>
         <p class="mt-3 text-sm leading-relaxed text-ash">{t('chart.crds.desc')}</p>
         <ul class="mt-3 flex flex-wrap gap-2" dir="ltr">
           {entry.crds.map((k) => (
@@ -327,20 +236,17 @@ const ld = {
       </section>
     )}
 
-    <section class="mt-8 rounded-2xl border border-line bg-graphite p-6">
-      <h2 class="text-xl font-semibold tracking-tight">{t('chart.install.heading')}</h2>
+    <section>
+      <h2 class="text-2xl">{t('chart.install.heading')}</h2>
       <p class="mt-2 text-sm leading-relaxed text-ash">
         {t('chart.install.intro')}
       </p>
-
-      <p class="mt-5 font-mono text-xs uppercase tracking-widest text-ash">{isLatest ? t('chart.install.labelLatest') : `${t('chart.install.labelPinnedPre')} ${version})`}</p>
-      <pre class="mt-2 overflow-x-auto rounded-xl border border-line bg-ink p-4 font-mono text-sm text-paper"><code>helm install my-{entry.slug} {installRef} --version {version}</code></pre>
 
       {isLatest && <OwnImage slug={entry.slug} installRef={installRef} version={version} />}
 
       {isLatest && deployed.length > 0 && (
         <>
-          <p class="mt-5 font-mono text-xs uppercase tracking-widest text-ash">{deployed.length > 1 ? t('chart.install.deploysMany') : t('chart.install.deploys')}</p>
+          <p class="mt-5 text-sm font-semibold text-paper">{deployed.length > 1 ? t('chart.install.deploysMany') : t('chart.install.deploys')}</p>
           <ul class="mt-2 divide-y divide-line rounded-xl border border-line bg-ink">
             {deployed.map((d) => (
               <li class="px-4 py-3">
@@ -354,7 +260,6 @@ const ld = {
                   {d.grade && (
                     <span
                       class:list={['rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest tabular-nums', GRADE_CHIP[gradeTone(d.grade)]]}
-                      dir="ltr"
                       dir="ltr"
                       aria-label={`${t('chart.install.gradeLabel')} ${d.grade}`}
                       title={`${t('chart.install.gradeLabel')} ${d.grade}`}
@@ -370,7 +275,7 @@ const ld = {
 
       {entry.components?.length && (
         <>
-          <p class="mt-5 font-mono text-xs uppercase tracking-widest text-ash">{t('detail.chartsUsed')}</p>
+          <p class="mt-5 text-sm font-semibold text-paper">{t('detail.chartsUsed')}</p>
           <div class="mt-2 flex flex-wrap gap-1.5 font-mono text-[11px] uppercase tracking-widest">
             {entry.components.map((c) => (
               <a href={l(`/charts/${c}`)} class="rounded border border-line bg-graphite px-2.5 py-1 text-paper transition-colors hover:bg-ink">{c} &rarr;</a>
@@ -405,17 +310,17 @@ const ld = {
         </details>
       )}
 
-      <p class="mt-5 font-mono text-xs uppercase tracking-widest text-ash">{t('chart.verify.heading')}</p>
-      <pre class="mt-2 overflow-x-auto rounded-xl border border-line bg-ink p-4 font-mono text-xs text-paper"><code>cosign verify {ghcr}/charts/{entry.slug}:{version} \
+      <p class="mt-5 text-sm font-semibold text-paper">{t('chart.verify.heading')}</p>
+      <pre class="mt-2 overflow-x-auto rounded-xl border border-line bg-graphite p-4 font-mono text-xs text-paper"><code>cosign verify {ghcr}/charts/{entry.slug}:{version} \
   --certificate-identity-regexp 'https://github.com/quenchworks/.+' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com</code></pre>
 
-      <p class="mt-5 font-mono text-xs uppercase tracking-widest text-ash">{t('detail.transparency.heading')}</p>
+      <p class="mt-5 text-sm font-semibold text-paper">{t('detail.transparency.heading')}</p>
       <p class="mt-2 text-sm leading-relaxed text-ash">
         {t('chart.transparency.pre')} <a href="https://github.com/quenchworks/charts/attestations" class="text-paper underline-offset-4 hover:underline">{t('chart.transparency.attestLink')}</a> {t('chart.transparency.post')} <code class="font-mono">cosign verify</code> {t('chart.transparency.postEnd')}
       </p>
 
-      <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs uppercase tracking-widest">
+      <div class="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
         {hasImage && <a href={l(`/images/${entry.slug}`)} class="rounded-lg border border-paper/40 px-3.5 py-2 text-paper transition-colors hover:bg-ink">{t('detail.action.viewImage')}</a>}
         {ah?.url && <a href={ah.url} class="rounded-lg border border-line px-3.5 py-2 text-paper transition-colors hover:bg-ink">{t('detail.action.viewArtifactHub')}</a>}
         <a href={`https://github.com/quenchworks/charts/tree/main/quench/${entry.slug}`} class="rounded-lg border border-line px-3.5 py-2 text-paper transition-colors hover:bg-ink">{t('detail.action.chartSource')}</a>
@@ -423,9 +328,9 @@ const ld = {
     </section>
 
     {isLatest && history.length > 0 && (
-      <section class="mt-8 rounded-xl border border-line bg-graphite p-5" aria-labelledby="chart-history">
+      <section aria-labelledby="chart-history">
         <div class="flex items-baseline justify-between gap-3">
-          <h2 id="chart-history" class="font-mono text-xs uppercase tracking-widest text-ash">{t('chart.history.heading')}</h2>
+          <h2 id="chart-history" class="text-2xl">{t('chart.history.heading')}</h2>
           <span class="font-mono text-[11px] tabular-nums text-ash/70">{t('chart.history.count').replace('{n}', String(history.length))}</span>
         </div>
         <ChartHistoryRows groups={historyGroups.slice(0, HISTORY_SHOWN)} appLabel={t('chart.history.app')} chartLabel={t('chart.history.chart')} newest />
@@ -441,6 +346,52 @@ const ld = {
       </section>
     )}
 
+      </div>
+      <aside class="min-w-0">
+    {/* One ruled spec table in place of seven boxes and the key/value list that used to
+        sit inside Install the chart: every fact once, in the plate's station-table form. */}
+    <section class="border-t border-keyline">
+      <dl class="grid text-sm sm:max-lg:grid-cols-2 sm:max-lg:gap-x-10">
+        {([
+          [t('chart.field.chartVersion'), version, 'mono'],
+          ...(isLatest ? [[t('chart.field.appVersion'), appVersion ?? 'n/a', 'mono']] : []),
+          // Rows ArtifactHub answers are left out when it did not answer, never guessed.
+          ...(ah?.chartLicense ? [[t('chart.field.chartLicense'), ah.chartLicense, '']] : []),
+          [t('chart.field.appLicense'), entry.license, entry.caution ? 'caution' : ''],
+          [t('chart.field.signed'), signed ? t('chart.field.signedKeyless') : t('chart.field.signedNo'), ''],
+          [t('detail.meta.provenance'), t('detail.meta.provenanceValue'), ''],
+          [t('detail.meta.sbom'), t('detail.meta.sbomOnImage'), ''],
+          ...(isLatest && ah?.hasValuesSchema !== undefined ? [[t('chart.field.valuesSchema'), ah.hasValuesSchema ? t('chart.field.yes') : t('chart.field.no'), '']] : []),
+          [t('detail.meta.architectures'), t('detail.meta.archValue'), 'mono'],
+          [t('detail.meta.runsAs'), 'nonroot (uid 1001)', 'mono'],
+          [t('detail.meta.rootFs'), t('detail.meta.rootFsValue'), ''],
+          ...(entry.port ? [[t('chart.field.servicePort'), String(entry.port), 'mono']] : []),
+          ...(sizeLabel ? [[t('detail.meta.imageSize'), sizeLabel, 'mono']] : []),
+          ...(releaseDate ? [[isLatest ? t('chart.field.lastPublished') : t('chart.field.released'), releaseDate, 'mono']] : []),
+        ] as [string, string, string][]).map(([k, v, kind]) => (
+          <div class="flex items-baseline justify-between gap-4 border-b border-line py-2.5">
+            <dt class="text-sm text-ash">{k}</dt>
+            <dd class:list={['text-end font-medium text-paper', kind === 'mono' && 'font-mono tabular-nums', kind === 'caution' && 'text-amber-400']}><bdi>{v}</bdi></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    {isLatest && (imageDigest || version) && (
+      <section class="mt-8">
+        {imageDigest && (
+          <>
+            <p class="text-sm font-semibold text-paper">{t('chart.deployedDigest.heading')}</p>
+            <pre class="mt-2 overflow-x-auto rounded-lg border border-line bg-graphite p-3 font-mono text-xs text-paper"><code>{imageDigest}</code></pre>
+          </>
+        )}
+        <p class="mt-4 text-sm font-semibold text-paper">{t('chart.ociVersion.heading')}</p>
+        <pre class="mt-2 overflow-x-auto rounded-lg border border-line bg-graphite p-3 font-mono text-xs text-paper"><code>{installRef}:{version}</code></pre>
+        <p class="mt-2 text-xs text-ash">{t('chart.deployNote')}</p>
+      </section>
+    )}
+
+
     {entry.upstreams?.length ? (
       <div class="mt-8 text-sm text-ash">
         <p>{t('detail.upstream')}</p>
@@ -455,6 +406,8 @@ const ld = {
         {t('detail.upstream')} <a href={entry.upstream} class="text-paper underline-offset-4 hover:underline">{entry.upstream}</a>
       </p>
     ) : null}
+      </aside>
+    </div>
   </main>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} is:inline />
   <Footer />

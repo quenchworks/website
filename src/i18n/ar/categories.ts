@@ -41,4 +41,11 @@ export default {
   'Wide-column': 'أعمدة عريضة',
   'Workflow': 'سير العمل',
   'Workflow & data': 'سير العمل والبيانات',
+  'CI': 'التكامل المستمر',
+  'Database': 'قاعدة بيانات',
+  'Developer tools': 'أدوات المطوّرين',
+  'Developer tools / IDE': 'أدوات المطوّرين / بيئات التطوير',
+  'Machine learning & AI': 'تعلّم الآلة والذكاء الاصطناعي',
+  'Networking': 'الشبكات',
+  'Stacks': 'الحزم',
 } as Record<string, string>;

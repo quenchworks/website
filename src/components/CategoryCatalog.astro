@@ -1,16 +1,12 @@
 ---
 import Pager from './Pager.astro';
-/**
- * Thin, owned variant of the catalog card grid for the per-category pages.
- * Reuses the exact card look from CatalogList.astro (which we may not edit) and
- * a small pager driven by Astro's paginate() page object, so each category is a
- * real, crawlable, paginated set without the index page's search/filter overlay.
- */
+/** One category of the catalog, as its own crawlable pages: the rows of CatalogList.astro without search and filters. */
 import type { Page } from 'astro';
-import { getLangFromUrl, localizeUrl } from '../i18n/ui';
-import { localizedSummary } from '../i18n/content';
+import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
 import { categoryName } from '../i18n/categories';
-import { cardSummary } from '../data/truncate';
+import { fetchArtifactHub } from '../data/artifacthub';
+import { toEntry, rowStrings } from '../lib/catalog-entry';
+import { rowHTML } from '../lib/catalog-row';
 
 export type CatalogKind = 'charts' | 'images';
 
@@ -46,25 +42,23 @@ const isImages = kind === 'images';
 const noun = isImages ? 'images' : 'charts';
 const lang = getLangFromUrl(Astro.url);
 const l = (p: string) => localizeUrl(lang, p);
+const t = useTranslations(lang);
+const ah = await fetchArtifactHub();
+const strings = rowStrings(lang);
+const rows = page.data.map((e) => rowHTML(toEntry(e, kind, ah[e.slug], lang), l(`/${noun}`), strings)).join('');
 
 ---
 
 <header class="max-w-2xl" data-pagefind-body data-pagefind-meta={`title:${heading}`}>
     <span hidden data-pagefind-meta={`type:${isImages ? 'Images' : 'Charts'}`}></span>
-  <div class="flex flex-wrap items-center gap-3">
-    <p class="font-mono text-xs uppercase tracking-widest text-ash">{isImages ? 'Images' : 'Charts'}</p>
-    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-graphite px-3 py-1 font-mono text-xs uppercase tracking-widest text-ash">
-      <span class="text-base font-bold tabular-nums text-paper">{count}</span> {noun}
-    </span>
-  </div>
-  <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{heading}</h1>
-  <p class="mt-4 leading-relaxed text-ash">{intro}</p>
+  <h1 class="text-4xl sm:text-5xl">{heading}</h1>
+  <p class="mt-4 leading-relaxed text-ash">{intro} <span class="whitespace-nowrap font-mono text-sm tabular-nums text-paper">{count} {t(isImages ? 'catalog.noun.images' : 'catalog.noun.charts')}</span></p>
   <p class="mt-4 font-mono text-xs uppercase tracking-widest text-ash">
-    <a href={l(isImages ? '/images' : '/charts')} class="transition-colors hover:text-paper">&larr; All {noun}</a>
+    <a href={l(isImages ? '/images' : '/charts')} class="transition-colors hover:text-paper">{t(isImages ? 'catalog.list.headerImages' : 'catalog.list.headerCharts')}</a>
   </p>
 
   {categories.length > 1 && (
-    <nav class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]" aria-label="Categories">
+    <nav class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]" aria-label={t('catalog.categories')}>
       {categories.map((c) => {
         const isCurrent = c.slug === currentCategory;
         return (
@@ -84,66 +78,7 @@ const l = (p: string) => localizeUrl(lang, p);
   )}
 </header>
 
-<ul class="mt-10 grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-  {page.data.map((e) => {
-    if (isImages) {
-      return (
-        <li>
-          <a
-            href={l(`/images/${e.slug}`)}
-            class="group flex h-full flex-col gap-4 rounded-xl border border-line bg-graphite p-5 transition-colors duration-200 hover:border-paper/40"
-          >
-            <div class="flex items-start justify-between gap-3">
-              <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink">
-                <img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" />
-              </span>
-              <span class="rounded border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-paper">0&nbsp;CVE</span>
-            </div>
-            <div class="flex-1">
-              <h2 class="text-base font-semibold leading-tight">{e.name}</h2>
-              <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">{cardSummary(localizedSummary(lang, noun, e.slug))}</p>
-            </div>
-            {e.version && (
-              <p class="font-mono text-[10px] uppercase tracking-widest text-ash">image v{e.version}</p>
-            )}
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
-              <span class="rounded bg-ink px-2 py-0.5">{categoryName(lang, e.category)}</span>
-              <span class="rounded bg-ink px-2 py-0.5">{e.tier}</span>
-              <span class:list={['rounded bg-ink px-2 py-0.5', e.caution ? 'text-amber-400' : '']}>{e.license}</span>
-            </div>
-          </a>
-        </li>
-      );
-    }
-    return (
-      <li>
-        <a
-          href={l(`/charts/${e.slug}`)}
-          class="group flex h-full flex-col gap-4 rounded-xl border border-line bg-graphite p-5 transition-colors duration-200 hover:border-paper/40"
-        >
-          <div class="flex items-start justify-between gap-3">
-            <span class="inline-flex size-10 items-center justify-center rounded-lg border border-line bg-ink">
-              <img src="/brand/icon-auto.svg" alt="" class="size-6" width="24" height="24" />
-            </span>
-            <span class="rounded border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-paper">0&nbsp;CVE</span>
-          </div>
-          <div class="flex-1">
-            <h2 class="text-base font-semibold leading-tight">{e.name}</h2>
-            <p class="mt-2 line-clamp-3 min-h-17 text-sm leading-relaxed text-ash">{cardSummary(localizedSummary(lang, noun, e.slug))}</p>
-          </div>
-          <p class="font-mono text-[10px] uppercase tracking-widest text-ash">
-            chart v{e.chartVersion ?? '?'}{e.appVersion ? ` · app v${e.appVersion}` : ''}
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
-            <span class="rounded bg-ink px-2 py-0.5">{categoryName(lang, e.category)}</span>
-            <span class="rounded bg-ink px-2 py-0.5">{e.tier}</span>
-            <span class:list={['rounded bg-ink px-2 py-0.5', e.caution ? 'text-amber-400' : '']}>{e.license}</span>
-          </div>
-        </a>
-      </li>
-    );
-  })}
-</ul>
+<ul class="stations mt-10" set:html={rows} />
 
 {/* The same numbered pager as /images and /charts; category pages number as <base>/2. */}
 {page.lastPage > 1 && (

@@ -1,0 +1,39 @@
+---
+// Top of an image, chart or runtime page: where you are, what it is, and the one command most people came for.
+import { categoryName } from '../i18n/categories';
+import { slugify } from '../data/slugify';
+import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
+
+interface Props {
+  section: 'images' | 'charts';
+  /** e.g. "Image" */
+  label: string;
+  name: string;
+  /** Shown after the name on pages of older versions. */
+  suffix?: string;
+  category: string;
+  summary: string;
+  command: string;
+}
+const { section, label, name, suffix = '', category, summary, command } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const l = (p: string) => localizeUrl(lang, p);
+---
+
+<nav class="flex flex-wrap items-center gap-2 text-sm text-ash" aria-label={t('detail.breadcrumb.label')}>
+  <a href={l(`/${section}`)} class="hover:text-route">{t(section === 'images' ? 'detail.breadcrumb.images' : 'detail.breadcrumb.charts')}</a>
+  <span aria-hidden="true">/</span>
+  <a href={l(`/${section}/category/${slugify(category)}`)} class="hover:text-route">{categoryName(lang, category)}</a>
+</nav>
+<header class="mt-5 grid items-end gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+  <div>
+    <h1 class="break-words text-4xl leading-none sm:text-6xl"><span class="app-title inline-block max-w-full">{name}</span>{suffix}</h1>
+    <p class="mt-4 max-w-[60ch] text-pretty leading-relaxed text-ash">{summary}</p>
+  </div>
+  <div class="min-w-0">
+    <p class="text-sm font-semibold text-paper">{label}</p>
+    <pre class="mt-2 whitespace-pre-wrap break-words border border-keyline bg-graphite p-4 pe-14 font-mono text-sm leading-relaxed text-paper"><code>{command}</code></pre>
+  </div>
+</header>
+<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-line py-3 text-sm text-ash"><slot /></div>

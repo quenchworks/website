@@ -54,7 +54,7 @@ export const eolCharts = charts.filter((c) => isEolChart(c.slug));
 export const heldCharts = charts.filter((c) => isHeldChart(c.slug));
 
 /** Card count per static catalog page (real URL-based pagination). */
-export const PAGE_SIZE = 12;
+export const PAGE_SIZE = 48;
 
 // Chart versions that get a page: the newest (base page) plus the older ones the
 // version switcher lists. A chart is patch-bumped on every image re-pin, so a full

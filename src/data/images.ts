@@ -72,7 +72,7 @@ export function canonicalTags(vs: ImageVersion[] = []): string[] {
 }
 
 /** Card count per static catalog page (real URL-based pagination). */
-export const PAGE_SIZE = 12;
+export const PAGE_SIZE = 48;
 
 // The catalog categories that hold base/build images you build FROM (rather
 // than service images you run). They still live under /images alongside

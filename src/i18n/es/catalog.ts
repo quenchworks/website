@@ -26,7 +26,7 @@ export default {
   'catalog.list.titleImages': 'Imágenes de contenedor reforzadas',
   'catalog.list.titleCharts': 'Charts de Helm reforzados',
   'catalog.list.descImages':
-    'Cada imagen se compila desde el código fuente en Wolfi, se analiza hasta cero CVE corregibles, se firma con cosign y se fija por digest, con un SBOM SPDX y una atestación de procedencia de compilación SLSA que puedes verificar. Sin root, rootfs de solo lectura, amd64 + arm64.',
+    'Cada imagen se compila desde el código fuente en Wolfi, ninguna compilación pasa con un CVE corregible, se firma con cosign y se fija por digest, con un SBOM SPDX y una atestación de procedencia de compilación SLSA que puedes verificar. Sin root, rootfs de solo lectura, amd64 + arm64.',
   'catalog.list.descImagesAvailable': 'disponibles ahora.',
   'catalog.list.descCharts':
     'Cada chart despliega nuestra imagen reforzada fijada por su digest firmado, con valores predeterminados de producción sensatos. Firmado con cosign y publicado como editor verificado de ArtifactHub.',
@@ -62,4 +62,13 @@ export default {
   "catalog.tier.critical": "Crítico",
   "catalog.tier.standard": "Estándar",
   "catalog.tier.low": "Bajo",
+  'catalog.sort.label': 'Ordenar por',
+  'catalog.sort.name': 'Orden: nombre',
+  'catalog.sort.updated': 'Orden: última compilación',
+  'catalog.sort.findings': 'Orden: más hallazgos',
+  'catalog.sort.size': 'Orden: más pequeñas',
+  'catalog.letters': 'Ir a una letra',
+  'catalog.categories': 'Categorías',
+  'catalog.noun.images': 'imágenes',
+  'catalog.noun.charts': 'charts',
 } as const;

@@ -1,96 +1,94 @@
 ---
-import { openFindings, fixableFindings, imagesToRebuild, distinctCves } from '../data/totals';
-// Hero: minimal single column, one primary CTA (per MASTER design system).
-import { availableCount } from '../data/images';
+// Home, first view: what this is, a search over the whole catalog, and what CI built last.
+import { listedImages, canonicalVersions } from '../data/images';
+import { fetchArtifactHub } from '../data/artifacthub';
 import { chartCount } from '../data/charts';
-import { githubStars } from '../data/github';
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { getLangFromUrl, useTranslations } from '../i18n/ui';
-import securityHistory from '../data/security-history.json';
-// shipped end-to-end = apps with both an available image and a chart.
-const shipped = Math.min(availableCount, chartCount);
-
-// Gate the star chip: a tiny count reads as "unadopted" to a skeptic, so only
-// show it once it clears a credibility threshold. Below that, omit the segment.
-const STAR_THRESHOLD = 25;
-const showStars = githubStars !== null && githubStars >= STAR_THRESHOLD;
+import { availableCount } from '../data/images';
+import { getLangFromUrl, localizeUrl, useTranslations } from '../i18n/ui';
+import { toEntry, rowStrings } from '../lib/catalog-entry';
+import { gradeChip } from '../lib/catalog-row';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const chartsHref = getRelativeLocaleUrl(lang, '/charts');
+const l = (p: string) => localizeUrl(lang, p);
+const shipped = Math.min(availableCount, chartCount); // apps with both an image and a chart
+
+const ah = await fetchArtifactHub();
+const strings = rowStrings(lang);
+const latest = listedImages
+  .flatMap((i) => {
+    const newest = canonicalVersions(i.versions).filter((v) => v.published).sort((a, b) => b.published!.localeCompare(a.published!))[0];
+    return newest ? [{ i, version: newest.version, at: newest.published! }] : [];
+  })
+  .sort((a, b) => b.at.localeCompare(a.at))
+  .slice(0, 8);
 ---
 
-<!-- The plate: ruled survey grid behind the hero, read from the left margin. -->
-<section class="plate-grid overflow-hidden">
-  <div class="mx-auto max-w-5xl px-5 pb-20 pt-20 text-start sm:pt-28">
-    <!-- Live scan facts. Each fact is one unbreakable unit, so a narrow screen wraps
-         between facts, never inside one. Sentence case, no separators: the gap is the separator. -->
-    <ul class="mb-6 flex max-w-4xl flex-wrap justify-start gap-x-5 gap-y-1.5 font-mono text-xs text-ash">
-      <li class="whitespace-nowrap"><span class="font-bold tabular-nums text-paper">{availableCount}</span> {t('hero.statImages')}</li>
-      <li class="whitespace-nowrap"><span class="font-bold tabular-nums text-paper">{chartCount}</span> {t('hero.statCharts')}</li>
-      {
-        openFindings > 0 ? (
-          <>
-            <li class="whitespace-nowrap">
-              <span class="font-bold tabular-nums text-amber-400">{openFindings}</span> {t('hero.statOpen')}{lang === 'ar' ? '،' : ','}{' '}
-              <span class="font-bold tabular-nums text-paper">{fixableFindings}</span> {t('hero.statFixable')}
-            </li>
-            <li class="whitespace-nowrap"><span class="font-bold tabular-nums text-paper">{distinctCves}</span> {t(distinctCves === 1 ? 'hero.statDistinctOne' : 'hero.statDistinct')}</li>
-            {imagesToRebuild > 0 && (
-              <li class="whitespace-nowrap"><span class="font-bold tabular-nums text-paper">{imagesToRebuild}</span> {t(imagesToRebuild === 1 ? 'hero.statRebuildOne' : 'hero.statRebuild')}</li>
-            )}
-            <li class="whitespace-nowrap">{t('hero.statScanned')} <time class="tabular-nums" datetime={securityHistory.to}>{securityHistory.to}</time></li>
-          </>
-        ) : (
-          <li>{t('hero.statCves')}</li>
-        )
-      }
-      {
-        showStars && (
-          <li class="whitespace-nowrap"><span class="text-paper" aria-hidden="true">★</span> <span class="font-bold tabular-nums text-paper">{githubStars}</span></li>
-        )
-      }
-    </ul>
-
-    <h1 class="max-w-4xl text-balance text-4xl leading-[1.02] sm:text-6xl">
-      {t('hero.title')}
-    </h1>
-
-    <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ash sm:text-lg">
+<section class="mx-auto grid max-w-7xl items-end gap-x-16 gap-y-14 px-5 pb-16 pt-16 sm:pt-24 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+  <div>
+    <h1 class="max-w-[18ch] text-balance text-4xl leading-[1.02] sm:text-6xl xl:text-7xl">{t('hero.title')}</h1>
+    <p class="mt-7 max-w-[62ch] text-pretty text-base leading-relaxed text-ash sm:text-lg">
       <span class="font-bold tabular-nums text-paper">{shipped}</span> {t('hero.subtitle')}
     </p>
 
-    <div class="mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
-      <a
-        href={chartsHref}
-        class="btn-cta px-5 py-3.5"
-      >
-        {t('hero.cta.primary')}
-      </a>
-      <a
-        href="https://github.com/quenchworks"
-        class="inline-flex items-center justify-center border border-keyline px-5 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-route hover:text-on-route"
-      >
-        {t('hero.cta.secondary')}
-      </a>
-    </div>
-
-    <!-- terminal card -->
-    <!-- shell commands read left to right in every locale, including Arabic -->
-    <div dir="ltr" class="qw-boot mt-14 max-w-2xl overflow-hidden rounded-xl border border-line bg-graphite text-start">
-      <div class="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span class="size-3 rounded-full border border-line"></span>
-        <span class="size-3 rounded-full border border-line"></span>
-        <span class="size-3 rounded-full border border-line"></span>
-        <span class="ms-2 font-mono text-xs text-ash">install &amp; verify</span>
+    <!-- a plain GET form: without JavaScript it still opens the filtered catalog -->
+    <form action={l('/images')} method="get" role="search" class="mt-9 max-w-2xl">
+      <label for="home-search" class="text-sm font-semibold text-paper">{t('home.search.label')}</label>
+      <div class="mt-2 flex gap-3">
+        <div class="relative min-w-0 flex-1">
+          <input
+            id="home-search"
+            name="q"
+            type="search"
+            placeholder={t('home.search.placeholder')}
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck={false}
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="home-suggest"
+            aria-autocomplete="list"
+            data-suggest={`/suggest/${lang}.json`}
+            data-image-base={l('/images')}
+            data-chart-base={l('/charts')}
+            data-type-images={t('catalog.list.typeImages')}
+            data-type-charts={t('catalog.list.typeCharts')}
+            class="h-13 w-full border border-keyline bg-graphite px-4 text-base text-paper placeholder:text-ash"
+          />
+          <div id="home-suggest" role="listbox" aria-label={t('catalog.list.suggestions')} class="absolute inset-x-0 top-full z-30 -mt-px hidden max-h-96 overflow-y-auto border border-keyline bg-graphite"></div>
+        </div>
+        <button type="submit" class="btn-cta px-5 sm:px-7">{t('home.search.submit')}</button>
       </div>
-      <pre class="whitespace-pre-wrap break-words px-4 py-4 font-mono text-[13px] leading-relaxed text-paper sm:overflow-x-auto sm:whitespace-pre sm:break-normal"><code><span class="text-ash"># add the chart (OCI) and install</span>
-helm install my-redis oci://ghcr.io/quenchworks/charts/redis
+    </form>
+    <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <a href={l('/images')} class="plain-link">{t('home.search.all')} <span class="font-mono text-xs tabular-nums">{availableCount}</span></a>
+      <a href={l('/charts')} class="plain-link">{t('home.search.charts')} <span class="font-mono text-xs tabular-nums">{chartCount}</span></a>
+      <a href="https://github.com/quenchworks" class="plain-link">GitHub</a>
+    </p>
+  </div>
 
-<span class="text-ash"># verify the image was built &amp; signed by CI before you trust it</span>
-cosign verify ghcr.io/quenchworks/images/redis:8.8.0 \
-  --certificate-identity-regexp 'https://github.com/quenchworks/.+' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com<span class="qw-cursor" aria-hidden="true"></span></code></pre>
+  <div class="border-t-2 border-keyline">
+    <div class="flex items-baseline justify-between py-3">
+      <h2 class="text-lg">{t('home.latest.title')}</h2>
+      <span class="font-mono text-xs text-ash">{t('home.latest.utc')}</span>
     </div>
+    <ol class="border-t border-line">
+      {latest.map(({ i, version, at }) => (
+        <li class="group relative grid grid-cols-[minmax(0,1fr)_auto_3.25rem] items-center gap-x-4 border-b border-line py-2.5">
+          <p class="min-w-0">
+            <a href={l(`/images/${i.slug}`)} data-app class="block truncate text-sm font-semibold text-paper after:absolute after:inset-0 group-hover:text-route">{i.name}</a>
+            <span class="block truncate font-mono text-xs tabular-nums text-ash"><bdi>{version}</bdi></span>
+          </p>
+          <time datetime={at} class="font-mono text-xs tabular-nums text-ash" dir="ltr">{at.slice(5, 10)} {at.slice(11, 16)}</time>
+          <span class="justify-self-end" set:html={gradeChip(toEntry(i, 'images', ah[i.slug], lang), strings)} />
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
+
+<script>
+  import { attachSuggest } from '../lib/suggest-box';
+  const field = document.querySelector<HTMLInputElement>('#home-search');
+  if (field) attachSuggest(field, field, 0);
+</script>

@@ -26,7 +26,7 @@ export default {
   'catalog.list.titleImages': 'Hardened container images',
   'catalog.list.titleCharts': 'Hardened Helm charts',
   'catalog.list.descImages':
-    'Every image is built from source on Wolfi, scanned to zero fixable CVEs, cosign-signed, and pinned by digest, with an SPDX SBOM and a SLSA build-provenance attestation you can verify. Nonroot, read-only rootfs, amd64 + arm64.',
+    'Every image is built from source on Wolfi, gated on fixable CVEs at build, cosign-signed, and pinned by digest, with an SPDX SBOM and a SLSA build-provenance attestation you can verify. Nonroot, read-only rootfs, amd64 + arm64.',
   'catalog.list.descImagesAvailable': 'available now.',
   'catalog.list.descCharts':
     'Each chart deploys our hardened image pinned by its signed digest, with sensible production defaults. Cosign-signed and published as an ArtifactHub verified publisher.',
@@ -62,4 +62,13 @@ export default {
   "catalog.tier.critical": "Critical",
   "catalog.tier.standard": "Standard",
   "catalog.tier.low": "Low",
+  'catalog.sort.label': 'Sort by',
+  'catalog.sort.name': 'Sort: name',
+  'catalog.sort.updated': 'Sort: last built',
+  'catalog.sort.findings': 'Sort: most findings',
+  'catalog.sort.size': 'Sort: smallest',
+  'catalog.letters': 'Jump to a letter',
+  'catalog.categories': 'Categories',
+  'catalog.noun.images': 'images',
+  'catalog.noun.charts': 'charts',
 } as const;
