@@ -10,6 +10,7 @@
 //
 // Run: `node scripts/sync-catalog.mjs` (wired into predev/prebuild).
 
+import { SAME_CATEGORY } from '../src/data/category-names.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -223,7 +224,7 @@ for (const [slug, a] of Object.entries(lockApps)) {
   const entry = {
     slug,
     name: prettyName(slug),
-    category: a.category || 'Datastore',
+    category: SAME_CATEGORY[a.category] || a.category || 'Datastore',
     summary: a.summary || `Hardened ${slug} image, built from source on Wolfi.`,
     tier: String(a.tier || 'standard'),
     status: publishedStatus(slug, a.status, versions.length),
@@ -334,8 +335,9 @@ for (const slug of chartDirs.sort()) {
   const license = a.license ? normalizeLicense(a.license) : licenses.sort().join(' AND ')
     || (isStack ? 'Unknown' : normalizeLicense(chartYaml?.annotations?.['artifacthub.io/license']));
   const licenseClean = deriveLicenseClean(license);
-  const count = (c) => deployed.filter((d) => d.category === c).length;
-  const category = a.category || deployed.map((d) => d.category).filter(Boolean).sort((x, y) => count(y) - count(x))[0];
+  const names = (a.category ? [a] : deployed).map((d) => SAME_CATEGORY[d.category] || d.category).filter(Boolean);
+  const count = (c) => names.filter((n) => n === c).length;
+  const category = names.sort((x, y) => count(y) - count(x))[0];
 
   // Stacks have no single upstream, list the bundled components' upstream
   // projects from Chart.yaml sources (drop the quenchworks self-refs).

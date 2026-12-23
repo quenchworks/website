@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import { SAME_CATEGORY } from "./src/data/category-names.mjs";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
@@ -40,6 +41,11 @@ export default defineConfig({
   // The combined /catalog section is retired in favour of dedicated /charts + /images.
   // Keep old links alive: /catalog -> /charts, and per-app /catalog/<slug> -> /charts/<slug>.
   redirects: {
+    // two names for one category became one (2026-12-23)
+    ...Object.fromEntries(Object.entries(SAME_CATEGORY).flatMap(([was, now]) => {
+      const slug = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      return ["", "/ar", "/es"].flatMap((l) => (was === "Base image" ? ["images"] : ["images", "charts"]).map((k) => [`${l}/${k}/category/${slug(was)}`, `${l}/${k}/category/${slug(now)}`]));
+    })),
     // "Datastore" was only the fallback category of charts with no image row (2026-12-22).
     "/charts/category/datastore": "/charts",
     "/ar/charts/category/datastore": "/ar/charts",

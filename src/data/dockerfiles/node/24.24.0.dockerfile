@@ -1,12 +1,12 @@
 # Production dependencies only: the set the final image ships.
-FROM ghcr.io/quenchworks/images/node:22.23.5 AS deps
+FROM ghcr.io/quenchworks/images/node:24.24.0 AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN ["npm", "ci", "--omit=dev", "--ignore-scripts"]
 
 # Every dependency, then the build.
 # `npm run` needs a shell, which this image does not have, so call the tool's own script with node.
-FROM ghcr.io/quenchworks/images/node:22.23.5 AS build
+FROM ghcr.io/quenchworks/images/node:24.24.0 AS build
 WORKDIR /app
 # The base sets NODE_ENV=production, which would skip the dev dependencies.
 ENV NODE_ENV=development
@@ -16,7 +16,7 @@ COPY . .
 RUN ["node", "node_modules/typescript/bin/tsc"]
 
 # Runtime stage: production dependencies and dist, nonroot.
-FROM ghcr.io/quenchworks/images/node:22.23.5 AS runtime
+FROM ghcr.io/quenchworks/images/node:24.24.0 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules

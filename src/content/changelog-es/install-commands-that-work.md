@@ -12,3 +12,4 @@ summary: "Ahora generamos todos los charts publicados antes de mostrar un comand
 - **Clics.** Un clic durante la animación del tema o de la página ya no se pierde.
 - **Botones de copiar.** Los lectores de pantalla anuncian que el texto se copió. Si el navegador bloquea la copia, el texto queda seleccionado.
 - **Árabe.** 63 aplicaciones más tienen resumen en árabe, y la nota del gráfico de análisis de la portada se lee bien.
+- **Categorías.** Los nombres duplicados se unieron, así un filtro encuentra todas las aplicaciones, y los enlaces antiguos redirigen.

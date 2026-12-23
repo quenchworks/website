@@ -14,7 +14,7 @@ COPY . .
 RUN ["yarn", "build"]
 
 # Runtime stage: production dependencies and dist, nonroot.
-FROM ghcr.io/quenchworks/images/node:26.14.0 AS runtime
+FROM ghcr.io/quenchworks/images/node:26.15.1 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules
