@@ -2235,7 +2235,7 @@
       "@id": "https://quench-works.com/vex/dagger/2026-12-06",
       "author": "QuenchWorks <info@quench-works.com>",
       "timestamp": "2026-12-06T00:00:00Z",
-      "version": 2,
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -2248,7 +2248,7 @@
           ],
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
-          "impact_statement": "CVE-2026-33997 is a privilege-validation bypass in the Moby daemon's plugin installation. dagger-engine links only github.com/docker/docker/pkg/idtools, libnetwork/resolvconf, libnetwork/internal/resolvconf and profiles/seccomp from the module; the dagger CLI and dagger-init link only pkg/idtools. Checked with `go list -deps -tags dfexcludepatterns,dfparents ./cmd/engine ./cmd/dagger ./cmd/init` at v0.21.11 with docker v28.5.2: no daemon, plugin or API server package is in the build. The build fails if one is ever linked. The fix (29.3.1) exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
+          "impact_statement": "CVE-2026-33997 is a privilege-validation bypass in the Moby daemon's plugin installation. dagger-engine links only github.com/docker/docker/pkg/idtools, libnetwork/resolvconf, libnetwork/internal/resolvconf and profiles/seccomp from the module; the dagger CLI and dagger-init link only pkg/idtools. Checked with `go list -deps -tags dfexcludepatterns,dfparents ./cmd/engine ./cmd/dagger ./cmd/init` at v0.21.11 with docker v28.5.2: no daemon, plugin or API server package is in the build. The build fails if one is ever linked; that guard passed on the 1.0.0 build, checked 2026-12-24. The fix (29.3.1) exists only under the github.com/moby/moby module path, so the +incompatible module cannot be floated to it."
         },
         {
           "vulnerability": {
@@ -2261,7 +2261,7 @@
           ],
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
-          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the dagger 0.21.12 source (engine, CLI, init, dnsname, dial-stdio) links only docker/docker pkg/idtools, profiles/seccomp and libnetwork/resolvconf (a resolv.conf parser), with no overlay driver or daemon package, and dagger runs no Docker daemon or Swarm node. The recipe fails the build if any other libnetwork, daemon, plugin or api/server package is linked. Verified 2026-12-06 from source."
+          "impact_statement": "The advisory (GHSA-6m9p-4h64-m6vh): Moby's Swarm overlay firewall rules encrypt forged VXLAN datagrams sent from a node's host network namespace; the code is the daemon's libnetwork overlay driver. go list -deps on the dagger 0.21.12 source (engine, CLI, init, dnsname, dial-stdio) links only docker/docker pkg/idtools, profiles/seccomp and libnetwork/resolvconf (a resolv.conf parser), with no overlay driver or daemon package, and dagger runs no Docker daemon or Swarm node. The recipe fails the build if any other libnetwork, daemon, plugin or api/server package is linked. Verified 2026-12-06 from source; the same guard passed on the 1.0.0 build, checked 2026-12-24."
         }
       ]
     }
@@ -4244,14 +4244,92 @@
     }
   },
   {
-    "slug": "gravitee-management-api",
-    "path": "vex/gravitee-management-api/2026-12-23",
+    "slug": "gravitee-gateway",
+    "path": "vex/gravitee-gateway/2026-12-24",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/gravitee-management-api/2026-12-23",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-23T00:00:00Z",
-      "version": 2,
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59282"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-beans@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw lets a user-supplied property path grow a list without limit through Spring's data binding. The gateway serves HTTP with Vert.x: spring-web is not in the image, and no Gravitee class refers to DataBinder, BeanWrapper or PropertyAccessorFactory. Spring's bean property access is left to Spring's own wiring from the operator's configuration, which takes no property path from a request. Fixed upstream only in 7.0.9. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published gravitee-gateway 4.14.17 image, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-111108"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The advisory is about a Kafka broker: a client sends a request with oversized array counts and the generated protocol reader allocates too much heap before authorization. This image opens no Kafka listener: no class outside kafka-clients refers to its request parser or its network package. Gravitee's own classes use only its error codes, response data and base types. The Kafka gateway that would parse client requests is Gravitee's separately licensed native Kafka reactor plugin, which is not in the image; whoever adds that plugin is affected. The fix exists only in 4.2.2, 4.3.2 and 4.4.0, a major line this release is not built against. Checked on 2026-12-24 by reading the constant pool of every class in every jar of our gravitee-gateway 4.12.49 and 4.14.18 builds, nested jars included. Evidence: quenchworks/images#343.",
+          "justification": "vulnerable_code_not_in_execute_path"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-111115"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The advisory is about a Kafka broker: a client sends a request with oversized tagged-field counts and the generated protocol reader allocates too much heap before authorization. This image opens no Kafka listener: no class outside kafka-clients refers to its request parser or its network package. Gravitee's own classes use only its error codes, response data and base types. The Kafka gateway that would parse client requests is Gravitee's separately licensed native Kafka reactor plugin, which is not in the image; whoever adds that plugin is affected. The fix exists only in 4.2.2, 4.3.2 and 4.4.0, a major line this release is not built against. Checked on 2026-12-24 by reading the constant pool of every class in every jar of our gravitee-gateway 4.12.49 and 4.14.18 builds, nested jars included. Evidence: quenchworks/images#343.",
+          "justification": "vulnerable_code_not_in_execute_path"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47857"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/io.projectreactor/reactor-core@3.7.4"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is in Flux.windowTimeout with fairBackpressure. Only reactor-core's own Flux class contains that method name; no other class in the image calls it. Checked on 2026-12-24 by reading the constant pool of every class in every jar of our gravitee-gateway 4.12.49 and 4.14.18 builds, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47863"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/io.projectreactor/reactor-core@3.7.4"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is in Flux.bufferTimeout with fairBackpressure. Only reactor-core's own Flux class contains that method name; no other class in the image calls it. Checked on 2026-12-24 by reading the constant pool of every class in every jar of our gravitee-gateway 4.12.49 and 4.14.18 builds, nested jars included. Evidence: quenchworks/images#343."
+        }
+      ],
+      "@id": "https://quench-works.com/vex/gravitee-gateway/2026-12-24",
+      "timestamp": "2026-12-24T00:00:00Z"
+    }
+  },
+  {
+    "slug": "gravitee-management-api",
+    "path": "vex/gravitee-management-api/2026-12-24",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/gravitee-management-api/2026-12-24",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-24T00:00:00Z",
+      "version": 3,
       "statements": [
         {
           "vulnerability": {
@@ -4278,6 +4356,100 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "WebFlux applications on the Jetty 12 Core reactive adapter send response cookies without the SameSite attribute. The fix is only in 7.0.9; the 6.2 line has none. Gravitee's management API serves its REST API through Jersey, not WebFlux: verified 2026-12-23 on the published 4.14.17 image, which has no spring-webflux jar, and none of its other 618 jars references org.springframework.http.server.reactive.JettyCore*, the adapter classes inside spring-web. The recipe fails the build if spring-webflux appears or any other jar references them."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59282"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-beans@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw lets a user-supplied property path grow a list without limit through Spring's data binding. The management API serves REST with Jersey: spring-webmvc and spring-webflux are not in the image, and no Gravitee class refers to DataBinder, WebDataBinder, BeanWrapper or PropertyAccessorFactory. Spring's bean property access is left to Spring's own wiring from the operator's configuration, which takes no property path from a request. Fixed upstream only in 7.0.9. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published gravitee-management-api 4.14.17 image, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59273"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw needs an application that binds untrusted input to a property of the ELRequestMatcher type. No class outside spring-security-web refers to ELRequestMatcher, and nothing binds request input with Spring: the API is Jersey, spring-webmvc and spring-webflux are not in the image, and no Gravitee class refers to DataBinder or WebDataBinder. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published gravitee-management-api 4.14.17 image, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59276"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-core@6.5.11"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is a comparison that is not constant-time in DigestAuthenticationFilter, KeyBasedPersistenceTokenService, the Password4j Balloon and PBKDF2 encoders and InMemoryOAuth2AuthorizationService. The encoders and the authorization service are not in the image. The other two are referenced only inside Spring Security's own jars: no application class sets up HTTP Digest or the token service, and Spring Security wires neither by default. Fixed upstream only in 7.0.7 and 7.1.1. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published gravitee-management-api 4.14.17 image, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-111108"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The advisory is about a Kafka broker: a client sends a request with oversized array counts and the generated protocol reader allocates too much heap before authorization. This image opens no Kafka listener: no class outside kafka-clients refers to its request parser or its network package. Gravitee's own classes use only its error codes, response data and base types. The management API is not a gateway: Kafka clients never connect to it. The fix exists only in 4.2.2, 4.3.2 and 4.4.0, a major line this release is not built against. Checked on 2026-12-24 by reading the constant pool of every class in every jar of our gravitee-management-api 4.12.49 build, nested jars included. Evidence: quenchworks/images#343.",
+          "justification": "vulnerable_code_not_in_execute_path"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-111115"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The advisory is about a Kafka broker: a client sends a request with oversized tagged-field counts and the generated protocol reader allocates too much heap before authorization. This image opens no Kafka listener: no class outside kafka-clients refers to its request parser or its network package. Gravitee's own classes use only its error codes, response data and base types. The management API is not a gateway: Kafka clients never connect to it. The fix exists only in 4.2.2, 4.3.2 and 4.4.0, a major line this release is not built against. Checked on 2026-12-24 by reading the constant pool of every class in every jar of our gravitee-management-api 4.12.49 build, nested jars included. Evidence: quenchworks/images#343.",
+          "justification": "vulnerable_code_not_in_execute_path"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47857"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/io.projectreactor/reactor-core@3.7.4"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is in Flux.windowTimeout with fairBackpressure. Only reactor-core's own Flux class contains that method name; no other class in the image calls it. Checked on 2026-12-24 by reading the constant pool of every class in every jar of our gravitee-management-api 4.12.49 build, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47863"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/io.projectreactor/reactor-core@3.7.4"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is in Flux.bufferTimeout with fairBackpressure. Only reactor-core's own Flux class contains that method name; no other class in the image calls it. Checked on 2026-12-24 by reading the constant pool of every class in every jar of our gravitee-management-api 4.12.49 build, nested jars included. Evidence: quenchworks/images#343."
         }
       ]
     }

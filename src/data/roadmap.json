@@ -358,14 +358,6 @@
     "note": "Horizontally scalable, multi-tenant Prometheus storage. Held 2026-10-05: four prometheus/prometheus CVEs (two HIGH) are fixed only in 0.311.3 (Prometheus 3.11.3), but Cortex 1.21.1 is on 0.308.1 and imports tsdb/errors, removed in Prometheus 3.10; Cortex master is on 0.309.1 and still imports it. Unblocks when a Cortex release moves to Prometheus 3.11. Re-checked 2026-12-16: 1.22.0 is still on Prometheus v0.309.1, and raising it fails to build (pkg/util imports tsdb/errors, which newer Prometheus removed). images#310."
   },
   {
-    "name": "Kubeflow Pipelines",
-    "category": "Machine learning",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "exploring",
-    "note": "ML pipeline orchestration on Kubernetes. Partly built 2026-10-20 (2.17.2): api-server, persistence agent, scheduled workflow controller, driver, launcher and frontend images passed the CVE gate (images 405e86c8). The chart is held: v2 runs need the ML Metadata store server, whose binary (Wolfi 1.17.1, upstream 1.21.0) statically links sqlite 3.39.2, zlib 1.2.12, gRPC 1.46.3, MariaDB Connector/C 3.0.8 and libpq 12.1, invisible to the scanner. Unblock: an MLMD release on current libraries, or our own Bazel build against Wolfi system libraries."
-  },
-  {
     "name": "TensorFlow Serving",
     "category": "Machine learning",
     "license": "Apache-2.0",

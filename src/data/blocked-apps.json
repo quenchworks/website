@@ -36,12 +36,6 @@
     "status": "RECHECK 2026-12-23: 2.18.0 is out; public Wolfi chromium is still 149.0.7827.53-r0. Held.\nLinkwarden from the release tag (yarn 4 workspaces, prisma, Next.js build), latest only.\nThe worker drives Wolfi chromium through Playwright, and monolith is built with cargo auditable.\nHELD 2026-11-17: every archive format goes through Chromium, and public Wolfi chromium is frozen\n  at 149.0.7827.53-r0 with ~1600 fixable findings. Playwright's headless shell hides its libs:\n  rejected. Also open, solvable: tsx's bundled esbuild and 9 npm packages. Same wall as gotenberg."
   },
   {
-    "slug": "ml-metadata-store-server",
-    "state": "held",
-    "measured": "2026-11-02",
-    "status": "STATUS: BLOCKED 2026-10-20 on C/C++ libraries statically linked into the server, which the\nscanner cannot see. KFP v2 records every run in ML Metadata, so the kubeflow-pipelines chart\nis held on this too. Wolfi dropped the apk from its index on 2026-11-02, so unblocking needs a\nfrom-source build of upstream v1.21.0 (2026-06-09, newest).\n1.17.1 compiles in sqlite 3.39.2, zlib 1.2.12, gRPC 1.46.3, protobuf 3.21.9, mariadb\nconnector-c 3.0.8 and libpq from PostgreSQL 12.1 (zlib CVE-2022-37434, sqlite CVE-2025-6965,\nconnector/C CVE-2020-13249, gRPC CVE-2023-32731 among others); 1.21.0 still pins connector-c\n3.0.8 and PostgreSQL 12.1. Unblock when a release moves those, or with a bazel build that links\nWolfi's zlib, sqlite-libs, mariadb-connector-c and libpq via new_local_repository.\nThe CVE gate passes (it sees one Wolfi apk), so recheck-blocked skips it."
-  },
-  {
     "slug": "quickwit",
     "state": "held",
     "measured": "2026-12-23",
