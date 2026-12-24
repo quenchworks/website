@@ -15824,7 +15824,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122400",
+    "chartVersion": "1.1.2026122400",
     "appVersion": "1.0.0",
     "description": "One sign-in, with an optional second factor, in front of apps that have no login of their own: Traefik asks Authelia about every request. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "03746a73-3ad5-4b27-a1eb-74d52ad89d12",
@@ -21896,6 +21896,73 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "ingress-health-stack",
+    "name": "Ingress Health Stack",
+    "category": "Stacks",
+    "summary": "Know when visitors get errors: Prometheus finds your ingress-nginx, Traefik and Envoy Gateway Pods by itself, and an alert tells you which site fails, is slow or has lost its visitors, with a dashboard that lists every site.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122500",
+    "appVersion": "1.0.0",
+    "description": "Know when visitors get errors: Prometheus finds your ingress-nginx, Traefik and Envoy Gateway Pods by itself, and an alert tells you which site fails, is slow or has lost its visitors, with a dashboard that lists every site. Prometheus, Alertmanager and Grafana, connected on install. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "33eed19b-7f99-4033-afa6-976745dbf7c3",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/ingress-health-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "prometheus",
+      "alertmanager",
+      "grafana"
+    ],
+    "images": [
+      {
+        "name": "prometheus",
+        "image": "ghcr.io/quenchworks/images/prometheus@sha256:04210e5e10f5c12f166cbea29f4c387c0ef0131bd37b9e0967e85a637736aa77"
+      },
+      {
+        "name": "alertmanager",
+        "image": "ghcr.io/quenchworks/images/alertmanager@sha256:2bc4ad228ec41902e2bd3d24e41b74fb84b952a61dec1ccadb736d357132980e"
+      },
+      {
+        "name": "grafana",
+        "image": "ghcr.io/quenchworks/images/grafana@sha256:5384813f1f6f98f9adff8a3728aa36226ad7f17774900f125a6997a1923e2230"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/prometheus/prometheus",
+      "https://github.com/prometheus/alertmanager",
+      "https://github.com/grafana/grafana"
+    ],
+    "valuesKeys": [
+      "alerts",
+      "alerts.errorPercent",
+      "alerts.minErrors",
+      "alerts.slowSeconds",
+      "alerts.failingAfterMinutes",
+      "alerts.silentAfterMinutes",
+      "alerts.minRequestsPerMinute",
+      "alerts.ignoreSites",
+      "ruleGroups",
+      "prometheus",
+      "prometheus.fullnameOverride",
+      "prometheus.config",
+      "prometheus.extraVolumes",
+      "prometheus.extraVolumeMounts",
+      "prometheus.persistence",
+      "alertmanager",
+      "alertmanager.fullnameOverride",
+      "alertmanager.alertmanagerConfig",
+      "grafana",
+      "grafana.enabled",
+      "grafana.datasources",
+      "grafana.persistence",
+      "grafana.extraVolumes",
+      "grafana.extraVolumeMounts"
+    ]
+  },
+  {
     "slug": "ingress-stack",
     "name": "Ingress Stack",
     "category": "Stacks",
@@ -21903,7 +21970,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.5.2026122200",
+    "chartVersion": "1.6.2026122400",
     "appVersion": "1.0.0",
     "description": "Hardened ingress with TLS out of the box: ingress-nginx as the default IngressClass and cert-manager with a cluster CA issuer the stack creates, so an Ingress gets a certificate from a single annotation. Bring your own ACME issuer for public certificates. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "1f0a96f3-a5b0-41c9-b718-a4817e8acd0b",
@@ -21968,7 +22035,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122200",
+    "chartVersion": "1.3.2026122500",
     "appVersion": "1.15.21",
     "description": "Ingress NGINX Controller: the Kubernetes-maintained Ingress controller built on NGINX. Watches Ingress resources of the nginx IngressClass and configures NGINX to load-balance and route HTTP/HTTPS traffic to backend Services, with a validating admission webhook that rejects malformed Ingress objects before they are persisted. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest. The controller runs as a single Deployment; the admission webhook's serving certificate is bootstrapped by a self-contained pre/post-install Job pair (no external cert-manager dependency).",
     "imageRepository": "ghcr.io/quenchworks/images/ingress-nginx",
@@ -21999,6 +22066,7 @@
       "controller.electionID",
       "controller.containerPorts",
       "controller.metricsPort",
+      "controller.metrics",
       "controller.webhookPort",
       "controller.logLevel",
       "controller.watchNamespace",
@@ -42356,6 +42424,84 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "queue-health-stack",
+    "name": "Queue Health Stack",
+    "category": "Stacks",
+    "summary": "Know when messages get stuck: alerts for Kafka, RabbitMQ and NATS JetStream servers that are down, for queues that nobody reads or that grow too long, for brokers that block their publishers and for missing replicas, with a dashboard of every queue.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122500",
+    "appVersion": "1.0.0",
+    "description": "Know when messages get stuck: alerts for Kafka, RabbitMQ and NATS JetStream servers that are down, for queues that nobody reads or that grow too long, for brokers that block their publishers and for missing replicas, with a dashboard of every queue. Exporters, Prometheus, Alertmanager and Grafana, connected on install. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "3d27ddd9-bcba-4610-aa10-82612895189f",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/queue-health-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "prometheus",
+      "alertmanager",
+      "grafana"
+    ],
+    "images": [
+      {
+        "name": "kafka-exporter",
+        "image": "ghcr.io/quenchworks/images/kafka-exporter@sha256:71c92028f35bdd1b0199fd3c09ce09894da3370e91c7d5d7ad1db0ba17a135cb"
+      },
+      {
+        "name": "prometheus-nats-exporter",
+        "image": "ghcr.io/quenchworks/images/prometheus-nats-exporter@sha256:1feb8e2e7c0c6d17e1630c09c584f8ca700fd6e8568fd6f01ca8a97408e01ea2"
+      },
+      {
+        "name": "prometheus",
+        "image": "ghcr.io/quenchworks/images/prometheus@sha256:04210e5e10f5c12f166cbea29f4c387c0ef0131bd37b9e0967e85a637736aa77"
+      },
+      {
+        "name": "alertmanager",
+        "image": "ghcr.io/quenchworks/images/alertmanager@sha256:2bc4ad228ec41902e2bd3d24e41b74fb84b952a61dec1ccadb736d357132980e"
+      },
+      {
+        "name": "grafana",
+        "image": "ghcr.io/quenchworks/images/grafana@sha256:5384813f1f6f98f9adff8a3728aa36226ad7f17774900f125a6997a1923e2230"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/danielqsj/kafka_exporter",
+      "https://github.com/nats-io/prometheus-nats-exporter",
+      "https://github.com/prometheus/prometheus",
+      "https://github.com/prometheus/alertmanager",
+      "https://github.com/grafana/grafana"
+    ],
+    "valuesKeys": [
+      "servers",
+      "alerts",
+      "alerts.downAfterMinutes",
+      "alerts.notReadMinutes",
+      "alerts.maxWaiting",
+      "alerts.storagePercent",
+      "alerts.ignoreQueues",
+      "ruleGroups",
+      "exporters",
+      "exporters.images",
+      "exporters.resources",
+      "prometheus",
+      "prometheus.config",
+      "prometheus.extraVolumes",
+      "prometheus.extraVolumeMounts",
+      "prometheus.persistence",
+      "alertmanager",
+      "alertmanager.fullnameOverride",
+      "alertmanager.alertmanagerConfig",
+      "grafana",
+      "grafana.enabled",
+      "grafana.datasources",
+      "grafana.persistence",
+      "grafana.extraVolumes",
+      "grafana.extraVolumeMounts"
+    ]
+  },
+  {
     "slug": "rabbitmq",
     "name": "RabbitMQ",
     "category": "Messaging",
@@ -44050,11 +44196,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026122400",
-    "appVersion": "10.10.2",
+    "chartVersion": "1.4.2026122500",
+    "appVersion": "10.11.0",
     "description": "Lightweight distributed relational database built on SQLite with Raft consensus (Go). Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/rqlite",
-    "imageDigest": "sha256:e8a8c73d4b2de0db785b8a105703b27c95e21d482c22e7dffd957675afc54b5f",
+    "imageDigest": "sha256:8557aee1b392c0b219428acb9e914177a3d590b8ef4c53d610123fb2005f5588",
     "repositoryID": "e66bc57f-d10d-4e7c-a13d-a663d33c3d32",
     "upstream": "https://rqlite.io",
     "chartRef": "oci://ghcr.io/quenchworks/charts/rqlite",
@@ -44062,7 +44208,7 @@
     "images": [
       {
         "name": "rqlite",
-        "image": "ghcr.io/quenchworks/images/rqlite@sha256:e8a8c73d4b2de0db785b8a105703b27c95e21d482c22e7dffd957675afc54b5f"
+        "image": "ghcr.io/quenchworks/images/rqlite@sha256:8557aee1b392c0b219428acb9e914177a3d590b8ef4c53d610123fb2005f5588"
       }
     ],
     "valuesKeys": [
@@ -48634,11 +48780,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122200",
-    "appVersion": "1.19.0",
+    "chartVersion": "1.2.2026122500",
+    "appVersion": "1.20.0",
     "description": "Tekton Pipelines: the Kubernetes-native CI/CD engine. Installs the Task/TaskRun/Pipeline/PipelineRun/StepAction CRDs plus the reconciler and the admission webhook, so builds run as plain Pods with no external build service. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest. The single image also carries the helper binaries the controller injects into every TaskRun pod (entrypoint, nop, sidecarlogresults, workingdirinit), and the chart points the controller at itself by digest, so a run never reaches for an upstream registry.",
     "imageRepository": "ghcr.io/quenchworks/images/tekton",
-    "imageDigest": "sha256:88e74c96784d6850c673f6dc2c6b75dcd49b21e76dd3b364f2c5bae7a0bd4c99",
+    "imageDigest": "sha256:c1ee1c90ae0b5ee9804141b823ae08d620eb6619d08cb717a069fe6436c4f2f6",
     "repositoryID": "2d806364-ea54-48ab-9dda-da58f05cf6e6",
     "upstream": "https://tekton.dev",
     "chartRef": "oci://ghcr.io/quenchworks/charts/tekton",
@@ -48657,11 +48803,15 @@
     "images": [
       {
         "name": "tekton",
-        "image": "ghcr.io/quenchworks/images/tekton@sha256:88e74c96784d6850c673f6dc2c6b75dcd49b21e76dd3b364f2c5bae7a0bd4c99"
+        "image": "ghcr.io/quenchworks/images/tekton@sha256:c1ee1c90ae0b5ee9804141b823ae08d620eb6619d08cb717a069fe6436c4f2f6"
       },
       {
         "name": "busybox",
         "image": "ghcr.io/quenchworks/images/busybox@sha256:2353d488624b6ffd6d1e9730a3b0ce23cd1bc61d5e8a07e7fa26c41badd4c004"
+      },
+      {
+        "name": "kubectl",
+        "image": "ghcr.io/quenchworks/images/kubectl@sha256:ab8dead660245504bbb98bb02c576c5b1c82217d96b6b0f9693c9d7e06da4b4c"
       }
     ],
     "valuesKeys": [
@@ -48672,6 +48822,9 @@
       "shellImage",
       "shellImage.repository",
       "shellImage.digest",
+      "kubectlImage",
+      "kubectlImage.repository",
+      "kubectlImage.digest",
       "nameOverride",
       "fullnameOverride",
       "partOf",
@@ -48695,6 +48848,7 @@
       "config.config-leader-election-webhook",
       "config.config-registry-cert",
       "config.config-spire",
+      "config.config-artifact-storage",
       "config.config-tracing",
       "config.config-events",
       "config.config-wait-exponential-backoff",
@@ -50577,7 +50731,7 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026122400",
+    "chartVersion": "1.4.2026122500",
     "appVersion": "3.8.3",
     "description": "Cloud-native reverse proxy and load balancer with automatic service discovery, dynamic config, and built-in Let's Encrypt TLS. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/traefik",
@@ -50626,6 +50780,8 @@
       "dashboard",
       "dashboard.enabled",
       "dashboard.insecure",
+      "metrics",
+      "metrics.enabled",
       "acme",
       "acme.enabled",
       "acme.storagePath",
@@ -55141,11 +55297,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.10.2026122401",
-    "appVersion": "13.87",
+    "chartVersion": "1.11.2026122500",
+    "appVersion": "13.88",
     "description": "Wekan: open source kanban boards with swimlanes, checklists, labels, attachments and a REST API, on a bundled MongoDB or your own. Hardened by QuenchWorks: nonroot, read-only root, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/wekan",
-    "imageDigest": "sha256:1aa887968d97fe95d082ebb4822a0a654721117001877bb50c5fc1d4ff3a0e15",
+    "imageDigest": "sha256:f696299a14dafb81138d5b053b18e48bc5747173ad567b4628ac4f10ddba9801",
     "repositoryID": "06a0abf2-bf54-43f8-b424-354e5bd2ff4d",
     "port": 8080,
     "upstream": "https://github.com/wekan/wekan",
@@ -55154,7 +55310,7 @@
     "images": [
       {
         "name": "wekan",
-        "image": "ghcr.io/quenchworks/images/wekan@sha256:1aa887968d97fe95d082ebb4822a0a654721117001877bb50c5fc1d4ff3a0e15"
+        "image": "ghcr.io/quenchworks/images/wekan@sha256:f696299a14dafb81138d5b053b18e48bc5747173ad567b4628ac4f10ddba9801"
       },
       {
         "name": "mongodb",

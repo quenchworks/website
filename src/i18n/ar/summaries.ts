@@ -176,6 +176,8 @@ export default {
     "node-health-stack": "اعرف متى تكون إحدى العقد في مشكلة: غير جاهزة أو قرصها ممتلئ أو ذاكرتها قليلة أو ساعتها خاطئة أو في نواتها أخطاء. يجمع node-problem-detector وnode-exporter وPrometheus وAlertmanager وGrafana، مع لوحة لكل العقد.",
     "database-health-stack": "اعرف متى تكون قاعدة بيانات في مشكلة: لا تستجيب أو تكاد اتصالاتها أو ذاكرتها تنفد أو تتأخر نسخة متماثلة (replica) منها. يعمل مع PostgreSQL وMySQL وMariaDB وRedis وValkey، ومعه Prometheus وAlertmanager ولوحة Grafana.",
     "queue-health-stack": "اعرف متى تتوقف الرسائل في الطابور: لا يقرؤها أحد أو يطول الطابور أو يتوقف خادم عن الاستجابة. يعمل مع Kafka وRabbitMQ وNATS JetStream، ومعه Prometheus وAlertmanager ولوحة Grafana لكل الطوابير.",
+    "backup-health-stack": "اعرف متى تفشل نسخة احتياطية أو تصبح قديمة أو لا توجد أصلًا. تعمل مع جداول Velero وK8up وVolSync وCloudNativePG وLonghorn، ومعها Prometheus وAlertmanager ولوحة Grafana تعرض عمر آخر نسخة سليمة.",
+    "ingress-health-stack": "اعرف متى تظهر الأخطاء لزوار مواقعك: موقع يرد بأخطاء أو يبطئ أو يفقد زواره. تعثر الحزمة وحدها على ingress-nginx وTraefik وEnvoy Gateway، ومعها Prometheus وAlertmanager ولوحة Grafana لكل المواقع.",
     "kubeflow-pipelines": "أنشئ خطوط تعلّم الآلة وشغّلها على شكل حاويات، مع واجهة ويب وتشغيل مجدول وتخزين مؤقت وسجل لكل مخرج. لا تحصل الخطوات إلا على الصلاحيات التي تستخدمها، ويأتي معها Argo Workflows وMySQL وSeaweedFS.",
     "rundeck": "أتمتة إجراءات التشغيل: شغّل السكربتات والأوامر على خوادمك عند الطلب أو وفق جدول، مع التحكم في الوصول وواجهة ويب وواجهة API. تبدأ بكلمة مرور خاصة بها وتخزين مشفّر للمفاتيح.",
     "alertmanager": "مكوّن مرافق لـ Prometheus يقوم بتوجيه التنبيهات وتجميعها وإزالة تكرارها وكتمها وإرسالها إلى البريد الإلكتروني وSlack وPagerDuty وغيرها.",
