@@ -680,11 +680,11 @@
     "note": "Open-source design and prototyping tool, an alternative to Figma (Clojure backend, ClojureScript frontend, a Rust render-wasm module, PostgreSQL and Valkey). Added 2026-12-17 at 2.20.0: three images (backend, frontend, exporter); the exporter renders with a headless Chromium, so it waits with the other Chromium-bound apps. The backend image is built. Paused 2026-12-20 while the catalog adds no new images; the frontend is next when that lifts, and the exporter (PDF and image export) waits for Chromium."
   },
   {
-    "name": "cronjob-stack",
+    "name": "volume-stack",
     "category": "Stacks",
     "license": "Per component (all OSI)",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Know when a scheduled job did not do its work. Kubernetes stays silent when a CronJob fails, is suspended or simply never ran. kube-state-metrics reads the state of every CronJob, Prometheus and Alertmanager warn about the ones that failed or are late, and a Grafana dashboard shows the last good run of each. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-23."
+    "note": "Know before a volume is full. A full PersistentVolume stops a database, and Kubernetes gives no warning. Prometheus reads the space and the inodes of every volume from the kubelet and works out when each one will be full, Alertmanager warns in time, and a Grafana dashboard sorts the volumes by days left. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-24."
   }
 ]

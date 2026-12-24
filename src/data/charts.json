@@ -1509,7 +1509,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026122400",
+    "chartVersion": "1.5.2026122400",
     "appVersion": "3.5.400",
     "description": "Application security in one install: DefectDojo as the place findings land and get tracked, Dependency-Track analysing SBOMs, and ZAP as a scanner driven over its API. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "04772690-3e1a-49e0-a194-04758363e76c",
@@ -8792,6 +8792,78 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "cronjob-stack",
+    "name": "Cronjob Stack",
+    "category": "Stacks",
+    "summary": "Know when a scheduled job did not do its work: alerts for Kubernetes CronJobs that failed, did not start on time, run for too long or were left suspended, with a dashboard of the last good run of each.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122400",
+    "appVersion": "1.0.0",
+    "description": "Know when a scheduled job did not do its work: alerts for Kubernetes CronJobs that failed, did not start on time, run for too long or were left suspended, with a dashboard of the last good run of each. Prometheus, Alertmanager, Grafana and kube-state-metrics, connected on install. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "5db1deac-9370-4d0a-89f5-167f9842995e",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/cronjob-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "kube-state-metrics",
+      "prometheus",
+      "alertmanager",
+      "grafana"
+    ],
+    "images": [
+      {
+        "name": "kube-state-metrics",
+        "image": "ghcr.io/quenchworks/images/kube-state-metrics@sha256:f0d83fc352bc87e4d014cedde820c195b4f521a8e57c83767bc10710302c1449"
+      },
+      {
+        "name": "prometheus",
+        "image": "ghcr.io/quenchworks/images/prometheus@sha256:04210e5e10f5c12f166cbea29f4c387c0ef0131bd37b9e0967e85a637736aa77"
+      },
+      {
+        "name": "alertmanager",
+        "image": "ghcr.io/quenchworks/images/alertmanager@sha256:2bc4ad228ec41902e2bd3d24e41b74fb84b952a61dec1ccadb736d357132980e"
+      },
+      {
+        "name": "grafana",
+        "image": "ghcr.io/quenchworks/images/grafana@sha256:5384813f1f6f98f9adff8a3728aa36226ad7f17774900f125a6997a1923e2230"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/kubernetes/kube-state-metrics",
+      "https://github.com/prometheus/prometheus",
+      "https://github.com/prometheus/alertmanager",
+      "https://github.com/grafana/grafana"
+    ],
+    "valuesKeys": [
+      "alerts",
+      "alerts.lateAfterMinutes",
+      "alerts.longAfterMinutes",
+      "alerts.suspendedAfterHours",
+      "ruleGroups",
+      "kube-state-metrics",
+      "kube-state-metrics.fullnameOverride",
+      "kube-state-metrics.extraArgs",
+      "kube-state-metrics.rbac",
+      "prometheus",
+      "prometheus.config",
+      "prometheus.extraVolumes",
+      "prometheus.extraVolumeMounts",
+      "prometheus.persistence",
+      "alertmanager",
+      "alertmanager.fullnameOverride",
+      "alertmanager.alertmanagerConfig",
+      "grafana",
+      "grafana.enabled",
+      "grafana.datasources",
+      "grafana.persistence",
+      "grafana.extraVolumes",
+      "grafana.extraVolumeMounts"
+    ]
+  },
+  {
     "slug": "cross-seed",
     "name": "cross-seed",
     "category": "Media & streaming",
@@ -9479,11 +9551,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122300",
-    "appVersion": "0.21.12",
+    "chartVersion": "2.0.2026122400",
+    "appVersion": "1.0.0",
     "description": "Dagger, the programmable CI/CD engine that runs pipelines as code in containers. Hardened by QuenchWorks as a CVE-gated image built from source on Wolfi, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/dagger",
-    "imageDigest": "sha256:31757c7948bf2cb55e821fb05f6bf330b97189de21332745a03e19b39e3fcf7f",
+    "imageDigest": "sha256:b40620490e82ae14bfc39e42caa6984a90eb9ff559aedbddd11b250b999a2667",
     "repositoryID": "df731925-3590-405f-bade-6de3eec7154c",
     "upstream": "https://dagger.io",
     "chartRef": "oci://ghcr.io/quenchworks/charts/dagger",
@@ -9491,7 +9563,7 @@
     "images": [
       {
         "name": "dagger",
-        "image": "ghcr.io/quenchworks/images/dagger@sha256:31757c7948bf2cb55e821fb05f6bf330b97189de21332745a03e19b39e3fcf7f"
+        "image": "ghcr.io/quenchworks/images/dagger@sha256:b40620490e82ae14bfc39e42caa6984a90eb9ff559aedbddd11b250b999a2667"
       }
     ],
     "valuesKeys": [
@@ -10590,7 +10662,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.7.2026122400",
+    "chartVersion": "1.8.2026122400",
     "appVersion": "15.0.11",
     "description": "Forgejo (Git hosting) with Woodpecker CI, PostgreSQL and Valkey: repositories, pull requests and pipelines in one install, with Forgejo on PostgreSQL and Valkey and the Forgejo OAuth app for Woodpecker created at install. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "ce4a9f05-a166-4c57-b0c5-931f569fa46c",

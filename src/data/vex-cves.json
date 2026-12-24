@@ -1071,27 +1071,6 @@
   "modified": "2026-12-22",
   "cvss": null
  },
- "CVE-2026-144616": {
-  "title": "Axios before 0.36.0 and 1.22.0 allowAbsoluteUrls Bypass via combineURLs",
-  "desc": "Axios before 0.36.0 and 1.x before 1.22.0 contains an allowAbsoluteUrls bypass in combineURLs() that allows attackers to redirect browser requests to attacker-chosen hosts using backslash or tab-prefixed paths. Attackers controlling the start of a request path with a slash-only baseURL can send default credential headers such as bearer tokens to their server and return attacker-controlled responses.",
-  "url": "https://osv.dev/vulnerability/CVE-2026-144616",
-  "modified": "2026-12-23",
-  "cvss": null
- },
- "CVE-2026-145047": {
-  "title": "Guzzle before 7.16.3 Host Check Bypass via Malformed Bracketed URI Host",
-  "desc": "Guzzle (guzzlehttp/guzzle) before 7.16.3 accepts bracketed request URI hosts that are not IP literals, such as [127.0.0.1]:6379], while PHP's stream transport connects to the host and port inside and after the brackets, regardless of what Uri::getHost() and Uri::getPort() report. Attackers who influence a fetched URI or redirect target can bypass application host and port checks, causing StreamHandler to reach excluded loopback hosts or ports for server-side request forgery.",
-  "url": "https://osv.dev/vulnerability/CVE-2026-145047",
-  "modified": "2026-12-08",
-  "cvss": null
- },
- "CVE-2026-145096": {
-  "title": "Guzzle before 7.16.3 and 8.5.2 URI Fragment Disclosure via StreamHandler",
-  "desc": "Guzzle before 7.16.3 and 8.5.2 contains an information disclosure vulnerability that allows proxies or origin servers to receive URI fragments by StreamHandler passing unstripped URIs to fopen(). When the http.request_fulluri stream_context option is enabled, attackers operating the proxy or receiving server can capture fragment secrets such as one-time login tokens, access tokens, or state values.",
-  "url": "https://osv.dev/vulnerability/CVE-2026-145096",
-  "modified": "2026-12-10",
-  "cvss": null
- },
  "CVE-2026-145112": {
   "title": null,
   "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched. This is similar in impact to CVE-2026-100290 but in a different internal function.",
@@ -1102,13 +1081,6 @@
    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
    "score": 3.7
   }
- },
- "CVE-2026-145603": {
-  "title": "Guzzle before 7.16.5 and 8.5.4 Proxy Bypass via Malformed Proxy URL",
-  "desc": "Guzzle before 7.16.5 and 8.5.4 contains a proxy bypass vulnerability in its built-in cURL handlers, which pass malformed proxy URLs to libcurl unvalidated. Proxy URLs with percent-encoded control characters, multiple @ signs, or empty hosts make certain libcurl releases silently drop the proxy, sending requests directly or to another host and evading proxy filtering and logging.",
-  "url": "https://osv.dev/vulnerability/CVE-2026-145603",
-  "modified": "2026-12-10",
-  "cvss": null
  },
  "CVE-2026-145808": {
   "title": "Hugging Face Transformers before 5.25.0 Model Pin Bypass via /load_model",
@@ -1127,13 +1099,6 @@
    "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
    "score": 7
   }
- },
- "CVE-2026-156108": {
-  "title": "Guzzle before 7.17.1 Proxy Credential Disclosure via StreamHandler",
-  "desc": "Guzzle 7.3.0 before 7.17.1 and 8.0.0 before 8.6.1 contains an information disclosure vulnerability in StreamHandler, which appends the generated Proxy-Authorization header after the request headers, so PHP's stream wrapper fails to strip it from https requests tunneled through a proxy. Attackers controlling a fetched https origin can set a cookie or use redirects (with referer enabled) to place the text proxy-authorization: in a request header, causing the proxy credentials to be sent to the origin.",
-  "url": "https://osv.dev/vulnerability/CVE-2026-156108",
-  "modified": "2026-12-23",
-  "cvss": null
  },
  "CVE-2026-19032": {
   "title": "jackson-databind resolves attacker-controlled URI schemes when deserializing java.nio.file.Path",
