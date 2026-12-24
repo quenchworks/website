@@ -42,11 +42,11 @@ export default defineEcConfig({
       titleClass: 'flex items-center gap-2',
     }),
   ],
-  // Most blocks are shell/yaml; keep line numbers off for bash/text.
+  // A command needs no line numbers and no window with three round dots around it.
   defaultProps: {
     wrap: true, // no command is cut off at the edge
     overridesByLang: {
-      bash: { showLineNumbers: false },
+      ...Object.fromEntries(['sh', 'bash', 'console', 'powershell'].map((l) => [l, { showLineNumbers: false, frame: 'none' }])),
       text: { showLineNumbers: false },
     },
   },

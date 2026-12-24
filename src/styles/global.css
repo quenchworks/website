@@ -338,10 +338,12 @@ h3, h4 { font-weight: 800; letter-spacing: -0.015em; }
 .menu-icon path:nth-child(3) { transform-origin: 12px 18px; }
 [popovertarget='explore'] svg { transition: rotate 0.28s ease-out; }
 .site-header:has(#explore:popover-open) [popovertarget='explore'] svg { rotate: 180deg; }
+/* Expressive Code rounds its copy button and has no setting for it */
+.expressive-code .copy button, .expressive-code .copy button :is(*, ::before, ::after), .expressive-code .copy button::before { border-radius: 0 !important; }
 /* the native disclosure triangle, drawn as text so it can turn */
 .disclosure { list-style: none; }
 .disclosure::-webkit-details-marker { display: none; }
-.disclosure::before { content: '▸'; display: inline-block; width: 1.1em; transition: rotate 0.28s ease-out; }
+.disclosure::before { content: '▸'; display: inline-block; width: 1em; margin-inline-end: 0.3em; text-align: center; transition: rotate 0.28s ease-out; }
 .disclosure:dir(rtl)::before { rotate: 180deg; }
 details[open] > .disclosure::before { rotate: 90deg; }
 
