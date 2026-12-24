@@ -29,9 +29,9 @@
     "license": "MIT",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Read-it-later service that saves web articles for offline reading, with tags, annotations, e-book export and mobile apps. v2.6.17, PHP (Symfony) on PostgreSQL, MySQL or SQLite. Added 2026-11-15. HELD 2026-11-15: 2.6.x is on Symfony 4.4 (EOL) and guzzle 5 (157 findings, framework majors). Re-check when 2.7.0 (Symfony 5.4) is released. Re-checked 2026-12-14: 2.6.19 is still on Symfony 4.4 and 2.7.0-alpha.2 moves to Symfony 5.4, also end of life. Sized 2026-12-16 at 2.6.19: the release bundles Guzzle 5.3.4 (86 fixable findings in its PHP dependencies, fixes two majors up) and jQuery 1.x in the browser bundle (9 fixable). Held until a release moves off Guzzle 5. images#309.",
+    "note": "Read-it-later service that saves web articles for offline reading, with tags, annotations, e-book export and mobile apps. v2.6.17, PHP (Symfony) on PostgreSQL, MySQL or SQLite. Added 2026-11-15. HELD 2026-11-15: 2.6.x is on Symfony 4.4 (EOL) and guzzle 5 (157 findings, framework majors). Re-check when 2.7.0 (Symfony 5.4) is released. Re-checked 2026-12-14: 2.6.19 is still on Symfony 4.4 and 2.7.0-alpha.2 moves to Symfony 5.4, also end of life. Sized 2026-12-16 at 2.6.19: the release bundles Guzzle 5.3.4 (86 fixable findings in its PHP dependencies, fixes two majors up) and jQuery 1.x in the browser bundle (9 fixable). Held until a release moves off Guzzle 5. images#309. Rechecked 2026-12-24: 2.7.0-alpha.2 no longer requires Guzzle 5; resumes at the stable 2.7.0.",
     "blocked": true,
-    "blockedReason": "2.6.17 runs on Symfony 4.4 (EOL) and guzzle 5: 157 findings that need framework major upgrades, not dependency floats. 2.7.0 (Symfony 5.4) is alpha.1 as of 2026-11-15."
+    "blockedReason": "2.6.19 runs on Symfony 4.4 (end of life) and Guzzle 5. 2.7.0 drops Guzzle 5 but is still alpha.2 and moves to Symfony 5.4."
   },
   {
     "name": "Milvus",
@@ -122,9 +122,9 @@
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
     "priority": "planned",
-    "note": "Document signing: build PDF forms, send them for signature, and keep an audit trail (Ruby on Rails, PostgreSQL, Redis for Sidekiq). Sized 2026-12-07 at 3.4.2: three Ruby findings fixed by floats (puma 8.0.2 to 8.0.4, websocket-driver 0.8.2 to 0.9.2, rack-proxy 0.7.7 to 1.0.3 under shakapacker). The 200 yarn findings are front-end build tooling and not shipped. Ruby 4.0.10 and libvips come from Wolfi. pdfium needs a pinned prebuilt, and onnxruntime is vendored in its gem. The license adds attribution terms to AGPL-3.0. HELD 2026-12-07 (images#201): every release since 2026-08 calls 9 functions that exist only in DocuSeal's own pdfium build (FPDF_HasOnlyDSSChanges, FPDF_RemoveOrphanObjects and more), published for musl only with unpublished patches, so it can be neither built nor loaded on glibc; stock pdfium stops the boot. The rest gated (0 fixable). Re-check 2026-12-21.",
+    "note": "Document signing: build PDF forms, send them for signature, and keep an audit trail (Ruby on Rails, PostgreSQL, Redis for Sidekiq). Sized 2026-12-07 at 3.4.2: three Ruby findings fixed by floats (puma 8.0.2 to 8.0.4, websocket-driver 0.8.2 to 0.9.2, rack-proxy 0.7.7 to 1.0.3 under shakapacker). The 200 yarn findings are front-end build tooling and not shipped. Ruby 4.0.10 and libvips come from Wolfi. pdfium needs a pinned prebuilt, and onnxruntime is vendored in its gem. The license adds attribution terms to AGPL-3.0. HELD 2026-12-07 (images#201): every release since 2026-08 calls 9 functions that exist only in DocuSeal's own pdfium build (FPDF_HasOnlyDSSChanges, FPDF_RemoveOrphanObjects and more), published for musl only with unpublished patches, so it can be neither built nor loaded on glibc; stock pdfium stops the boot. The rest gated (0 fixable). Re-check 2026-12-21. Rechecked 2026-12-24 at 3.4.4: same pdfium build of 2026-09-20, still musl only.",
     "blocked": true,
-    "blockedReason": "Needs DocuSeal's private pdfium build (9 custom functions, musl only, patches unpublished); stock pdfium stops the boot."
+    "blockedReason": "Needs DocuSeal's own pdfium build (9 custom functions, published for musl only, patches unpublished); stock pdfium stops the boot. Rechecked 2026-12-24 at 3.4.4: unchanged."
   },
   {
     "name": "Huginn",
@@ -132,9 +132,9 @@
     "license": "MIT",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Agents that watch the web, react to events and run automations, like a self-hosted IFTTT or Zapier (Ruby on Rails, MySQL or PostgreSQL). v2026.11.30. Added 2026-12-07 as next after Davis shipped: Rails 8.1, one finding in its lockfile (websocket-driver 0.9.1). HELD 2026-12-07 (images#196): its JavaScript Agent runs user code in mini_racer, whose libv8-node 24.12.0.1 (the newest release) embeds the V8 from Node 24.12.0, eleven Node 24 releases behind 24.23.0 and invisible to scanners. Re-check when libv8-node publishes a newer Node 24 build.",
+    "note": "Agents that watch the web, react to events and run automations, like a self-hosted IFTTT or Zapier (Ruby on Rails, MySQL or PostgreSQL). v2026.11.30. Added 2026-12-07 as next after Davis shipped: Rails 8.1, one finding in its lockfile (websocket-driver 0.9.1). HELD 2026-12-07 (images#196): its JavaScript Agent runs user code in mini_racer, whose libv8-node 24.12.0.1 (the newest release) embeds the V8 from Node 24.12.0, eleven Node 24 releases behind 24.23.0 and invisible to scanners. Re-check when libv8-node publishes a newer Node 24 build. Rechecked 2026-12-24 at v2026.12.21: still libv8-node 24.12.0.1, but mini_racer 0.23.0.pre5 (2026-12-24) no longer depends on it. Resumes when 0.23 is stable.",
     "blocked": true,
-    "blockedReason": "Its JavaScript Agent embeds V8 from libv8-node 24.12.0.1, eleven Node 24 releases behind. Re-checked 2026-12-14: still the newest libv8-node."
+    "blockedReason": "Its JavaScript Agent embeds V8 from libv8-node 24.12.0.1, still the newest on 2026-12-24. mini_racer 0.23, which drops libv8-node, is in prerelease."
   },
   {
     "name": "Gotenberg",
@@ -150,9 +150,9 @@
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Data exploration and business-intelligence dashboard platform backed by a metadata database and Redis. HELD 2026-11-11: 6.1.0 (latest) has 48 fixable findings in its pinned requirements (pyarrow 16.1 with a bundled OpenSSL, cryptography 46, PyJWT 2.10, pillow 11, Flask 2.3, urllib3, msgpack ...). Master already moved almost all of them (Flask 3.1, pillow 13, pyarrow 26, cryptography 50) together with code changes, so floating them onto 6.1.0 is unvalidated. Ship on the next release that carries master's pins; dnspython 2.9, paramiko 5 and pyasn1 0.6.5 are not on master yet either.",
+    "note": "Data exploration and business-intelligence dashboard platform backed by a metadata database and Redis. HELD 2026-11-11: 6.1.0 (latest) has 48 fixable findings in its pinned requirements (pyarrow 16.1 with a bundled OpenSSL, cryptography 46, PyJWT 2.10, pillow 11, Flask 2.3, urllib3, msgpack ...). Master already moved almost all of them (Flask 3.1, pillow 13, pyarrow 26, cryptography 50) together with code changes, so floating them onto 6.1.0 is unvalidated. Ship on the next release that carries master's pins; dnspython 2.9, paramiko 5 and pyasn1 0.6.5 are not on master yet either. Rechecked 2026-12-24: 6.1.0 is still the newest release and 7.0.0 is at rc3. Resumes at the stable 7.0.0.",
     "blocked": true,
-    "blockedReason": "Superset pins `cryptography <47`, `msgpack <1.1`, and `pyarrow <19`, all below the versions that fix current HIGH CVEs, so it cannot reach 0 fixable CVEs without diverging from upstream's own dependency constraints. Built and tested; held until upstream relaxes the pins or backports the fixes."
+    "blockedReason": "6.1.0 pins cryptography, msgpack and pyarrow below the versions that fix current HIGH findings. 7.0.0 is at rc3 (2026-11-19)."
   },
   {
     "name": "Jellyfin",
@@ -274,9 +274,9 @@
     "license": "GPL-2.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Stores and serves location data from OwnTracks apps (HTTP or MQTT), with a map UI and an API (C, LMDB). 1.0.7 (2026-11-19). Pairs with Traccar. Added 2026-11-25 as next after the IT-Tools fork shipped. HELD 2026-11-25: its HTTP server is a vendored copy of Cesanta Mongoose 5.6 (2014), invisible to the scanner and many security releases behind; newer Mongoose changed the API, so a swap means rewriting the HTTP layer. Re-check when upstream moves off Mongoose 5.6.",
+    "note": "Stores and serves location data from OwnTracks apps (HTTP or MQTT), with a map UI and an API (C, LMDB). 1.0.7 (2026-11-19). Pairs with Traccar. Added 2026-11-25 as next after the IT-Tools fork shipped. HELD 2026-11-25: its HTTP server is a vendored copy of Cesanta Mongoose 5.6 (2014), invisible to the scanner and many security releases behind; newer Mongoose changed the API, so a swap means rewriting the HTTP layer. Re-check when upstream moves off Mongoose 5.6. Rechecked 2026-12-24: still Mongoose 5.6 on the main branch.",
     "blocked": true,
-    "blockedReason": "Vendors Cesanta Mongoose 5.6 (2014) as its HTTP server, many security releases behind and invisible to scanners. Re-checked 2026-12-14: 1.0.7 is still the newest release."
+    "blockedReason": "Vendors Cesanta Mongoose 5.6 (2014) as its HTTP server, many security releases behind and invisible to scanners. Rechecked 2026-12-24: 1.0.7 and the main branch are still on 5.6."
   },
   {
     "name": "Rundeck",
@@ -284,9 +284,9 @@
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Runbook automation and job scheduler: run scripts and commands across nodes with access control, a web UI and an API (Java/Grails). 6.3.0. Added 2026-11-23 as next after CommaFeed shipped. HELD 2026-11-23: 6.3.0 has no fetchable release artifact (Maven Central stops at 6.0.1, GitHub releases carry no assets, download.rundeck.org refuses automated fetches), so it means a full Grails + Vue source build. Re-check when a pinnable war is published.",
+    "note": "Runbook automation and job scheduler: run scripts and commands across nodes with access control, a web UI and an API (Java/Grails). 6.3.0. Added 2026-11-23 as next after CommaFeed shipped. HELD 2026-11-23: 6.3.0 has no fetchable release artifact (Maven Central stops at 6.0.1, GitHub releases carry no assets, download.rundeck.org refuses automated fetches), so it means a full Grails + Vue source build. Re-check when a pinnable war is published. Rechecked 2026-12-24 at 6.4.1: the earlier reason was wrong. packages.rundeck.com serves the release as a .deb with a published SHA-256. It scans at 19 fixable findings: snappy-java and guava have drop-in fixes, spring-cloud-context needs a major, and the 9 in Spring Framework and Spring Security 6 are fixed only in version 7.",
     "blocked": true,
-    "blockedReason": "No fetchable release artifact: Maven Central stops at 5.x, GitHub releases carry no assets. Re-checked 2026-12-14 at v6.4.0: still no assets."
+    "blockedReason": "Being sized at 6.4.1: upstream's package repository does carry a pinnable release. 19 fixable findings, 9 of them in Spring Framework and Spring Security 6, whose fixes are only in version 7."
   },
   {
     "name": "Conduit",
@@ -294,9 +294,9 @@
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "exploring",
-    "note": "Lightweight Matrix chat homeserver in one Rust binary with an embedded database (RocksDB). v0.10.17 (GitLab famedly/conduit). Added 2026-11-23 as next after mox shipped. HELD 2026-11-23 (images#148): needs hickory-resolver 0.26, jsonwebtoken 10.3+, opentelemetry 0.32 and a newer reqwest, which upstream has not taken; with them bumped, axum-server 0.7.2 no longer compiles against the updated hyper stack. Re-check when upstream moves.",
+    "note": "Lightweight Matrix chat homeserver in one Rust binary with an embedded database (RocksDB). v0.10.17 (GitLab famedly/conduit). Added 2026-11-23 as next after mox shipped. HELD 2026-11-23 (images#148): needs hickory-resolver 0.26, jsonwebtoken 10.3+, opentelemetry 0.32 and a newer reqwest, which upstream has not taken; with them bumped, axum-server 0.7.2 no longer compiles against the updated hyper stack. Re-check when upstream moves. Rechecked 2026-12-24: unchanged on the next branch.",
     "blocked": true,
-    "blockedReason": "Needs hickory-resolver 0.26, jsonwebtoken 10.3+, opentelemetry 0.32 and a newer reqwest, which break axum-server 0.7.2. Re-checked 2026-12-14: v0.10.17 is still the newest release."
+    "blockedReason": "Needs hickory-resolver 0.26, jsonwebtoken 10.3+, opentelemetry 0.32 and a newer reqwest, which break axum-server 0.7.2. Rechecked 2026-12-24: v0.10.17 is the newest and the next branch has not moved them."
   },
   {
     "name": "MongoDB Community Operator",
@@ -518,8 +518,8 @@
     "licenseClean": "agpl",
     "priority": "planned",
     "blocked": true,
-    "blockedReason": "1.1.16 locks rustls 0.20/0.21, sqlx 0.6, jsonwebtoken 8 and ring 0.16; their fixes are major upgrades the server code would need to adopt.",
-    "note": "Self-hosted rendezvous (hbbs) and relay (hbbr) servers for RustDesk remote desktop. v1.1.16, Rust. HELD 2026-11-16: the Cargo.lock carries rustls 0.20/0.21, sqlx 0.6, jsonwebtoken 8 and other old crates whose fixes need major upgrades. Re-check at the next release."
+    "blockedReason": "1.1.16 and the main branch lock rustls 0.20, sqlx 0.6, jsonwebtoken 8 and ring 0.16; their fixes are major upgrades the server code would need to adopt. Rechecked 2026-12-24.",
+    "note": "Self-hosted rendezvous (hbbs) and relay (hbbr) servers for RustDesk remote desktop. v1.1.16, Rust. HELD 2026-11-16: the Cargo.lock carries rustls 0.20/0.21, sqlx 0.6, jsonwebtoken 8 and other old crates whose fixes need major upgrades. Re-check at the next release. Rechecked 2026-12-24: 1.1.16 is the newest and the main branch still locks them."
   },
   {
     "name": "LinkAce",
@@ -528,8 +528,8 @@
     "licenseClean": "clean",
     "priority": "planned",
     "blocked": true,
-    "blockedReason": "2.6.3 is on Laravel 11.57.0; its HIGH finding is fixed only in Laravel 12.60.0 and 13.10.0, a major the app has not moved to.",
-    "note": "Self-hosted bookmark archive with tags, lists, link checks and Internet Archive backups. v2.6.3, PHP / Laravel 11. HELD 2026-11-16: laravel/framework 11.57.0 carries a HIGH fixed only on the 12 and 13 lines; re-check when LinkAce moves to Laravel 12. Re-checked 2026-12-09 at v2.6.4: still Laravel 11 (11.57.1), now three HIGH fixed only on 12 and 13. Re-checked 2026-12-15 at v2.6.5: still laravel/framework ^v11.48."
+    "blockedReason": "2.6.5 is on Laravel 11, with HIGH findings fixed only in Laravel 12 and 13. The 2.x branch has moved to Laravel 13, so the next release should clear it.",
+    "note": "Self-hosted bookmark archive with tags, lists, link checks and Internet Archive backups. v2.6.3, PHP / Laravel 11. HELD 2026-11-16: laravel/framework 11.57.0 carries a HIGH fixed only on the 12 and 13 lines; re-check when LinkAce moves to Laravel 12. Re-checked 2026-12-09 at v2.6.4: still Laravel 11 (11.57.1), now three HIGH fixed only on 12 and 13. Re-checked 2026-12-15 at v2.6.5: still laravel/framework ^v11.48. Rechecked 2026-12-24: v2.6.5 is still on Laravel 11, but the 2.x branch now requires laravel/framework ^13.43. Resumes at the next release."
   },
   {
     "name": "Kavita",
@@ -537,9 +537,9 @@
     "license": "GPL-3.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Reading server for comics, manga and ebooks: libraries, a web reader, reading progress and OPDS for reader apps (.NET backend, Angular UI, SQLite). HELD 2026-12-09 at v0.9.1.4: the from-source build (Wolfi .NET 10, libvips, current pdfium) is done, but Kavita pins AutoMapper 12.0.1 with three HIGH recursion DoS CVEs, and every fixed AutoMapper release (15.1.x, 16.x) is RPL-1.5 or commercial. Resumes when upstream replaces AutoMapper.",
+    "note": "Reading server for comics, manga and ebooks: libraries, a web reader, reading progress and OPDS for reader apps (.NET backend, Angular UI, SQLite). HELD 2026-12-09 at v0.9.1.4: the from-source build (Wolfi .NET 10, libvips, current pdfium) is done, but Kavita pins AutoMapper 12.0.1 with three HIGH recursion DoS CVEs, and every fixed AutoMapper release (15.1.x, 16.x) is RPL-1.5 or commercial. Resumes when upstream replaces AutoMapper. Rechecked 2026-12-24 at 0.9.2: the three AutoMapper CVEs need a type map that reaches itself; all 88 of Kavita's maps were walked and none does. The build repeats the check. Building the image: images#219.",
     "blocked": true,
-    "blockedReason": "AutoMapper 12 has HIGH findings fixed only in 15.x/16.x (commercial license); the bundled .NET 10.0.3 runtime needs a from-source build."
+    "blockedReason": "In progress (images#219) at 0.9.2: the AutoMapper CVEs need a type map that can reach itself, and Kavita has none. The build now proves that for every version."
   },
   {
     "name": "Fider",
@@ -547,9 +547,9 @@
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
     "priority": "planned",
-    "note": "Feedback and feature-voting portal (Go + React, PostgreSQL). Sized 2026-11-16 at v0.40.0: the Go module needs only the usual x/* floors, but server-side rendering runs on rogchap.com/v8go v0.9.0 (released 2023-03, upstream inactive since 2024-08), which links a 2023 V8 statically; scanners cannot see that V8 and a recipe cannot patch it. HELD until Fider moves to a maintained JS engine or v8go fork. Re-checked 2026-12-10: 0.42.0 (2026-12-02) still links rogchap.com/v8go v0.9.0.",
+    "note": "Feedback and feature-voting portal (Go + React, PostgreSQL). Sized 2026-11-16 at v0.40.0: the Go module needs only the usual x/* floors, but server-side rendering runs on rogchap.com/v8go v0.9.0 (released 2023-03, upstream inactive since 2024-08), which links a 2023 V8 statically; scanners cannot see that V8 and a recipe cannot patch it. HELD until Fider moves to a maintained JS engine or v8go fork. Re-checked 2026-12-10: 0.42.0 (2026-12-02) still links rogchap.com/v8go v0.9.0. Rechecked 2026-12-24 at 0.42.0: github.com/tommie/v8go is a maintained fork with the same API that republishes V8 with every Chromium stable (15.9.128.73 on 2026-12-19). Fider builds on it and all eight upstream rendering tests pass. Building the image: images#344.",
     "blocked": true,
-    "blockedReason": "Statically linked V8 from v8go 0.9.0 (2023), invisible to scanners and not patchable in a recipe."
+    "blockedReason": "In progress (images#344): the held V8 is replaced. Its rendering now runs on a maintained v8go fork with V8 15.9; the build passes upstream's rendering tests and is in the CVE gate."
   },
   {
     "name": "Shynet",
@@ -557,9 +557,9 @@
     "license": "Apache-2.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Privacy-friendly web analytics (Django). Sized 2026-11-16 at v0.14.0 (upstream idle since 2026-03): the lock pins Django 4.1 (EOL) and django-allauth 0.45, whose fixes are in 65.x, an incompatible rewrite of the integration; plus gunicorn 20, aiohttp 3.9, cryptography 42. HELD until upstream moves to a supported Django and allauth.",
+    "note": "Privacy-friendly web analytics (Django). Sized 2026-11-16 at v0.14.0 (upstream idle since 2026-03): the lock pins Django 4.1 (EOL) and django-allauth 0.45, whose fixes are in 65.x, an incompatible rewrite of the integration; plus gunicorn 20, aiohttp 3.9, cryptography 42. HELD until upstream moves to a supported Django and allauth. Rechecked 2026-12-24: unchanged.",
     "blocked": true,
-    "blockedReason": "Django 4.1 (EOL) and django-allauth 0.45: fixes need framework major upgrades."
+    "blockedReason": "Django 4 and django-allauth 0.45: the fixes need framework major upgrades. Rechecked 2026-12-24: no release since March 2026 and the main branch is unchanged."
   },
   {
     "category": "Apps & productivity",
@@ -655,9 +655,9 @@
     "license": "GPL-3.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "IP address management: subnets, VLANs, VRFs, scans and an API (PHP, MySQL or MariaDB). 1.9.3. Added 2026-12-07. HELD 2026-12-07: the composer lockfile scans clean, but the release vendors Bootstrap 3.4.1 (end of life; its XSS CVEs are fixed only in 4.x and 5.x), the same class that holds Roundcube. Re-check when phpIPAM moves to Bootstrap 4 or 5.",
+    "note": "IP address management: subnets, VLANs, VRFs, scans and an API (PHP, MySQL or MariaDB). 1.9.3. Added 2026-12-07. HELD 2026-12-07: the composer lockfile scans clean, but the release vendors Bootstrap 3.4.1 (end of life; its XSS CVEs are fixed only in 4.x and 5.x), the same class that holds Roundcube. Re-check when phpIPAM moves to Bootstrap 4 or 5. Rechecked 2026-12-24 at 1.9.5: still Bootstrap 3.4.1.",
     "blocked": true,
-    "blockedReason": "1.9.3 vendors Bootstrap 3.4.1 (EOL) with XSS CVEs fixed only in Bootstrap 4.x and 5.x."
+    "blockedReason": "1.9.5 still vendors Bootstrap 3.4.1 (end of life), with XSS CVEs fixed only in Bootstrap 4.x and 5.x."
   },
   {
     "name": "FreeScout",
@@ -697,9 +697,9 @@
     "license": "GPL-2.0-or-later",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Usenet downloader that pairs with Sonarr, Radarr and Prowlarr (Python, CherryPy). v5.1.3. HELD 2026-12-10: SABnzbd unpacks RAR only through RARLAB's unrar, which is freeware under a non-open license, and most Usenet releases are RAR; Wolfi also has no par2 for repairs. Unpackerr covers extraction for the *arr apps in the meantime.",
+    "note": "Usenet downloader that pairs with Sonarr, Radarr and Prowlarr (Python, CherryPy). v5.1.3. HELD 2026-12-10: SABnzbd unpacks RAR only through RARLAB's unrar, which is freeware under a non-open license, and most Usenet releases are RAR; Wolfi also has no par2 for repairs. Unpackerr covers extraction for the *arr apps in the meantime. Rechecked 2026-12-24 at 5.2.0: par2 is now built in, so only unrar remains.",
     "blocked": true,
-    "blockedReason": "RAR extraction needs RARLAB unrar (not open source); par2 is not packaged in Wolfi."
+    "blockedReason": "RAR extraction still needs RARLAB's unrar, which is not open source. par2 is no longer a blocker: 5.2.0 includes it."
   },
   {
     "name": "OpenProject",
