@@ -378,15 +378,53 @@
       "tag": "ghcr.io/quenchworks/images/appsmith:2.7.3",
       "digest": "sha256:153d464f853432b3cce9c4b24e0afda1d34e7a72dbdc87df63f93888b6897127",
       "critical": 0,
-      "high": 1,
-      "medium": 0,
+      "high": 3,
+      "medium": 5,
       "low": 0,
       "unknown": 0,
-      "total": 1,
-      "fixable": 0,
+      "total": 8,
+      "fixable": 6,
       "grade": "D",
-      "score": 90,
+      "score": 20,
       "cves": [
+        {
+          "id": "CVE-2026-47893",
+          "severity": "HIGH",
+          "pkg": "org.springframework:spring-webflux",
+          "installed": "6.2.19",
+          "fixed": "7.0.9",
+          "title": "org.springframework/spring-webflux: Spring WebFlux: Information Disclosure via Request Headers in Exception Reasons",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-47893",
+          "desc": "A Spring WebFlux application that supports WebSocket connections may expose indirectly sensitive user information by including request headers in an exception reason.\nSpring Framework 7.0.0 - 7.0.8\nSpring Framework 6.2.0 - 6.2.19\nSpring Framework 6.1.0 - 6.1.28\nSpring Framework 6.0.0 - 6.0.30\nSpring Framework 5.3.0 - 5.3.49\nSpring Framework 5.2.25.RELEASE and earlier",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 7.5
+          },
+          "modified": "2026-09-01",
+          "targets": [
+            "Java"
+          ]
+        },
+        {
+          "id": "CVE-2026-59282",
+          "severity": "HIGH",
+          "pkg": "org.springframework:spring-beans",
+          "installed": "6.2.19",
+          "fixed": "7.0.9",
+          "title": "org.springframework:spring-beans: Spring Framework: Denial of Service via unbounded list growth in data binding",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-59282",
+          "desc": "Spring Framework applications that use Spring's data binding infrastructure to apply user-supplied property paths onto a target object may be vulnerable to a Denial of Service (DoS) attack.\nSpring Framework 7.0.0 - 7.0.8\nSpring Framework 6.2.0 - 6.2.19\nSpring Framework 6.1.0 - 6.1.28\nSpring Framework 6.0.0 - 6.0.30\nSpring Framework 5.3.0 - 5.3.49\nSpring Framework 5.2.25.RELEASE and earlier",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-09-02",
+          "targets": [
+            "Java"
+          ]
+        },
         {
           "id": "CVE-2026-142242",
           "severity": "HIGH",
@@ -402,6 +440,120 @@
             "score": 5.9
           },
           "modified": "2026-12-04",
+          "targets": [
+            "Java"
+          ]
+        },
+        {
+          "id": "CVE-2026-47857",
+          "severity": "MEDIUM",
+          "pkg": "io.projectreactor:reactor-core",
+          "installed": "3.7.19",
+          "fixed": "3.8.7",
+          "title": "io.projectreactor/reactor-core: Reactor Core: Denial of Service via Flux.windowTimeout operator with fairBackpressure",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-47857",
+          "desc": "In Reactor Core, applications that use the Flux.windowTimeout operator with fairBackpressure enabled are vulnerable to a Denial of Service (DoS) condition.\nReactor Core 3.8.0 - 3.8.6\nReactor Core 3.5.0 - 3.7.19\nReactor Core 3.4.41 and earlier",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-09-04",
+          "targets": [
+            "Java"
+          ]
+        },
+        {
+          "id": "CVE-2026-47863",
+          "severity": "MEDIUM",
+          "pkg": "io.projectreactor:reactor-core",
+          "installed": "3.7.19",
+          "fixed": "3.8.7",
+          "title": "io.projectreactor/reactor-core: Reactor Core: Denial of Service in bufferTimeout operator",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-47863",
+          "desc": "In Reactor Core, applications that use the Flux.bufferTimeout operator with fairBackpressure enabled are vulnerable to a Denial of Service (DoS) condition.\nReactor Core 3.8.0 - 3.8.6\nReactor Core 3.7.19 and earlier",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-09-01",
+          "targets": [
+            "Java"
+          ]
+        },
+        {
+          "id": "CVE-2026-59273",
+          "severity": "MEDIUM",
+          "pkg": "org.springframework.security:spring-security-web",
+          "installed": "6.5.11",
+          "fixed": "7.1.3, 7.0.9",
+          "title": "Spring Security ELRequestMatcher permits code execution through unrestricted SpEL evaluation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-59273",
+          "desc": "ELRequestMatcher evaluates a provided SpEL expression against an unrestricted evaluation context that grants full reflection, type references, and arbitrary method invocation, rather than a context limited to its documented request-matching operations.\n\n\n\n Because Spring Framework's data binding auto-discovers a property editor for this type by naming convention, an application that binds untrusted input to a bean property of this matcher type can have that input evaluated as a SpEL expression under this permissive context, if invoked by the application.\n\n\n\n This can allow an attacker who controls such bound input to achieve remote code execution in the application's process.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+            "score": 6.6
+          },
+          "modified": "2026-12-03",
+          "targets": [
+            "Java"
+          ]
+        },
+        {
+          "id": "CVE-2026-59276",
+          "severity": "MEDIUM",
+          "pkg": "org.springframework.security:spring-security-core",
+          "installed": "6.5.11",
+          "fixed": "7.1.1, 7.0.7",
+          "title": "org.springframework.security/spring-security-core: Spring Security: Information disclosure via timing attack in sensitive value comparison",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-59276",
+          "desc": "Several components in Spring Security compare security-sensitive values using standard string equality (String.equals()) rather than a constant-time comparison. Because String.equals() returns as soon as it finds a differing character, the time taken to reject an incorrect value is proportional to the number of leading characters that match the expected value.\nSpring Security 7.1.0\nSpring Security 7.0.0 - 7.0.6\nSpring Security 6.5.0 - 6.5.11\nSpring Security 6.4.0 - 6.4.18\nSpring Security 5.8.0 - 5.8.27\nSpring Security 5.7.0 - 5.7.25",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9
+          },
+          "modified": "2026-09-02",
+          "targets": [
+            "Java"
+          ]
+        },
+        {
+          "id": "CVE-2026-59276",
+          "severity": "MEDIUM",
+          "pkg": "org.springframework.security:spring-security-web",
+          "installed": "6.5.11",
+          "fixed": "7.1.1, 7.0.7",
+          "title": "org.springframework.security/spring-security-core: Spring Security: Information disclosure via timing attack in sensitive value comparison",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-59276",
+          "desc": "Several components in Spring Security compare security-sensitive values using standard string equality (String.equals()) rather than a constant-time comparison. Because String.equals() returns as soon as it finds a differing character, the time taken to reject an incorrect value is proportional to the number of leading characters that match the expected value.\nSpring Security 7.1.0\nSpring Security 7.0.0 - 7.0.6\nSpring Security 6.5.0 - 6.5.11\nSpring Security 6.4.0 - 6.4.18\nSpring Security 5.8.0 - 5.8.27\nSpring Security 5.7.0 - 5.7.25",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9
+          },
+          "modified": "2026-09-02",
+          "targets": [
+            "Java"
+          ]
+        },
+        {
+          "id": "CVE-2020-36843",
+          "severity": "MEDIUM",
+          "pkg": "net.i2p.crypto:eddsa",
+          "installed": "0.3.0",
+          "fixed": null,
+          "title": "The implementation of EdDSA in EdDSA-Java (aka ed25519-java) through 0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2020-36843",
+          "desc": "The implementation of EdDSA in EdDSA-Java (aka ed25519-java) through 0.3.0 exhibits signature malleability and does not satisfy the SUF-CMA (Strong Existential Unforgeability under Chosen Message Attacks) property. This allows attackers to create new valid signatures different from previous signatures for a known message.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:N/I:L/A:N",
+            "score": 4.3
+          },
+          "modified": "2026-06-17",
           "targets": [
             "Java"
           ]

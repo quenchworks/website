@@ -1,257 +1,63 @@
 {
   "image": "ghcr.io/quenchworks/images/gravitee-gateway",
-  "version": "4.14.17",
-  "tag": "ghcr.io/quenchworks/images/gravitee-gateway:4.14.17",
-  "digest": "sha256:6f14192201beec8d30fa135d5dce5618a5ed472b181419858e9b57d5cec500f1",
+  "version": "4.14.18",
+  "tag": "ghcr.io/quenchworks/images/gravitee-gateway:4.14.18",
+  "digest": "sha256:f7bd482d596ff7fc6d915272c458c69f6d4bee2635f15be9602c586411bd2aad",
   "critical": 0,
-  "high": 1,
+  "high": 0,
   "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 1,
-  "fixable": 1,
-  "grade": "D",
-  "score": 85,
-  "cves": [
-    {
-      "id": "CVE-2026-59282",
-      "severity": "HIGH",
-      "pkg": "org.springframework:spring-beans",
-      "installed": "6.2.19",
-      "fixed": "7.0.9",
-      "title": "org.springframework:spring-beans: Spring Framework: Denial of Service via unbounded list growth in data binding",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-59282",
-      "desc": "Spring Framework applications that use Spring's data binding infrastructure to apply user-supplied property paths onto a target object may be vulnerable to a Denial of Service (DoS) attack.\nSpring Framework 7.0.0 - 7.0.8\nSpring Framework 6.2.0 - 6.2.19\nSpring Framework 6.1.0 - 6.1.28\nSpring Framework 6.0.0 - 6.0.30\nSpring Framework 5.3.0 - 5.3.49\nSpring Framework 5.2.25.RELEASE and earlier",
-      "cvss": {
-        "source": "ghsa",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-        "score": 7.5
-      },
-      "modified": "2026-09-02",
-      "targets": [
-        "Java"
-      ]
-    }
-  ],
+  "total": 0,
+  "fixable": 0,
+  "grade": "A+",
+  "score": 100,
+  "cves": [],
   "versions": [
     {
-      "version": "4.14.17",
-      "tag": "ghcr.io/quenchworks/images/gravitee-gateway:4.14.17",
-      "digest": "sha256:6f14192201beec8d30fa135d5dce5618a5ed472b181419858e9b57d5cec500f1",
+      "version": "4.14.18",
+      "tag": "ghcr.io/quenchworks/images/gravitee-gateway:4.14.18",
+      "digest": "sha256:f7bd482d596ff7fc6d915272c458c69f6d4bee2635f15be9602c586411bd2aad",
       "critical": 0,
-      "high": 1,
+      "high": 0,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "D",
-      "score": 85,
-      "cves": [
-        {
-          "id": "CVE-2026-59282",
-          "severity": "HIGH",
-          "pkg": "org.springframework:spring-beans",
-          "installed": "6.2.19",
-          "fixed": "7.0.9",
-          "title": "org.springframework:spring-beans: Spring Framework: Denial of Service via unbounded list growth in data binding",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-59282",
-          "desc": "Spring Framework applications that use Spring's data binding infrastructure to apply user-supplied property paths onto a target object may be vulnerable to a Denial of Service (DoS) attack.\nSpring Framework 7.0.0 - 7.0.8\nSpring Framework 6.2.0 - 6.2.19\nSpring Framework 6.1.0 - 6.1.28\nSpring Framework 6.0.0 - 6.0.30\nSpring Framework 5.3.0 - 5.3.49\nSpring Framework 5.2.25.RELEASE and earlier",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-09-02",
-          "targets": [
-            "Java"
-          ]
-        }
-      ]
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     },
     {
-      "version": "4.13.27",
-      "tag": "ghcr.io/quenchworks/images/gravitee-gateway:4.13.27",
-      "digest": "sha256:98088d8d30acdf397f078b9df33eae4239946b5662a3af56dafbe6bf1c47e2fc",
-      "critical": 2,
-      "high": 1,
+      "version": "4.13.28",
+      "tag": "ghcr.io/quenchworks/images/gravitee-gateway:4.13.28",
+      "digest": "sha256:93800549981d9f9506a7cc870ba00f0092161b7c8c8edf27f6c3fb5f9f1dd0e9",
+      "critical": 0,
+      "high": 0,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 3,
-      "fixable": 3,
-      "grade": "F",
-      "score": 25,
-      "cves": [
-        {
-          "id": "CVE-2026-111108",
-          "severity": "CRITICAL",
-          "pkg": "org.apache.kafka:kafka-clients",
-          "installed": "3.9.2",
-          "fixed": "4.2.2, 4.3.2",
-          "title": "org.apache.kafka/kafka-clients: Apache kafka: Denial of Service via excessive memory allocation during request parsing",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-111108",
-          "desc": "Apache Kafka's code-generated protocol readers pre-size an array's collection from the element count declared by the sender. That count is checked only against the bytes remaining in the request buffer, which assumes about one byte per element; because most elements need several bytes, a request can declare far more elements than the buffer holds and still pass. For a keyed array the reader then allocates an ImplicitLinkedHashCollection of capacity (2 * count +1), so a request of a few tens of megabytes can force a heap allocation several times larger before any element is read. The pattern is emitted into every generated reader, so it affects all Kafka API types with an array field. \n\n\nImpact:\n\nRequest parsing happens before any authorization check. On a listener that does not require authentication (for example PLAINTEXT), an unauthenticated attacker can send a few concurrent requests that each declare a very large=\n\narray length and allocate many times their wire size in broker heap…",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
-            "score": 9.1
-          },
-          "modified": "2026-11-05",
-          "targets": [
-            "Java"
-          ]
-        },
-        {
-          "id": "CVE-2026-111115",
-          "severity": "CRITICAL",
-          "pkg": "org.apache.kafka:kafka-clients",
-          "installed": "3.9.2",
-          "fixed": "4.2.2, 4.3.2",
-          "title": "org.apache.kafka/kafka-clients: Apache Kafka: Denial of Service via uncontrolled memory allocation in flexible request headers",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-111115",
-          "desc": "Apache Kafka's code-generated readers for flexible protocol versions read a tagged-field count declared by the sender and retain a RawTaggedField object for each unknown field. That count was bounded only by the outer request frame size (socket.request.max.bytes); it was not checked against the remaining buffer bytes or capped. Because each entry can be encoded in as little as two bytes (unknown tag 0, size 0), a modest request can declare tens of millions of tagged fields and force one object allocation per declared field. Flexible request headers (header version 2, used by flexible APIs such as ApiVersions v3) are parsed this way, so the amplification applies to the request header itself.\n\n\nImpact:\nThe flexible request header is parsed on the network thread before authorization, request dispatch, and request-time quota accounting. A client can send a request of a few tens of megabytes whose header declares about 20 million tagged fields, forcing roughly that many RawTaggedField alloc…",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
-            "score": 9.1
-          },
-          "modified": "2026-11-11",
-          "targets": [
-            "Java"
-          ]
-        },
-        {
-          "id": "CVE-2026-59282",
-          "severity": "HIGH",
-          "pkg": "org.springframework:spring-beans",
-          "installed": "6.2.19",
-          "fixed": "7.0.9",
-          "title": "org.springframework:spring-beans: Spring Framework: Denial of Service via unbounded list growth in data binding",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-59282",
-          "desc": "Spring Framework applications that use Spring's data binding infrastructure to apply user-supplied property paths onto a target object may be vulnerable to a Denial of Service (DoS) attack.\nSpring Framework 7.0.0 - 7.0.8\nSpring Framework 6.2.0 - 6.2.19\nSpring Framework 6.1.0 - 6.1.28\nSpring Framework 6.0.0 - 6.0.30\nSpring Framework 5.3.0 - 5.3.49\nSpring Framework 5.2.25.RELEASE and earlier",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-09-02",
-          "targets": [
-            "Java"
-          ]
-        }
-      ]
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     },
     {
-      "version": "4.12.48",
-      "tag": "ghcr.io/quenchworks/images/gravitee-gateway:4.12.48",
-      "digest": "sha256:5ac6ef2cf25103e75b97785a68edf8f6cbf1f11e0b8bcb797e17cc6a7983731b",
-      "critical": 2,
-      "high": 1,
-      "medium": 2,
+      "version": "4.12.49",
+      "tag": "ghcr.io/quenchworks/images/gravitee-gateway:4.12.49",
+      "digest": "sha256:31ca2ab921f762c02a5bccdf1359bb44bc3782bcb15ceaa8a7352d0a1783f94c",
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 5,
-      "fixable": 5,
-      "grade": "F",
-      "score": 7,
-      "cves": [
-        {
-          "id": "CVE-2026-111108",
-          "severity": "CRITICAL",
-          "pkg": "org.apache.kafka:kafka-clients",
-          "installed": "3.9.2",
-          "fixed": "4.2.2, 4.3.2",
-          "title": "org.apache.kafka/kafka-clients: Apache kafka: Denial of Service via excessive memory allocation during request parsing",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-111108",
-          "desc": "Apache Kafka's code-generated protocol readers pre-size an array's collection from the element count declared by the sender. That count is checked only against the bytes remaining in the request buffer, which assumes about one byte per element; because most elements need several bytes, a request can declare far more elements than the buffer holds and still pass. For a keyed array the reader then allocates an ImplicitLinkedHashCollection of capacity (2 * count +1), so a request of a few tens of megabytes can force a heap allocation several times larger before any element is read. The pattern is emitted into every generated reader, so it affects all Kafka API types with an array field. \n\n\nImpact:\n\nRequest parsing happens before any authorization check. On a listener that does not require authentication (for example PLAINTEXT), an unauthenticated attacker can send a few concurrent requests that each declare a very large=\n\narray length and allocate many times their wire size in broker heap…",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
-            "score": 9.1
-          },
-          "modified": "2026-11-05",
-          "targets": [
-            "Java"
-          ]
-        },
-        {
-          "id": "CVE-2026-111115",
-          "severity": "CRITICAL",
-          "pkg": "org.apache.kafka:kafka-clients",
-          "installed": "3.9.2",
-          "fixed": "4.2.2, 4.3.2",
-          "title": "org.apache.kafka/kafka-clients: Apache Kafka: Denial of Service via uncontrolled memory allocation in flexible request headers",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-111115",
-          "desc": "Apache Kafka's code-generated readers for flexible protocol versions read a tagged-field count declared by the sender and retain a RawTaggedField object for each unknown field. That count was bounded only by the outer request frame size (socket.request.max.bytes); it was not checked against the remaining buffer bytes or capped. Because each entry can be encoded in as little as two bytes (unknown tag 0, size 0), a modest request can declare tens of millions of tagged fields and force one object allocation per declared field. Flexible request headers (header version 2, used by flexible APIs such as ApiVersions v3) are parsed this way, so the amplification applies to the request header itself.\n\n\nImpact:\nThe flexible request header is parsed on the network thread before authorization, request dispatch, and request-time quota accounting. A client can send a request of a few tens of megabytes whose header declares about 20 million tagged fields, forcing roughly that many RawTaggedField alloc…",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
-            "score": 9.1
-          },
-          "modified": "2026-11-11",
-          "targets": [
-            "Java"
-          ]
-        },
-        {
-          "id": "CVE-2026-59282",
-          "severity": "HIGH",
-          "pkg": "org.springframework:spring-beans",
-          "installed": "6.2.19",
-          "fixed": "7.0.9",
-          "title": "org.springframework:spring-beans: Spring Framework: Denial of Service via unbounded list growth in data binding",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-59282",
-          "desc": "Spring Framework applications that use Spring's data binding infrastructure to apply user-supplied property paths onto a target object may be vulnerable to a Denial of Service (DoS) attack.\nSpring Framework 7.0.0 - 7.0.8\nSpring Framework 6.2.0 - 6.2.19\nSpring Framework 6.1.0 - 6.1.28\nSpring Framework 6.0.0 - 6.0.30\nSpring Framework 5.3.0 - 5.3.49\nSpring Framework 5.2.25.RELEASE and earlier",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-09-02",
-          "targets": [
-            "Java"
-          ]
-        },
-        {
-          "id": "CVE-2026-47857",
-          "severity": "MEDIUM",
-          "pkg": "io.projectreactor:reactor-core",
-          "installed": "3.7.4",
-          "fixed": "3.8.7",
-          "title": "io.projectreactor/reactor-core: Reactor Core: Denial of Service via Flux.windowTimeout operator with fairBackpressure",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-47857",
-          "desc": "In Reactor Core, applications that use the Flux.windowTimeout operator with fairBackpressure enabled are vulnerable to a Denial of Service (DoS) condition.\nReactor Core 3.8.0 - 3.8.6\nReactor Core 3.5.0 - 3.7.19\nReactor Core 3.4.41 and earlier",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 5.9
-          },
-          "modified": "2026-09-04",
-          "targets": [
-            "Java"
-          ]
-        },
-        {
-          "id": "CVE-2026-47863",
-          "severity": "MEDIUM",
-          "pkg": "io.projectreactor:reactor-core",
-          "installed": "3.7.4",
-          "fixed": "3.8.7",
-          "title": "io.projectreactor/reactor-core: Reactor Core: Denial of Service in bufferTimeout operator",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-47863",
-          "desc": "In Reactor Core, applications that use the Flux.bufferTimeout operator with fairBackpressure enabled are vulnerable to a Denial of Service (DoS) condition.\nReactor Core 3.8.0 - 3.8.6\nReactor Core 3.7.19 and earlier",
-          "cvss": {
-            "source": "nvd",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 7.5
-          },
-          "modified": "2026-09-01",
-          "targets": [
-            "Java"
-          ]
-        }
-      ]
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     }
   ]
 }
