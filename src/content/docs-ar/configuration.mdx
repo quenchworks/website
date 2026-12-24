@@ -98,7 +98,7 @@ customStartupProbe:   {}
 
 ## الشبكات والإتاحة
 
-تكون `NetworkPolicy` مفعّلة افتراضيًا وهي حدّ الثقة للمخططات التي تأتي دون مصادقة على مستوى التطبيق. ويحرس PodDisruptionBudget الاضطرابات الطوعية.
+تكون `NetworkPolicy` مفعّلة افتراضيًا وهي حدّ الثقة للمخططات التي تأتي دون مصادقة على مستوى التطبيق. ويسمح PodDisruptionBudget لـ Pod واحد بمغادرة عقدته في كل مرة، فينقل `kubectl drain` أو ترقية العنقود تطبيقك Pod بعد Pod. إن كان لديك نسخة واحدة يتوقف التطبيق أثناء انتقالها، فشغّل نسختين أو أكثر لتجنّب ذلك.
 
 ```yaml
 networkPolicy:
@@ -106,7 +106,7 @@ networkPolicy:
   allowExternal: false      # restrict ingress to same-namespace pods
 podDisruptionBudget:
   enabled: true
-  minAvailable: 1
+  # default: one Pod may leave at a time. Set minAvailable or maxUnavailable to change that.
 serviceAccount: { create: true, name: "", annotations: {} }
 rbac: { create: false }
 ```

@@ -71,6 +71,13 @@ cosign verify ghcr.io/quenchworks/charts/redis:VERSION \
 helm upgrade my-redis oci://ghcr.io/quenchworks/charts/redis --version VERSION
 ```
 
+لإبقاء إعداداتك وتغيير واحد منها استخدم `--reset-then-reuse-values`. ولا تستخدم `--reuse-values`: فهو يُبقي أيضًا القيم الافتراضية للمخطط القديم، ومنها بصمة الصورة. يُعلن Helm نجاح الترقية وتبقى الصورة القديمة قيد التشغيل.
+
+```bash
+helm upgrade my-redis oci://ghcr.io/quenchworks/charts/redis \
+  --reset-then-reuse-values --set architecture=replication
+```
+
 إن بدا شيء خاطئًا، تراجع إلى المراجعة السابقة:
 
 ```bash

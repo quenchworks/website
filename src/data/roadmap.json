@@ -289,12 +289,12 @@
     "note": "MongoDB Community Kubernetes Operator: replica-set HA, automated failover, and TLS via CRDs. The operator is Apache-2.0; note the MongoDB server it deploys is SSPL (not OSI). Held 2026-10-07: the community operator repo is archived; its successor mongodb/mongodb-kubernetes (1.13.0, Apache-2.0 for Community clusters) runs every member beside mongodb-agent, a closed-source binary its Dockerfile downloads prebuilt (agent 109.0.1.9310-1), which cannot be built or scanned."
   },
   {
-    "name": "database-health-stack",
+    "name": "queue-health-stack",
     "category": "Stacks",
     "license": "Per component (all OSI)",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Know when a database is in trouble. The exporters for PostgreSQL, MySQL and Redis read the databases you name, Prometheus finds the ones that are down, run out of connections, lock each other or have a replica that falls behind, Alertmanager warns, and a Grafana dashboard shows them side by side. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-24."
+    "note": "Know when messages pile up. Kafka, RabbitMQ and NATS report how many messages wait and who reads them, Prometheus finds the consumers that stopped or fall behind, Alertmanager warns, and a Grafana dashboard shows every queue. All parts already have a QuenchWorks image, so no new image. Added 2026-12-25."
   },
   {
     "name": "mongodb-ha-stack",

@@ -98,7 +98,7 @@ customStartupProbe:   {}
 
 ## Red y disponibilidad
 
-Una `NetworkPolicy` está activada de forma predeterminada y es el límite de confianza para los charts que se entregan sin autenticación a nivel de aplicación. Un PodDisruptionBudget protege frente a las interrupciones voluntarias.
+Una `NetworkPolicy` está activada de forma predeterminada y es el límite de confianza para los charts que se entregan sin autenticación a nivel de aplicación. Un PodDisruptionBudget permite que un solo Pod deje su nodo a la vez, así que `kubectl drain` o una actualización del clúster mueven tu app Pod a Pod. Con una sola réplica, la app se detiene mientras su Pod se mueve; ejecuta dos o más para evitarlo.
 
 ```yaml
 networkPolicy:
@@ -106,7 +106,7 @@ networkPolicy:
   allowExternal: false      # restrict ingress to same-namespace pods
 podDisruptionBudget:
   enabled: true
-  minAvailable: 1
+  # default: one Pod may leave at a time. Set minAvailable or maxUnavailable to change that.
 serviceAccount: { create: true, name: "", annotations: {} }
 rbac: { create: false }
 ```

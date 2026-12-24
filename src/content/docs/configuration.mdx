@@ -98,7 +98,7 @@ customStartupProbe:   {}
 
 ## Networking and availability
 
-A `NetworkPolicy` is on by default and is the trust boundary for charts that ship without app-level auth. A PodDisruptionBudget guards voluntary disruptions.
+A `NetworkPolicy` is on by default and is the trust boundary for charts that ship without app-level auth. A PodDisruptionBudget lets one Pod leave its node at a time, so `kubectl drain` and a cluster upgrade move your app Pod by Pod. With one replica the app is down while its Pod moves; run two or more to avoid that.
 
 ```yaml
 networkPolicy:
@@ -106,7 +106,7 @@ networkPolicy:
   allowExternal: false      # restrict ingress to same-namespace pods
 podDisruptionBudget:
   enabled: true
-  minAvailable: 1
+  # default: one Pod may leave at a time. Set minAvailable or maxUnavailable to change that.
 serviceAccount: { create: true, name: "", annotations: {} }
 rbac: { create: false }
 ```

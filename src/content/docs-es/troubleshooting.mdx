@@ -60,6 +60,14 @@ Las imágenes ya satisfacen el Pod Security Standard `restricted`: nonroot, sin 
 
 Las imágenes se construyen para `linux/amd64` y `linux/arm64`. La etiqueta de versión es un índice multi-arch, así que el runtime descarga la correcta automáticamente. Otras arquitecturas no se publican.
 
+## kubectl drain no termina nunca
+
+Los charts publicados antes del 25 de diciembre de 2026 mantenían siempre al menos un Pod en marcha. Con una sola réplica, ese Pod no podía dejar su nodo, y `kubectl drain` esperaba para siempre con `Cannot evict pod as it would violate the pod's disruption budget`. Actualiza el chart, pero no con `--reuse-values`: esa opción conserva también los valores predeterminados del chart anterior, y con ellos el presupuesto antiguo.
+
+```bash
+helm upgrade <release> oci://ghcr.io/quenchworks/charts/<chart> --reset-then-reuse-values
+```
+
 ## Helm no puede descargar el chart
 
 Los charts se publican en GHCR como artefactos OCI públicos, así que no se necesita inicio de sesión para el registro oficial. Si los replicaste a un registro privado, ejecuta primero `helm registry login` contra él, y consulta [Instalación air-gapped](/es/docs/air-gapped).

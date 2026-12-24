@@ -60,6 +60,14 @@ podSecurityContext:
 
 تُبنى الصور لـ `linux/amd64` و`linux/arm64`. وسم الإصدار فهرس متعدد المعماريات، فتسحب بيئة التشغيل المعمارية الصحيحة تلقائيًا. لا تُنشر معماريات أخرى.
 
+## kubectl drain لا ينتهي أبدًا
+
+كانت المخططات الصادرة قبل 25 ديسمبر 2026 تُبقي Pod واحدًا على الأقل قيد التشغيل دائمًا. ومع نسخة واحدة لا يستطيع هذا الـ Pod مغادرة عقدته، فينتظر `kubectl drain` إلى الأبد مع الرسالة `Cannot evict pod as it would violate the pod's disruption budget`. رقِّ المخطط، لكن دون `--reuse-values`: فهذا الخيار يُبقي أيضًا القيم الافتراضية للمخطط القديم، ومعها الميزانية القديمة.
+
+```bash
+helm upgrade <release> oci://ghcr.io/quenchworks/charts/<chart> --reset-then-reuse-values
+```
+
 ## Helm لا يستطيع سحب المخطط
 
 تُنشر المخططات إلى GHCR كأدوات OCI عامة، فلا حاجة إلى تسجيل دخول للسجلّ الرسمي. إذا نسخت إلى سجلّ خاص، شغّل `helm registry login` مقابله أولًا، وراجع [التثبيت في بيئة معزولة](/ar/docs/air-gapped).

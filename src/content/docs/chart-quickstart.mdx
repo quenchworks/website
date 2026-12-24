@@ -71,6 +71,13 @@ Upgrade to a newer chart version with the same reference:
 helm upgrade my-redis oci://ghcr.io/quenchworks/charts/redis --version VERSION
 ```
 
+To keep your settings and change one of them, use `--reset-then-reuse-values`. Do not use `--reuse-values`: it also keeps the old chart's defaults, and the image digest is one of them. Helm reports success and the old image keeps running.
+
+```bash
+helm upgrade my-redis oci://ghcr.io/quenchworks/charts/redis \
+  --reset-then-reuse-values --set architecture=replication
+```
+
 If something looks wrong, roll back to the previous revision:
 
 ```bash
