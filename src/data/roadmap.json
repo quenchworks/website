@@ -289,6 +289,14 @@
     "note": "MongoDB Community Kubernetes Operator: replica-set HA, automated failover, and TLS via CRDs. The operator is Apache-2.0; note the MongoDB server it deploys is SSPL (not OSI). Held 2026-10-07: the community operator repo is archived; its successor mongodb/mongodb-kubernetes (1.13.0, Apache-2.0 for Community clusters) runs every member beside mongodb-agent, a closed-source binary its Dockerfile downloads prebuilt (agent 109.0.1.9310-1), which cannot be built or scanned."
   },
   {
+    "name": "database-health-stack",
+    "category": "Stacks",
+    "license": "Per component (all OSI)",
+    "licenseClean": "clean",
+    "priority": "next",
+    "note": "Know when a database is in trouble. The exporters for PostgreSQL, MySQL and Redis read the databases you name, Prometheus finds the ones that are down, run out of connections, lock each other or have a replica that falls behind, Alertmanager warns, and a Grafana dashboard shows them side by side. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-24."
+  },
+  {
     "name": "mongodb-ha-stack",
     "category": "Stacks",
     "license": "SSPL-1.0",
@@ -678,21 +686,5 @@
     "licenseClean": "clean",
     "priority": "planned",
     "note": "Open-source design and prototyping tool, an alternative to Figma (Clojure backend, ClojureScript frontend, a Rust render-wasm module, PostgreSQL and Valkey). Added 2026-12-17 at 2.20.0: three images (backend, frontend, exporter); the exporter renders with a headless Chromium, so it waits with the other Chromium-bound apps. The backend image is built. Paused 2026-12-20 while the catalog adds no new images; the frontend is next when that lifts, and the exporter (PDF and image export) waits for Chromium."
-  },
-  {
-    "name": "workload-stack",
-    "category": "Stacks",
-    "license": "Per component (all OSI)",
-    "licenseClean": "clean",
-    "priority": "next",
-    "note": "Know when an app keeps crashing. Kubernetes restarts a broken Pod again and again and tells nobody. kube-state-metrics reports the state of every Pod and Deployment, Prometheus finds the ones that crash, run out of memory, cannot pull their image, wait for a node or never finish a rollout, Alertmanager warns, and a Grafana dashboard lists them with the reason. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-24."
-  },
-  {
-    "name": "node-health-stack",
-    "category": "Stacks",
-    "license": "Per component (all OSI)",
-    "licenseClean": "clean",
-    "priority": "planned",
-    "note": "Know when a node is in trouble: not ready, out of memory or disk, a read-only file system, a kernel deadlock or a wrong clock. node-problem-detector and node-exporter report it, Prometheus and Alertmanager warn, Grafana shows every node. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-24."
   }
 ]

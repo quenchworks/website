@@ -172,6 +172,8 @@ export default {
     "cronjob-stack": "اعرف متى فشلت مهمة مجدولة أو تأخرت أو طال تشغيلها أو بقيت معلّقة. يجمع kube-state-metrics وPrometheus وAlertmanager وGrafana، مع لوحة تعرض آخر تشغيل ناجح لكل CronJob.",
     "volume-stack": "اعرف قبل أن يمتلئ أحد الأقراص. يجمع Prometheus وAlertmanager وGrafana، ويقيس كل أقراص PersistentVolume المستخدمة، مع لوحة ترتّبها حسب الاستخدام والمدة المتبقية.",
     "certificate-stack": "اعرف قبل أن تنتهي صلاحية شهادة TLS. يجمع blackbox exporter وPrometheus وAlertmanager وGrafana، ويقرأ الشهادة التي يقدّمها كل موقع فعليًا، مع لوحة ترتّبها حسب الأيام المتبقية.",
+    "workload-stack": "اعرف متى يتعطّل تطبيق مرارًا. يجمع kube-state-metrics وPrometheus وAlertmanager وGrafana، ويخبرك بالسبب: نفاد الذاكرة أو صورة لا تُسحب أو Secret مفقود أو عقدة بلا متّسع.",
+    "node-health-stack": "اعرف متى تكون إحدى العقد في مشكلة: غير جاهزة أو قرصها ممتلئ أو ذاكرتها قليلة أو ساعتها خاطئة أو في نواتها أخطاء. يجمع node-problem-detector وnode-exporter وPrometheus وAlertmanager وGrafana، مع لوحة لكل العقد.",
     "kubeflow-pipelines": "أنشئ خطوط تعلّم الآلة وشغّلها على شكل حاويات، مع واجهة ويب وتشغيل مجدول وتخزين مؤقت وسجل لكل مخرج. لا تحصل الخطوات إلا على الصلاحيات التي تستخدمها، ويأتي معها Argo Workflows وMySQL وSeaweedFS.",
     "rundeck": "أتمتة إجراءات التشغيل: شغّل السكربتات والأوامر على خوادمك عند الطلب أو وفق جدول، مع التحكم في الوصول وواجهة ويب وواجهة API. تبدأ بكلمة مرور خاصة بها وتخزين مشفّر للمفاتيح.",
     "alertmanager": "مكوّن مرافق لـ Prometheus يقوم بتوجيه التنبيهات وتجميعها وإزالة تكرارها وكتمها وإرسالها إلى البريد الإلكتروني وSlack وPagerDuty وغيرها.",
