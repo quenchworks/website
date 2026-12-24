@@ -2,230 +2,47 @@
   "image": "ghcr.io/quenchworks/images/ruby",
   "version": "4.0.10",
   "tag": "ghcr.io/quenchworks/images/ruby:4.0.10",
-  "digest": "sha256:7db3c6e8746c9e9f6ac2f0a0a8f2f9f9d09ff151e2955d4316a63cf881b6b8d6",
+  "digest": "sha256:6b75303434db123a596f925625ec3b058cee7b384097a7c7dea6fb27730b9c62",
   "critical": 0,
   "high": 0,
-  "medium": 1,
+  "medium": 0,
   "low": 0,
-  "unknown": 3,
-  "total": 4,
-  "fixable": 4,
-  "grade": "C",
-  "score": 70,
-  "cves": [
-    {
-      "id": "GHSA-r7hm-9qmr-qfh4",
-      "severity": "MEDIUM",
-      "pkg": "rdoc",
-      "installed": "7.0.4",
-      "fixed": ">= 8.2.0",
-      "title": "Path traversal in the ri documentation server on Windows",
-      "url": "https://github.com/advisories/GHSA-r7hm-9qmr-qfh4",
-      "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
-      "cvss": null,
-      "modified": null,
-      "targets": [
-        "Ruby"
-      ]
-    },
-    {
-      "id": "GHSA-cc8r-2g8f-7gh9",
-      "severity": "UNKNOWN",
-      "pkg": "psych",
-      "installed": "5.3.1",
-      "fixed": ">= 5.5.2",
-      "title": "Exponential CPU and memory use in Psych.safe_load and Psych.load through nested single-element !!omap entries",
-      "url": "https://github.com/advisories/GHSA-cc8r-2g8f-7gh9",
-      "desc": "### Summary\n\nPsych.safe_load is meant for untrusted YAML, but a document of a few hundred\nbytes can make it do exponential work. When an entry of an !!omap sequence\nhas only one element, Psych builds that element twice, once as the key and\nonce as the value. Nesting such entries doubles the work at every level\nwhile the input grows by 11 bytes per level. The document uses no anchors or\naliases, so the default aliases: false does not help, and no\npermitted_classes are needed.\n\n### Impact\n\nThis is a denial of service through CPU and memory exhaustion (CWE-400). Any\napplication that passes attacker-controlled YAML to Psych.safe_load,\nPsych.load, Psych.safe_load_file, Psych.load_file or YAML.load is affected,\neven with the default settings and no permitted_classes. Time doubles with\nevery 11 bytes of input and memory grows with it: the reporter measured\nabout 10 seconds for a 248-byte document, and 1.36 GB of memory for a\n259-byte document.\n\nUsers should upgrade to 5.5.2.\nIf you can't upgr…",
-      "cvss": null,
-      "modified": null,
-      "targets": [
-        "Ruby"
-      ]
-    },
-    {
-      "id": "GHSA-g66p-mmhj-j648",
-      "severity": "UNKNOWN",
-      "pkg": "psych",
-      "installed": "5.3.1",
-      "fixed": ">= 5.5.4",
-      "title": "Possible memory exhaustion in Psych.safe_load and Psych.load through attacker-named instance variables",
-      "url": "https://github.com/advisories/GHSA-g66p-mmhj-j648",
-      "desc": "### Update: Incomplete fix, patched in 5.5.4.\n\nThe fix in 5.5.1 was incomplete.\n\nA !str or !ruby/string mapping with no str: key still called\ninstance_variable_set on nil, which interned one\nattacker-chosen name per load call before raising FrozenError. A\n!ruby/data-with-ivars mapping with no members: key had the same problem.\n5.5.4 raises TypeError for the former and allocates an anonymous Data for\nthe latter, so no name is interned.\n\nVersions 5.5.1 through 5.5.3 are affected by this remaining path.\n\n### Summary\n\nPsych.safe_load is meant for untrusted YAML, but with no permitted_classes\nit still lets a document set instance variables on the plain String and Hash\nobjects it returns. Each instance variable name becomes a symbol that Ruby\nnever garbage collects. Psych.load permits Symbol by default, and a document\ncould also set instance variables on the Symbol class object itself. An\nattacker can exhaust the memory of any process that loads\nattacker-controlled YAML with safe_load, load,…",
-      "cvss": null,
-      "modified": null,
-      "targets": [
-        "Ruby"
-      ]
-    },
-    {
-      "id": "GHSA-jq8v-72r3-49jr",
-      "severity": "UNKNOWN",
-      "pkg": "psych",
-      "installed": "5.3.1",
-      "fixed": ">= 5.5.4",
-      "title": "Psych::Emitter emits an uninitialized event when a string cannot be converted to UTF-8",
-      "url": "https://github.com/advisories/GHSA-jq8v-72r3-49jr",
-      "desc": "### Impact\n\n`Psych::Emitter` ignored the return value of libyaml's\n`yaml_*_event_initialize` functions. These fail without initializing the\nevent when an anchor, tag or value is not valid UTF-8, for example a String\nthat is valid in its own encoding but has no UTF-8 mapping, such as `\"\\x81\"`\nin Windows-1252. Psych then emitted the uninitialized event, which could\nmake libyaml read and free memory that had already been freed.\n\nAn application that serializes attacker-influenced strings or symbols with\n`YAML.dump`, `#to_yaml` or `Psych::Emitter` can be made to abort, or to spin\nat 100% CPU while ignoring SIGTERM. Freed heap bytes may also be written\ninto the emitted YAML.\n\nLoading YAML is not affected.\n\nThe JRuby (`java` platform) gem is not affected.\n\n### Patches\n\nFixed in psych 5.5.4 by https://github.com/ruby/psych/pull/823.\n\n### Workarounds\n\nConvert untrusted strings to UTF-8 before dumping, for example\n`str.encode(Encoding::UTF_8, invalid: :replace, undef: :replace)`.\n\n### Credits\n\nF…",
-      "cvss": null,
-      "modified": null,
-      "targets": [
-        "Ruby"
-      ]
-    }
-  ],
+  "unknown": 0,
+  "total": 0,
+  "fixable": 0,
+  "grade": "A+",
+  "score": 100,
+  "cves": [],
   "versions": [
     {
       "version": "4.0.10",
       "tag": "ghcr.io/quenchworks/images/ruby:4.0.10",
-      "digest": "sha256:7db3c6e8746c9e9f6ac2f0a0a8f2f9f9d09ff151e2955d4316a63cf881b6b8d6",
+      "digest": "sha256:6b75303434db123a596f925625ec3b058cee7b384097a7c7dea6fb27730b9c62",
       "critical": 0,
       "high": 0,
-      "medium": 1,
+      "medium": 0,
       "low": 0,
-      "unknown": 3,
-      "total": 4,
-      "fixable": 4,
-      "grade": "C",
-      "score": 70,
-      "cves": [
-        {
-          "id": "GHSA-r7hm-9qmr-qfh4",
-          "severity": "MEDIUM",
-          "pkg": "rdoc",
-          "installed": "7.0.4",
-          "fixed": ">= 8.2.0",
-          "title": "Path traversal in the ri documentation server on Windows",
-          "url": "https://github.com/advisories/GHSA-r7hm-9qmr-qfh4",
-          "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "GHSA-cc8r-2g8f-7gh9",
-          "severity": "UNKNOWN",
-          "pkg": "psych",
-          "installed": "5.3.1",
-          "fixed": ">= 5.5.2",
-          "title": "Exponential CPU and memory use in Psych.safe_load and Psych.load through nested single-element !!omap entries",
-          "url": "https://github.com/advisories/GHSA-cc8r-2g8f-7gh9",
-          "desc": "### Summary\n\nPsych.safe_load is meant for untrusted YAML, but a document of a few hundred\nbytes can make it do exponential work. When an entry of an !!omap sequence\nhas only one element, Psych builds that element twice, once as the key and\nonce as the value. Nesting such entries doubles the work at every level\nwhile the input grows by 11 bytes per level. The document uses no anchors or\naliases, so the default aliases: false does not help, and no\npermitted_classes are needed.\n\n### Impact\n\nThis is a denial of service through CPU and memory exhaustion (CWE-400). Any\napplication that passes attacker-controlled YAML to Psych.safe_load,\nPsych.load, Psych.safe_load_file, Psych.load_file or YAML.load is affected,\neven with the default settings and no permitted_classes. Time doubles with\nevery 11 bytes of input and memory grows with it: the reporter measured\nabout 10 seconds for a 248-byte document, and 1.36 GB of memory for a\n259-byte document.\n\nUsers should upgrade to 5.5.2.\nIf you can't upgr…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "GHSA-g66p-mmhj-j648",
-          "severity": "UNKNOWN",
-          "pkg": "psych",
-          "installed": "5.3.1",
-          "fixed": ">= 5.5.4",
-          "title": "Possible memory exhaustion in Psych.safe_load and Psych.load through attacker-named instance variables",
-          "url": "https://github.com/advisories/GHSA-g66p-mmhj-j648",
-          "desc": "### Update: Incomplete fix, patched in 5.5.4.\n\nThe fix in 5.5.1 was incomplete.\n\nA !str or !ruby/string mapping with no str: key still called\ninstance_variable_set on nil, which interned one\nattacker-chosen name per load call before raising FrozenError. A\n!ruby/data-with-ivars mapping with no members: key had the same problem.\n5.5.4 raises TypeError for the former and allocates an anonymous Data for\nthe latter, so no name is interned.\n\nVersions 5.5.1 through 5.5.3 are affected by this remaining path.\n\n### Summary\n\nPsych.safe_load is meant for untrusted YAML, but with no permitted_classes\nit still lets a document set instance variables on the plain String and Hash\nobjects it returns. Each instance variable name becomes a symbol that Ruby\nnever garbage collects. Psych.load permits Symbol by default, and a document\ncould also set instance variables on the Symbol class object itself. An\nattacker can exhaust the memory of any process that loads\nattacker-controlled YAML with safe_load, load,…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "GHSA-jq8v-72r3-49jr",
-          "severity": "UNKNOWN",
-          "pkg": "psych",
-          "installed": "5.3.1",
-          "fixed": ">= 5.5.4",
-          "title": "Psych::Emitter emits an uninitialized event when a string cannot be converted to UTF-8",
-          "url": "https://github.com/advisories/GHSA-jq8v-72r3-49jr",
-          "desc": "### Impact\n\n`Psych::Emitter` ignored the return value of libyaml's\n`yaml_*_event_initialize` functions. These fail without initializing the\nevent when an anchor, tag or value is not valid UTF-8, for example a String\nthat is valid in its own encoding but has no UTF-8 mapping, such as `\"\\x81\"`\nin Windows-1252. Psych then emitted the uninitialized event, which could\nmake libyaml read and free memory that had already been freed.\n\nAn application that serializes attacker-influenced strings or symbols with\n`YAML.dump`, `#to_yaml` or `Psych::Emitter` can be made to abort, or to spin\nat 100% CPU while ignoring SIGTERM. Freed heap bytes may also be written\ninto the emitted YAML.\n\nLoading YAML is not affected.\n\nThe JRuby (`java` platform) gem is not affected.\n\n### Patches\n\nFixed in psych 5.5.4 by https://github.com/ruby/psych/pull/823.\n\n### Workarounds\n\nConvert untrusted strings to UTF-8 before dumping, for example\n`str.encode(Encoding::UTF_8, invalid: :replace, undef: :replace)`.\n\n### Credits\n\nF…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        }
-      ]
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     },
     {
       "version": "3.4.13",
       "tag": "ghcr.io/quenchworks/images/ruby:3.4.13",
-      "digest": "sha256:247aa906a00af2cb527de70d362985abacc55d2d109eabe445aea69f8672c1f5",
+      "digest": "sha256:8506c631b234b24f1914a19e829ce21c80561ee69edb4424d2353384ae378834",
       "critical": 0,
       "high": 0,
-      "medium": 1,
+      "medium": 0,
       "low": 0,
-      "unknown": 3,
-      "total": 4,
-      "fixable": 4,
-      "grade": "C",
-      "score": 70,
-      "cves": [
-        {
-          "id": "GHSA-r7hm-9qmr-qfh4",
-          "severity": "MEDIUM",
-          "pkg": "rdoc",
-          "installed": "6.14.0",
-          "fixed": ">= 8.2.0",
-          "title": "Path traversal in the ri documentation server on Windows",
-          "url": "https://github.com/advisories/GHSA-r7hm-9qmr-qfh4",
-          "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "GHSA-cc8r-2g8f-7gh9",
-          "severity": "UNKNOWN",
-          "pkg": "psych",
-          "installed": "5.2.2",
-          "fixed": ">= 5.5.2",
-          "title": "Exponential CPU and memory use in Psych.safe_load and Psych.load through nested single-element !!omap entries",
-          "url": "https://github.com/advisories/GHSA-cc8r-2g8f-7gh9",
-          "desc": "### Summary\n\nPsych.safe_load is meant for untrusted YAML, but a document of a few hundred\nbytes can make it do exponential work. When an entry of an !!omap sequence\nhas only one element, Psych builds that element twice, once as the key and\nonce as the value. Nesting such entries doubles the work at every level\nwhile the input grows by 11 bytes per level. The document uses no anchors or\naliases, so the default aliases: false does not help, and no\npermitted_classes are needed.\n\n### Impact\n\nThis is a denial of service through CPU and memory exhaustion (CWE-400). Any\napplication that passes attacker-controlled YAML to Psych.safe_load,\nPsych.load, Psych.safe_load_file, Psych.load_file or YAML.load is affected,\neven with the default settings and no permitted_classes. Time doubles with\nevery 11 bytes of input and memory grows with it: the reporter measured\nabout 10 seconds for a 248-byte document, and 1.36 GB of memory for a\n259-byte document.\n\nUsers should upgrade to 5.5.2.\nIf you can't upgr…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "GHSA-g66p-mmhj-j648",
-          "severity": "UNKNOWN",
-          "pkg": "psych",
-          "installed": "5.2.2",
-          "fixed": ">= 5.5.4",
-          "title": "Possible memory exhaustion in Psych.safe_load and Psych.load through attacker-named instance variables",
-          "url": "https://github.com/advisories/GHSA-g66p-mmhj-j648",
-          "desc": "### Update: Incomplete fix, patched in 5.5.4.\n\nThe fix in 5.5.1 was incomplete.\n\nA !str or !ruby/string mapping with no str: key still called\ninstance_variable_set on nil, which interned one\nattacker-chosen name per load call before raising FrozenError. A\n!ruby/data-with-ivars mapping with no members: key had the same problem.\n5.5.4 raises TypeError for the former and allocates an anonymous Data for\nthe latter, so no name is interned.\n\nVersions 5.5.1 through 5.5.3 are affected by this remaining path.\n\n### Summary\n\nPsych.safe_load is meant for untrusted YAML, but with no permitted_classes\nit still lets a document set instance variables on the plain String and Hash\nobjects it returns. Each instance variable name becomes a symbol that Ruby\nnever garbage collects. Psych.load permits Symbol by default, and a document\ncould also set instance variables on the Symbol class object itself. An\nattacker can exhaust the memory of any process that loads\nattacker-controlled YAML with safe_load, load,…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "GHSA-jq8v-72r3-49jr",
-          "severity": "UNKNOWN",
-          "pkg": "psych",
-          "installed": "5.2.2",
-          "fixed": ">= 5.5.4",
-          "title": "Psych::Emitter emits an uninitialized event when a string cannot be converted to UTF-8",
-          "url": "https://github.com/advisories/GHSA-jq8v-72r3-49jr",
-          "desc": "### Impact\n\n`Psych::Emitter` ignored the return value of libyaml's\n`yaml_*_event_initialize` functions. These fail without initializing the\nevent when an anchor, tag or value is not valid UTF-8, for example a String\nthat is valid in its own encoding but has no UTF-8 mapping, such as `\"\\x81\"`\nin Windows-1252. Psych then emitted the uninitialized event, which could\nmake libyaml read and free memory that had already been freed.\n\nAn application that serializes attacker-influenced strings or symbols with\n`YAML.dump`, `#to_yaml` or `Psych::Emitter` can be made to abort, or to spin\nat 100% CPU while ignoring SIGTERM. Freed heap bytes may also be written\ninto the emitted YAML.\n\nLoading YAML is not affected.\n\nThe JRuby (`java` platform) gem is not affected.\n\n### Patches\n\nFixed in psych 5.5.4 by https://github.com/ruby/psych/pull/823.\n\n### Workarounds\n\nConvert untrusted strings to UTF-8 before dumping, for example\n`str.encode(Encoding::UTF_8, invalid: :replace, undef: :replace)`.\n\n### Credits\n\nF…",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        }
-      ]
+      "unknown": 0,
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     }
   ]
 }
