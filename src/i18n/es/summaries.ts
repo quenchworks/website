@@ -2,6 +2,10 @@
 // Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
 export default {
   "images": {
+    "fider": "Portal de sugerencias y votación de funciones: publicaciones, votos, comentarios, etiquetas y cambios de estado. El chart incluye PostgreSQL.",
+    "kavita": "Servidor de lectura para cómics, manga y ebooks: bibliotecas, lector web, progreso de lectura y OPDS para apps de lectura. El chart crea la cuenta de administrador al instalar.",
+    "jellyfin": "Servidor multimedia autoalojado para películas, música, libros y televisión en directo, con apps para web, móvil y TV. El chart crea la cuenta de administrador al instalar.",
+    "rundeck": "Automatización de runbooks: ejecuta scripts y comandos en tus servidores a demanda o según un horario, con control de acceso, interfaz web y API. Arranca con su propia contraseña de administrador y almacén de claves cifrado.",
     "alertmanager": "Complemento de Prometheus que enruta, agrupa, deduplica y silencia alertas y las envía a correo electrónico, Slack, PagerDuty y más.",
     "aspnet": "Runtime reforzado de ASP.NET Core para aplicaciones web y APIs, sin SDK. Compila sobre la imagen dotnet y luego ejecuta aquí. Líneas 8/9/10.",
     "atlantis": "Automatización de pull requests para Terraform que ejecuta plan en los PRs y apply desde los comentarios del PR, imponiendo cambios de infraestructura revisados y gestionados con Git, con bloqueo de estado.",
@@ -98,6 +102,10 @@ export default {
     "zookeeper": "Servicio de coordinación centralizado para sistemas distribuidos, que proporciona configuración, nomenclatura, elección de líder y primitivas de sincronización."
   },
   "charts": {
+    "fider": "Portal de sugerencias y votación de funciones: publicaciones, votos, comentarios, etiquetas y cambios de estado. El chart incluye PostgreSQL.",
+    "kavita": "Servidor de lectura para cómics, manga y ebooks: bibliotecas, lector web, progreso de lectura y OPDS para apps de lectura. El chart crea la cuenta de administrador al instalar.",
+    "jellyfin": "Servidor multimedia autoalojado para películas, música, libros y televisión en directo, con apps para web, móvil y TV. El chart crea la cuenta de administrador al instalar.",
+    "rundeck": "Automatización de runbooks: ejecuta scripts y comandos en tus servidores a demanda o según un horario, con control de acceso, interfaz web y API. Arranca con su propia contraseña de administrador y almacén de claves cifrado.",
     "alertmanager": "Complemento de Prometheus que enruta, agrupa, deduplica y silencia alertas y las envía a correo electrónico, Slack, PagerDuty y más.",
     "atlantis": "Automatización de pull requests para Terraform que ejecuta plan en los PR y apply desde los comentarios del PR, aplicando cambios de infraestructura revisados y gestionados por Git con bloqueo de estado.",
     "caddy": "Servidor web y proxy inverso con HTTPS totalmente automático mediante Let's Encrypt y una configuración sencilla a través de Caddyfile.",
@@ -287,7 +295,6 @@ export default {
     "pgAdmin": "Interfaz web de administración y gestión para PostgreSQL.",
     "Apache Superset": "Plataforma de exploración de datos y paneles de inteligencia de negocio respaldada por una base de datos de metadatos y Redis.",
     "Floci": "Emulador local de AWS autoalojado (Java), una alternativa a LocalStack Community tras su discontinuación en 2026. Los servicios en proceso (S3, DynamoDB, SQS, SNS, IAM) se ejecutan endurecidos como nonroot; los servicios respaldados por Docker (Lambda, RDS, ECS, EKS) necesitan el socket de Docker del host y root, por lo que quedan fuera del modelo endurecido.",
-    "Jellyfin": "Servidor multimedia autoalojado para películas, música y TV en directo.",
     "LiveKit": "Servidor multimedia WebRTC SFU para audio y vídeo en tiempo real.",
     "MediaMTX": "Servidor multimedia y proxy en tiempo real para flujos RTSP, RTMP, HLS y WebRTC.",
     "Apache Guacamole": "Pasarela de escritorio remoto sin cliente para RDP, VNC y SSH a través del navegador.",

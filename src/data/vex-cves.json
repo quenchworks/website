@@ -523,6 +523,28 @@
    "score": 7.5
   }
  },
+ "CVE-2026-111108": {
+  "title": "Apache Kafka generated protocol readers allow excessive array preallocation",
+  "desc": "Apache Kafka's code-generated protocol readers pre-size an array's collection from the element count declared by the sender. That count is checked only against the bytes remaining in the request buffer, which assumes about one byte per element; because most elements need several bytes, a request can declare far more elements than the buffer holds and still pass. For a keyed array the reader then allocates an ImplicitLinkedHashCollection of capacity (2 * count +1), so a request of a few tens of megabytes can force a heap allocation several times larger before any element is read. The pattern is emitted into every generated reader, so it affects all Kafka API types with an array field.\n\nImpact:\n\nRequest parsing happens before any authorization check.",
+  "url": "https://osv.dev/vulnerability/GHSA-ppj6-m59w-vr92",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+   "score": 9.1
+  }
+ },
+ "CVE-2026-111115": {
+  "title": "Apache Kafka: Broker OutOfMemoryError via tagged-field allocation amplification in flexible protocol request parsing",
+  "desc": "Apache Kafka's code-generated readers for flexible protocol versions read a tagged-field count declared by the sender and retain a RawTaggedField object for each unknown field. That count was bounded only by the outer request frame size (socket.request.max.bytes); it was not checked against the remaining buffer bytes or capped. Because each entry can be encoded in as little as two bytes (unknown tag 0, size 0), a modest request can declare tens of millions of tagged fields and force one object allocation per declared field. Flexible request headers (header version 2, used by flexible APIs such as ApiVersions v3) are parsed this way, so the amplification applies to the request header itself.\n\nImpact: The flexible request header is parsed on the network thread before authorization, request dispatch, and request-time quota accounting.",
+  "url": "https://github.com/advisories/GHSA-7xcv-9qfj-9q57",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "github.com",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+   "score": 9.1
+  }
+ },
  "CVE-2026-111497": {
   "title": "Out-of-Bounds Write in Google Brotli Decoder",
   "desc": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.",
@@ -772,6 +794,28 @@
    "score": 5.9
   }
  },
+ "CVE-2026-128081": {
+  "title": "AutoMapper: Denial of Service via uncontrolled recursion that bypasses MaxDepth",
+  "desc": "AutoMapper is a convention-based object-object mapper in .NET. Prior to 15.1.4 and from 16.0.0 until 16.3.0, AutoMapper can recurse without an effective MaxDepth limit when mapping polymorphic graphs through Include or IncludeBase, runtime-typed object or interface members, nested Dictionary<string, object> or ExpandoObject sources, or recursive ConvertUsing type converters. Deep attacker-influenced graphs on these paths can throw an uncatchable StackOverflowException and terminate the process. This issue is fixed in versions 15.1.4 and 16.3.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-128081",
+  "modified": "2026-12-19",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "score": 7.5
+  }
+ },
+ "CVE-2026-128082": {
+  "title": "AutoMapper: Uncontrolled Recursion with Constructor Parameters",
+  "desc": "AutoMapper is a convention-based object-object mapper in .NET. Prior to 15.1.4 and from 16.0.0 until 16.3.0, AutoMapper increments type depth only after creating the destination, so recursive mapping performed through constructor parameters occurs before MaxDepth is counted. Destinations built through positional records or other constructors, and recursive ConstructUsing mappings that call context.Mapper, can therefore bypass explicit MaxDepth values and the default limit of 64. Deep attacker-influenced input can throw an uncatchable StackOverflowException and terminate the process. This issue is fixed in versions 15.1.4 and 16.3.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-128082",
+  "modified": "2026-12-19",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "score": 7.5
+  }
+ },
  "CVE-2026-128085": {
   "title": "opentelemetry-go: AttributeValueLengthLimit is fully bypassed by attribute values composed of valid U+FFFD runes",
   "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From SDK version 1.33.0, SDK log version 0.9.0, and trace version 1.35.0 until version 1.47.0, the AttributeValueLengthLimit and WithAttributeValueLengthLimit truncation paths in sdk/internal/attrnorm, sdk/log/internal/attrnorm, and trace/auto.go do not count valid U+FFFD replacement characters. This is a distinct incomplete-fix defect in the replacement truncation code introduced by the remediation for CVE-2026-81869. Values composed of or dominated by those characters can therefore exceed the configured character and memory bound in span, log-record, and auto-instrumentation trace attributes. Attacker-controlled telemetry attributes can increase retained memory and pipeline pressure, while confidentiality and integrity are not affected. This issue is fixed in version 1.47.0.",
@@ -832,17 +876,6 @@
    "source": "osv.dev",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
    "score": 5.4
-  }
- },
- "CVE-2026-140007": {
-  "title": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
-  "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.3 until 11.0.8, the top-level minimatch() function stores compiled Minimatch objects in a module-level 256-entry Map whose entries are bounded by count but not by retained expansion weight below the braceExpandMax ceiling. An application that accepts unique attacker-controlled glob patterns can retain objects containing up to 100,000 expanded rows per entry, causing memory exhaustion and process termination; direct construction with new Minimatch() is not affected by this cache behavior. This issue is fixed in version 11.0.8.",
-  "url": "https://osv.dev/vulnerability/CVE-2026-140007",
-  "modified": "2026-12-19",
-  "cvss": {
-   "source": "osv.dev",
-   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
-   "score": 5.9
   }
  },
  "CVE-2026-140014": {
@@ -1038,6 +1071,27 @@
   "modified": "2026-12-22",
   "cvss": null
  },
+ "CVE-2026-144616": {
+  "title": "Axios before 0.36.0 and 1.22.0 allowAbsoluteUrls Bypass via combineURLs",
+  "desc": "Axios before 0.36.0 and 1.x before 1.22.0 contains an allowAbsoluteUrls bypass in combineURLs() that allows attackers to redirect browser requests to attacker-chosen hosts using backslash or tab-prefixed paths. Attackers controlling the start of a request path with a slash-only baseURL can send default credential headers such as bearer tokens to their server and return attacker-controlled responses.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-144616",
+  "modified": "2026-12-23",
+  "cvss": null
+ },
+ "CVE-2026-145047": {
+  "title": "Guzzle before 7.16.3 Host Check Bypass via Malformed Bracketed URI Host",
+  "desc": "Guzzle (guzzlehttp/guzzle) before 7.16.3 accepts bracketed request URI hosts that are not IP literals, such as [127.0.0.1]:6379], while PHP's stream transport connects to the host and port inside and after the brackets, regardless of what Uri::getHost() and Uri::getPort() report. Attackers who influence a fetched URI or redirect target can bypass application host and port checks, causing StreamHandler to reach excluded loopback hosts or ports for server-side request forgery.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-145047",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-145096": {
+  "title": "Guzzle before 7.16.3 and 8.5.2 URI Fragment Disclosure via StreamHandler",
+  "desc": "Guzzle before 7.16.3 and 8.5.2 contains an information disclosure vulnerability that allows proxies or origin servers to receive URI fragments by StreamHandler passing unstripped URIs to fopen(). When the http.request_fulluri stream_context option is enabled, attackers operating the proxy or receiving server can capture fragment secrets such as one-time login tokens, access tokens, or state values.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-145096",
+  "modified": "2026-12-10",
+  "cvss": null
+ },
  "CVE-2026-145112": {
   "title": null,
   "desc": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched. This is similar in impact to CVE-2026-100290 but in a different internal function.",
@@ -1048,6 +1102,13 @@
    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
    "score": 3.7
   }
+ },
+ "CVE-2026-145603": {
+  "title": "Guzzle before 7.16.5 and 8.5.4 Proxy Bypass via Malformed Proxy URL",
+  "desc": "Guzzle before 7.16.5 and 8.5.4 contains a proxy bypass vulnerability in its built-in cURL handlers, which pass malformed proxy URLs to libcurl unvalidated. Proxy URLs with percent-encoded control characters, multiple @ signs, or empty hosts make certain libcurl releases silently drop the proxy, sending requests directly or to another host and evading proxy filtering and logging.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-145603",
+  "modified": "2026-12-10",
+  "cvss": null
  },
  "CVE-2026-145808": {
   "title": "Hugging Face Transformers before 5.25.0 Model Pin Bypass via /load_model",
@@ -1066,6 +1127,13 @@
    "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
    "score": 7
   }
+ },
+ "CVE-2026-156108": {
+  "title": "Guzzle before 7.17.1 Proxy Credential Disclosure via StreamHandler",
+  "desc": "Guzzle 7.3.0 before 7.17.1 and 8.0.0 before 8.6.1 contains an information disclosure vulnerability in StreamHandler, which appends the generated Proxy-Authorization header after the request headers, so PHP's stream wrapper fails to strip it from https requests tunneled through a proxy. Attackers controlling a fetched https origin can set a cookie or use redirects (with referer enabled) to place the text proxy-authorization: in a request header, causing the proxy credentials to be sent to the origin.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-156108",
+  "modified": "2026-12-23",
+  "cvss": null
  },
  "CVE-2026-19032": {
   "title": "jackson-databind resolves attacker-controlled URI schemes when deserializing java.nio.file.Path",
@@ -1153,6 +1221,17 @@
   "url": "https://osv.dev/vulnerability/CVE-2026-32700",
   "modified": "2026-12-08",
   "cvss": null
+ },
+ "CVE-2026-32933": {
+  "title": "AutoMapper Vulnerable to Denial of Service (DoS) via Uncontrolled Recursion",
+  "desc": "AutoMapper is a convention-based object-object mapper in .NET. Versions prior to 15.1.1 and 16.1.1 are vulnerable to a Denial of Service (DoS) attack. When mapping deeply nested object graphs, the library uses recursive method calls without enforcing a default maximum depth limit. This allows an attacker to provide a specially crafted object graph that exhausts the thread's stack memory, triggering a StackOverflowException and causing the entire application process to terminate. Versions 15.1.1 and 16.1.1 fix the issue.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-32933",
+  "modified": "2026-12-08",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "score": 7.5
+  }
  },
  "CVE-2026-33532": {
   "title": "yaml is vulnerable to Stack Overflow via deeply nested YAML collections",
@@ -1362,6 +1441,28 @@
    "score": 9.8
   }
  },
+ "CVE-2026-47857": {
+  "title": "Reactor Core windowTimeout fair-backpressure stream hang due to 20-bit index wrap-around",
+  "desc": "In Reactor Core, applications that use the Flux.windowTimeout operator with fairBackpressure enabled are vulnerable to a Denial of Service (DoS) condition. Reactor Core 3.8.0 - 3.8.6 Reactor Core 3.5.0 - 3.7.19 Reactor Core 3.4.41 and earlier",
+  "url": "https://osv.dev/vulnerability/CVE-2026-47857",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "score": 5.9
+  }
+ },
+ "CVE-2026-47863": {
+  "title": "Reactor Core bufferTimeout fair-backpressure pipeline permanently hangs when upstream delivers items during an active flush",
+  "desc": "In Reactor Core, applications that use the Flux.bufferTimeout operator with fairBackpressure enabled are vulnerable to a Denial of Service (DoS) condition. Reactor Core 3.8.0 - 3.8.6 Reactor Core 3.7.19 and earlier",
+  "url": "https://osv.dev/vulnerability/CVE-2026-47863",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "score": 5.9
+  }
+ },
  "CVE-2026-47884": {
   "title": "Spring Framework Improper Path Limitation in XsltView",
   "desc": "Use of XsltView in a Spring MVC application can result in SSRF and RCE attack if the application has an \"/\" mapping that results in view rendering, and where the view name is not explicitly specified. Spring Framework 7.0.0 - 7.0.8 Spring Framework 6.2.0 - 6.2.19 Spring Framework 6.1.0 - 6.1.28 Spring Framework 6.0.0 - 6.0.30 Spring Framework 5.3.0 - 5.3.49 Spring Framework 5.2.25.RELEASE and earlier",
@@ -1404,6 +1505,17 @@
    "source": "osv.dev",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "score": 9.8
+  }
+ },
+ "CVE-2026-47893": {
+  "title": "Spring Framework Request Headers Included in Exception Reasons in HandshakeWebsocketService",
+  "desc": "A Spring WebFlux application that supports WebSocket connections may expose indirectly sensitive user information by including request headers in an exception reason. Spring Framework 7.0.0 - 7.0.8 Spring Framework 6.2.0 - 6.2.19 Spring Framework 6.1.0 - 6.1.28 Spring Framework 6.0.0 - 6.0.30 Spring Framework 5.3.0 - 5.3.49 Spring Framework 5.2.25.RELEASE and earlier",
+  "url": "https://osv.dev/vulnerability/CVE-2026-47893",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "score": 7.5
   }
  },
  "CVE-2026-48504": {
@@ -1584,6 +1696,28 @@
    "score": 6.5
   }
  },
+ "CVE-2026-59273": {
+  "title": "Spring Security ELRequestMatcher permits code execution through unrestricted SpEL evaluation",
+  "desc": "ELRequestMatcher evaluates a provided SpEL expression against an unrestricted evaluation context that grants full reflection, type references, and arbitrary method invocation, rather than a context limited to its documented request-matching operations.\n\nBecause Spring Framework's data binding auto-discovers a property editor for this type by naming convention, an application that binds untrusted input to a bean property of this matcher type can have that input evaluated as a SpEL expression under this permissive context, if invoked by the application.\n\nThis can allow an attacker who controls such bound input to achieve remote code execution in the application's process.",
+  "url": "https://osv.dev/vulnerability/GHSA-jvvm-h938-83p5",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H",
+   "score": 6.6
+  }
+ },
+ "CVE-2026-59276": {
+  "title": "Spring Security uses non-constant-time comparisons for security-sensitive values",
+  "desc": "Several components in Spring Security compare security-sensitive values using standard string equality (String.equals()) rather than a constant-time comparison. Because String.equals() returns as soon as it finds a differing character, the time taken to reject an incorrect value is proportional to the number of leading characters that match the expected value. Spring Security 7.1.0 Spring Security 7.0.0 - 7.0.6 Spring Security 6.5.0 - 6.5.11 Spring Security 6.4.0 - 6.4.18 Spring Security 5.8.0 - 5.8.27 Spring Security 5.7.0 - 5.7.25",
+  "url": "https://osv.dev/vulnerability/GHSA-vj7f-9q44-g5xv",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "score": 5.9
+  }
+ },
  "CVE-2026-59281": {
   "title": "Spring Framework Cross-site Scripting via EscapedErrors",
   "desc": "Spring MVC and WebFlux applications that obtain a data-binding Errors instance with HTML escaping enabled and then render field errors using the no-argument Errors.getFieldErrors() or Errors.getFieldError() accessors are vulnerable to arbitrary HTML/JavaScript code injection, potentially resulting in a reflected cross-site scripting (XSS) vulnerability. Spring Framework 7.0.0 - 7.0.8 Spring Framework 6.2.0 - 6.2.19 Spring Framework 6.1.0 - 6.1.28 Spring Framework 6.0.0 - 6.0.30 Spring Framework 5.3.0 - 5.3.49 Spring Framework 5.2.25.RELEASE and earlier",
@@ -1593,6 +1727,39 @@
    "source": "osv.dev",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
    "score": 6.1
+  }
+ },
+ "CVE-2026-59282": {
+  "title": "Spring Framework Denial of Service via Unbounded List Growth in Data Binding",
+  "desc": "Spring Framework applications that use Spring's data binding infrastructure to apply user-supplied property paths onto a target object may be vulnerable to a Denial of Service (DoS) attack. Spring Framework 7.0.0 - 7.0.8 Spring Framework 6.2.0 - 6.2.19 Spring Framework 6.1.0 - 6.1.28 Spring Framework 6.0.0 - 6.0.30 Spring Framework 5.3.0 - 5.3.49 Spring Framework 5.2.25.RELEASE and earlier",
+  "url": "https://osv.dev/vulnerability/CVE-2026-59282",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "score": 7.5
+  }
+ },
+ "CVE-2026-59284": {
+  "title": "Spring Cloud Commons writable /actuator/env endpoint lacks a property-key allow list",
+  "desc": "There is no allow list for property keys when Spring Cloud Commons writable /actuator/env is enabled. Spring Cloud Commons 5.0.0 - 5.0.2 Spring Cloud Commons 4.3.0 - 4.3.3 Spring Cloud Commons 4.0.0 - 4.2.6 Spring Cloud Commons 3.1.10 and earlier",
+  "url": "https://osv.dev/vulnerability/GHSA-9w5v-hq8q-c6h7",
+  "modified": "2026-12-22",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:N/I:H/A:L",
+   "score": 7.6
+  }
+ },
+ "CVE-2026-59313": {
+  "title": "Server Sent Event stream corruption in Spring MVC functional web framework",
+  "desc": "Spring MVC applications using the functional web framework are vulnerable to stream corruption when using Server-Sent Events (SSE). Spring Framework 7.0.0 - 7.0.8 Spring Framework 6.2.0 - 6.2.19 Spring Framework 6.1.0 - 6.1.28 Spring Framework 6.0.0 - 6.0.30 Spring Framework 5.3.0 - 5.3.49",
+  "url": "https://osv.dev/vulnerability/CVE-2026-59313",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "score": 9.8
   }
  },
  "CVE-2026-59414": {
@@ -1641,6 +1808,17 @@
   "url": "https://osv.dev/vulnerability/CVE-2026-61712",
   "modified": "2026-12-08",
   "cvss": null
+ },
+ "CVE-2026-63308": {
+  "title": "Helm Files.Lines can fail chart rendering when a chart file is empty",
+  "desc": "Helm through 4.2.3, fixed in commit ba6c9a2, contains a denial of service vulnerability in the Files.Lines template helper in pkg/engine/files.go that allows attackers to trigger an index out of range panic by including zero-length byte slices in chart files. Attackers can include empty files in Helm charts to cause deterministic render failures across template, install, upgrade, lint, and SDK Engine.Render operations.",
+  "url": "https://osv.dev/vulnerability/GHSA-5gjx-96wq-c8r2",
+  "modified": "2026-12-23",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
+   "score": 4.3
+  }
  },
  "CVE-2026-63402": {
   "title": "i18next: Shared built-in corruption through inherited-key deepExtend recursion",

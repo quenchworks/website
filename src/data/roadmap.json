@@ -155,14 +155,6 @@
     "blockedReason": "6.1.0 pins cryptography, msgpack and pyarrow below the versions that fix current HIGH findings. 7.0.0 is at rc3 (2026-11-19)."
   },
   {
-    "name": "Jellyfin",
-    "category": "Media & streaming",
-    "license": "GPL-2.0-only",
-    "licenseClean": "clean",
-    "priority": "planned",
-    "note": "Self-hosted media server for movies, music, and live TV. Built 2026-09-29 from Wolfi's jellyfin 12.1 apks and it gates clean (0 fixable CVEs, boot test passes), but it is held: libSkiaSharp.so, a prebuilt NuGet binary from a Debian 10 clang 13 build, statically links libjpeg-turbo 2.1.5.1 (behind several upstream security fixes), libpng and other image libraries the scanner cannot see. Needs Skia built against the system libraries. The recipe is committed as blocked. Re-checked 2026-12-16 at 12.4: it pins SkiaSharp 3.119.4, whose libSkiaSharp.so is still the Debian 10 clang 13 build with libjpeg-turbo 2.1.5.1 compiled in (libpng is current, 1.6.58). Hold stands. images#310."
-  },
-  {
     "name": "Open WebUI",
     "category": "Machine learning",
     "license": "Open WebUI License",
@@ -277,16 +269,6 @@
     "note": "Stores and serves location data from OwnTracks apps (HTTP or MQTT), with a map UI and an API (C, LMDB). 1.0.7 (2026-11-19). Pairs with Traccar. Added 2026-11-25 as next after the IT-Tools fork shipped. HELD 2026-11-25: its HTTP server is a vendored copy of Cesanta Mongoose 5.6 (2014), invisible to the scanner and many security releases behind; newer Mongoose changed the API, so a swap means rewriting the HTTP layer. Re-check when upstream moves off Mongoose 5.6. Rechecked 2026-12-24: still Mongoose 5.6 on the main branch.",
     "blocked": true,
     "blockedReason": "Vendors Cesanta Mongoose 5.6 (2014) as its HTTP server, many security releases behind and invisible to scanners. Rechecked 2026-12-24: 1.0.7 and the main branch are still on 5.6."
-  },
-  {
-    "name": "Rundeck",
-    "category": "Workflow & data",
-    "license": "Apache-2.0",
-    "licenseClean": "clean",
-    "priority": "planned",
-    "note": "Runbook automation and job scheduler: run scripts and commands across nodes with access control, a web UI and an API (Java/Grails). 6.3.0. Added 2026-11-23 as next after CommaFeed shipped. HELD 2026-11-23: 6.3.0 has no fetchable release artifact (Maven Central stops at 6.0.1, GitHub releases carry no assets, download.rundeck.org refuses automated fetches), so it means a full Grails + Vue source build. Re-check when a pinnable war is published. Rechecked 2026-12-24 at 6.4.1: the earlier reason was wrong. packages.rundeck.com serves the release as a .deb with a published SHA-256. It scans at 19 fixable findings: snappy-java and guava have drop-in fixes, spring-cloud-context needs a major, and the 9 in Spring Framework and Spring Security 6 are fixed only in version 7.",
-    "blocked": true,
-    "blockedReason": "Being sized at 6.4.1: upstream's package repository does carry a pinnable release. 19 fixable findings, 9 of them in Spring Framework and Spring Security 6, whose fixes are only in version 7."
   },
   {
     "name": "Conduit",
@@ -530,26 +512,6 @@
     "blocked": true,
     "blockedReason": "2.6.5 is on Laravel 11, with HIGH findings fixed only in Laravel 12 and 13. The 2.x branch has moved to Laravel 13, so the next release should clear it.",
     "note": "Self-hosted bookmark archive with tags, lists, link checks and Internet Archive backups. v2.6.3, PHP / Laravel 11. HELD 2026-11-16: laravel/framework 11.57.0 carries a HIGH fixed only on the 12 and 13 lines; re-check when LinkAce moves to Laravel 12. Re-checked 2026-12-09 at v2.6.4: still Laravel 11 (11.57.1), now three HIGH fixed only on 12 and 13. Re-checked 2026-12-15 at v2.6.5: still laravel/framework ^v11.48. Rechecked 2026-12-24: v2.6.5 is still on Laravel 11, but the 2.x branch now requires laravel/framework ^13.43. Resumes at the next release."
-  },
-  {
-    "name": "Kavita",
-    "category": "Apps & productivity",
-    "license": "GPL-3.0",
-    "licenseClean": "clean",
-    "priority": "planned",
-    "note": "Reading server for comics, manga and ebooks: libraries, a web reader, reading progress and OPDS for reader apps (.NET backend, Angular UI, SQLite). HELD 2026-12-09 at v0.9.1.4: the from-source build (Wolfi .NET 10, libvips, current pdfium) is done, but Kavita pins AutoMapper 12.0.1 with three HIGH recursion DoS CVEs, and every fixed AutoMapper release (15.1.x, 16.x) is RPL-1.5 or commercial. Resumes when upstream replaces AutoMapper. Rechecked 2026-12-24 at 0.9.2: the three AutoMapper CVEs need a type map that reaches itself; all 88 of Kavita's maps were walked and none does. The build repeats the check. Building the image: images#219.",
-    "blocked": true,
-    "blockedReason": "In progress (images#219) at 0.9.2: the AutoMapper CVEs need a type map that can reach itself, and Kavita has none. The build now proves that for every version."
-  },
-  {
-    "name": "Fider",
-    "category": "Apps & productivity",
-    "license": "AGPL-3.0",
-    "licenseClean": "agpl",
-    "priority": "planned",
-    "note": "Feedback and feature-voting portal (Go + React, PostgreSQL). Sized 2026-11-16 at v0.40.0: the Go module needs only the usual x/* floors, but server-side rendering runs on rogchap.com/v8go v0.9.0 (released 2023-03, upstream inactive since 2024-08), which links a 2023 V8 statically; scanners cannot see that V8 and a recipe cannot patch it. HELD until Fider moves to a maintained JS engine or v8go fork. Re-checked 2026-12-10: 0.42.0 (2026-12-02) still links rogchap.com/v8go v0.9.0. Rechecked 2026-12-24 at 0.42.0: github.com/tommie/v8go is a maintained fork with the same API that republishes V8 with every Chromium stable (15.9.128.73 on 2026-12-19). Fider builds on it and all eight upstream rendering tests pass. Building the image: images#344.",
-    "blocked": true,
-    "blockedReason": "In progress (images#344): the held V8 is replaced. Its rendering now runs on a maintained v8go fork with V8 15.9; the build passes upstream's rendering tests and is in the CVE gate."
   },
   {
     "name": "Shynet",

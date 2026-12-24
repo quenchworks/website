@@ -79,13 +79,13 @@
   },
   {
     "slug": "apicurio-registry",
-    "path": "vex/apicurio-registry/2026-12-16",
+    "path": "vex/apicurio-registry/2026-12-24",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/apicurio-registry/2026-12-16",
+      "@id": "https://quench-works.com/vex/apicurio-registry/2026-12-24",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-16T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-24T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -102,6 +102,32 @@
           "status": "not_affected",
           "impact_statement": "The vulnerable code is not in the image: the build replaces it. The fix (open-telemetry/opentelemetry-java cc4f5f22ae, released in 1.67.0) changes io/opentelemetry/api/trace/propagation/internal/W3CTraceContextEncoding. opentelemetry-api 1.62.0 has exactly two classes under io/opentelemetry/api/trace/propagation (W3CTraceContextPropagator and internal/W3CTraceContextEncoding); the build replaces both with the 1.67.0 builds (sha256 5d442823... and 5a6e4a74..., asserted after the swap), keeping the jar name and class set, because the 1.57 SDK and the Quarkus fast-jar index cannot take a whole 1.67 jar. Tested 2026-12-16 with the upstream test's inputs (tracestate foo=bar + 100,000 spaces or tabs): 2.4 to 6.1 s per extract() before, 29 ms or less after, with the results the upstream test expects. Evidence: quenchworks/images#313.",
           "justification": "vulnerable_code_not_present"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-111108"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The advisory is about a Kafka broker: a client sends a request with oversized array counts and the broker's generated protocol reader allocates too much heap before authorization. This image runs no broker and opens no Kafka listener. It ships kafka-clients 3.9.2 (the unmodified Maven Central jar, sha256 014b4ef36884...) and no Kafka server jar. The same generated readers also parse what a client receives, which here is answers from the broker the operator configures. Apicurio Registry uses it only when the KafkaSQL storage is selected; the default storage does not. A peer that can already join the application's own consumer group on that broker could send group metadata; that needs access to the operator's Kafka. The fix exists only in 4.2.2, 4.3.2 and 4.4.0, a major line Apicurio Registry's release is not built against. Checked in the published image on 2026-12-24. Evidence: quenchworks/images#343.",
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-111115"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The advisory is about a Kafka broker: a client sends a request with oversized tagged-field counts and the broker's generated protocol reader allocates too much heap before authorization. This image runs no broker and opens no Kafka listener. It ships kafka-clients 3.9.2 (the unmodified Maven Central jar, sha256 014b4ef36884...) and no Kafka server jar. The same generated readers also parse what a client receives, which here is answers from the broker the operator configures. Apicurio Registry uses it only when the KafkaSQL storage is selected; the default storage does not. A peer that can already join the application's own consumer group on that broker could send group metadata; that needs access to the operator's Kafka. The fix exists only in 4.2.2, 4.3.2 and 4.4.0, a major line Apicurio Registry's release is not built against. Checked in the published image on 2026-12-24. Evidence: quenchworks/images#343.",
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary"
         }
       ]
     }
@@ -5251,6 +5277,58 @@
     }
   },
   {
+    "slug": "kavita",
+    "path": "vex/kavita/2026-12-24",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/kavita/2026-12-24",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-24T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-32933"
+          },
+          "products": [
+            {
+              "@id": "pkg:nuget/AutoMapper@12.0.1"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is a stack overflow when a type map reaches itself again while mapping deeply nested data. Kavita has no self-referential map. Checked on 2026-12-24 for Kavita 0.9.2 by loading Kavita.Models into AutoMapper's own configuration and walking all 88 type maps: 74 edges between maps, no cycle, so the depth of a mapping is fixed by the types and not by the input. The only extra runtime call, context.Mapper.Map in Kavita.Models/AutoMapper/AutoMapperProfiles.cs:290, maps Library to LibraryDto, which does not lead back. The build repeats the walk and fails on a cycle. Fixed upstream only under a non-MIT licence. Evidence: quenchworks/images#219."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-128081"
+          },
+          "products": [
+            {
+              "@id": "pkg:nuget/AutoMapper@12.0.1"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is a stack overflow when a type map reaches itself again while mapping deeply nested data. The four members with a dictionary type hold enums, key binds or one flat DTO; none is typed object or dynamic, and the only type converter (ServerSettingConverter) does not map again. Checked on 2026-12-24 for Kavita 0.9.2 by loading Kavita.Models into AutoMapper's own configuration and walking all 88 type maps: 74 edges between maps, no cycle, so the depth of a mapping is fixed by the types and not by the input. The only extra runtime call, context.Mapper.Map in Kavita.Models/AutoMapper/AutoMapperProfiles.cs:290, maps Library to LibraryDto, which does not lead back. The build repeats the walk and fails on a cycle. Fixed upstream only under a non-MIT licence. Evidence: quenchworks/images#219."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-128082"
+          },
+          "products": [
+            {
+              "@id": "pkg:nuget/AutoMapper@12.0.1"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is a stack overflow when a type map reaches itself again while mapping deeply nested data. Constructor parameters were walked as edges too; none leads back to its own type. Checked on 2026-12-24 for Kavita 0.9.2 by loading Kavita.Models into AutoMapper's own configuration and walking all 88 type maps: 74 edges between maps, no cycle, so the depth of a mapping is fixed by the types and not by the input. The only extra runtime call, context.Mapper.Map in Kavita.Models/AutoMapper/AutoMapperProfiles.cs:290, maps Library to LibraryDto, which does not lead back. The build repeats the walk and fails on a cycle. Fixed upstream only under a non-MIT licence. Evidence: quenchworks/images#219."
+        }
+      ]
+    }
+  },
+  {
     "slug": "kellnr",
     "path": "vex/kellnr/2026-12-16",
     "doc": {
@@ -5733,13 +5811,13 @@
   },
   {
     "slug": "komga",
-    "path": "vex/komga/2026-12-23",
+    "path": "vex/komga/2026-12-24",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/komga/2026-12-23",
+      "@id": "https://quench-works.com/vex/komga/2026-12-24",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-23T00:00:00Z",
-      "version": 4,
+      "timestamp": "2026-12-24T00:00:00Z",
+      "version": 5,
       "statements": [
         {
           "vulnerability": {
@@ -5824,6 +5902,100 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory (GHSA-53cv-4frm-9p27): a WebFlux application on the Jetty 12 Core reactive adapter sends response cookies without the SameSite attribute. Komga 1.30.3 is a Spring MVC application on Tomcat (komga/build.gradle.kts:65 spring-boot-starter-web); spring-boot-starter-webflux (:66) is there for the WebClient. Verified 2026-12-23 in the published image: BOOT-INF/lib has tomcat-embed-core and no Jetty jar, and the build stops if one appears. No 6.2.x open-source fix exists (7.0.9 only)."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59313"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-webmvc@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw corrupts Server-Sent Event streams that an application writes with Spring MVC's functional framework (ServerResponse.sse, SseServerResponse). No class outside spring-webmvc itself refers to SseServerResponse or ServerResponse$SseBuilder; the only functional routes come from springdoc and return plain documents. Fixed upstream only in 7.0.9; there is no 6.2 release with the fix. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published komga 1.30.3 image, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47893"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-webflux@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw puts request headers into an exception message when HandshakeWebSocketService upgrades a WebSocket. Komga is a servlet application (Spring MVC); spring-webflux is there for its HTTP client. No class outside spring-webflux refers to HandshakeWebSocketService, and none outside spring-webflux and Spring Boot's inactive GraphQL auto-configuration refers to org.springframework.web.reactive.socket, so no reactive WebSocket handler exists to be reached. Fixed upstream only in 7.0.9. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published komga 1.30.3 image, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47857"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/io.projectreactor/reactor-core@3.7.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is in Flux.windowTimeout with fairBackpressure. Only reactor-core's own Flux class contains that method name as a Reactor call; no other class in the image calls it. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published komga 1.30.3 image, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47863"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/io.projectreactor/reactor-core@3.7.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is in Flux.bufferTimeout with fairBackpressure. Only reactor-core's own Flux class contains that method name; no other class in the image calls it. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published komga 1.30.3 image, nested jars included. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59282"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-beans@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw lets a user-supplied property path grow a list without limit through Spring's data binding. Komga binds no request to an object: in the 1.30.3 source all 256 handler methods take single request values, path variables, JSON bodies read by Jackson, Pageable or the servlet request itself, and its two own argument resolvers read parameters by name. Nothing uses ModelAttribute, InitBinder, DataBinder or BeanWrapper. Fixed upstream only in 7.0.9. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published komga 1.30.3 image, nested jars included, and by reading every handler signature. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59273"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw needs an application that binds untrusted input to a property of the ELRequestMatcher type. No class outside spring-security-web refers to ELRequestMatcher, and Komga binds no request to an object. Fixed upstream only in 7.0.9 and 7.1.3. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published komga 1.30.3 image, nested jars included, and by reading all 256 handler signatures of the 1.30.3 source. Evidence: quenchworks/images#343."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59276"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-core@6.5.11"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is a comparison that is not constant-time in DigestAuthenticationFilter, KeyBasedPersistenceTokenService, the Password4j Balloon and PBKDF2 encoders and InMemoryOAuth2AuthorizationService. The encoders and the authorization service are not in the image. The other two are referenced only inside Spring Security's own jars: no application class sets up HTTP Digest or the token service, and Spring Security wires neither by default. Fixed upstream only in 7.0.7 and 7.1.1. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published komga 1.30.3 image, nested jars included. Evidence: quenchworks/images#343."
         }
       ]
     }
@@ -8599,8 +8771,8 @@
       "@context": "https://openvex.dev/ns/v0.2.0",
       "@id": "https://quench-works.com/vex/portainer/2026-12-08",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-08T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-24T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -8692,6 +8864,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "The flaw is in Docker CLI for Windows, which searches C:\\ProgramData\\Docker\\cli-plugins for plugin binaries; that path exists only in the GOOS=windows build of cli-plugins/manager. the linux server binary /portainer in quench-portainer 2.45.4 (built locally with the recipe's floors, go1.27.4; measured 2026-12-08) is a linux ELF, so the Windows plugin search path is not compiled in. Revisit if the image is ever built for Windows."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-63308"
+          },
+          "products": [
+            {
+              "@id": "pkg:golang/helm.sh/helm/v4@v4.1.4"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_present",
+          "impact_statement": "The vulnerable check is not in the image: the build applies the upstream fix. Helm commit ba6c9a29efa7bf9198dad6a5ec12b4fb30c96017 changes one condition in Files.Lines (pkg/engine/files.go) so an empty chart file returns no lines instead of panicking. apps/portainer/melange.yaml makes the same change in the vendored helm 4.1.4 and fails the build if the line is not there. The module version stays 4.1.4 because helm 4.3 needs k8s.io/api 0.37, which no longer has the autoscaling/v2beta2 package that kompose, used by Portainer, imports. Verified on 2026-12-24 with go 1.27: with the upstream fix's own tests, helm 4.1.4 panics (index out of range [-1]) in TestLinesEmptyFile without the change, and the whole pkg/engine test package passes with it. Evidence: quenchworks/images#343."
         }
       ]
     }
@@ -9225,6 +9410,139 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_present",
           "impact_statement": "Every tar 7 copy under /usr/lib/node_modules is not the npm release 7.5.24: apps/renovate/melange.yaml builds it from isaacs/node-tar commit 2b84c67bac8cf20a9a90f12729944112c2de062e, which is v7.5.24 plus upstream fix 73b352e0 (small-archive limits (limit the work that a small archive can cause)), the fix OSV lists for this CVE alongside the tar 8 rewrite. package.json keeps the version string 7.5.24, so the scanner matches the release. The recipe asserts the string 'linkpath excessively deep' from that commit in the built dist/commonjs/index.min.js before swapping it over each tar 7 copy. Verified 2026-12-02 (this CVE added 2026-12-08 from its OSV record, which lists the same commit) with gh api repos/isaacs/node-tar/compare/v7.5.24...2b84c67b (15 commits, 73b352e0 included) and the OSV record."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "rundeck",
+    "path": "vex/rundeck/2026-12-24",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/rundeck/2026-12-24",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-24T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47884"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-webmvc@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is in XsltView, which renders a view through XSLT. No class outside Spring refers to XsltView; Rundeck renders Groovy Server Pages and JSON. Fixed upstream only in 7.0.9. Checked on 2026-12-24 in the 6.4.1 war by reading the constant pool of every class in every nested jar, and the build repeats the check for each release. Evidence: quenchworks/images#346."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47890"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-webmvc@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw corrupts Server-Sent Event streams that carry rendered view fragments. No class outside Spring refers to SseEmitter, ResponseBodyEmitter or FragmentsRendering: Rundeck sends no Server-Sent Events. Fixed upstream only in 7.0.9. Checked on 2026-12-24 in the 6.4.1 war by reading the constant pool of every class in every nested jar, and the build repeats the check for each release. Evidence: quenchworks/images#346."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59313"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-webmvc@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw corrupts Server-Sent Event streams written with Spring MVC's functional framework. No class outside Spring refers to org.springframework.web.servlet.function. Fixed upstream only in 7.0.9. Checked on 2026-12-24 in the 6.4.1 war by reading the constant pool of every class in every nested jar, and the build repeats the check for each release. Evidence: quenchworks/images#346."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-47889"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw drops the SameSite attribute from cookies that a WebFlux application sends through the Jetty reactive adapter. Rundeck is a servlet application: spring-webflux is not in the war, and no class outside Spring refers to org.springframework.web.reactive or org.springframework.http.server.reactive. Fixed upstream only in 7.0.9. Checked on 2026-12-24 in the 6.4.1 war by reading the constant pool of every class in every nested jar, and the build repeats the check for each release. Evidence: quenchworks/images#346."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59281"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-web@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw needs field errors rendered from Spring's HTML-escaping Errors instance (EscapedErrors), which RequestContext and BindStatus create for JSP and FreeMarker forms. No class outside Spring refers to EscapedErrors or to that BindStatus; Grails keeps errors in its own ValidationErrors class and its page tags do the escaping. Fixed upstream only in 7.0.9. Checked on 2026-12-24 in the 6.4.1 war by reading the constant pool of every class in every nested jar, and the build repeats the check for each release. Evidence: quenchworks/images#346."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59282"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-beans@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw lets a user-supplied property path grow a list without limit through Spring's DataBinder, BeanWrapper or DirectFieldAccessor. Requests are bound by GrailsWebDataBinder, which extends Grails' own SimpleDataBinder, refers to none of the three and has its own collection limit. The Grails classes that use Spring's binder or bean wrapper read configuration (RelaxedDataBinder, called only by DataSourceBuilder) or properties named by the domain classes. Fixed upstream only in 7.0.9. Checked on 2026-12-24 in the 6.4.1 war by reading the constant pool of every class in every nested jar. Evidence: quenchworks/images#346."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59284"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework.cloud/spring-cloud-context@4.3.3"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw needs the writable /actuator/env endpoint. Rundeck's application.yml excludes every actuator endpoint from HTTP (management.endpoints.web.exposure.exclude: '*'), and no class outside Spring refers to org.springframework.cloud. Checked on 2026-12-24 on the running 6.4.1 server: /actuator/env answers 404. The build fails if the exclusion disappears. Fixed upstream only in 5.0.3, for Spring Boot 4. Evidence: quenchworks/images#346."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59273"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw needs an application that binds untrusted input to a property of the ELRequestMatcher type. No class outside Spring refers to ELRequestMatcher, and requests are bound by Grails' own binder. Fixed upstream only in 7.0.9 and 7.1.3. Checked on 2026-12-24 in the 6.4.1 war by reading the constant pool of every class in every nested jar, and the build repeats the check for each release. Evidence: quenchworks/images#346."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59276"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-web@6.5.11"
+            },
+            {
+              "@id": "pkg:maven/org.springframework.security/spring-security-core@6.5.11"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw is a comparison that is not constant-time in DigestAuthenticationFilter, KeyBasedPersistenceTokenService, two Password4j encoders and InMemoryOAuth2AuthorizationService. Only the first two are in the war. No class outside Spring refers to KeyBasedPersistenceTokenService, and the Grails security plugin sets up HTTP Digest only when useDigestAuth is true: its default is false and Rundeck does not set it. Fixed upstream only in 7.0.7 and 7.1.1. Checked on 2026-12-24 in the 6.4.1 war by reading the constant pool of every class in every nested jar, and the build repeats the check for each release. Evidence: quenchworks/images#346."
         }
       ]
     }
@@ -10104,6 +10422,45 @@
       ],
       "@id": "https://quench-works.com/vex/skopeo/2026-11-11",
       "timestamp": "2026-11-11T00:00:00Z"
+    }
+  },
+  {
+    "slug": "skywalking",
+    "path": "vex/skywalking/2026-12-24",
+    "doc": {
+      "@context": "https://openvex.dev/ns/v0.2.0",
+      "@id": "https://quench-works.com/vex/skywalking/2026-12-24",
+      "author": "QuenchWorks <info@quench-works.com>",
+      "timestamp": "2026-12-24T00:00:00Z",
+      "version": 1,
+      "statements": [
+        {
+          "vulnerability": {
+            "name": "CVE-2026-111108"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The advisory is about a Kafka broker: a client sends a request with oversized array counts and the broker's generated protocol reader allocates too much heap before authorization. This image runs no broker and opens no Kafka listener. It ships kafka-clients 3.9.2 (the unmodified Maven Central jar, sha256 014b4ef36884...) and no Kafka server jar. The same generated readers also parse what a client receives, which here is answers from the broker the operator configures. SkyWalking uses it only in the Kafka fetcher plugin, which is off by default (config/application.yml:451, selector SW_KAFKA_FETCHER is empty). A peer that can already join the application's own consumer group on that broker could send group metadata; that needs access to the operator's Kafka. The fix exists only in 4.2.2, 4.3.2 and 4.4.0, a major line SkyWalking's release is not built against. Checked in the published image on 2026-12-24. Evidence: quenchworks/images#343.",
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary"
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-111115"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka-clients@3.9.2"
+            }
+          ],
+          "status": "not_affected",
+          "impact_statement": "The advisory is about a Kafka broker: a client sends a request with oversized tagged-field counts and the broker's generated protocol reader allocates too much heap before authorization. This image runs no broker and opens no Kafka listener. It ships kafka-clients 3.9.2 (the unmodified Maven Central jar, sha256 014b4ef36884...) and no Kafka server jar. The same generated readers also parse what a client receives, which here is answers from the broker the operator configures. SkyWalking uses it only in the Kafka fetcher plugin, which is off by default (config/application.yml:451, selector SW_KAFKA_FETCHER is empty). A peer that can already join the application's own consumer group on that broker could send group metadata; that needs access to the operator's Kafka. The fix exists only in 4.2.2, 4.3.2 and 4.4.0, a major line SkyWalking's release is not built against. Checked in the published image on 2026-12-24. Evidence: quenchworks/images#343.",
+          "justification": "vulnerable_code_cannot_be_controlled_by_adversary"
+        }
+      ]
     }
   },
   {
@@ -11771,13 +12128,13 @@
   },
   {
     "slug": "zipkin",
-    "path": "vex/zipkin/2026-12-23",
+    "path": "vex/zipkin/2026-12-24",
     "doc": {
       "@context": "https://openvex.dev/ns/v0.2.0",
-      "@id": "https://quench-works.com/vex/zipkin/2026-12-23",
+      "@id": "https://quench-works.com/vex/zipkin/2026-12-24",
       "author": "QuenchWorks <info@quench-works.com>",
-      "timestamp": "2026-12-23T00:00:00Z",
-      "version": 1,
+      "timestamp": "2026-12-24T00:00:00Z",
+      "version": 2,
       "statements": [
         {
           "vulnerability": {
@@ -11794,6 +12151,19 @@
           "status": "not_affected",
           "justification": "vulnerable_code_not_in_execute_path",
           "impact_statement": "The advisory (GHSA-qrf8-rpgm-gx6r): request matchers made with EndpointRequest or PathRequest may miss a path with a trailing slash and leave it unsecured. The matchers build on Spring Security, which Zipkin does not ship: the 3.6.1 source has no spring-security dependency and no use of either class, and it serves its endpoints with Armeria. The build fails if a spring-security jar appears in the release (guard in melange.yaml). Verified 2026-12-23. There is no public fixed 3.5 release."
+        },
+        {
+          "vulnerability": {
+            "name": "CVE-2026-59282"
+          },
+          "products": [
+            {
+              "@id": "pkg:maven/org.springframework/spring-beans@6.2.19"
+            }
+          ],
+          "status": "not_affected",
+          "justification": "vulnerable_code_not_in_execute_path",
+          "impact_statement": "The flaw lets a user-supplied property path grow a list without limit through Spring's data binding. Zipkin serves HTTP with Armeria: spring-web is not in the image, and no class outside the Spring jars refers to DataBinder, BeanWrapper or PropertyAccessorFactory. Spring's bean property access is left to Spring's own wiring from the operator's configuration, which takes no property path from a request. Fixed upstream only in 7.0.9. Checked on 2026-12-24 by reading the constant pool of every class in every jar of the published zipkin 3.6.1 image, nested jars included. Evidence: quenchworks/images#343."
         }
       ]
     }
