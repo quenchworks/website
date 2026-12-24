@@ -5671,6 +5671,78 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "certificate-stack",
+    "name": "Certificate Stack",
+    "category": "Stacks",
+    "summary": "Know before a TLS certificate expires: alerts for every host with an Ingress and for the addresses you add, based on the certificate the site really serves, with a dashboard that sorts them by days left.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122400",
+    "appVersion": "1.0.0",
+    "description": "Know before a TLS certificate expires: alerts for every host with an Ingress and for the addresses you add, based on the certificate the site really serves, with a dashboard that sorts them by days left. Blackbox exporter, Prometheus, Alertmanager and Grafana, connected on install. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "ccdb3b66-9afc-4756-afd4-ec01710dd69b",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/certificate-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "blackbox-exporter",
+      "prometheus",
+      "alertmanager",
+      "grafana"
+    ],
+    "images": [
+      {
+        "name": "blackbox-exporter",
+        "image": "ghcr.io/quenchworks/images/blackbox-exporter@sha256:40392d01c842d86fc5f2cb4a6264c381448d70f2b952c8e95f6ff853167b1134"
+      },
+      {
+        "name": "prometheus",
+        "image": "ghcr.io/quenchworks/images/prometheus@sha256:04210e5e10f5c12f166cbea29f4c387c0ef0131bd37b9e0967e85a637736aa77"
+      },
+      {
+        "name": "alertmanager",
+        "image": "ghcr.io/quenchworks/images/alertmanager@sha256:2bc4ad228ec41902e2bd3d24e41b74fb84b952a61dec1ccadb736d357132980e"
+      },
+      {
+        "name": "grafana",
+        "image": "ghcr.io/quenchworks/images/grafana@sha256:5384813f1f6f98f9adff8a3728aa36226ad7f17774900f125a6997a1923e2230"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/prometheus/blackbox_exporter",
+      "https://github.com/prometheus/prometheus",
+      "https://github.com/prometheus/alertmanager",
+      "https://github.com/grafana/grafana"
+    ],
+    "valuesKeys": [
+      "sites",
+      "alerts",
+      "alerts.expiresWithinDays",
+      "alerts.unreachableMinutes",
+      "ruleGroups",
+      "blackbox-exporter",
+      "blackbox-exporter.fullnameOverride",
+      "blackbox-exporter.config",
+      "prometheus",
+      "prometheus.fullnameOverride",
+      "prometheus.config",
+      "prometheus.extraVolumes",
+      "prometheus.extraVolumeMounts",
+      "prometheus.persistence",
+      "alertmanager",
+      "alertmanager.fullnameOverride",
+      "alertmanager.alertmanagerConfig",
+      "grafana",
+      "grafana.enabled",
+      "grafana.datasources",
+      "grafana.persistence",
+      "grafana.extraVolumes",
+      "grafana.extraVolumeMounts"
+    ]
+  },
+  {
     "slug": "changedetection",
     "name": "changedetection",
     "category": "Observability",
@@ -9547,7 +9619,7 @@
     "slug": "dagger",
     "name": "dagger",
     "category": "CI/CD & registry",
-    "summary": "Dagger, the programmable CI/CD engine that runs pipelines as code in containers, with the dagger CLI in the same image. Built from source on Wolfi in upstream's engine layout: runc and the CNI plugins built here too, the otel modules floated (dagger's otel-go fork ported to otel/log 0.21), and a Go SDK runtime assembled on Wolfi and scanned on its own. The CLI defaults to this image as its engine. Python and TypeScript SDK runtimes are not bundled yet.",
+    "summary": "Dagger, the programmable CI/CD engine that runs pipelines as code in containers, with the dagger CLI in the same image. Built from source on Wolfi in upstream's engine layout, with the CNI plugins built here too and crun as the container runtime. The Go SDK is built in. The CLI defaults to this image as its engine. The older built-in Python and TypeScript SDKs are not included.",
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
@@ -10148,11 +10220,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.2.2026122301",
+    "chartVersion": "1.2.2026122400",
     "appVersion": "1.26.1",
     "description": "Dawarich, self-hosted location history (a Google Timeline replacement): web and sidekiq on the QuenchWorks image, with the bundled PostgreSQL on the postgis image and Valkey (or external ones), migrations and seeds on every start, uploads on a PVC, the first admin and the Rails secret generated once and kept across upgrades. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/dawarich",
-    "imageDigest": "sha256:b4d7fe652d67366093e746901f27cc9b89186e0841b0370b3033ba63b9582d2f",
+    "imageDigest": "sha256:9c2128c36d5da6f86d1f918261130abab34df5009b1498717694e394c8ddc4c9",
     "repositoryID": "b77bcfc1-a8f9-4c5c-9396-67a447d8d561",
     "port": 3000,
     "upstream": "https://github.com/Freika/dawarich",
@@ -10161,7 +10233,7 @@
     "images": [
       {
         "name": "dawarich",
-        "image": "ghcr.io/quenchworks/images/dawarich@sha256:b4d7fe652d67366093e746901f27cc9b89186e0841b0370b3033ba63b9582d2f"
+        "image": "ghcr.io/quenchworks/images/dawarich@sha256:9c2128c36d5da6f86d1f918261130abab34df5009b1498717694e394c8ddc4c9"
       },
       {
         "name": "postgis",
@@ -15473,11 +15545,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122000",
+    "chartVersion": "1.1.2026122400",
     "appVersion": "1.20.1",
     "description": "Fluentd as a log aggregator: receives forward and HTTP traffic from collectors and apps, buffers on a PVC and routes by your config. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/fluentd",
-    "imageDigest": "sha256:f4ce368369d46e9d0adce3d1b5a694640d9d88d1e1da499f019dd33551489d41",
+    "imageDigest": "sha256:f04e36c21d58b2545a4e55960e901326e20fa252cf10e0fdad97449cf958a08f",
     "repositoryID": "03364eff-6bd7-4520-aa58-1342047e19ae",
     "upstream": "https://www.fluentd.org",
     "chartRef": "oci://ghcr.io/quenchworks/charts/fluentd",
@@ -15485,7 +15557,7 @@
     "images": [
       {
         "name": "fluentd",
-        "image": "ghcr.io/quenchworks/images/fluentd@sha256:f4ce368369d46e9d0adce3d1b5a694640d9d88d1e1da499f019dd33551489d41"
+        "image": "ghcr.io/quenchworks/images/fluentd@sha256:f04e36c21d58b2545a4e55960e901326e20fa252cf10e0fdad97449cf958a08f"
       }
     ],
     "valuesKeys": [
@@ -18891,7 +18963,7 @@
     "tier": "standard",
     "license": "Apache-2.0 AND SSPL-1.0",
     "licenseClean": "caution",
-    "chartVersion": "1.2.2026122400",
+    "chartVersion": "1.2.2026122401",
     "appVersion": "4.14.18",
     "description": "Hardened Gravitee API Management (APIM) community edition on CVE-gated nonroot images. The gateway, the management API and the console, with a bundled MongoDB. Enterprise plugins are not included.",
     "imageRepository": "ghcr.io/quenchworks/images/gravitee-apim",
@@ -18906,7 +18978,7 @@
       },
       {
         "name": "gravitee-management-api",
-        "image": "ghcr.io/quenchworks/images/gravitee-management-api@sha256:b4194c2a0e1f8aabc39de7674b7fa5b03d56b73507d99ec3267ccb68dba33088"
+        "image": "ghcr.io/quenchworks/images/gravitee-management-api@sha256:eeca82ff6ade4c35a73f563ce4f9b8331f89c1e291c78a0cb0a7b05a4cbb45b4"
       },
       {
         "name": "gravitee-console",
@@ -22380,11 +22452,11 @@
     "tier": "standard",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.9.2026122300",
-    "appVersion": "0.25.257",
+    "chartVersion": "1.10.2026122400",
+    "appVersion": "0.25.267",
     "description": "Jackett: Torznab and TorrentPotato API proxy for Sonarr, Radarr, Lidarr and download clients. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/jackett",
-    "imageDigest": "sha256:9cac21119d3aafb947f7ce0e9eb26c53426094a73bc96ad9c2404a101711d82f",
+    "imageDigest": "sha256:4e16ddc6e4671e4fa67bd131e68a95e7b830332c555f4a868c1bc5548e2e7a28",
     "repositoryID": "61244e4d-f384-4abd-a709-e6a6e015a523",
     "port": 9117,
     "upstream": "https://github.com/Jackett/Jackett",
@@ -22393,7 +22465,7 @@
     "images": [
       {
         "name": "jackett",
-        "image": "ghcr.io/quenchworks/images/jackett@sha256:9cac21119d3aafb947f7ce0e9eb26c53426094a73bc96ad9c2404a101711d82f"
+        "image": "ghcr.io/quenchworks/images/jackett@sha256:4e16ddc6e4671e4fa67bd131e68a95e7b830332c555f4a868c1bc5548e2e7a28"
       }
     ],
     "valuesKeys": [
@@ -28161,8 +28233,8 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122200",
-    "appVersion": "26.12.4",
+    "chartVersion": "1.2.2026122400",
+    "appVersion": "26.12.5",
     "description": "Linkerd service mesh, control plane and data plane (edge release line): destination with the policy server, identity (the mesh CA) and the proxy injector, each running its own proxy, so annotated workloads get mutual TLS. Uses the QuenchWorks linkerd-cni chart instead of linkerd-init. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/linkerd",
     "repositoryID": "5d8dfd19-2961-4b0b-9420-5a2f4e34729a",
@@ -28172,15 +28244,15 @@
     "images": [
       {
         "name": "linkerd-control-plane",
-        "image": "ghcr.io/quenchworks/images/linkerd-control-plane@sha256:2f691d0cc6156d73be3b29819aca0bc4b4c2545d93e3095c73c05072ccdaddaf"
+        "image": "ghcr.io/quenchworks/images/linkerd-control-plane@sha256:4c3e347c27df6f8472d3467392865cc775f32732d4185cae7f8cbb2fb3ac1641"
       },
       {
         "name": "linkerd-policy-controller",
-        "image": "ghcr.io/quenchworks/images/linkerd-policy-controller@sha256:106b901c1378c0b91d515ffbb542e53c3331634c343a0551455bcca05407c50e"
+        "image": "ghcr.io/quenchworks/images/linkerd-policy-controller@sha256:7f9aaef5d5e0afef3dd63787a8a18695119c5c2a6bd85bc3139496d6266397c2"
       },
       {
         "name": "linkerd-proxy",
-        "image": "ghcr.io/quenchworks/images/linkerd-proxy@sha256:fbee172b3fe8f6b4d63da929abcb37d21a8b7714b3c286ef48eb5be43e83ed86"
+        "image": "ghcr.io/quenchworks/images/linkerd-proxy@sha256:bd02a15dd6c57d2e76da9bdcf2523c5438aea111d7829e0c44e39a8d7a272b56"
       }
     ],
     "valuesKeys": [
@@ -28227,8 +28299,8 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122200",
-    "appVersion": "26.12.4",
+    "chartVersion": "1.2.2026122400",
+    "appVersion": "26.12.5",
     "description": "The Linkerd service mesh in one install: its CRDs, the CNI plugin that sets up each meshed pod's traffic redirection (no privileged init container), and the control plane (destination, identity, proxy injector, policy controller) with mutual TLS between every meshed pod. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "8a50b7b4-777c-467b-88a2-f588a066de89",
     "upstream": "https://quench-works.com",
@@ -28243,15 +28315,15 @@
     "images": [
       {
         "name": "linkerd-control-plane",
-        "image": "ghcr.io/quenchworks/images/linkerd-control-plane@sha256:2f691d0cc6156d73be3b29819aca0bc4b4c2545d93e3095c73c05072ccdaddaf"
+        "image": "ghcr.io/quenchworks/images/linkerd-control-plane@sha256:4c3e347c27df6f8472d3467392865cc775f32732d4185cae7f8cbb2fb3ac1641"
       },
       {
         "name": "linkerd-policy-controller",
-        "image": "ghcr.io/quenchworks/images/linkerd-policy-controller@sha256:106b901c1378c0b91d515ffbb542e53c3331634c343a0551455bcca05407c50e"
+        "image": "ghcr.io/quenchworks/images/linkerd-policy-controller@sha256:7f9aaef5d5e0afef3dd63787a8a18695119c5c2a6bd85bc3139496d6266397c2"
       },
       {
         "name": "linkerd-proxy",
-        "image": "ghcr.io/quenchworks/images/linkerd-proxy@sha256:fbee172b3fe8f6b4d63da929abcb37d21a8b7714b3c286ef48eb5be43e83ed86"
+        "image": "ghcr.io/quenchworks/images/linkerd-proxy@sha256:bd02a15dd6c57d2e76da9bdcf2523c5438aea111d7829e0c44e39a8d7a272b56"
       },
       {
         "name": "linkerd-cni",
@@ -28365,8 +28437,8 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122300",
-    "appVersion": "26.12.4",
+    "chartVersion": "1.1.2026122400",
+    "appVersion": "26.12.5",
     "description": "Linkerd Viz (edge release line) without the web dashboard: metrics-api (the Prometheus-backed API behind linkerd viz stat), tap and the tap injector, so linkerd viz stat, top, routes and tap work against your own Prometheus. Runs meshed, on the QuenchWorks linkerd chart. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/linkerd-viz",
     "repositoryID": "e7de93b2-757d-419e-8681-12bf023bf67b",
@@ -28376,11 +28448,11 @@
     "images": [
       {
         "name": "linkerd-viz-metrics-api",
-        "image": "ghcr.io/quenchworks/images/linkerd-viz-metrics-api@sha256:5c0c7f698ffd62ae2ec9f5f040c2521f6876fa39599560c6ff63acbb87760e03"
+        "image": "ghcr.io/quenchworks/images/linkerd-viz-metrics-api@sha256:2a49238ee681d314b324a925e512168930a69d5524bc6fb9bb993c061d248f4e"
       },
       {
         "name": "linkerd-viz-tap",
-        "image": "ghcr.io/quenchworks/images/linkerd-viz-tap@sha256:372804760c76d75a3dffdd478c9d8cb4e0850ddf2da9016468ced08c480cc0ab"
+        "image": "ghcr.io/quenchworks/images/linkerd-viz-tap@sha256:772f83bc30061e0a5370944e1dcb430333855f4bfb9b0f36e6af72204b390282"
       },
       {
         "name": "linkerd-extension-init",
@@ -29934,11 +30006,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.8.2026122302",
+    "chartVersion": "1.8.2026122400",
     "appVersion": "5.0.4",
     "description": "Mastodon, the federated social network server: web, sidekiq and streaming on QuenchWorks images, with the bundled PostgreSQL and Valkey (or external ones), the schema prepared on every start, media on a PVC, and the Rails secrets generated once and kept across upgrades. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/mastodon",
-    "imageDigest": "sha256:c2174544984636ef87c939008ec8edb712961ba0a9e2c3f49d263089476f6323",
+    "imageDigest": "sha256:015d4fa9a86184d2aeedd77c49678f116db87c450684e0e71fbb8ac7b89eb509",
     "repositoryID": "6d89ce95-fcaf-4acc-9bd0-5c80c92ea795",
     "port": 3000,
     "upstream": "https://joinmastodon.org",
@@ -29947,7 +30019,7 @@
     "images": [
       {
         "name": "mastodon",
-        "image": "ghcr.io/quenchworks/images/mastodon@sha256:c2174544984636ef87c939008ec8edb712961ba0a9e2c3f49d263089476f6323"
+        "image": "ghcr.io/quenchworks/images/mastodon@sha256:015d4fa9a86184d2aeedd77c49678f116db87c450684e0e71fbb8ac7b89eb509"
       },
       {
         "name": "mastodon-streaming",
@@ -30528,11 +30600,11 @@
     "tier": "standard",
     "license": "GPL-2.0+",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122400",
-    "appVersion": "1.47.1",
+    "chartVersion": "1.3.2026122400",
+    "appVersion": "1.47.2",
     "description": "Hardened MediaWiki (PHP-FPM + nginx) on a CVE-gated nonroot image. Installs its schema on first start, into SQLite by default or an external MySQL or PostgreSQL.",
     "imageRepository": "ghcr.io/quenchworks/images/mediawiki",
-    "imageDigest": "sha256:35f1a6681736a6eadf6dc72490e7aead17b6991de5272a316f4e67c7509d7540",
+    "imageDigest": "sha256:a894ee39567b4d93be7a84b8da00a98117bdbd3ba50f3df2d683bc308c6faa1e",
     "repositoryID": "e2891daf-7b8a-47c2-8334-4e91e6f30b79",
     "port": 8080,
     "upstream": "https://www.mediawiki.org",
@@ -30541,7 +30613,7 @@
     "images": [
       {
         "name": "mediawiki",
-        "image": "ghcr.io/quenchworks/images/mediawiki@sha256:35f1a6681736a6eadf6dc72490e7aead17b6991de5272a316f4e67c7509d7540"
+        "image": "ghcr.io/quenchworks/images/mediawiki@sha256:a894ee39567b4d93be7a84b8da00a98117bdbd3ba50f3df2d683bc308c6faa1e"
       }
     ],
     "valuesKeys": [
@@ -30945,11 +31017,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.1.2026121600",
-    "appVersion": "1.1.9",
+    "chartVersion": "1.2.2026122400",
+    "appVersion": "1.1.10",
     "description": "Mercure: a real-time push hub (server-sent events) with JWT-authorised publishing, built on Caddy, with generated keys and native TLS. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/mercure",
-    "imageDigest": "sha256:8a4ea4b61618cb70e2127f0967c0bc5da49b448d81946a12b22627123b2ed270",
+    "imageDigest": "sha256:8fff7ffe33b581cee52335e15fcacc30951d345c6f63ef9f94c0b0b4119b4d00",
     "repositoryID": "15343484-d27e-467a-b4b9-86cbfbfa702a",
     "port": 8080,
     "upstream": "https://github.com/dunglas/mercure",
@@ -30958,7 +31030,7 @@
     "images": [
       {
         "name": "mercure",
-        "image": "ghcr.io/quenchworks/images/mercure@sha256:8a4ea4b61618cb70e2127f0967c0bc5da49b448d81946a12b22627123b2ed270"
+        "image": "ghcr.io/quenchworks/images/mercure@sha256:8fff7ffe33b581cee52335e15fcacc30951d345c6f63ef9f94c0b0b4119b4d00"
       }
     ],
     "valuesKeys": [
@@ -31570,11 +31642,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122301",
-    "appVersion": "2.3.6",
+    "chartVersion": "1.3.2026122400",
+    "appVersion": "2.3.7",
     "description": "Minimalist, opinionated feed reader (Go, single binary) backed by PostgreSQL. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest. Ships a bundled PostgreSQL by default for a self-contained install.",
     "imageRepository": "ghcr.io/quenchworks/images/miniflux",
-    "imageDigest": "sha256:181ca320f8598c82bbfc6ab0e62e0ac8bc6f07348e35c4ce17c89dc02de1230d",
+    "imageDigest": "sha256:9b0c2965bcc82f4b7a7aa6b7adf06bb8be506421feac62ad7de9d4c8fdc0a508",
     "repositoryID": "ec937af5-fce6-4483-a6e5-000ae71b65d9",
     "port": 80,
     "upstream": "https://miniflux.app",
@@ -31583,7 +31655,7 @@
     "images": [
       {
         "name": "miniflux",
-        "image": "ghcr.io/quenchworks/images/miniflux@sha256:181ca320f8598c82bbfc6ab0e62e0ac8bc6f07348e35c4ce17c89dc02de1230d"
+        "image": "ghcr.io/quenchworks/images/miniflux@sha256:9b0c2965bcc82f4b7a7aa6b7adf06bb8be506421feac62ad7de9d4c8fdc0a508"
       },
       {
         "name": "postgresql",
@@ -35507,11 +35579,11 @@
     "tier": "standard",
     "license": "LGPL-3.0",
     "licenseClean": "clean",
-    "chartVersion": "1.15.2026122302",
-    "appVersion": "19.0.20261223",
+    "chartVersion": "1.16.2026122400",
+    "appVersion": "19.0.20261224",
     "description": "Odoo Community Edition, the Python ERP and business apps suite (CRM, sales, inventory, accounting, website), with the bundled PostgreSQL, the filestore on a PVC, the base module installed on first start and a generated admin password. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/odoo",
-    "imageDigest": "sha256:111c0bf9d3160a844063f6973b8bf6121e41cecc65bfcc7fe647e1982a86dcac",
+    "imageDigest": "sha256:898dc0183426de878250107060bbcef63501e357c73a547e286629668e182dbe",
     "repositoryID": "990522b0-2649-4f53-9c07-2914b719546e",
     "port": 8069,
     "upstream": "https://www.odoo.com",
@@ -35520,7 +35592,7 @@
     "images": [
       {
         "name": "odoo",
-        "image": "ghcr.io/quenchworks/images/odoo@sha256:111c0bf9d3160a844063f6973b8bf6121e41cecc65bfcc7fe647e1982a86dcac"
+        "image": "ghcr.io/quenchworks/images/odoo@sha256:898dc0183426de878250107060bbcef63501e357c73a547e286629668e182dbe"
       },
       {
         "name": "postgresql",
@@ -39361,11 +39433,11 @@
     "tier": "standard",
     "license": "BSD-2-Clause",
     "licenseClean": "clean",
-    "chartVersion": "2.2.2026122200",
+    "chartVersion": "2.2.2026122400",
     "appVersion": "3.3.0",
     "description": "Pocket ID: a simple OIDC provider whose users sign in with passkeys only, with an admin UI and API, on SQLite or PostgreSQL, with native TLS. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/pocket-id",
-    "imageDigest": "sha256:124bc1eb893966057eaa37d8241d58e2caf8212b986ace9fde9b013f67cded8f",
+    "imageDigest": "sha256:ad14cccc6241e74fa7572dc608c934deecdad6cf41109c6925e7ae06b15dcfe6",
     "repositoryID": "a4a877e6-78c5-41a9-b0ac-918db2c3c374",
     "port": 1411,
     "upstream": "https://pocket-id.org",
@@ -39374,7 +39446,7 @@
     "images": [
       {
         "name": "pocket-id",
-        "image": "ghcr.io/quenchworks/images/pocket-id@sha256:124bc1eb893966057eaa37d8241d58e2caf8212b986ace9fde9b013f67cded8f"
+        "image": "ghcr.io/quenchworks/images/pocket-id@sha256:ad14cccc6241e74fa7572dc608c934deecdad6cf41109c6925e7ae06b15dcfe6"
       }
     ],
     "valuesKeys": [
@@ -43239,11 +43311,11 @@
     "tier": "standard",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122301",
+    "chartVersion": "1.2.2026122400",
     "appVersion": "7.0.4",
     "description": "Redmine, the Ruby on Rails project management and issue tracker (issues, wikis, time tracking, Gantt, REST API), with the bundled PostgreSQL, attachments on a PVC, the schema migrated and default data loaded on first start, and a generated admin password. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/redmine",
-    "imageDigest": "sha256:65b48e5f618f6e51573aa9b74db194a43bf1127461db1100d236ca3fbd3f9f3f",
+    "imageDigest": "sha256:5a60484b13567f4a64deb2d3fe956bea91635c4b481d3b03c4ff9855693d8d96",
     "repositoryID": "731fd539-683f-4d0a-99a2-c5074c43ebd3",
     "port": 3000,
     "upstream": "https://www.redmine.org",
@@ -43252,7 +43324,7 @@
     "images": [
       {
         "name": "redmine",
-        "image": "ghcr.io/quenchworks/images/redmine@sha256:65b48e5f618f6e51573aa9b74db194a43bf1127461db1100d236ca3fbd3f9f3f"
+        "image": "ghcr.io/quenchworks/images/redmine@sha256:5a60484b13567f4a64deb2d3fe956bea91635c4b481d3b03c4ff9855693d8d96"
       },
       {
         "name": "postgresql",
@@ -55105,11 +55177,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.8.2026122300",
-    "appVersion": "13.79",
+    "chartVersion": "1.9.2026122400",
+    "appVersion": "13.83",
     "description": "Wekan: open source kanban boards with swimlanes, checklists, labels, attachments and a REST API, on a bundled MongoDB or your own. Hardened by QuenchWorks: nonroot, read-only root, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/wekan",
-    "imageDigest": "sha256:7f08c9392fd678e8449fdb28135f0e5652a860492481d09be35021116429c8da",
+    "imageDigest": "sha256:52b4afe342d135e2c464c9901d7710b7289ec2b8deed92217bd30783ab928db2",
     "repositoryID": "06a0abf2-bf54-43f8-b424-354e5bd2ff4d",
     "port": 8080,
     "upstream": "https://github.com/wekan/wekan",
@@ -55118,7 +55190,7 @@
     "images": [
       {
         "name": "wekan",
-        "image": "ghcr.io/quenchworks/images/wekan@sha256:7f08c9392fd678e8449fdb28135f0e5652a860492481d09be35021116429c8da"
+        "image": "ghcr.io/quenchworks/images/wekan@sha256:52b4afe342d135e2c464c9901d7710b7289ec2b8deed92217bd30783ab928db2"
       },
       {
         "name": "mongodb",
@@ -56747,11 +56819,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.1.2026122301",
+    "chartVersion": "1.1.2026122400",
     "appVersion": "7.3.1",
     "description": "Zammad helpdesk and ticketing system (email, chat, phone and social channels in one queue, with a knowledge base) on the QuenchWorks image: built from source, CVE-gated, cosign-signed and pinned by digest. Runs upstream's process split (init, rails server, websocket server, scheduler, nginx) with bundled PostgreSQL and Valkey.",
     "imageRepository": "ghcr.io/quenchworks/images/zammad",
-    "imageDigest": "sha256:aed796123603a99c37c4b06b2772c512e8c00e906be7ce5aa8f974355d196b60",
+    "imageDigest": "sha256:f1fc7edc5d2538b7dd72b20e935614147c5e05a700e095592f91f7709d5d683d",
     "repositoryID": "08ede823-12ab-4801-bb71-1d8a913e2b3f",
     "port": 8080,
     "upstream": "https://zammad.org",
@@ -56760,7 +56832,7 @@
     "images": [
       {
         "name": "zammad",
-        "image": "ghcr.io/quenchworks/images/zammad@sha256:aed796123603a99c37c4b06b2772c512e8c00e906be7ce5aa8f974355d196b60"
+        "image": "ghcr.io/quenchworks/images/zammad@sha256:f1fc7edc5d2538b7dd72b20e935614147c5e05a700e095592f91f7709d5d683d"
       },
       {
         "name": "postgresql",

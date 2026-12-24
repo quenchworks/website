@@ -680,11 +680,19 @@
     "note": "Open-source design and prototyping tool, an alternative to Figma (Clojure backend, ClojureScript frontend, a Rust render-wasm module, PostgreSQL and Valkey). Added 2026-12-17 at 2.20.0: three images (backend, frontend, exporter); the exporter renders with a headless Chromium, so it waits with the other Chromium-bound apps. The backend image is built. Paused 2026-12-20 while the catalog adds no new images; the frontend is next when that lifts, and the exporter (PDF and image export) waits for Chromium."
   },
   {
-    "name": "certificate-stack",
+    "name": "workload-stack",
     "category": "Stacks",
     "license": "Per component (all OSI)",
     "licenseClean": "clean",
     "priority": "next",
-    "note": "Know before a certificate expires. An expired TLS certificate takes a site down, and automatic renewal fails quietly. The blackbox exporter opens a TLS connection to every host that has an Ingress and to the addresses you add, Prometheus works out the days left, Alertmanager warns in time, and a Grafana dashboard sorts the certificates by expiry date. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-24."
+    "note": "Know when an app keeps crashing. Kubernetes restarts a broken Pod again and again and tells nobody. kube-state-metrics reports the state of every Pod and Deployment, Prometheus finds the ones that crash, run out of memory, cannot pull their image, wait for a node or never finish a rollout, Alertmanager warns, and a Grafana dashboard lists them with the reason. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-24."
+  },
+  {
+    "name": "node-health-stack",
+    "category": "Stacks",
+    "license": "Per component (all OSI)",
+    "licenseClean": "clean",
+    "priority": "planned",
+    "note": "Know when a node is in trouble: not ready, out of memory or disk, a read-only file system, a kernel deadlock or a wrong clock. node-problem-detector and node-exporter report it, Prometheus and Alertmanager warn, Grafana shows every node. All parts already have a QuenchWorks chart, so no new image. Added 2026-12-24."
   }
 ]

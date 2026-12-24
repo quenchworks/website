@@ -108,6 +108,7 @@ export default {
     "jellyfin": "Servidor multimedia autoalojado para películas, música, libros y televisión en directo, con apps para web, móvil y TV. El chart crea la cuenta de administrador al instalar.",
     "cronjob-stack": "Entérate cuando un CronJob falla, empieza tarde, tarda demasiado o sigue suspendido. Reúne kube-state-metrics, Prometheus, Alertmanager y Grafana, con un panel de la última ejecución correcta de cada uno.",
     "volume-stack": "Entérate antes de que se llene un volumen. Reúne Prometheus, Alertmanager y Grafana, mide todos los PersistentVolumes en uso y los ordena en un panel por uso y tiempo restante.",
+    "certificate-stack": "Entérate antes de que caduque un certificado TLS. Reúne blackbox exporter, Prometheus, Alertmanager y Grafana, lee el certificado que sirve cada sitio y los ordena en un panel por días restantes.",
     "kubeflow-pipelines": "Crea y ejecuta pipelines de aprendizaje automático como contenedores, con interfaz web, ejecuciones programadas, caché y registro de cada artefacto. Los pasos solo reciben los permisos que usan. Incluye Argo Workflows, MySQL y SeaweedFS.",
     "rundeck": "Automatización de runbooks: ejecuta scripts y comandos en tus servidores a demanda o según un horario, con control de acceso, interfaz web y API. Arranca con su propia contraseña de administrador y almacén de claves cifrado.",
     "alertmanager": "Complemento de Prometheus que enruta, agrupa, deduplica y silencia alertas y las envía a correo electrónico, Slack, PagerDuty y más.",
