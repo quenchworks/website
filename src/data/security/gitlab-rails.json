@@ -4,12 +4,12 @@
   "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
   "digest": "sha256:d835c18b114c32b81602086c0d8baba1f0b275a06e6745339951eb8cbe9bcc56",
   "critical": 0,
-  "high": 9,
-  "medium": 13,
+  "high": 10,
+  "medium": 16,
   "low": 3,
-  "unknown": 1,
-  "total": 26,
-  "fixable": 19,
+  "unknown": 4,
+  "total": 33,
+  "fixable": 26,
   "grade": "D",
   "score": 0,
   "cves": [
@@ -41,6 +41,21 @@
       "title": "CarrierWave keeps an upload extension that disagrees with its type",
       "url": "https://github.com/advisories/GHSA-5gjp-pvwp-m2j4",
       "desc": "SanitizedFile keeps the extension supplied with an upload, and nothing\nchecks that the extension matches the content type the allowlist accepted.\nWhen content sniffing does not recognize the bytes, the type declared by the\nclient is used, so a file can pass an image allowlist while keeping an\nextension an image library may treat specially.\n\n3.1.5 and 4.0.0.rc2 close this together with the other fixes in that\nrelease. A content type list also checks the type the extension names,\nCarrierWave adds an ImageMagick policy that denies the dangerous coders, and\nlibvips blocks its untrusted operations, including the loader that hands a\nfile to ImageMagick. The way CarrierWave names a stored file does not\nchange.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. See\nGHSA-563m-v72w-m489, GHSA-jhqg-hwv8-pgxm and GHSA-m292-2286-jv83.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-9h43-g84r-c93m",
+      "severity": "HIGH",
+      "pkg": "doorkeeper-openid_connect",
+      "installed": "1.10.5",
+      "fixed": ">= 2.0.0",
+      "title": "Dynamic client registration can grant unrestricted scopes",
+      "url": "https://github.com/advisories/GHSA-9h43-g84r-c93m",
+      "desc": "### Am I affected?\n\nThis issue is reachable only when **Dynamic Client Registration is enabled**:\n\n1. `Doorkeeper::OpenidConnect.configure` sets `dynamic_client_registration true`\n   (the routes are not mounted otherwise), and\n2. `authorize_dynamic_client_registration` is left unconfigured — its default is\n   `nil`, which lets **any unauthenticated caller** register a client.\n\nDCR is not enabled by default, so a deployment that never turned it on is not\naffected.\n\nIf DCR is enabled but registration *is* gated by\n`authorize_dynamic_client_registration`, the issue is still reachable by anyone\nthat gate admits: the escalation happens during registration itself, not before\nit. The gate reduces who can do it, it does not prevent it.\n\n**`enforce_configured_scopes` does not mitigate this issue.** It was listed\namong the preconditions of the earlier, related advisory (GHSA-8r7r-wh7x-27ff /\nCVE-2026-70665, which required it to be *off*), so it is natural to expect it to\nhelp here. It does not:…",
       "cvss": null,
       "modified": null,
       "targets": [
@@ -469,6 +484,21 @@
       ]
     },
     {
+      "id": "GHSA-f2h7-gh53-jh39",
+      "severity": "MEDIUM",
+      "pkg": "rdoc",
+      "installed": "8.1.0",
+      "fixed": ">= 8.2.0",
+      "title": "The rdoc preview server lets other websites read the documentation it serves",
+      "url": "https://github.com/advisories/GHSA-f2h7-gh53-jh39",
+      "desc": "### Summary\n\n`rdoc --server` does not check the Host header and does not stop cross-site\nloads. While a developer runs the preview, a website they visit can read the\ndocumentation of the project, including the method source on class pages.\nRead-only. Severity: medium (CVSS 3.1 5.3).\n\nAn outside researcher reported the Host header part by email to\nsecurity@ruby-lang.org on 2026-12-17.\nI am filing it here as an rdoc maintainer.\n\n### Impact\n\nMissing origin validation (CWE-346) that discloses information. It affects\ndevelopers who run `rdoc --server` on a private project and visit a hostile\nwebsite while it runs. The site can read the documentation and the source\nexcerpts in it. It cannot change anything.\n\nThe same weakness was rated medium in other development servers\n(webpack-dev-server CVE-2025-30359 and CVE-2025-30360, Vite CVE-2025-24010).\n\nWorkaround:\n\nStop `rdoc --server` before you visit websites you do not trust.\n\nA fix is ready and reviewed: a Host allow-list (localhost, *.localh…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
       "id": "GHSA-f9qf-x7vh-47jg",
       "severity": "MEDIUM",
       "pkg": "carrierwave",
@@ -477,6 +507,21 @@
       "title": "CarrierWave skips upload checks when storing from a cache name",
       "url": "https://github.com/advisories/GHSA-f9qf-x7vh-47jg",
       "desc": "Content type, extension, size and dimension checks run only before a file is\ncached. Loading a file back from the cache and then storing it runs none of\nthem. Cache names are not tied to one uploader or one user, and uploaders\nshare a cache directory by default. A cache name taken from a looser\nuploader, including through the documented column_cache field, can make a\nstricter uploader store a file it would refuse on a normal upload.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. The\nsame checks now run when a file is taken from the cache. A refused\ncolumn_cache value is recorded as an integrity error on the model.\n\nUntil you can upgrade, do not permit the column_cache field from untrusted\ninput.\n",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-g89x-j74c-fw84",
+      "severity": "MEDIUM",
+      "pkg": "bootsnap",
+      "installed": "1.26.1",
+      "fixed": ">= 1.27.1",
+      "title": "Incorrect Default Permissions and Uncontrolled Search Path Element and Exposure of Resource to Wrong Sphere in bootsnap",
+      "url": "https://github.com/advisories/GHSA-g89x-j74c-fw84",
+      "desc": "Bootsnap creates its compile cache directories with permissions that are\ngroup-writable under a group-shared umask (umask 002), and loads cache\nentries via `RubyVM::InstructionSequence.load_from_binary` after validating\nonly a key header (ruby version, source file size and mtime), with no check\nof who wrote the cache file. As a result, a lower-privilege user who can\nwrite a cache directory (same group under umask 002, or a\nworld/group-writable `BOOTSNAP_CACHE_DIR`) can replace a cache entry with\nmalicious bytecode, which the higher-privilege process executes on its next\n`require` of the corresponding source file. This is a local privilege\nescalation (CWE-276 insecure default permissions + CWE-427 untrusted\nbytecode load).\n\n## Impact\n\nLocal privilege escalation. A lower-privilege local user who can write the\nBootsnap cache directory (a same-group user under umask 002, or any local\nuser when the cache dir / `BOOTSNAP_CACHE_DIR` is world or group writable)\nreplaces a cached entry with mal…",
       "cvss": null,
       "modified": null,
       "targets": [
@@ -507,6 +552,36 @@
       "title": "CarrierWave remote download reads the whole body before size checks",
       "url": "https://github.com/advisories/GHSA-r5h3-w88f-vgwr",
       "desc": "When an application accepts the remote URL attribute, the download reads the\nwhole response into one String, keeps it in memory, and copies it into the\ncache. The uploader size_range check runs only after that. Nothing on this\npath honors Content-Length, counts bytes, or limits the total time. A short\nrequest can therefore make the worker hold and write a body of any size, or\nhold a thread while a host keeps sending. Extension and content type checks\nrun at the same later point, and the request body limit on the front server\ndoes not apply, because the downloaded body never passes through it.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A\ndownload stops once it passes the maximum of size_range, or 50 MB when\nsize_range sets no maximum. A Content-Length over that limit is refused\nbefore the body is read. The download is allowed 10 seconds plus one second\nper MB, 60 seconds at the 50 MB default. On 3.1.5 a download raises unless\nnet-http 0.10.0 or la…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-r7hm-9qmr-qfh4",
+      "severity": "MEDIUM",
+      "pkg": "rdoc",
+      "installed": "6.14.0",
+      "fixed": ">= 8.2.0",
+      "title": "Path traversal in the ri documentation server on Windows",
+      "url": "https://github.com/advisories/GHSA-r7hm-9qmr-qfh4",
+      "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-r7hm-9qmr-qfh4",
+      "severity": "MEDIUM",
+      "pkg": "rdoc",
+      "installed": "8.1.0",
+      "fixed": ">= 8.2.0",
+      "title": "Path traversal in the ri documentation server on Windows",
+      "url": "https://github.com/advisories/GHSA-r7hm-9qmr-qfh4",
+      "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
       "cvss": null,
       "modified": null,
       "targets": [
@@ -601,6 +676,51 @@
       ]
     },
     {
+      "id": "GHSA-cc8r-2g8f-7gh9",
+      "severity": "UNKNOWN",
+      "pkg": "psych",
+      "installed": "5.2.2",
+      "fixed": ">= 5.5.2",
+      "title": "Exponential CPU and memory use in Psych.safe_load and Psych.load through nested single-element !!omap entries",
+      "url": "https://github.com/advisories/GHSA-cc8r-2g8f-7gh9",
+      "desc": "### Summary\n\nPsych.safe_load is meant for untrusted YAML, but a document of a few hundred\nbytes can make it do exponential work. When an entry of an !!omap sequence\nhas only one element, Psych builds that element twice, once as the key and\nonce as the value. Nesting such entries doubles the work at every level\nwhile the input grows by 11 bytes per level. The document uses no anchors or\naliases, so the default aliases: false does not help, and no\npermitted_classes are needed.\n\n### Impact\n\nThis is a denial of service through CPU and memory exhaustion (CWE-400). Any\napplication that passes attacker-controlled YAML to Psych.safe_load,\nPsych.load, Psych.safe_load_file, Psych.load_file or YAML.load is affected,\neven with the default settings and no permitted_classes. Time doubles with\nevery 11 bytes of input and memory grows with it: the reporter measured\nabout 10 seconds for a 248-byte document, and 1.36 GB of memory for a\n259-byte document.\n\nUsers should upgrade to 5.5.2.\nIf you can't upgr…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-g66p-mmhj-j648",
+      "severity": "UNKNOWN",
+      "pkg": "psych",
+      "installed": "5.2.2",
+      "fixed": ">= 5.5.4",
+      "title": "Possible memory exhaustion in Psych.safe_load and Psych.load through attacker-named instance variables",
+      "url": "https://github.com/advisories/GHSA-g66p-mmhj-j648",
+      "desc": "### Update: Incomplete fix, patched in 5.5.4.\n\nThe fix in 5.5.1 was incomplete.\n\nA !str or !ruby/string mapping with no str: key still called\ninstance_variable_set on nil, which interned one\nattacker-chosen name per load call before raising FrozenError. A\n!ruby/data-with-ivars mapping with no members: key had the same problem.\n5.5.4 raises TypeError for the former and allocates an anonymous Data for\nthe latter, so no name is interned.\n\nVersions 5.5.1 through 5.5.3 are affected by this remaining path.\n\n### Summary\n\nPsych.safe_load is meant for untrusted YAML, but with no permitted_classes\nit still lets a document set instance variables on the plain String and Hash\nobjects it returns. Each instance variable name becomes a symbol that Ruby\nnever garbage collects. Psych.load permits Symbol by default, and a document\ncould also set instance variables on the Symbol class object itself. An\nattacker can exhaust the memory of any process that loads\nattacker-controlled YAML with safe_load, load,…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-jq8v-72r3-49jr",
+      "severity": "UNKNOWN",
+      "pkg": "psych",
+      "installed": "5.2.2",
+      "fixed": ">= 5.5.4",
+      "title": "Psych::Emitter emits an uninitialized event when a string cannot be converted to UTF-8",
+      "url": "https://github.com/advisories/GHSA-jq8v-72r3-49jr",
+      "desc": "### Impact\n\n`Psych::Emitter` ignored the return value of libyaml's\n`yaml_*_event_initialize` functions. These fail without initializing the\nevent when an anchor, tag or value is not valid UTF-8, for example a String\nthat is valid in its own encoding but has no UTF-8 mapping, such as `\"\\x81\"`\nin Windows-1252. Psych then emitted the uninitialized event, which could\nmake libyaml read and free memory that had already been freed.\n\nAn application that serializes attacker-influenced strings or symbols with\n`YAML.dump`, `#to_yaml` or `Psych::Emitter` can be made to abort, or to spin\nat 100% CPU while ignoring SIGTERM. Freed heap bytes may also be written\ninto the emitted YAML.\n\nLoading YAML is not affected.\n\nThe JRuby (`java` platform) gem is not affected.\n\n### Patches\n\nFixed in psych 5.5.4 by https://github.com/ruby/psych/pull/823.\n\n### Workarounds\n\nConvert untrusted strings to UTF-8 before dumping, for example\n`str.encode(Encoding::UTF_8, invalid: :replace, undef: :replace)`.\n\n### Credits\n\nF…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
       "id": "GHSA-r354-rvfx-wqvc",
       "severity": "UNKNOWN",
       "pkg": "crass",
@@ -622,12 +742,12 @@
       "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
       "digest": "sha256:d835c18b114c32b81602086c0d8baba1f0b275a06e6745339951eb8cbe9bcc56",
       "critical": 0,
-      "high": 9,
-      "medium": 13,
+      "high": 10,
+      "medium": 16,
       "low": 3,
-      "unknown": 1,
-      "total": 26,
-      "fixable": 19,
+      "unknown": 4,
+      "total": 33,
+      "fixable": 26,
       "grade": "D",
       "score": 0,
       "cves": [
@@ -659,6 +779,21 @@
           "title": "CarrierWave keeps an upload extension that disagrees with its type",
           "url": "https://github.com/advisories/GHSA-5gjp-pvwp-m2j4",
           "desc": "SanitizedFile keeps the extension supplied with an upload, and nothing\nchecks that the extension matches the content type the allowlist accepted.\nWhen content sniffing does not recognize the bytes, the type declared by the\nclient is used, so a file can pass an image allowlist while keeping an\nextension an image library may treat specially.\n\n3.1.5 and 4.0.0.rc2 close this together with the other fixes in that\nrelease. A content type list also checks the type the extension names,\nCarrierWave adds an ImageMagick policy that denies the dangerous coders, and\nlibvips blocks its untrusted operations, including the loader that hands a\nfile to ImageMagick. The way CarrierWave names a stored file does not\nchange.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. See\nGHSA-563m-v72w-m489, GHSA-jhqg-hwv8-pgxm and GHSA-m292-2286-jv83.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-9h43-g84r-c93m",
+          "severity": "HIGH",
+          "pkg": "doorkeeper-openid_connect",
+          "installed": "1.10.5",
+          "fixed": ">= 2.0.0",
+          "title": "Dynamic client registration can grant unrestricted scopes",
+          "url": "https://github.com/advisories/GHSA-9h43-g84r-c93m",
+          "desc": "### Am I affected?\n\nThis issue is reachable only when **Dynamic Client Registration is enabled**:\n\n1. `Doorkeeper::OpenidConnect.configure` sets `dynamic_client_registration true`\n   (the routes are not mounted otherwise), and\n2. `authorize_dynamic_client_registration` is left unconfigured — its default is\n   `nil`, which lets **any unauthenticated caller** register a client.\n\nDCR is not enabled by default, so a deployment that never turned it on is not\naffected.\n\nIf DCR is enabled but registration *is* gated by\n`authorize_dynamic_client_registration`, the issue is still reachable by anyone\nthat gate admits: the escalation happens during registration itself, not before\nit. The gate reduces who can do it, it does not prevent it.\n\n**`enforce_configured_scopes` does not mitigate this issue.** It was listed\namong the preconditions of the earlier, related advisory (GHSA-8r7r-wh7x-27ff /\nCVE-2026-70665, which required it to be *off*), so it is natural to expect it to\nhelp here. It does not:…",
           "cvss": null,
           "modified": null,
           "targets": [
@@ -1087,6 +1222,21 @@
           ]
         },
         {
+          "id": "GHSA-f2h7-gh53-jh39",
+          "severity": "MEDIUM",
+          "pkg": "rdoc",
+          "installed": "8.1.0",
+          "fixed": ">= 8.2.0",
+          "title": "The rdoc preview server lets other websites read the documentation it serves",
+          "url": "https://github.com/advisories/GHSA-f2h7-gh53-jh39",
+          "desc": "### Summary\n\n`rdoc --server` does not check the Host header and does not stop cross-site\nloads. While a developer runs the preview, a website they visit can read the\ndocumentation of the project, including the method source on class pages.\nRead-only. Severity: medium (CVSS 3.1 5.3).\n\nAn outside researcher reported the Host header part by email to\nsecurity@ruby-lang.org on 2026-12-17.\nI am filing it here as an rdoc maintainer.\n\n### Impact\n\nMissing origin validation (CWE-346) that discloses information. It affects\ndevelopers who run `rdoc --server` on a private project and visit a hostile\nwebsite while it runs. The site can read the documentation and the source\nexcerpts in it. It cannot change anything.\n\nThe same weakness was rated medium in other development servers\n(webpack-dev-server CVE-2025-30359 and CVE-2025-30360, Vite CVE-2025-24010).\n\nWorkaround:\n\nStop `rdoc --server` before you visit websites you do not trust.\n\nA fix is ready and reviewed: a Host allow-list (localhost, *.localh…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
           "id": "GHSA-f9qf-x7vh-47jg",
           "severity": "MEDIUM",
           "pkg": "carrierwave",
@@ -1095,6 +1245,21 @@
           "title": "CarrierWave skips upload checks when storing from a cache name",
           "url": "https://github.com/advisories/GHSA-f9qf-x7vh-47jg",
           "desc": "Content type, extension, size and dimension checks run only before a file is\ncached. Loading a file back from the cache and then storing it runs none of\nthem. Cache names are not tied to one uploader or one user, and uploaders\nshare a cache directory by default. A cache name taken from a looser\nuploader, including through the documented column_cache field, can make a\nstricter uploader store a file it would refuse on a normal upload.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. The\nsame checks now run when a file is taken from the cache. A refused\ncolumn_cache value is recorded as an integrity error on the model.\n\nUntil you can upgrade, do not permit the column_cache field from untrusted\ninput.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-g89x-j74c-fw84",
+          "severity": "MEDIUM",
+          "pkg": "bootsnap",
+          "installed": "1.26.1",
+          "fixed": ">= 1.27.1",
+          "title": "Incorrect Default Permissions and Uncontrolled Search Path Element and Exposure of Resource to Wrong Sphere in bootsnap",
+          "url": "https://github.com/advisories/GHSA-g89x-j74c-fw84",
+          "desc": "Bootsnap creates its compile cache directories with permissions that are\ngroup-writable under a group-shared umask (umask 002), and loads cache\nentries via `RubyVM::InstructionSequence.load_from_binary` after validating\nonly a key header (ruby version, source file size and mtime), with no check\nof who wrote the cache file. As a result, a lower-privilege user who can\nwrite a cache directory (same group under umask 002, or a\nworld/group-writable `BOOTSNAP_CACHE_DIR`) can replace a cache entry with\nmalicious bytecode, which the higher-privilege process executes on its next\n`require` of the corresponding source file. This is a local privilege\nescalation (CWE-276 insecure default permissions + CWE-427 untrusted\nbytecode load).\n\n## Impact\n\nLocal privilege escalation. A lower-privilege local user who can write the\nBootsnap cache directory (a same-group user under umask 002, or any local\nuser when the cache dir / `BOOTSNAP_CACHE_DIR` is world or group writable)\nreplaces a cached entry with mal…",
           "cvss": null,
           "modified": null,
           "targets": [
@@ -1125,6 +1290,36 @@
           "title": "CarrierWave remote download reads the whole body before size checks",
           "url": "https://github.com/advisories/GHSA-r5h3-w88f-vgwr",
           "desc": "When an application accepts the remote URL attribute, the download reads the\nwhole response into one String, keeps it in memory, and copies it into the\ncache. The uploader size_range check runs only after that. Nothing on this\npath honors Content-Length, counts bytes, or limits the total time. A short\nrequest can therefore make the worker hold and write a body of any size, or\nhold a thread while a host keeps sending. Extension and content type checks\nrun at the same later point, and the request body limit on the front server\ndoes not apply, because the downloaded body never passes through it.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A\ndownload stops once it passes the maximum of size_range, or 50 MB when\nsize_range sets no maximum. A Content-Length over that limit is refused\nbefore the body is read. The download is allowed 10 seconds plus one second\nper MB, 60 seconds at the 50 MB default. On 3.1.5 a download raises unless\nnet-http 0.10.0 or la…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r7hm-9qmr-qfh4",
+          "severity": "MEDIUM",
+          "pkg": "rdoc",
+          "installed": "6.14.0",
+          "fixed": ">= 8.2.0",
+          "title": "Path traversal in the ri documentation server on Windows",
+          "url": "https://github.com/advisories/GHSA-r7hm-9qmr-qfh4",
+          "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r7hm-9qmr-qfh4",
+          "severity": "MEDIUM",
+          "pkg": "rdoc",
+          "installed": "8.1.0",
+          "fixed": ">= 8.2.0",
+          "title": "Path traversal in the ri documentation server on Windows",
+          "url": "https://github.com/advisories/GHSA-r7hm-9qmr-qfh4",
+          "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
           "cvss": null,
           "modified": null,
           "targets": [
@@ -1216,6 +1411,51 @@
           "modified": "2022-03-24",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "GHSA-cc8r-2g8f-7gh9",
+          "severity": "UNKNOWN",
+          "pkg": "psych",
+          "installed": "5.2.2",
+          "fixed": ">= 5.5.2",
+          "title": "Exponential CPU and memory use in Psych.safe_load and Psych.load through nested single-element !!omap entries",
+          "url": "https://github.com/advisories/GHSA-cc8r-2g8f-7gh9",
+          "desc": "### Summary\n\nPsych.safe_load is meant for untrusted YAML, but a document of a few hundred\nbytes can make it do exponential work. When an entry of an !!omap sequence\nhas only one element, Psych builds that element twice, once as the key and\nonce as the value. Nesting such entries doubles the work at every level\nwhile the input grows by 11 bytes per level. The document uses no anchors or\naliases, so the default aliases: false does not help, and no\npermitted_classes are needed.\n\n### Impact\n\nThis is a denial of service through CPU and memory exhaustion (CWE-400). Any\napplication that passes attacker-controlled YAML to Psych.safe_load,\nPsych.load, Psych.safe_load_file, Psych.load_file or YAML.load is affected,\neven with the default settings and no permitted_classes. Time doubles with\nevery 11 bytes of input and memory grows with it: the reporter measured\nabout 10 seconds for a 248-byte document, and 1.36 GB of memory for a\n259-byte document.\n\nUsers should upgrade to 5.5.2.\nIf you can't upgr…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-g66p-mmhj-j648",
+          "severity": "UNKNOWN",
+          "pkg": "psych",
+          "installed": "5.2.2",
+          "fixed": ">= 5.5.4",
+          "title": "Possible memory exhaustion in Psych.safe_load and Psych.load through attacker-named instance variables",
+          "url": "https://github.com/advisories/GHSA-g66p-mmhj-j648",
+          "desc": "### Update: Incomplete fix, patched in 5.5.4.\n\nThe fix in 5.5.1 was incomplete.\n\nA !str or !ruby/string mapping with no str: key still called\ninstance_variable_set on nil, which interned one\nattacker-chosen name per load call before raising FrozenError. A\n!ruby/data-with-ivars mapping with no members: key had the same problem.\n5.5.4 raises TypeError for the former and allocates an anonymous Data for\nthe latter, so no name is interned.\n\nVersions 5.5.1 through 5.5.3 are affected by this remaining path.\n\n### Summary\n\nPsych.safe_load is meant for untrusted YAML, but with no permitted_classes\nit still lets a document set instance variables on the plain String and Hash\nobjects it returns. Each instance variable name becomes a symbol that Ruby\nnever garbage collects. Psych.load permits Symbol by default, and a document\ncould also set instance variables on the Symbol class object itself. An\nattacker can exhaust the memory of any process that loads\nattacker-controlled YAML with safe_load, load,…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-jq8v-72r3-49jr",
+          "severity": "UNKNOWN",
+          "pkg": "psych",
+          "installed": "5.2.2",
+          "fixed": ">= 5.5.4",
+          "title": "Psych::Emitter emits an uninitialized event when a string cannot be converted to UTF-8",
+          "url": "https://github.com/advisories/GHSA-jq8v-72r3-49jr",
+          "desc": "### Impact\n\n`Psych::Emitter` ignored the return value of libyaml's\n`yaml_*_event_initialize` functions. These fail without initializing the\nevent when an anchor, tag or value is not valid UTF-8, for example a String\nthat is valid in its own encoding but has no UTF-8 mapping, such as `\"\\x81\"`\nin Windows-1252. Psych then emitted the uninitialized event, which could\nmake libyaml read and free memory that had already been freed.\n\nAn application that serializes attacker-influenced strings or symbols with\n`YAML.dump`, `#to_yaml` or `Psych::Emitter` can be made to abort, or to spin\nat 100% CPU while ignoring SIGTERM. Freed heap bytes may also be written\ninto the emitted YAML.\n\nLoading YAML is not affected.\n\nThe JRuby (`java` platform) gem is not affected.\n\n### Patches\n\nFixed in psych 5.5.4 by https://github.com/ruby/psych/pull/823.\n\n### Workarounds\n\nConvert untrusted strings to UTF-8 before dumping, for example\n`str.encode(Encoding::UTF_8, invalid: :replace, undef: :replace)`.\n\n### Credits\n\nF…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
           ]
         },
         {
@@ -1240,12 +1480,12 @@
       "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.6.4",
       "digest": "sha256:7c4d24bf749407d6fd43f64c9d6bdb7a448c833d201144e93ccdfb7c3dc612f0",
       "critical": 0,
-      "high": 9,
-      "medium": 13,
+      "high": 10,
+      "medium": 16,
       "low": 3,
-      "unknown": 1,
-      "total": 26,
-      "fixable": 19,
+      "unknown": 4,
+      "total": 33,
+      "fixable": 26,
       "grade": "D",
       "score": 0,
       "cves": [
@@ -1277,6 +1517,21 @@
           "title": "CarrierWave keeps an upload extension that disagrees with its type",
           "url": "https://github.com/advisories/GHSA-5gjp-pvwp-m2j4",
           "desc": "SanitizedFile keeps the extension supplied with an upload, and nothing\nchecks that the extension matches the content type the allowlist accepted.\nWhen content sniffing does not recognize the bytes, the type declared by the\nclient is used, so a file can pass an image allowlist while keeping an\nextension an image library may treat specially.\n\n3.1.5 and 4.0.0.rc2 close this together with the other fixes in that\nrelease. A content type list also checks the type the extension names,\nCarrierWave adds an ImageMagick policy that denies the dangerous coders, and\nlibvips blocks its untrusted operations, including the loader that hands a\nfile to ImageMagick. The way CarrierWave names a stored file does not\nchange.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. See\nGHSA-563m-v72w-m489, GHSA-jhqg-hwv8-pgxm and GHSA-m292-2286-jv83.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-9h43-g84r-c93m",
+          "severity": "HIGH",
+          "pkg": "doorkeeper-openid_connect",
+          "installed": "1.10.5",
+          "fixed": ">= 2.0.0",
+          "title": "Dynamic client registration can grant unrestricted scopes",
+          "url": "https://github.com/advisories/GHSA-9h43-g84r-c93m",
+          "desc": "### Am I affected?\n\nThis issue is reachable only when **Dynamic Client Registration is enabled**:\n\n1. `Doorkeeper::OpenidConnect.configure` sets `dynamic_client_registration true`\n   (the routes are not mounted otherwise), and\n2. `authorize_dynamic_client_registration` is left unconfigured — its default is\n   `nil`, which lets **any unauthenticated caller** register a client.\n\nDCR is not enabled by default, so a deployment that never turned it on is not\naffected.\n\nIf DCR is enabled but registration *is* gated by\n`authorize_dynamic_client_registration`, the issue is still reachable by anyone\nthat gate admits: the escalation happens during registration itself, not before\nit. The gate reduces who can do it, it does not prevent it.\n\n**`enforce_configured_scopes` does not mitigate this issue.** It was listed\namong the preconditions of the earlier, related advisory (GHSA-8r7r-wh7x-27ff /\nCVE-2026-70665, which required it to be *off*), so it is natural to expect it to\nhelp here. It does not:…",
           "cvss": null,
           "modified": null,
           "targets": [
@@ -1705,6 +1960,21 @@
           ]
         },
         {
+          "id": "GHSA-f2h7-gh53-jh39",
+          "severity": "MEDIUM",
+          "pkg": "rdoc",
+          "installed": "8.1.0",
+          "fixed": ">= 8.2.0",
+          "title": "The rdoc preview server lets other websites read the documentation it serves",
+          "url": "https://github.com/advisories/GHSA-f2h7-gh53-jh39",
+          "desc": "### Summary\n\n`rdoc --server` does not check the Host header and does not stop cross-site\nloads. While a developer runs the preview, a website they visit can read the\ndocumentation of the project, including the method source on class pages.\nRead-only. Severity: medium (CVSS 3.1 5.3).\n\nAn outside researcher reported the Host header part by email to\nsecurity@ruby-lang.org on 2026-12-17.\nI am filing it here as an rdoc maintainer.\n\n### Impact\n\nMissing origin validation (CWE-346) that discloses information. It affects\ndevelopers who run `rdoc --server` on a private project and visit a hostile\nwebsite while it runs. The site can read the documentation and the source\nexcerpts in it. It cannot change anything.\n\nThe same weakness was rated medium in other development servers\n(webpack-dev-server CVE-2025-30359 and CVE-2025-30360, Vite CVE-2025-24010).\n\nWorkaround:\n\nStop `rdoc --server` before you visit websites you do not trust.\n\nA fix is ready and reviewed: a Host allow-list (localhost, *.localh…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
           "id": "GHSA-f9qf-x7vh-47jg",
           "severity": "MEDIUM",
           "pkg": "carrierwave",
@@ -1713,6 +1983,21 @@
           "title": "CarrierWave skips upload checks when storing from a cache name",
           "url": "https://github.com/advisories/GHSA-f9qf-x7vh-47jg",
           "desc": "Content type, extension, size and dimension checks run only before a file is\ncached. Loading a file back from the cache and then storing it runs none of\nthem. Cache names are not tied to one uploader or one user, and uploaders\nshare a cache directory by default. A cache name taken from a looser\nuploader, including through the documented column_cache field, can make a\nstricter uploader store a file it would refuse on a normal upload.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. The\nsame checks now run when a file is taken from the cache. A refused\ncolumn_cache value is recorded as an integrity error on the model.\n\nUntil you can upgrade, do not permit the column_cache field from untrusted\ninput.\n",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-g89x-j74c-fw84",
+          "severity": "MEDIUM",
+          "pkg": "bootsnap",
+          "installed": "1.26.1",
+          "fixed": ">= 1.27.1",
+          "title": "Incorrect Default Permissions and Uncontrolled Search Path Element and Exposure of Resource to Wrong Sphere in bootsnap",
+          "url": "https://github.com/advisories/GHSA-g89x-j74c-fw84",
+          "desc": "Bootsnap creates its compile cache directories with permissions that are\ngroup-writable under a group-shared umask (umask 002), and loads cache\nentries via `RubyVM::InstructionSequence.load_from_binary` after validating\nonly a key header (ruby version, source file size and mtime), with no check\nof who wrote the cache file. As a result, a lower-privilege user who can\nwrite a cache directory (same group under umask 002, or a\nworld/group-writable `BOOTSNAP_CACHE_DIR`) can replace a cache entry with\nmalicious bytecode, which the higher-privilege process executes on its next\n`require` of the corresponding source file. This is a local privilege\nescalation (CWE-276 insecure default permissions + CWE-427 untrusted\nbytecode load).\n\n## Impact\n\nLocal privilege escalation. A lower-privilege local user who can write the\nBootsnap cache directory (a same-group user under umask 002, or any local\nuser when the cache dir / `BOOTSNAP_CACHE_DIR` is world or group writable)\nreplaces a cached entry with mal…",
           "cvss": null,
           "modified": null,
           "targets": [
@@ -1743,6 +2028,36 @@
           "title": "CarrierWave remote download reads the whole body before size checks",
           "url": "https://github.com/advisories/GHSA-r5h3-w88f-vgwr",
           "desc": "When an application accepts the remote URL attribute, the download reads the\nwhole response into one String, keeps it in memory, and copies it into the\ncache. The uploader size_range check runs only after that. Nothing on this\npath honors Content-Length, counts bytes, or limits the total time. A short\nrequest can therefore make the worker hold and write a body of any size, or\nhold a thread while a host keeps sending. Extension and content type checks\nrun at the same later point, and the request body limit on the front server\ndoes not apply, because the downloaded body never passes through it.\n\n### Patches\n\nUpgrade to 3.1.5 or later on the 3.x line, or to 4.0.0.rc2 or later. A\ndownload stops once it passes the maximum of size_range, or 50 MB when\nsize_range sets no maximum. A Content-Length over that limit is refused\nbefore the body is read. The download is allowed 10 seconds plus one second\nper MB, 60 seconds at the 50 MB default. On 3.1.5 a download raises unless\nnet-http 0.10.0 or la…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r7hm-9qmr-qfh4",
+          "severity": "MEDIUM",
+          "pkg": "rdoc",
+          "installed": "6.14.0",
+          "fixed": ">= 8.2.0",
+          "title": "Path traversal in the ri documentation server on Windows",
+          "url": "https://github.com/advisories/GHSA-r7hm-9qmr-qfh4",
+          "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r7hm-9qmr-qfh4",
+          "severity": "MEDIUM",
+          "pkg": "rdoc",
+          "installed": "8.1.0",
+          "fixed": ">= 8.2.0",
+          "title": "Path traversal in the ri documentation server on Windows",
+          "url": "https://github.com/advisories/GHSA-r7hm-9qmr-qfh4",
+          "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
           "cvss": null,
           "modified": null,
           "targets": [
@@ -1834,6 +2149,51 @@
           "modified": "2022-03-24",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "GHSA-cc8r-2g8f-7gh9",
+          "severity": "UNKNOWN",
+          "pkg": "psych",
+          "installed": "5.2.2",
+          "fixed": ">= 5.5.2",
+          "title": "Exponential CPU and memory use in Psych.safe_load and Psych.load through nested single-element !!omap entries",
+          "url": "https://github.com/advisories/GHSA-cc8r-2g8f-7gh9",
+          "desc": "### Summary\n\nPsych.safe_load is meant for untrusted YAML, but a document of a few hundred\nbytes can make it do exponential work. When an entry of an !!omap sequence\nhas only one element, Psych builds that element twice, once as the key and\nonce as the value. Nesting such entries doubles the work at every level\nwhile the input grows by 11 bytes per level. The document uses no anchors or\naliases, so the default aliases: false does not help, and no\npermitted_classes are needed.\n\n### Impact\n\nThis is a denial of service through CPU and memory exhaustion (CWE-400). Any\napplication that passes attacker-controlled YAML to Psych.safe_load,\nPsych.load, Psych.safe_load_file, Psych.load_file or YAML.load is affected,\neven with the default settings and no permitted_classes. Time doubles with\nevery 11 bytes of input and memory grows with it: the reporter measured\nabout 10 seconds for a 248-byte document, and 1.36 GB of memory for a\n259-byte document.\n\nUsers should upgrade to 5.5.2.\nIf you can't upgr…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-g66p-mmhj-j648",
+          "severity": "UNKNOWN",
+          "pkg": "psych",
+          "installed": "5.2.2",
+          "fixed": ">= 5.5.4",
+          "title": "Possible memory exhaustion in Psych.safe_load and Psych.load through attacker-named instance variables",
+          "url": "https://github.com/advisories/GHSA-g66p-mmhj-j648",
+          "desc": "### Update: Incomplete fix, patched in 5.5.4.\n\nThe fix in 5.5.1 was incomplete.\n\nA !str or !ruby/string mapping with no str: key still called\ninstance_variable_set on nil, which interned one\nattacker-chosen name per load call before raising FrozenError. A\n!ruby/data-with-ivars mapping with no members: key had the same problem.\n5.5.4 raises TypeError for the former and allocates an anonymous Data for\nthe latter, so no name is interned.\n\nVersions 5.5.1 through 5.5.3 are affected by this remaining path.\n\n### Summary\n\nPsych.safe_load is meant for untrusted YAML, but with no permitted_classes\nit still lets a document set instance variables on the plain String and Hash\nobjects it returns. Each instance variable name becomes a symbol that Ruby\nnever garbage collects. Psych.load permits Symbol by default, and a document\ncould also set instance variables on the Symbol class object itself. An\nattacker can exhaust the memory of any process that loads\nattacker-controlled YAML with safe_load, load,…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-jq8v-72r3-49jr",
+          "severity": "UNKNOWN",
+          "pkg": "psych",
+          "installed": "5.2.2",
+          "fixed": ">= 5.5.4",
+          "title": "Psych::Emitter emits an uninitialized event when a string cannot be converted to UTF-8",
+          "url": "https://github.com/advisories/GHSA-jq8v-72r3-49jr",
+          "desc": "### Impact\n\n`Psych::Emitter` ignored the return value of libyaml's\n`yaml_*_event_initialize` functions. These fail without initializing the\nevent when an anchor, tag or value is not valid UTF-8, for example a String\nthat is valid in its own encoding but has no UTF-8 mapping, such as `\"\\x81\"`\nin Windows-1252. Psych then emitted the uninitialized event, which could\nmake libyaml read and free memory that had already been freed.\n\nAn application that serializes attacker-influenced strings or symbols with\n`YAML.dump`, `#to_yaml` or `Psych::Emitter` can be made to abort, or to spin\nat 100% CPU while ignoring SIGTERM. Freed heap bytes may also be written\ninto the emitted YAML.\n\nLoading YAML is not affected.\n\nThe JRuby (`java` platform) gem is not affected.\n\n### Patches\n\nFixed in psych 5.5.4 by https://github.com/ruby/psych/pull/823.\n\n### Workarounds\n\nConvert untrusted strings to UTF-8 before dumping, for example\n`str.encode(Encoding::UTF_8, invalid: :replace, undef: :replace)`.\n\n### Credits\n\nF…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
           ]
         },
         {

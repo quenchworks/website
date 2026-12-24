@@ -35,14 +35,33 @@
       "digest": "sha256:c7ef47f4b7279bbdc0f392aa7ebc922dc6948e85a8e7234adaefac768d023521",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 1,
       "low": 0,
       "unknown": 1,
-      "total": 1,
-      "fixable": 0,
-      "grade": "A",
-      "score": 98,
+      "total": 2,
+      "fixable": 1,
+      "grade": "C",
+      "score": 89,
       "cves": [
+        {
+          "id": "CVE-2026-63308",
+          "severity": "MEDIUM",
+          "pkg": "helm.sh/helm/v4",
+          "installed": "v4.2.4",
+          "fixed": "4.3.0",
+          "title": "Helm: Helm: Denial of Service via malformed chart files",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-63308",
+          "desc": "Helm through 4.2.3, fixed in commit ba6c9a2, contains a denial of service vulnerability in the Files.Lines template helper in pkg/engine/files.go that allows attackers to trigger an index out of range panic by including zero-length byte slices in chart files. Attackers can include empty files in Helm charts to cause deterministic render failures across template, install, upgrade, lint, and SDK Engine.Render operations.",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "score": 6.5
+          },
+          "modified": "2026-10-29",
+          "targets": [
+            "usr/bin/source-controller"
+          ]
+        },
         {
           "id": "GO-2026-5932",
           "severity": "UNKNOWN",

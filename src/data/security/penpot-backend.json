@@ -4,30 +4,146 @@
   "tag": "ghcr.io/quenchworks/images/penpot-backend:2.20.0",
   "digest": "sha256:d2013ea041544ff2d028783892834d4bb148d85f0006a26e32829abb8becf89c",
   "critical": 0,
-  "high": 0,
+  "high": 3,
   "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 3,
+  "fixable": 3,
+  "grade": "D",
+  "score": 55,
+  "cves": [
+    {
+      "id": "CVE-2026-15554",
+      "severity": "HIGH",
+      "pkg": "io.undertow:undertow-core",
+      "installed": "2.4.0.Final",
+      "fixed": "2.2.41.Final, 2.3.27.Final, 2.4.3.Final",
+      "title": "undertow-core: Undertow: Authentication Bypass via AJP ssl_cert/is_ssl Forgery",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-15554",
+      "desc": "the Undertow AJP listener honours forged ssl_cert and is_ssl AJP attributes without requiring any shared-secret authentication. This enables an unauthenticated attacker with direct TCP access to port 8009 to bypass CLIENT-CERT authentication by injecting a forged X.509 certificate via the AJP protocol.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "score": 7.4
+      },
+      "modified": "2026-11-26",
+      "targets": [
+        "Java"
+      ]
+    },
+    {
+      "id": "CVE-2026-15561",
+      "severity": "HIGH",
+      "pkg": "io.undertow:undertow-core",
+      "installed": "2.4.0.Final",
+      "fixed": "2.2.41.Final, 2.3.27.Final, 2.4.3.Final",
+      "title": "undertow-core: OOM via missing limits in chunked trailer in EAP's Undertow",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-15561",
+      "desc": "A flaw was found in EAP's undertow http/1.1 chunked-transfer decoder. missing limits on size and count would allow an attacker to use an unauthenticated connection to drive the JVM to an OutOfMemory error, stopping all deployments on the listener, and achieving Denial of Service.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-11-26",
+      "targets": [
+        "Java"
+      ]
+    },
+    {
+      "id": "CVE-2026-5680",
+      "severity": "HIGH",
+      "pkg": "io.undertow:undertow-core",
+      "installed": "2.4.0.Final",
+      "fixed": "2.2.41.Final, 2.3.27.Final, 2.4.3.Final",
+      "title": "undertow-core: Undertow: Denial of Service via WebSocket permessage-deflate processing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-5680",
+      "desc": "A flaw was found in Undertow. A remote attacker could exploit this vulnerability by sending specially crafted WebSocket messages with permessage-deflate negotiated. This could lead to excessive memory consumption due to the PerMessageDeflateFunction.largerBuffer() method using exponential doubling, resulting in a Denial of Service (DoS) for the affected application.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-21",
+      "targets": [
+        "Java"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "2.20.0",
       "tag": "ghcr.io/quenchworks/images/penpot-backend:2.20.0",
       "digest": "sha256:d2013ea041544ff2d028783892834d4bb148d85f0006a26e32829abb8becf89c",
       "critical": 0,
-      "high": 0,
+      "high": 3,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 3,
+      "fixable": 3,
+      "grade": "D",
+      "score": 55,
+      "cves": [
+        {
+          "id": "CVE-2026-15554",
+          "severity": "HIGH",
+          "pkg": "io.undertow:undertow-core",
+          "installed": "2.4.0.Final",
+          "fixed": "2.2.41.Final, 2.3.27.Final, 2.4.3.Final",
+          "title": "undertow-core: Undertow: Authentication Bypass via AJP ssl_cert/is_ssl Forgery",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-15554",
+          "desc": "the Undertow AJP listener honours forged ssl_cert and is_ssl AJP attributes without requiring any shared-secret authentication. This enables an unauthenticated attacker with direct TCP access to port 8009 to bypass CLIENT-CERT authentication by injecting a forged X.509 certificate via the AJP protocol.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "score": 7.4
+          },
+          "modified": "2026-11-26",
+          "targets": [
+            "Java"
+          ]
+        },
+        {
+          "id": "CVE-2026-15561",
+          "severity": "HIGH",
+          "pkg": "io.undertow:undertow-core",
+          "installed": "2.4.0.Final",
+          "fixed": "2.2.41.Final, 2.3.27.Final, 2.4.3.Final",
+          "title": "undertow-core: OOM via missing limits in chunked trailer in EAP's Undertow",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-15561",
+          "desc": "A flaw was found in EAP's undertow http/1.1 chunked-transfer decoder. missing limits on size and count would allow an attacker to use an unauthenticated connection to drive the JVM to an OutOfMemory error, stopping all deployments on the listener, and achieving Denial of Service.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-11-26",
+          "targets": [
+            "Java"
+          ]
+        },
+        {
+          "id": "CVE-2026-5680",
+          "severity": "HIGH",
+          "pkg": "io.undertow:undertow-core",
+          "installed": "2.4.0.Final",
+          "fixed": "2.2.41.Final, 2.3.27.Final, 2.4.3.Final",
+          "title": "undertow-core: Undertow: Denial of Service via WebSocket permessage-deflate processing",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-5680",
+          "desc": "A flaw was found in Undertow. A remote attacker could exploit this vulnerability by sending specially crafted WebSocket messages with permessage-deflate negotiated. This could lead to excessive memory consumption due to the PerMessageDeflateFunction.largerBuffer() method using exponential doubling, resulting in a Denial of Service (DoS) for the affected application.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-21",
+          "targets": [
+            "Java"
+          ]
+        }
+      ]
     }
   ]
 }
