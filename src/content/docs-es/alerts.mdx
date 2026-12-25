@@ -1,0 +1,82 @@
+---
+title: "Entérate cuando algo falla"
+description: "Qué vigila cada stack de alertas, cómo recibir los avisos y cómo comprobar que llegan."
+group: Guides
+order: 3.7
+---
+
+Kubernetes reinicia los Pods que fallan y no dice nada. Cada uno de estos stacks vigila un tipo de problema, envía una alerta y muestra un panel. Funcionan con las apps de nuestros charts y con todo lo demás del clúster.
+
+## Elige lo que necesitas
+
+| Quieres saber cuándo | Instala |
+| --- | --- |
+| una app se cae una y otra vez o no se puede descargar su imagen | [workload-stack](/es/charts/workload-stack) |
+| los visitantes reciben errores, o un sitio va lento o se queda sin visitas | [ingress-health-stack](/es/charts/ingress-health-stack) |
+| un cambio en Git no llega al clúster | [gitops-health-stack](/es/charts/gitops-health-stack) |
+| una copia de seguridad falla o es demasiado antigua | [backup-health-stack](/es/charts/backup-health-stack) |
+| un volumen está casi lleno | [volume-stack](/es/charts/volume-stack) |
+| un nodo tiene problemas | [node-health-stack](/es/charts/node-health-stack) |
+| un certificado TLS está a punto de caducar | [certificate-stack](/es/charts/certificate-stack) |
+| un CronJob falla o no arranca | [cronjob-stack](/es/charts/cronjob-stack) |
+| una base de datos se cae o se queda sin conexiones | [database-health-stack](/es/charts/database-health-stack) |
+| hay mensajes esperando y nadie los lee | [queue-health-stack](/es/charts/queue-health-stack) |
+
+¿No sabes por dónde empezar? Instala `workload-stack`, `volume-stack` y `backup-health-stack`. No necesitan configuración, y lo que encuentran es lo que más duele.
+
+Los stacks de bases de datos y de colas necesitan una lista de tus servidores. Los demás lo encuentran todo por sí solos. Para métricas, logs y trazas de todo tipo, mira [observability-stack](/es/charts/observability-stack) y [lgtm-stack](/es/charts/lgtm-stack).
+
+## Instalar uno
+
+```sh
+helm install workloads oci://ghcr.io/quenchworks/charts/workload-stack \
+  -n workload-watch --create-namespace -f values.yaml
+```
+
+Da a cada stack su propio namespace. Trae su propio Prometheus, Alertmanager y Grafana, así que funciona sin nada más, y pide entre 580 y 710 MiB de memoria. Sin el panel (`grafana.enabled: false`) son 256 MiB menos.
+
+## Recibir los avisos
+
+**Ningún stack avisa a nadie hasta que añadas un destinatario.** Para Slack, pon esto en `values.yaml`:
+
+```yaml
+alertmanager:
+  alertmanagerConfig: |
+    route:
+      receiver: team
+      repeat_interval: 24h
+    receivers:
+      - name: team
+        slack_configs:
+          - api_url: https://hooks.slack.com/services/...
+            channel: "#alerts"
+            send_resolved: true
+```
+
+El README de cada stack muestra la agrupación que le conviene. El correo, los webhooks y otros destinos están en la [documentación de Alertmanager](https://prometheus.io/docs/alerting/latest/configuration/#receiver). Para despertar a la persona de guardia, añade [oncall-stack](/es/charts/oncall-stack).
+
+## Comprueba que el mensaje llega
+
+Una alerta que nunca te llega es peor que ninguna. Envía una tú mismo. En una terminal:
+
+```sh
+kubectl -n workload-watch port-forward svc/workload-alertmanager 9093
+```
+
+En otra:
+
+```sh
+curl -H 'Content-Type: application/json' \
+  -d '[{"labels":{"alertname":"Test"}}]' \
+  http://localhost:9093/api/v2/alerts
+```
+
+El mensaje llega en menos de un minuto. Si no llega, el log de Alertmanager dice el motivo:
+
+```sh
+kubectl -n workload-watch logs statefulset/workload-alertmanager
+```
+
+## Lo que ningún stack puede decirte
+
+Si se cae todo el clúster, los stacks caen con él. Haz que algo externo al clúster abra uno de tus sitios cada minuto.

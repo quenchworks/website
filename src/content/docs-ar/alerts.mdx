@@ -1,0 +1,82 @@
+---
+title: "اعرف متى يتعطل شيء"
+description: "أي حزمة تنبيه تراقب ماذا، وكيف يصلك التنبيه، وكيف تتأكد من وصوله."
+group: Guides
+order: 3.7
+---
+
+يعيد Kubernetes تشغيل الـ Pods المعطلة دون أن يخبرك. كل حزمة من هذه الحزم تراقب نوعًا واحدًا من المشكلات، وترسل تنبيهًا، وتعرض لوحة متابعة. وهي تعمل مع التطبيقات المثبتة من حزمنا ومع كل ما عداها في العنقود.
+
+## اختر ما تحتاج إليه
+
+| تريد أن تعرف متى | ثبّت |
+| --- | --- |
+| يتعطل تطبيق مرارًا أو يتعذر سحب صورته | [workload-stack](/ar/charts/workload-stack) |
+| تظهر الأخطاء للزوار أو يبطئ موقع أو يتوقف زواره | [ingress-health-stack](/ar/charts/ingress-health-stack) |
+| لا يصل تغيير في Git إلى العنقود | [gitops-health-stack](/ar/charts/gitops-health-stack) |
+| تفشل نسخة احتياطية أو تصبح قديمة | [backup-health-stack](/ar/charts/backup-health-stack) |
+| يوشك قرص تخزين على الامتلاء | [volume-stack](/ar/charts/volume-stack) |
+| تتعثر عقدة | [node-health-stack](/ar/charts/node-health-stack) |
+| تقترب شهادة TLS من الانتهاء | [certificate-stack](/ar/charts/certificate-stack) |
+| تفشل مهمة CronJob أو لا تبدأ | [cronjob-stack](/ar/charts/cronjob-stack) |
+| تتوقف قاعدة بيانات أو تنفد اتصالاتها | [database-health-stack](/ar/charts/database-health-stack) |
+| تتراكم الرسائل ولا يقرؤها أحد | [queue-health-stack](/ar/charts/queue-health-stack) |
+
+لا تعرف من أين تبدأ؟ ابدأ بـ `workload-stack` و`volume-stack` و`backup-health-stack`. لا تحتاج هذه الحزم إلى أي إعداد، وما تكشفه هو أكثر ما يؤلم.
+
+تحتاج حزمتا قواعد البيانات والرسائل إلى قائمة بخوادمك، أما البقية فتعثر على كل شيء وحدها. وإن أردت المقاييس والسجلات والتتبع بأنواعها فانظر [observability-stack](/ar/charts/observability-stack) و[lgtm-stack](/ar/charts/lgtm-stack).
+
+## التثبيت
+
+```sh
+helm install workloads oci://ghcr.io/quenchworks/charts/workload-stack \
+  -n workload-watch --create-namespace -f values.yaml
+```
+
+خصّص مساحة أسماء لكل حزمة. تأتي الحزمة ومعها Prometheus وAlertmanager وGrafana، فلا تحتاج إلى شيء آخر، وتطلب من 580 إلى 710 ميبيبايت من الذاكرة. ومن دون لوحة المتابعة (`grafana.enabled: false`) تطلب 256 ميبيبايت أقل.
+
+## كيف يصلك التنبيه
+
+**لا تنبّه أي حزمة أحدًا حتى تضيف جهة استقبال.** لاستخدام Slack ضع هذا في `values.yaml`:
+
+```yaml
+alertmanager:
+  alertmanagerConfig: |
+    route:
+      receiver: team
+      repeat_interval: 24h
+    receivers:
+      - name: team
+        slack_configs:
+          - api_url: https://hooks.slack.com/services/...
+            channel: "#alerts"
+            send_resolved: true
+```
+
+يعرض ملف README لكل حزمة طريقة التجميع المناسبة لها. وتجد إعدادات البريد الإلكتروني وwebhook وغيرهما في [وثائق Alertmanager](https://prometheus.io/docs/alerting/latest/configuration/#receiver). ولإيقاظ الشخص المناوب أضف [oncall-stack](/ar/charts/oncall-stack).
+
+## تأكد من وصول الرسالة
+
+تنبيه لا يصلك أسوأ من عدم وجود تنبيه. أرسل واحدًا بنفسك. في نافذة طرفية:
+
+```sh
+kubectl -n workload-watch port-forward svc/workload-alertmanager 9093
+```
+
+وفي نافذة أخرى:
+
+```sh
+curl -H 'Content-Type: application/json' \
+  -d '[{"labels":{"alertname":"Test"}}]' \
+  http://localhost:9093/api/v2/alerts
+```
+
+تصل الرسالة خلال دقيقة. وإن لم تصل فستجد السبب في سجل Alertmanager:
+
+```sh
+kubectl -n workload-watch logs statefulset/workload-alertmanager
+```
+
+## ما لا تستطيع أي حزمة إخبارك به
+
+إذا توقف العنقود كله توقفت الحزم معه. اجعل خدمة خارج العنقود تفتح أحد مواقعك كل دقيقة.

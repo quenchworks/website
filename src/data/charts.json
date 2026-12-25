@@ -518,7 +518,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.7.2026122400",
+    "chartVersion": "1.8.2026122500",
     "appVersion": "1.0.0",
     "description": "Self-hosted AI stack: llm-stack (Ollama runs the models, LiteLLM serves them through one OpenAI-compatible API, Qdrant stores embeddings) with Langflow as the visual builder, pre-wired to LiteLLM and Qdrant. All QuenchWorks images are built from source, CVE-gated, cosign-signed and pinned by digest.",
     "repositoryID": "9eb49b35-5874-4a84-9bf3-a3b2a3d88727",
@@ -533,7 +533,7 @@
     "images": [
       {
         "name": "ollama",
-        "image": "ghcr.io/quenchworks/images/ollama@sha256:73ac7e731b1497ca3acd5cefe5057bdcb0a96e0029910ffb9edd68581d22bf24"
+        "image": "ghcr.io/quenchworks/images/ollama@sha256:11a5fb1af5c7f6fb6803df458bef01d3037e0aba4012417fe881edc8102003d9"
       },
       {
         "name": "litellm",
@@ -3486,6 +3486,80 @@
     ],
     "runsAs": 1001,
     "readOnlyRoot": true
+  },
+  {
+    "slug": "backup-health-stack",
+    "name": "Backup Health Stack",
+    "category": "Stacks",
+    "summary": "Know when a backup failed, is too old or does not exist: alerts for the schedules of Velero, K8up, VolSync, CloudNativePG and Longhorn, and a dashboard with the age of the newest good backup of each.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122500",
+    "appVersion": "1.0.0",
+    "description": "Know when a backup failed, is too old or does not exist: alerts for the schedules of Velero, K8up, VolSync, CloudNativePG and Longhorn, and a dashboard with the age of the newest good backup of each. kube-state-metrics, Prometheus, Alertmanager and Grafana, connected on install. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "1b38f801-9e90-4629-bc16-d8afb88a6239",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/backup-health-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "kube-state-metrics",
+      "prometheus",
+      "alertmanager",
+      "grafana"
+    ],
+    "images": [
+      {
+        "name": "kube-state-metrics",
+        "image": "ghcr.io/quenchworks/images/kube-state-metrics@sha256:f0d83fc352bc87e4d014cedde820c195b4f521a8e57c83767bc10710302c1449"
+      },
+      {
+        "name": "prometheus",
+        "image": "ghcr.io/quenchworks/images/prometheus@sha256:04210e5e10f5c12f166cbea29f4c387c0ef0131bd37b9e0967e85a637736aa77"
+      },
+      {
+        "name": "alertmanager",
+        "image": "ghcr.io/quenchworks/images/alertmanager@sha256:2bc4ad228ec41902e2bd3d24e41b74fb84b952a61dec1ccadb736d357132980e"
+      },
+      {
+        "name": "grafana",
+        "image": "ghcr.io/quenchworks/images/grafana@sha256:5384813f1f6f98f9adff8a3728aa36226ad7f17774900f125a6997a1923e2230"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/kubernetes/kube-state-metrics",
+      "https://github.com/prometheus/prometheus",
+      "https://github.com/prometheus/alertmanager",
+      "https://github.com/grafana/grafana"
+    ],
+    "valuesKeys": [
+      "alerts",
+      "alerts.maxAgeHours",
+      "alerts.stuckAfterHours",
+      "alerts.limits",
+      "ruleGroups",
+      "kube-state-metrics",
+      "kube-state-metrics.fullnameOverride",
+      "kube-state-metrics.extraArgs",
+      "kube-state-metrics.rbac",
+      "kube-state-metrics.extraVolumes",
+      "kube-state-metrics.extraVolumeMounts",
+      "prometheus",
+      "prometheus.config",
+      "prometheus.extraVolumes",
+      "prometheus.extraVolumeMounts",
+      "prometheus.persistence",
+      "alertmanager",
+      "alertmanager.fullnameOverride",
+      "alertmanager.alertmanagerConfig",
+      "grafana",
+      "grafana.enabled",
+      "grafana.datasources",
+      "grafana.persistence",
+      "grafana.extraVolumes",
+      "grafana.extraVolumeMounts"
+    ]
   },
   {
     "slug": "backup-stack",
@@ -27855,11 +27929,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.3.2026122401",
+    "chartVersion": "1.3.2026122500",
     "appVersion": "3.19.0",
     "description": "Leantime: project management for non-project-managers, with tasks, kanban, timesheets, goals and ideas, on the bundled PostgreSQL. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/leantime",
-    "imageDigest": "sha256:891167d47857dde464d318af1bdb09b54f10b5990a84d8e40caf0e6990bb9343",
+    "imageDigest": "sha256:7da1ff40a5c70de3c97cfbed1ecdbe320b0684a677a324611786841d96fc5d50",
     "repositoryID": "8d81fb61-dab8-44aa-b5ca-d17c1251c77a",
     "port": 8080,
     "upstream": "https://github.com/Leantime/leantime",
@@ -27868,7 +27942,7 @@
     "images": [
       {
         "name": "leantime",
-        "image": "ghcr.io/quenchworks/images/leantime@sha256:891167d47857dde464d318af1bdb09b54f10b5990a84d8e40caf0e6990bb9343"
+        "image": "ghcr.io/quenchworks/images/leantime@sha256:7da1ff40a5c70de3c97cfbed1ecdbe320b0684a677a324611786841d96fc5d50"
       },
       {
         "name": "postgresql",
@@ -28924,7 +28998,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.13.2026122400",
+    "chartVersion": "1.14.2026122500",
     "appVersion": "1.0.0",
     "description": "Self-hosted LLM stack: Ollama runs the models, LiteLLM serves them through one OpenAI-compatible API with a generated key, and Qdrant stores embeddings for retrieval. The models you list are pulled at install. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "ff84a3b9-4bf9-49fd-be69-4b4e771b851a",
@@ -28940,7 +29014,7 @@
     "images": [
       {
         "name": "ollama",
-        "image": "ghcr.io/quenchworks/images/ollama@sha256:73ac7e731b1497ca3acd5cefe5057bdcb0a96e0029910ffb9edd68581d22bf24"
+        "image": "ghcr.io/quenchworks/images/ollama@sha256:11a5fb1af5c7f6fb6803df458bef01d3037e0aba4012417fe881edc8102003d9"
       },
       {
         "name": "litellm",
@@ -35969,11 +36043,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026122400",
-    "appVersion": "0.40.25",
+    "chartVersion": "1.5.2026122500",
+    "appVersion": "0.40.26",
     "description": "Ollama, the local large-language-model runtime that pulls and serves open models (Llama, Mistral, Gemma, Qwen, ...) over a simple REST API. Hardened by QuenchWorks as a minimal, nonroot, read-only-rootfs, CVE-gated image, cosign-signed and pinned by digest. CPU-only; runs as a StatefulSet with a persistent /models volume.",
     "imageRepository": "ghcr.io/quenchworks/images/ollama",
-    "imageDigest": "sha256:73ac7e731b1497ca3acd5cefe5057bdcb0a96e0029910ffb9edd68581d22bf24",
+    "imageDigest": "sha256:11a5fb1af5c7f6fb6803df458bef01d3037e0aba4012417fe881edc8102003d9",
     "repositoryID": "519e0ec6-71ee-4015-9a03-73b8bf208cde",
     "port": 11434,
     "upstream": "https://ollama.com",
@@ -35982,7 +36056,7 @@
     "images": [
       {
         "name": "ollama",
-        "image": "ghcr.io/quenchworks/images/ollama@sha256:73ac7e731b1497ca3acd5cefe5057bdcb0a96e0029910ffb9edd68581d22bf24"
+        "image": "ghcr.io/quenchworks/images/ollama@sha256:11a5fb1af5c7f6fb6803df458bef01d3037e0aba4012417fe881edc8102003d9"
       }
     ],
     "valuesKeys": [

@@ -1,0 +1,82 @@
+---
+title: "Know when something breaks"
+description: "Which alerting stack watches what, how to be told, and how to test that the message arrives."
+group: Guides
+order: 3.7
+---
+
+Kubernetes restarts broken Pods and says nothing. Each of these stacks watches one kind of trouble, sends an alert, and shows a dashboard. They work with apps from our charts and with everything else in the cluster.
+
+## Pick what you need
+
+| You want to know when | Install |
+| --- | --- |
+| an app keeps crashing, or its image cannot be pulled | [workload-stack](/charts/workload-stack) |
+| visitors get errors, or a site is slow or silent | [ingress-health-stack](/charts/ingress-health-stack) |
+| a change in Git does not reach the cluster | [gitops-health-stack](/charts/gitops-health-stack) |
+| a backup failed or is too old | [backup-health-stack](/charts/backup-health-stack) |
+| a volume is almost full | [volume-stack](/charts/volume-stack) |
+| a node is in trouble | [node-health-stack](/charts/node-health-stack) |
+| a TLS certificate is about to expire | [certificate-stack](/charts/certificate-stack) |
+| a CronJob failed or did not start | [cronjob-stack](/charts/cronjob-stack) |
+| a database is down or runs out of connections | [database-health-stack](/charts/database-health-stack) |
+| messages wait and nobody reads them | [queue-health-stack](/charts/queue-health-stack) |
+
+No idea where to start? Take `workload-stack`, `volume-stack` and `backup-health-stack`. They need no settings, and what they find is what hurts most.
+
+The database and queue stacks need a list of your servers. The others find everything by themselves. For metrics, logs and traces of all kinds, look at [observability-stack](/charts/observability-stack) and [lgtm-stack](/charts/lgtm-stack).
+
+## Install one
+
+```sh
+helm install workloads oci://ghcr.io/quenchworks/charts/workload-stack \
+  -n workload-watch --create-namespace -f values.yaml
+```
+
+Give each stack its own namespace. It brings its own Prometheus, Alertmanager and Grafana, so it works without anything else, and requests 580 to 710 MiB of memory. Without the dashboard (`grafana.enabled: false`) it is 256 MiB less.
+
+## Be told
+
+**No stack tells anyone until you add a receiver.** For Slack, put this in `values.yaml`:
+
+```yaml
+alertmanager:
+  alertmanagerConfig: |
+    route:
+      receiver: team
+      repeat_interval: 24h
+    receivers:
+      - name: team
+        slack_configs:
+          - api_url: https://hooks.slack.com/services/...
+            channel: "#alerts"
+            send_resolved: true
+```
+
+The README of each stack shows the grouping that fits it. E-mail, webhooks and others are in the [Alertmanager documentation](https://prometheus.io/docs/alerting/latest/configuration/#receiver). To wake the person on call, add [oncall-stack](/charts/oncall-stack).
+
+## Test that the message arrives
+
+An alert that never reaches you is worse than none. Send one yourself. In one terminal:
+
+```sh
+kubectl -n workload-watch port-forward svc/workload-alertmanager 9093
+```
+
+In another:
+
+```sh
+curl -H 'Content-Type: application/json' \
+  -d '[{"labels":{"alertname":"Test"}}]' \
+  http://localhost:9093/api/v2/alerts
+```
+
+The message comes within a minute. If not, the log of Alertmanager names the reason:
+
+```sh
+kubectl -n workload-watch logs statefulset/workload-alertmanager
+```
+
+## What no stack can tell you
+
+If the whole cluster is down, so are the stacks. Let something outside the cluster open one of your sites every minute.
