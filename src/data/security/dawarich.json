@@ -37,12 +37,88 @@
       "high": 0,
       "medium": 0,
       "low": 0,
-      "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "unknown": 5,
+      "total": 5,
+      "fixable": 5,
+      "grade": "A",
+      "score": 65,
+      "cves": [
+        {
+          "id": "GHSA-7q89-p6pc-544r",
+          "severity": "UNKNOWN",
+          "pkg": "puma",
+          "installed": "8.1.2",
+          "fixed": ">= 7.2.4, < 8.0.0, >= 8.0.5, < 8.1.0, >= 8.1.3",
+          "title": "Control server returns stack traces to clients without the control token",
+          "url": "https://github.com/advisories/GHSA-7q89-p6pc-544r",
+          "desc": "### Impact\n\nAnyone who can reach Puma's control server can make it return a Ruby stack\ntrace, without the control token. The returned trace shows the absolute path of\nthe Puma install, the Puma version, and Puma's internal file names and line\nnumbers. Some traces also show the path and version of the Ruby install.\n\n<details>\n<summary>Technical details</summary>\n\nSince 2013, Puma's app server has not sent stack traces to clients in production\n([#256](https://github.com/puma/puma/issues/256)). Today it sends them only in\nthe `development` and `test` environments. That change was applied to the app\nserver only. Puma starts the control server without telling it the environment,\nso the control server puts the error message and backtrace in its error\nresponses in every environment.\n\nA request that fails with a parsing error gets such a response before it reaches\nthe control app. The control app is what checks the token, so the token is not\nchecked for these requests. These responses come fro…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-9v95-fm6g-2gj5",
+          "severity": "UNKNOWN",
+          "pkg": "puma",
+          "installed": "8.1.2",
+          "fixed": ">= 7.2.4, < 8.0.0, >= 8.0.5, < 8.1.0, >= 8.1.3",
+          "title": "Request logger writes REMOTE_USER unescaped, allowing authenticated clients to add log lines",
+          "url": "https://github.com/advisories/GHSA-9v95-fm6g-2gj5",
+          "desc": "### Impact\n\nAn attacker can add entries to the request log, and to anything that reads it,\nthat look like requests from other clients or users.\n\nWith request logging turned on, a client can add lines to Puma's request log\nwhen the application or its middleware copies request data that contains a line\nbreak into the Rack `env`. The usual case is HTTP Basic authentication with a\nusername that contains a line break. The request must pass authentication, so\nthe application has to accept such a username: for example, with a check that\ncompares only the password.\n\n<details>\n<summary>Technical details</summary>\n\nPuma's request logger writes one line for each request. The line is built from\nvalues in the Rack `env`: the client address or the `X-Forwarded-For` header,\n`REMOTE_USER`, the request method, the path, the query string and the protocol.\nPuma's parser rejects control characters in the request line and in header\nvalues, except for TAB. Values that the application or its middleware put i…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-r3wq-wqc8-m4pv",
+          "severity": "UNKNOWN",
+          "pkg": "puma",
+          "installed": "8.1.2",
+          "fixed": ">= 7.2.4, < 8.0.0, >= 8.0.5, < 8.1.0, >= 8.1.3",
+          "title": "SSL bind with the localhost gem's certificate ignores verify_mode, allowing connections without a client certificate",
+          "url": "https://github.com/advisories/GHSA-r3wq-wqc8-m4pv",
+          "desc": "### Impact\n\nAn SSL bind that requires client certificates (`verify_mode=force_peer`) serves\nclients that have no certificate, or any certificate, when the bind has no\n`cert` and `key` and the `localhost` gem is loaded. Puma applies none of the\nbind's TLS options in that case, and prints no warning.\n\nMost deployments are not affected. A bind with its own `cert` and `key` is not\naffected, and neither is JRuby. The `localhost` gem gives Puma a self-signed\ncertificate for development, but Puma uses it in every environment if it is\npresent, including `production`.\n\n<details>\n<summary>Technical details</summary>\n\nWhen an `ssl://` bind has no `cert` and no `key`, and the `localhost` gem is\nloaded, Puma serves TLS with that gem's self-signed certificate. Puma built the\nTLS settings for such a bind from the gem's key and certificate only. It should\nalso apply the other options of the bind. `verify_mode`, `ca`, `no_tlsv1`,\n`no_tlsv1_1`, `ssl_cipher_filter`, `ssl_ciphersuites`, `verification_flag…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-rhp6-mwcq-4p4c",
+          "severity": "UNKNOWN",
+          "pkg": "puma",
+          "installed": "8.1.2",
+          "fixed": ">= 7.2.4, < 8.0.0, >= 8.0.5, < 8.1.0, >= 8.1.3",
+          "title": "Error log includes unescaped request data, allowing clients to add log lines and terminal escape sequences",
+          "url": "https://github.com/advisories/GHSA-rhp6-mwcq-4p4c",
+          "desc": "### Impact\n\nThis only affects Puma applications running with Ruby 3.0, Ruby 3.1 and JRuby\n9.4.\n\nAnyone who can reach the app port can write their own text into Puma's error\nlog: terminal escape sequences on every Ruby version, and whole extra lines on\nRuby 3.0, Ruby 3.1 and JRuby 9.4. No authentication is needed.\n\nAn attacker can add entries that look like they came from Puma or from the\napplication, and can send escape sequences that change what a terminal shows\nwhen someone reads the log. Real entries are not changed or removed.\n\n<details>\n<summary>Technical details</summary>\n\nWhen a request cannot be parsed, Puma writes an `HTTP parse error` line to its\nerror log, which is stderr by default. The line includes part of the request:\nthe request target, the protocol version, or the header lines. Puma wrote those\nbytes as it received them. It should escape control characters first.\n\n</details>\n\n#### What configurations are affected\n\nEvery configuration is affected, including the default…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-w67v-xw8r-x55m",
+          "severity": "UNKNOWN",
+          "pkg": "puma",
+          "installed": "8.1.2",
+          "fixed": ">= 7.2.4, < 8.0.0, >= 8.0.5, < 8.1.0, >= 8.1.3",
+          "title": "Request path parsing allows HTTP requests to bypass proxy URL rules",
+          "url": "https://github.com/advisories/GHSA-w67v-xw8r-x55m",
+          "desc": "### Impact\n\nWhen Puma is behind a proxy, WAF or other firewall that allows or denies\nrequests by path, an unauthenticated client can get past those rules.\n\nFor a request target that is an absolute URI with the `ftp` scheme, Puma gives\nthe application a different path from the one in the request line. The proxy\nsees one path and the app receives another, so a rule such as \"only certain IPs\ncan reach /admin\" or \"requests under /internal are denied\" does not stop the\nrequest.\n\nThis does not involve the FTP protocol, and the application does not need to use\nFTP in any way. The request is an ordinary HTTP request to an ordinary web\napplication. The client writes `ftp://` at the start of the URL in the request\nline, and any HTTP client can do that.\n\n<details>\n<summary>Technical details</summary>\n\nFor an absolute-form request target, Puma parses the target with Ruby's\n`URI.parse` and uses the result's `path` for `REQUEST_PATH` and `PATH_INFO`. For\nthe `ftp` scheme, `URI.parse` returns a `URI:…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        }
+      ]
     }
   ]
 }

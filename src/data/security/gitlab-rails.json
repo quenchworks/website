@@ -9,7 +9,7 @@
   "low": 3,
   "unknown": 4,
   "total": 34,
-  "fixable": 26,
+  "fixable": 27,
   "grade": "D",
   "score": 0,
   "cves": [
@@ -409,6 +409,25 @@
       ]
     },
     {
+      "id": "CVE-2026-152881",
+      "severity": "MEDIUM",
+      "pkg": "css_parser",
+      "installed": "1.22.0",
+      "fixed": ">= 3.7.0",
+      "title": "css_parser: css_parser: Denial of Service via unclosed parentheses in CSS declaration parsing",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-152881",
+      "desc": "css_parser through 3.6.0 contains a denial of service vulnerability in RuleSet#parse_declarations! that allows attackers to cause quadratic parsing time via an unclosed parenthesis. Attackers can supply CSS declaration blocks containing an unclosed parenthesis followed by many semicolons, where roughly 640 KB of input ties up a CPU for about 17 seconds.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "score": 5.3
+      },
+      "modified": "2026-12-15",
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
       "id": "GHSA-4vp6-5h6f-wc9h",
       "severity": "MEDIUM",
       "pkg": "carrierwave",
@@ -589,25 +608,6 @@
       ]
     },
     {
-      "id": "CVE-2026-152881",
-      "severity": "MEDIUM",
-      "pkg": "css_parser",
-      "installed": "1.22.0",
-      "fixed": null,
-      "title": "css_parser: css_parser: Denial of Service via unclosed parentheses in CSS declaration parsing",
-      "url": "https://avd.aquasec.com/nvd/cve-2026-152881",
-      "desc": "css_parser through 3.6.0 contains a denial of service vulnerability in RuleSet#parse_declarations! that allows attackers to cause quadratic parsing time via an unclosed parenthesis. Attackers can supply CSS declaration blocks containing an unclosed parenthesis followed by many semicolons, where roughly 640 KB of input ties up a CPU for about 17 seconds.",
-      "cvss": {
-        "source": "redhat",
-        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-        "score": 5.3
-      },
-      "modified": "2026-12-15",
-      "targets": [
-        "Ruby"
-      ]
-    },
-    {
       "id": "CVE-2026-41568",
       "severity": "MEDIUM",
       "pkg": "github.com/docker/docker",
@@ -766,7 +766,7 @@
       "low": 3,
       "unknown": 4,
       "total": 34,
-      "fixable": 26,
+      "fixable": 27,
       "grade": "D",
       "score": 0,
       "cves": [
@@ -1166,6 +1166,25 @@
           ]
         },
         {
+          "id": "CVE-2026-152881",
+          "severity": "MEDIUM",
+          "pkg": "css_parser",
+          "installed": "1.22.0",
+          "fixed": ">= 3.7.0",
+          "title": "css_parser: css_parser: Denial of Service via unclosed parentheses in CSS declaration parsing",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-152881",
+          "desc": "css_parser through 3.6.0 contains a denial of service vulnerability in RuleSet#parse_declarations! that allows attackers to cause quadratic parsing time via an unclosed parenthesis. Attackers can supply CSS declaration blocks containing an unclosed parenthesis followed by many semicolons, where roughly 640 KB of input ties up a CPU for about 17 seconds.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "score": 5.3
+          },
+          "modified": "2026-12-15",
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
           "id": "GHSA-4vp6-5h6f-wc9h",
           "severity": "MEDIUM",
           "pkg": "carrierwave",
@@ -1341,25 +1360,6 @@
           "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
           "cvss": null,
           "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "CVE-2026-152881",
-          "severity": "MEDIUM",
-          "pkg": "css_parser",
-          "installed": "1.22.0",
-          "fixed": null,
-          "title": "css_parser: css_parser: Denial of Service via unclosed parentheses in CSS declaration parsing",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-152881",
-          "desc": "css_parser through 3.6.0 contains a denial of service vulnerability in RuleSet#parse_declarations! that allows attackers to cause quadratic parsing time via an unclosed parenthesis. Attackers can supply CSS declaration blocks containing an unclosed parenthesis followed by many semicolons, where roughly 640 KB of input ties up a CPU for about 17 seconds.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-15",
           "targets": [
             "Ruby"
           ]
@@ -1523,7 +1523,7 @@
       "low": 3,
       "unknown": 4,
       "total": 34,
-      "fixable": 26,
+      "fixable": 27,
       "grade": "D",
       "score": 0,
       "cves": [
@@ -1923,6 +1923,25 @@
           ]
         },
         {
+          "id": "CVE-2026-152881",
+          "severity": "MEDIUM",
+          "pkg": "css_parser",
+          "installed": "1.22.0",
+          "fixed": ">= 3.7.0",
+          "title": "css_parser: css_parser: Denial of Service via unclosed parentheses in CSS declaration parsing",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-152881",
+          "desc": "css_parser through 3.6.0 contains a denial of service vulnerability in RuleSet#parse_declarations! that allows attackers to cause quadratic parsing time via an unclosed parenthesis. Attackers can supply CSS declaration blocks containing an unclosed parenthesis followed by many semicolons, where roughly 640 KB of input ties up a CPU for about 17 seconds.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "score": 5.3
+          },
+          "modified": "2026-12-15",
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
           "id": "GHSA-4vp6-5h6f-wc9h",
           "severity": "MEDIUM",
           "pkg": "carrierwave",
@@ -2098,25 +2117,6 @@
           "desc": "### Summary\n\nOn Windows, the documentation server started by `ri --server` returns files\nfrom outside its template directory when the request path contains\nbackslashes. Anyone who can reach the port can read files on the same drive\nthat the server's user can read. Severity: medium (CVSS 3.1 5.9). Linux and\nmacOS are not affected.\n\nAn outside researcher reported this by email to security@ruby-lang.org on\n2026-12-17. I am filing it here as an rdoc maintainer.\n\n### Impact\n\nPath traversal (CWE-22) that discloses files. It affects Windows users who\nrun `ri --server`, or `gem server` with rdoc 7.x or earlier. An attacker who\ncan reach the port, for example on the same network, can read any file on\nthe same drive that the user can read, such as\n`%USERPROFILE%\\.gem\\credentials`.\n\nWorkaround:\n\nOn Windows, do not run `ri --server` or `gem server` on a\nnetwork you do not trust.\n\nA fix is ready and reviewed. It rejects backslashes and NUL bytes in the\npath and serves only files inside the template…",
           "cvss": null,
           "modified": null,
-          "targets": [
-            "Ruby"
-          ]
-        },
-        {
-          "id": "CVE-2026-152881",
-          "severity": "MEDIUM",
-          "pkg": "css_parser",
-          "installed": "1.22.0",
-          "fixed": null,
-          "title": "css_parser: css_parser: Denial of Service via unclosed parentheses in CSS declaration parsing",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-152881",
-          "desc": "css_parser through 3.6.0 contains a denial of service vulnerability in RuleSet#parse_declarations! that allows attackers to cause quadratic parsing time via an unclosed parenthesis. Attackers can supply CSS declaration blocks containing an unclosed parenthesis followed by many semicolons, where roughly 640 KB of input ties up a CPU for about 17 seconds.",
-          "cvss": {
-            "source": "redhat",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-15",
           "targets": [
             "Ruby"
           ]
