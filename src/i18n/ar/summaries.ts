@@ -179,6 +179,8 @@ export default {
     "backup-health-stack": "اعرف متى تفشل نسخة احتياطية أو تصبح قديمة أو لا توجد أصلًا. تعمل مع جداول Velero وK8up وVolSync وCloudNativePG وLonghorn، ومعها Prometheus وAlertmanager ولوحة Grafana تعرض عمر آخر نسخة سليمة.",
     "gitops-health-stack": "اعرف متى لا يصل تغيير إلى العنقود: تنبيهات عندما يعجز Argo CD أو Flux عن نشر تغيير أو قراءة مصدره، أو يتعطل متحكم، أو تتوقف External Secrets عن تحديث سر. مع Prometheus وAlertmanager ولوحة Grafana واحدة لكل شيء.",
     "ingress-health-stack": "اعرف متى تظهر الأخطاء لزوار مواقعك: موقع يرد بأخطاء أو يبطئ أو يفقد زواره. تعثر الحزمة وحدها على ingress-nginx وTraefik وEnvoy Gateway، ومعها Prometheus وAlertmanager ولوحة Grafana لكل المواقع.",
+    "slo-stack": "حدّد كم يجب أن تنجح كل خدمة، مثل 99.9% خلال 30 يومًا، واعرف متى تفشل أكثر من ذلك. تأتي الحزمة ومعها Prometheus وAlertmanager ولوحة Grafana تعرض ما بقي من ميزانية الأخطاء.",
+    "dns-health-stack": "اعرف متى يتوقف DNS في عنقودك أو يبطئ، قبل أن تبدو كل التطبيقات معطلة. يصلك التنبيه حتى أثناء توقف DNS. تأتي الحزمة ومعها Prometheus وAlertmanager وblackbox exporter ولوحة Grafana.",
     "kubeflow-pipelines": "أنشئ خطوط تعلّم الآلة وشغّلها على شكل حاويات، مع واجهة ويب وتشغيل مجدول وتخزين مؤقت وسجل لكل مخرج. لا تحصل الخطوات إلا على الصلاحيات التي تستخدمها، ويأتي معها Argo Workflows وMySQL وSeaweedFS.",
     "rundeck": "أتمتة إجراءات التشغيل: شغّل السكربتات والأوامر على خوادمك عند الطلب أو وفق جدول، مع التحكم في الوصول وواجهة ويب وواجهة API. تبدأ بكلمة مرور خاصة بها وتخزين مشفّر للمفاتيح.",
     "alertmanager": "مكوّن مرافق لـ Prometheus يقوم بتوجيه التنبيهات وتجميعها وإزالة تكرارها وكتمها وإرسالها إلى البريد الإلكتروني وSlack وPagerDuty وغيرها.",
