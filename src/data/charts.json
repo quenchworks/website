@@ -518,7 +518,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.8.2026122500",
+    "chartVersion": "1.8.2026122800",
     "appVersion": "1.0.0",
     "description": "Self-hosted AI stack: llm-stack (Ollama runs the models, LiteLLM serves them through one OpenAI-compatible API, Qdrant stores embeddings) with Langflow as the visual builder, pre-wired to LiteLLM and Qdrant. All QuenchWorks images are built from source, CVE-gated, cosign-signed and pinned by digest.",
     "repositoryID": "9eb49b35-5874-4a84-9bf3-a3b2a3d88727",
@@ -537,7 +537,7 @@
       },
       {
         "name": "litellm",
-        "image": "ghcr.io/quenchworks/images/litellm@sha256:be1994ec917748902121ae3e3a332919d93c569674fdb4209991e322389a77c4"
+        "image": "ghcr.io/quenchworks/images/litellm@sha256:0d3d890284cc611e32f6dc73b125c9c0cdbe32f8475fdf63223166e341fb2129"
       },
       {
         "name": "qdrant",
@@ -978,6 +978,69 @@
     ],
     "runsAs": 1001,
     "readOnlyRoot": true
+  },
+  {
+    "slug": "api-health-stack",
+    "name": "API Health Stack",
+    "category": "Stacks",
+    "summary": "Know when the Kubernetes API is in trouble: alerts for a broken webhook that blocks or skips requests, an API extension that is down, errors, slow answers, and apps that still call an API that a coming Kubernetes version removes, with one dashboard.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122700",
+    "appVersion": "1.0.0",
+    "description": "Know when the Kubernetes API is in trouble: alerts for a broken webhook that blocks or skips requests, an API extension that is down, errors, slow answers, and apps that still call an API that a coming Kubernetes version removes, with one dashboard. Prometheus, Alertmanager and Grafana. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "45190d27-a9d3-4c1e-833c-c6bf9ba4bbb2",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/api-health-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "prometheus",
+      "alertmanager",
+      "grafana"
+    ],
+    "images": [
+      {
+        "name": "prometheus",
+        "image": "ghcr.io/quenchworks/images/prometheus@sha256:04210e5e10f5c12f166cbea29f4c387c0ef0131bd37b9e0967e85a637736aa77"
+      },
+      {
+        "name": "alertmanager",
+        "image": "ghcr.io/quenchworks/images/alertmanager@sha256:2bc4ad228ec41902e2bd3d24e41b74fb84b952a61dec1ccadb736d357132980e"
+      },
+      {
+        "name": "grafana",
+        "image": "ghcr.io/quenchworks/images/grafana@sha256:5384813f1f6f98f9adff8a3728aa36226ad7f17774900f125a6997a1923e2230"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/prometheus/prometheus",
+      "https://github.com/prometheus/alertmanager",
+      "https://github.com/grafana/grafana"
+    ],
+    "valuesKeys": [
+      "alerts",
+      "alerts.webhookFailures",
+      "alerts.errorPercent",
+      "alerts.slowSeconds",
+      "ruleGroups",
+      "prometheus",
+      "prometheus.fullnameOverride",
+      "prometheus.config",
+      "prometheus.extraVolumes",
+      "prometheus.extraVolumeMounts",
+      "prometheus.persistence",
+      "alertmanager",
+      "alertmanager.fullnameOverride",
+      "alertmanager.alertmanagerConfig",
+      "grafana",
+      "grafana.enabled",
+      "grafana.datasources",
+      "grafana.persistence",
+      "grafana.extraVolumes",
+      "grafana.extraVolumeMounts"
+    ]
   },
   {
     "slug": "apicurio-registry",
@@ -16835,11 +16898,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.6.2026122401",
-    "appVersion": "3.108.0",
+    "chartVersion": "1.7.2026122700",
+    "appVersion": "3.109.0",
     "description": "Ghostfolio: wealth management and portfolio tracker for stocks, ETFs and crypto, on the bundled PostgreSQL and Valkey. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/ghostfolio",
-    "imageDigest": "sha256:4c2c783ebad9f53759c64f9aaf29dd416d5e6f99d29473a37cb4f89b829a375e",
+    "imageDigest": "sha256:fc7a6b12ec189d622a2bdbe987d28d9126ff17616a20c28cdfa7eee9d0174cef",
     "repositoryID": "53e946df-9195-4adb-847d-1b9e8ef14686",
     "port": 3333,
     "upstream": "https://github.com/ghostfolio/ghostfolio",
@@ -16848,7 +16911,7 @@
     "images": [
       {
         "name": "ghostfolio",
-        "image": "ghcr.io/quenchworks/images/ghostfolio@sha256:4c2c783ebad9f53759c64f9aaf29dd416d5e6f99d29473a37cb4f89b829a375e"
+        "image": "ghcr.io/quenchworks/images/ghostfolio@sha256:fc7a6b12ec189d622a2bdbe987d28d9126ff17616a20c28cdfa7eee9d0174cef"
       },
       {
         "name": "postgresql",
@@ -25353,11 +25416,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.3.2026122400",
-    "appVersion": "2.77.0",
+    "chartVersion": "1.4.2026122700",
+    "appVersion": "2.78.0",
     "description": "Kimai: open-source time tracking for freelancers and teams, with timesheets, projects, invoices, reports and a REST API, the admin and APP_SECRET generated at install and a bundled MariaDB. Hardened by QuenchWorks: nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/kimai",
-    "imageDigest": "sha256:ab75bf0017f240d72aec8fc2a06f81d9498088947f9ae322d66cf756a5a9e973",
+    "imageDigest": "sha256:ee2dd92ff182eb338fdf4d7544b4d5e028e548f050e1fc1a0b363f250288f559",
     "repositoryID": "8c5eba96-ccbb-486b-b9f2-2ef1a31ca551",
     "port": 8080,
     "upstream": "https://github.com/kimai/kimai",
@@ -25366,7 +25429,7 @@
     "images": [
       {
         "name": "kimai",
-        "image": "ghcr.io/quenchworks/images/kimai@sha256:ab75bf0017f240d72aec8fc2a06f81d9498088947f9ae322d66cf756a5a9e973"
+        "image": "ghcr.io/quenchworks/images/kimai@sha256:ee2dd92ff182eb338fdf4d7544b4d5e028e548f050e1fc1a0b363f250288f559"
       }
     ],
     "valuesKeys": [
@@ -28878,11 +28941,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.6.2026122300",
-    "appVersion": "1.115.0",
+    "chartVersion": "1.7.2026122700",
+    "appVersion": "1.115.1",
     "description": "LiteLLM proxy: one OpenAI-compatible API to call, route, budget and log 100+ LLM providers. Hardened by QuenchWorks as an MIT-only build (no proprietary enterprise package), nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/litellm",
-    "imageDigest": "sha256:be1994ec917748902121ae3e3a332919d93c569674fdb4209991e322389a77c4",
+    "imageDigest": "sha256:0d3d890284cc611e32f6dc73b125c9c0cdbe32f8475fdf63223166e341fb2129",
     "repositoryID": "98d4025d-0f2b-4053-b2fd-27080d87ffc6",
     "port": 4000,
     "upstream": "https://www.litellm.ai",
@@ -28891,7 +28954,7 @@
     "images": [
       {
         "name": "litellm",
-        "image": "ghcr.io/quenchworks/images/litellm@sha256:be1994ec917748902121ae3e3a332919d93c569674fdb4209991e322389a77c4"
+        "image": "ghcr.io/quenchworks/images/litellm@sha256:0d3d890284cc611e32f6dc73b125c9c0cdbe32f8475fdf63223166e341fb2129"
       }
     ],
     "valuesKeys": [
@@ -30270,11 +30333,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.8.2026122401",
+    "chartVersion": "1.8.2026122800",
     "appVersion": "5.0.4",
     "description": "Mastodon, the federated social network server: web, sidekiq and streaming on QuenchWorks images, with the bundled PostgreSQL and Valkey (or external ones), the schema prepared on every start, media on a PVC, and the Rails secrets generated once and kept across upgrades. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/mastodon",
-    "imageDigest": "sha256:015d4fa9a86184d2aeedd77c49678f116db87c450684e0e71fbb8ac7b89eb509",
+    "imageDigest": "sha256:2f08e9fc5f95795aa8021a42c06164a762de2b50192acc203944fe3326c57bd1",
     "repositoryID": "6d89ce95-fcaf-4acc-9bd0-5c80c92ea795",
     "port": 3000,
     "upstream": "https://joinmastodon.org",
@@ -30283,7 +30346,7 @@
     "images": [
       {
         "name": "mastodon",
-        "image": "ghcr.io/quenchworks/images/mastodon@sha256:015d4fa9a86184d2aeedd77c49678f116db87c450684e0e71fbb8ac7b89eb509"
+        "image": "ghcr.io/quenchworks/images/mastodon@sha256:2f08e9fc5f95795aa8021a42c06164a762de2b50192acc203944fe3326c57bd1"
       },
       {
         "name": "mastodon-streaming",
@@ -35908,11 +35971,11 @@
     "tier": "standard",
     "license": "LGPL-3.0",
     "licenseClean": "clean",
-    "chartVersion": "1.16.2026122401",
-    "appVersion": "19.0.20261224",
+    "chartVersion": "1.17.2026122800",
+    "appVersion": "19.0.20261227",
     "description": "Odoo Community Edition, the Python ERP and business apps suite (CRM, sales, inventory, accounting, website), with the bundled PostgreSQL, the filestore on a PVC, the base module installed on first start and a generated admin password. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/odoo",
-    "imageDigest": "sha256:898dc0183426de878250107060bbcef63501e357c73a547e286629668e182dbe",
+    "imageDigest": "sha256:3a69d4281cf2f4754ed69d02d1422d0733c590b6a58e74271c85908ff09958bd",
     "repositoryID": "990522b0-2649-4f53-9c07-2914b719546e",
     "port": 8069,
     "upstream": "https://www.odoo.com",
@@ -35921,7 +35984,7 @@
     "images": [
       {
         "name": "odoo",
-        "image": "ghcr.io/quenchworks/images/odoo@sha256:898dc0183426de878250107060bbcef63501e357c73a547e286629668e182dbe"
+        "image": "ghcr.io/quenchworks/images/odoo@sha256:3a69d4281cf2f4754ed69d02d1422d0733c590b6a58e74271c85908ff09958bd"
       },
       {
         "name": "postgresql",
@@ -40773,11 +40836,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026122400",
-    "appVersion": "16.8",
+    "chartVersion": "2.0.2026122700",
+    "appVersion": "18.0",
     "description": "PostgREST, a standalone web server that turns a PostgreSQL database directly into a RESTful API, with authorization derived from the database's own roles and row-level security. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest. Ships a bundled PostgreSQL by default for a self-contained install.",
     "imageRepository": "ghcr.io/quenchworks/images/postgrest",
-    "imageDigest": "sha256:d8f917421b9de7fa5525f57fc57ffc3ef49239e3dbd110bf49585fbe0a3b2bf2",
+    "imageDigest": "sha256:f79969f54b48169e0f089bca22365d9dc4952a801819f06542943c4cb5beee14",
     "repositoryID": "a0b71180-05b0-4c5e-8996-ebbb894cea1e",
     "port": 3000,
     "upstream": "https://postgrest.org",
@@ -40786,7 +40849,7 @@
     "images": [
       {
         "name": "postgrest",
-        "image": "ghcr.io/quenchworks/images/postgrest@sha256:d8f917421b9de7fa5525f57fc57ffc3ef49239e3dbd110bf49585fbe0a3b2bf2"
+        "image": "ghcr.io/quenchworks/images/postgrest@sha256:f79969f54b48169e0f089bca22365d9dc4952a801819f06542943c4cb5beee14"
       },
       {
         "name": "postgresql",
@@ -43688,11 +43751,11 @@
     "tier": "standard",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122401",
+    "chartVersion": "1.2.2026122800",
     "appVersion": "7.0.4",
     "description": "Redmine, the Ruby on Rails project management and issue tracker (issues, wikis, time tracking, Gantt, REST API), with the bundled PostgreSQL, attachments on a PVC, the schema migrated and default data loaded on first start, and a generated admin password. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/redmine",
-    "imageDigest": "sha256:5a60484b13567f4a64deb2d3fe956bea91635c4b481d3b03c4ff9855693d8d96",
+    "imageDigest": "sha256:6b244b35e2eaab575052e9b9847fcbdc056f2949cdb33bb9d81bb1ee8dfee7fb",
     "repositoryID": "731fd539-683f-4d0a-99a2-c5074c43ebd3",
     "port": 3000,
     "upstream": "https://www.redmine.org",
@@ -43701,7 +43764,7 @@
     "images": [
       {
         "name": "redmine",
-        "image": "ghcr.io/quenchworks/images/redmine@sha256:5a60484b13567f4a64deb2d3fe956bea91635c4b481d3b03c4ff9855693d8d96"
+        "image": "ghcr.io/quenchworks/images/redmine@sha256:6b244b35e2eaab575052e9b9847fcbdc056f2949cdb33bb9d81bb1ee8dfee7fb"
       },
       {
         "name": "postgresql",
@@ -52064,11 +52127,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026122400",
-    "appVersion": "2.1.8",
+    "chartVersion": "1.5.2026122700",
+    "appVersion": "2.1.10",
     "description": "tududi: tasks, projects, areas and notes with recurring tasks and a Telegram bot, on the bundled PostgreSQL. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/tududi",
-    "imageDigest": "sha256:d72b01718ab97a10d69ec61b21bde95393b8f0307b9555df45ba2394bec9f84b",
+    "imageDigest": "sha256:84d7b579ad1fc6095e49adbc7c306b56dc5447736bd33f0b6592d84484017f1d",
     "repositoryID": "076a585c-fe31-46cc-9a86-3822a5dc3d7d",
     "port": 3002,
     "upstream": "https://github.com/chrisvel/tududi",
@@ -52077,7 +52140,7 @@
     "images": [
       {
         "name": "tududi",
-        "image": "ghcr.io/quenchworks/images/tududi@sha256:d72b01718ab97a10d69ec61b21bde95393b8f0307b9555df45ba2394bec9f84b"
+        "image": "ghcr.io/quenchworks/images/tududi@sha256:84d7b579ad1fc6095e49adbc7c306b56dc5447736bd33f0b6592d84484017f1d"
       },
       {
         "name": "postgresql",
@@ -54109,7 +54172,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122401",
+    "chartVersion": "1.2.2026122700",
     "appVersion": "1.0.0",
     "description": "Metrics and logs on VictoriaMetrics: VictoriaMetrics scrapes the cluster, Vector sends every pod's log to VictoriaLogs, and Grafana has the dashboards. No operator, no CRDs. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "7c63d937-ffda-4fcb-8c9e-b6116116d038",
@@ -54129,7 +54192,7 @@
       },
       {
         "name": "victorialogs",
-        "image": "ghcr.io/quenchworks/images/victorialogs@sha256:bb33054d8254e9e98d7d517f07e576f9cced3125bbadaa4f3257f194feed4d5a"
+        "image": "ghcr.io/quenchworks/images/victorialogs@sha256:092aab765f1c2d435b2d6cffdc9678e3d6a48869961ef272978689df507fc657"
       },
       {
         "name": "grafana",
@@ -55657,11 +55720,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.13.2026122700",
-    "appVersion": "14.01",
+    "chartVersion": "1.14.2026122700",
+    "appVersion": "14.02",
     "description": "Wekan: open source kanban boards with swimlanes, checklists, labels, attachments and a REST API, on a bundled MongoDB or your own. Hardened by QuenchWorks: nonroot, read-only root, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/wekan",
-    "imageDigest": "sha256:ae9ba3c45255a45cbcfa8768a08b0caa9c1193e016c8ee1f86d8edf679f9864c",
+    "imageDigest": "sha256:eb3d6f0f308fed4e28434ceee265fa5e1f5526018d637c199f327e255221fd6c",
     "repositoryID": "06a0abf2-bf54-43f8-b424-354e5bd2ff4d",
     "port": 8080,
     "upstream": "https://github.com/wekan/wekan",
@@ -55670,7 +55733,7 @@
     "images": [
       {
         "name": "wekan",
-        "image": "ghcr.io/quenchworks/images/wekan@sha256:ae9ba3c45255a45cbcfa8768a08b0caa9c1193e016c8ee1f86d8edf679f9864c"
+        "image": "ghcr.io/quenchworks/images/wekan@sha256:eb3d6f0f308fed4e28434ceee265fa5e1f5526018d637c199f327e255221fd6c"
       },
       {
         "name": "mongodb",
@@ -56756,11 +56819,11 @@
     "tier": "standard",
     "license": "BSD-3-Clause",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122400",
-    "appVersion": "1.1.23",
+    "chartVersion": "1.3.2026122700",
+    "appVersion": "1.1.27",
     "description": "xyOps, a complete workflow-automation and server-monitoring system (job scheduler, monitors, alerting, ticketing) by the creator of Cronicle. Hardened by QuenchWorks as a minimal, nonroot, read-only-rootfs, CVE-gated image, cosign-signed and pinned by digest. Ships an embedded better-sqlite3 store, so it runs as a single-replica StatefulSet with a persistent data volume; no external database.",
     "imageRepository": "ghcr.io/quenchworks/images/xyops",
-    "imageDigest": "sha256:05a98b5616763b3267e06cd919c4797225cad5ed93dec846fedff294c16da489",
+    "imageDigest": "sha256:16f0ac601fbb40e2790765f65e9f7c1a277383f5d643c904548b675cdecee976",
     "repositoryID": "4d2b242e-e962-40b7-9d13-794f35b54dcc",
     "port": 5522,
     "upstream": "https://github.com/pixlcore/xyops",
@@ -56769,7 +56832,7 @@
     "images": [
       {
         "name": "xyops",
-        "image": "ghcr.io/quenchworks/images/xyops@sha256:05a98b5616763b3267e06cd919c4797225cad5ed93dec846fedff294c16da489"
+        "image": "ghcr.io/quenchworks/images/xyops@sha256:16f0ac601fbb40e2790765f65e9f7c1a277383f5d643c904548b675cdecee976"
       }
     ],
     "valuesKeys": [
@@ -57360,11 +57423,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.1.2026122401",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "7.3.1",
     "description": "Zammad helpdesk and ticketing system (email, chat, phone and social channels in one queue, with a knowledge base) on the QuenchWorks image: built from source, CVE-gated, cosign-signed and pinned by digest. Runs upstream's process split (init, rails server, websocket server, scheduler, nginx) with bundled PostgreSQL and Valkey.",
     "imageRepository": "ghcr.io/quenchworks/images/zammad",
-    "imageDigest": "sha256:f1fc7edc5d2538b7dd72b20e935614147c5e05a700e095592f91f7709d5d683d",
+    "imageDigest": "sha256:a746cfdb181a970b208e97d5978aa56cfb234d31489a1c542007568c49797a5a",
     "repositoryID": "08ede823-12ab-4801-bb71-1d8a913e2b3f",
     "port": 8080,
     "upstream": "https://zammad.org",
@@ -57373,7 +57436,7 @@
     "images": [
       {
         "name": "zammad",
-        "image": "ghcr.io/quenchworks/images/zammad@sha256:f1fc7edc5d2538b7dd72b20e935614147c5e05a700e095592f91f7709d5d683d"
+        "image": "ghcr.io/quenchworks/images/zammad@sha256:a746cfdb181a970b208e97d5978aa56cfb234d31489a1c542007568c49797a5a"
       },
       {
         "name": "postgresql",

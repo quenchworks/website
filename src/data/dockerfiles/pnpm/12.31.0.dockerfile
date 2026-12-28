@@ -1,12 +1,12 @@
 # Production dependencies only: the set the final image ships.
-FROM ghcr.io/quenchworks/images/pnpm:12.30.1 AS deps
+FROM ghcr.io/quenchworks/images/pnpm:12.31.0 AS deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 RUN ["pnpm", "install", "--prod", "--frozen-lockfile", "--ignore-scripts"]
 
 # Every dependency, then the build.
 # `pnpm run` needs a shell, which this image does not have, so call the tool's own script with node.
-FROM ghcr.io/quenchworks/images/pnpm:12.30.1 AS build
+FROM ghcr.io/quenchworks/images/pnpm:12.31.0 AS build
 WORKDIR /app
 # The base sets NODE_ENV=production, which would skip the dev dependencies.
 ENV NODE_ENV=development
