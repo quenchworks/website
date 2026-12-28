@@ -4,45 +4,182 @@
   "tag": "ghcr.io/quenchworks/images/dawarich:1.26.1",
   "digest": "sha256:9c2128c36d5da6f86d1f918261130abab34df5009b1498717694e394c8ddc4c9",
   "critical": 0,
-  "high": 0,
+  "high": 3,
   "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 3,
+  "fixable": 3,
+  "grade": "D",
+  "score": 55,
+  "cves": [
+    {
+      "id": "GHSA-6hw9-9f4r-6qjx",
+      "severity": "HIGH",
+      "pkg": "nokogiri",
+      "installed": "1.19.7",
+      "fixed": ">= 1.19.8",
+      "title": "Unbounded entity expansion on JRuby in `XML::Document.parse`",
+      "url": "https://github.com/advisories/GHSA-6hw9-9f4r-6qjx",
+      "desc": "### Summary\n\n`Nokogiri::XML::Document.parse` (and `Nokogiri::XML()`, which calls it) did\nnot limit the size of entity expansion on JRuby. A small document with\nnested internal entities could use enough CPU and memory to cause a denial\nof service. For example, a 14,158-byte document expanded to 200,000,000\ncharacters of text. The default parse options are affected.\n\nNokogiri 1.19.8 applies the amplification limit that libxml2 applies on\nCRuby, and reports the fatal error `Maximum entity amplification factor\nexceeded` when a document exceeds it.\n\nOnly the JRuby implementation is affected; CRuby is not affected.\n\n### Severity\n\nThe Nokogiri maintainers have evaluated this as high severity (CVSS 7.5,\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`). An attacker who can submit\nXML to an application that parses it with `Nokogiri::XML::Document.parse` on\nJRuby can exhaust CPU and memory.\n\n### Mitigation\n\nUpgrade to Nokogiri 1.19.8 or later.\n\nIf you cannot upgrade, reject untrusted documents tha…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-gqcm-cgjr-rj43",
+      "severity": "HIGH",
+      "pkg": "nokogiri",
+      "installed": "1.19.7",
+      "fixed": ">= 1.19.8",
+      "title": "Excessive memory use in `Nokogiri::HTML5` when parsing unclosed formatting elements",
+      "url": "https://github.com/advisories/GHSA-gqcm-cgjr-rj43",
+      "desc": "### Summary\n\nThe HTML5 parser clones unclosed formatting elements, such as `<b>` and\n`<font>`, with all their attributes, into later blocks, as the HTML standard\nrequires. The `max_tree_depth` and `max_attributes` limits do not bound the\ntotal size of these clones, so memory use could grow with the square of the\ninput size. For example, 8 kilobytes of HTML used 400 megabytes of memory.\nAn application that parses untrusted HTML with `Nokogiri::HTML5`, or with a\nlibrary that uses it, such as Loofah, `rails-html-sanitizer` or Sanitize,\ncould be made to run out of memory.\n\nNokogiri 1.19.8 raises `ArgumentError` when the clones use more than 32 MiB\nplus 128 bytes for each byte of input. Setting `max_tree_depth: -1` removes\nthis limit as well as the tree depth limit.\n\nOnly the CRuby implementation is affected; JRuby is not affected. JRuby does\nnot implement `Nokogiri::HTML5`.\n\n### Severity\n\nThe Nokogiri maintainers have evaluated this as high severity (CVSS 7.5,\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "GHSA-m2m9-x8hc-cr69",
+      "severity": "HIGH",
+      "pkg": "nokogiri",
+      "installed": "1.19.7",
+      "fixed": ">= 1.19.8",
+      "title": "Unbounded entity expansion on JRuby in `XML::SAX::Parser`, `XML::SAX::PushParser` and `XML::Reader`",
+      "url": "https://github.com/advisories/GHSA-m2m9-x8hc-cr69",
+      "desc": "### Summary\n\nOn JRuby, `XML::SAX::Parser`, `XML::SAX::PushParser` and `XML::Reader` did\nnot limit the expansion of entities defined in a document's internal DTD\n(\"billion laughs\"). An application that parses untrusted XML with any of\nthese classes could be made to use excessive CPU time and memory.\n\nNokogiri 1.19.8 applies the same expansion limit that libxml2 applies on\nCRuby, and reports the error `Maximum entity amplification factor exceeded`\nfor a document that exceeds it.\n\nOnly the JRuby implementation is affected; CRuby is not affected.\n\n### Severity\n\nThe Nokogiri maintainers have evaluated this as high severity (CVSS 7.5,\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`). An attacker who can submit\nXML to an application that parses it with one of these classes on JRuby can\nexhaust CPU and memory with a small document.\n\n### Mitigation\n\nUpgrade to Nokogiri 1.19.8 or later.\n\nIf you cannot upgrade, reject untrusted documents that contain a document\ntype declaration (`<!DOCTYPE`) befor…",
+      "cvss": null,
+      "modified": null,
+      "targets": [
+        "Ruby"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "1.26.1",
       "tag": "ghcr.io/quenchworks/images/dawarich:1.26.1",
       "digest": "sha256:9c2128c36d5da6f86d1f918261130abab34df5009b1498717694e394c8ddc4c9",
       "critical": 0,
-      "high": 0,
+      "high": 3,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 3,
+      "fixable": 3,
+      "grade": "D",
+      "score": 55,
+      "cves": [
+        {
+          "id": "GHSA-6hw9-9f4r-6qjx",
+          "severity": "HIGH",
+          "pkg": "nokogiri",
+          "installed": "1.19.7",
+          "fixed": ">= 1.19.8",
+          "title": "Unbounded entity expansion on JRuby in `XML::Document.parse`",
+          "url": "https://github.com/advisories/GHSA-6hw9-9f4r-6qjx",
+          "desc": "### Summary\n\n`Nokogiri::XML::Document.parse` (and `Nokogiri::XML()`, which calls it) did\nnot limit the size of entity expansion on JRuby. A small document with\nnested internal entities could use enough CPU and memory to cause a denial\nof service. For example, a 14,158-byte document expanded to 200,000,000\ncharacters of text. The default parse options are affected.\n\nNokogiri 1.19.8 applies the amplification limit that libxml2 applies on\nCRuby, and reports the fatal error `Maximum entity amplification factor\nexceeded` when a document exceeds it.\n\nOnly the JRuby implementation is affected; CRuby is not affected.\n\n### Severity\n\nThe Nokogiri maintainers have evaluated this as high severity (CVSS 7.5,\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`). An attacker who can submit\nXML to an application that parses it with `Nokogiri::XML::Document.parse` on\nJRuby can exhaust CPU and memory.\n\n### Mitigation\n\nUpgrade to Nokogiri 1.19.8 or later.\n\nIf you cannot upgrade, reject untrusted documents tha…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-gqcm-cgjr-rj43",
+          "severity": "HIGH",
+          "pkg": "nokogiri",
+          "installed": "1.19.7",
+          "fixed": ">= 1.19.8",
+          "title": "Excessive memory use in `Nokogiri::HTML5` when parsing unclosed formatting elements",
+          "url": "https://github.com/advisories/GHSA-gqcm-cgjr-rj43",
+          "desc": "### Summary\n\nThe HTML5 parser clones unclosed formatting elements, such as `<b>` and\n`<font>`, with all their attributes, into later blocks, as the HTML standard\nrequires. The `max_tree_depth` and `max_attributes` limits do not bound the\ntotal size of these clones, so memory use could grow with the square of the\ninput size. For example, 8 kilobytes of HTML used 400 megabytes of memory.\nAn application that parses untrusted HTML with `Nokogiri::HTML5`, or with a\nlibrary that uses it, such as Loofah, `rails-html-sanitizer` or Sanitize,\ncould be made to run out of memory.\n\nNokogiri 1.19.8 raises `ArgumentError` when the clones use more than 32 MiB\nplus 128 bytes for each byte of input. Setting `max_tree_depth: -1` removes\nthis limit as well as the tree depth limit.\n\nOnly the CRuby implementation is affected; JRuby is not affected. JRuby does\nnot implement `Nokogiri::HTML5`.\n\n### Severity\n\nThe Nokogiri maintainers have evaluated this as high severity (CVSS 7.5,\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-m2m9-x8hc-cr69",
+          "severity": "HIGH",
+          "pkg": "nokogiri",
+          "installed": "1.19.7",
+          "fixed": ">= 1.19.8",
+          "title": "Unbounded entity expansion on JRuby in `XML::SAX::Parser`, `XML::SAX::PushParser` and `XML::Reader`",
+          "url": "https://github.com/advisories/GHSA-m2m9-x8hc-cr69",
+          "desc": "### Summary\n\nOn JRuby, `XML::SAX::Parser`, `XML::SAX::PushParser` and `XML::Reader` did\nnot limit the expansion of entities defined in a document's internal DTD\n(\"billion laughs\"). An application that parses untrusted XML with any of\nthese classes could be made to use excessive CPU time and memory.\n\nNokogiri 1.19.8 applies the same expansion limit that libxml2 applies on\nCRuby, and reports the error `Maximum entity amplification factor exceeded`\nfor a document that exceeds it.\n\nOnly the JRuby implementation is affected; CRuby is not affected.\n\n### Severity\n\nThe Nokogiri maintainers have evaluated this as high severity (CVSS 7.5,\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`). An attacker who can submit\nXML to an application that parses it with one of these classes on JRuby can\nexhaust CPU and memory with a small document.\n\n### Mitigation\n\nUpgrade to Nokogiri 1.19.8 or later.\n\nIf you cannot upgrade, reject untrusted documents that contain a document\ntype declaration (`<!DOCTYPE`) befor…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        }
+      ]
     },
     {
       "version": "1.25.0",
       "tag": "ghcr.io/quenchworks/images/dawarich:1.25.0",
       "digest": "sha256:2f4a83b90760accd942a2c292032cf50bcd3791e0ef55c5ca421078288f20e0f",
       "critical": 0,
-      "high": 0,
+      "high": 3,
       "medium": 0,
       "low": 0,
       "unknown": 5,
-      "total": 5,
-      "fixable": 5,
-      "grade": "A",
-      "score": 65,
+      "total": 8,
+      "fixable": 8,
+      "grade": "D",
+      "score": 20,
       "cves": [
+        {
+          "id": "GHSA-6hw9-9f4r-6qjx",
+          "severity": "HIGH",
+          "pkg": "nokogiri",
+          "installed": "1.19.7",
+          "fixed": ">= 1.19.8",
+          "title": "Unbounded entity expansion on JRuby in `XML::Document.parse`",
+          "url": "https://github.com/advisories/GHSA-6hw9-9f4r-6qjx",
+          "desc": "### Summary\n\n`Nokogiri::XML::Document.parse` (and `Nokogiri::XML()`, which calls it) did\nnot limit the size of entity expansion on JRuby. A small document with\nnested internal entities could use enough CPU and memory to cause a denial\nof service. For example, a 14,158-byte document expanded to 200,000,000\ncharacters of text. The default parse options are affected.\n\nNokogiri 1.19.8 applies the amplification limit that libxml2 applies on\nCRuby, and reports the fatal error `Maximum entity amplification factor\nexceeded` when a document exceeds it.\n\nOnly the JRuby implementation is affected; CRuby is not affected.\n\n### Severity\n\nThe Nokogiri maintainers have evaluated this as high severity (CVSS 7.5,\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`). An attacker who can submit\nXML to an application that parses it with `Nokogiri::XML::Document.parse` on\nJRuby can exhaust CPU and memory.\n\n### Mitigation\n\nUpgrade to Nokogiri 1.19.8 or later.\n\nIf you cannot upgrade, reject untrusted documents tha…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-gqcm-cgjr-rj43",
+          "severity": "HIGH",
+          "pkg": "nokogiri",
+          "installed": "1.19.7",
+          "fixed": ">= 1.19.8",
+          "title": "Excessive memory use in `Nokogiri::HTML5` when parsing unclosed formatting elements",
+          "url": "https://github.com/advisories/GHSA-gqcm-cgjr-rj43",
+          "desc": "### Summary\n\nThe HTML5 parser clones unclosed formatting elements, such as `<b>` and\n`<font>`, with all their attributes, into later blocks, as the HTML standard\nrequires. The `max_tree_depth` and `max_attributes` limits do not bound the\ntotal size of these clones, so memory use could grow with the square of the\ninput size. For example, 8 kilobytes of HTML used 400 megabytes of memory.\nAn application that parses untrusted HTML with `Nokogiri::HTML5`, or with a\nlibrary that uses it, such as Loofah, `rails-html-sanitizer` or Sanitize,\ncould be made to run out of memory.\n\nNokogiri 1.19.8 raises `ArgumentError` when the clones use more than 32 MiB\nplus 128 bytes for each byte of input. Setting `max_tree_depth: -1` removes\nthis limit as well as the tree depth limit.\n\nOnly the CRuby implementation is affected; JRuby is not affected. JRuby does\nnot implement `Nokogiri::HTML5`.\n\n### Severity\n\nThe Nokogiri maintainers have evaluated this as high severity (CVSS 7.5,\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "GHSA-m2m9-x8hc-cr69",
+          "severity": "HIGH",
+          "pkg": "nokogiri",
+          "installed": "1.19.7",
+          "fixed": ">= 1.19.8",
+          "title": "Unbounded entity expansion on JRuby in `XML::SAX::Parser`, `XML::SAX::PushParser` and `XML::Reader`",
+          "url": "https://github.com/advisories/GHSA-m2m9-x8hc-cr69",
+          "desc": "### Summary\n\nOn JRuby, `XML::SAX::Parser`, `XML::SAX::PushParser` and `XML::Reader` did\nnot limit the expansion of entities defined in a document's internal DTD\n(\"billion laughs\"). An application that parses untrusted XML with any of\nthese classes could be made to use excessive CPU time and memory.\n\nNokogiri 1.19.8 applies the same expansion limit that libxml2 applies on\nCRuby, and reports the error `Maximum entity amplification factor exceeded`\nfor a document that exceeds it.\n\nOnly the JRuby implementation is affected; CRuby is not affected.\n\n### Severity\n\nThe Nokogiri maintainers have evaluated this as high severity (CVSS 7.5,\n`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`). An attacker who can submit\nXML to an application that parses it with one of these classes on JRuby can\nexhaust CPU and memory with a small document.\n\n### Mitigation\n\nUpgrade to Nokogiri 1.19.8 or later.\n\nIf you cannot upgrade, reject untrusted documents that contain a document\ntype declaration (`<!DOCTYPE`) befor…",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "Ruby"
+          ]
+        },
         {
           "id": "GHSA-7q89-p6pc-544r",
           "severity": "UNKNOWN",
