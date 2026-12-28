@@ -11829,6 +11829,75 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "document-stack",
+    "name": "Document Stack",
+    "category": "Stacks",
+    "summary": "A paperless office with single sign-on, connected after one install: Paperless-ngx reads, sorts and finds your scanned documents, and people sign in with the accounts of a Keycloak that comes along.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122800",
+    "appVersion": "1.0.0",
+    "description": "A paperless office with single sign-on, connected after one install: Paperless-ngx reads, sorts and finds your scanned documents, and people sign in with the accounts of a Keycloak that comes along. A group in Keycloak decides who is an admin. QuenchWorks images: built from source, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "05a582cd-20f5-4f24-84ac-1bc7bd2195ed",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/document-stack",
+    "stack": true,
+    "ahCategory": "skip-prediction",
+    "components": [
+      "paperless-ngx",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "paperless-ngx",
+        "image": "ghcr.io/quenchworks/images/paperless-ngx@sha256:ff58abb94642011bb8b9e731b9b27617ed7a9682a6346c56fa9475cd0ca46993"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:239e438a232c7b529b4860789bc236ec445f4f8180d6fc9ba66e2c71734f6b65"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      },
+      {
+        "name": "valkey",
+        "image": "ghcr.io/quenchworks/images/valkey@sha256:f02795f25a4a4968b4d01a4673000d3478ebb5321f278152f41a385c8e2b3f9c"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/paperless-ngx/paperless-ngx",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.documents",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "paperless-ngx",
+      "paperless-ngx.extraEnvVarsCM",
+      "paperless-ngx.extraEnvVarsSecret",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
+  },
+  {
     "slug": "documentdb",
     "name": "DocumentDB",
     "category": "Document",
@@ -34771,7 +34840,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122400",
+    "chartVersion": "1.0.2026122800",
     "appVersion": "1.0.0",
     "description": "Newsletters from your own server: listmonk for lists and campaigns, Stalwart to send the mail, and PostgreSQL. Set your domain and they are connected. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "61632e2a-112e-4ecd-bbfd-d9c8d3013500",
@@ -34790,7 +34859,7 @@
       },
       {
         "name": "stalwart",
-        "image": "ghcr.io/quenchworks/images/stalwart@sha256:efe6c60a0e42bd26b40f5961ccd88562cc534c208020c9135669c0601fd5c05e"
+        "image": "ghcr.io/quenchworks/images/stalwart@sha256:d17b8c51d6c0114e35cafd30b0f60344ac6e4b7ae11e8f0a8116804b9e5e1b42"
       },
       {
         "name": "postgresql",
@@ -38592,11 +38661,11 @@
     "tier": "standard",
     "license": "GPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.7.2026122800",
+    "chartVersion": "1.8.2026122800",
     "appVersion": "3.6.3",
     "description": "Paperless-ngx: scan, OCR, index and archive your documents, on the bundled PostgreSQL and Valkey. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/paperless-ngx",
-    "imageDigest": "sha256:364695ed5c5dabc362879a513e5afeba808fd999223665331e1c212d7cb67a05",
+    "imageDigest": "sha256:ff58abb94642011bb8b9e731b9b27617ed7a9682a6346c56fa9475cd0ca46993",
     "repositoryID": "5216e248-c0d3-4d40-b922-2a3ea79d9809",
     "port": 8000,
     "upstream": "https://github.com/paperless-ngx/paperless-ngx",
@@ -38605,7 +38674,7 @@
     "images": [
       {
         "name": "paperless-ngx",
-        "image": "ghcr.io/quenchworks/images/paperless-ngx@sha256:364695ed5c5dabc362879a513e5afeba808fd999223665331e1c212d7cb67a05"
+        "image": "ghcr.io/quenchworks/images/paperless-ngx@sha256:ff58abb94642011bb8b9e731b9b27617ed7a9682a6346c56fa9475cd0ca46993"
       },
       {
         "name": "postgresql",
@@ -38822,6 +38891,74 @@
     ],
     "runsAs": 1001,
     "readOnlyRoot": true
+  },
+  {
+    "slug": "password-stack",
+    "name": "Password Stack",
+    "category": "Stacks",
+    "summary": "A password manager with single sign-on, connected after one install: Vaultwarden for the Bitwarden apps, and people sign in with the accounts of a Keycloak that comes along.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122800",
+    "appVersion": "1.0.0",
+    "description": "A password manager with single sign-on, connected after one install: Vaultwarden for the Bitwarden apps, and people sign in with the accounts of a Keycloak that comes along. Nobody without such an account gets a vault, and an account that you switch off loses its access. QuenchWorks images: built from source, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "c66a5343-1139-4708-af99-0d2ac04f257e",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/password-stack",
+    "stack": true,
+    "ahCategory": "skip-prediction",
+    "components": [
+      "vaultwarden",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:239e438a232c7b529b4860789bc236ec445f4f8180d6fc9ba66e2c71734f6b65"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      },
+      {
+        "name": "vaultwarden",
+        "image": "ghcr.io/quenchworks/images/vaultwarden@sha256:abc35010578e923c1d096299b725b4f0b86f48a8e390eb16d0bf3d3656a0ed8d"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/dani-garcia/vaultwarden",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.passwords",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "vaultwarden",
+      "vaultwarden.settings",
+      "vaultwarden.extraEnvVarsCM",
+      "vaultwarden.extraEnvVarsSecret",
+      "vaultwarden.extraVolumes",
+      "vaultwarden.extraVolumeMounts",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
   },
   {
     "slug": "penpot",
@@ -56300,11 +56437,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.15.2026122801",
-    "appVersion": "14.06",
+    "chartVersion": "1.16.2026122800",
+    "appVersion": "14.07",
     "description": "Wekan: open source kanban boards with swimlanes, checklists, labels, attachments and a REST API, on a bundled MongoDB or your own. Hardened by QuenchWorks: nonroot, read-only root, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/wekan",
-    "imageDigest": "sha256:671d65bd0b6df68275b2427f9307021032c715fd7d1f12a6572b53decd709fc9",
+    "imageDigest": "sha256:b0f4d4dc220d079c679b7e3f25b860c776b8fd7a6dc62210864d2e75ebc0c6c8",
     "repositoryID": "06a0abf2-bf54-43f8-b424-354e5bd2ff4d",
     "port": 8080,
     "upstream": "https://github.com/wekan/wekan",
@@ -56313,7 +56450,7 @@
     "images": [
       {
         "name": "wekan",
-        "image": "ghcr.io/quenchworks/images/wekan@sha256:671d65bd0b6df68275b2427f9307021032c715fd7d1f12a6572b53decd709fc9"
+        "image": "ghcr.io/quenchworks/images/wekan@sha256:b0f4d4dc220d079c679b7e3f25b860c776b8fd7a6dc62210864d2e75ebc0c6c8"
       },
       {
         "name": "mongodb",
