@@ -10,5 +10,6 @@ issue: https://github.com/quenchworks/charts/issues/159
 - **Gotify: change it yourself.** The chart cannot replace the password of an existing install. If you still sign in with `admin` / `admin`, change it in Gotify today.
 - **QuestDB 2.0 asks for a login.** Before, everybody who could reach it could read and write. Give your clients the user and password from the Secret, or set `auth.enabled=false`.
 - **Dex 2.0 has no example user any more.** If you signed in with it, add your own user or connector first.
-- **Bundled databases get their own password too,** in new installs of Fider, Gitea, Harbor, Keycloak, Miniflux, PostgREST, Rundeck, Temporal and Tyk. An upgrade keeps the password that your database has.
+- **Bundled databases get their own password too,** in new installs of Coolify, Fider, Gitea, Harbor, Keycloak, Miniflux, PgBouncer, Pgpool-II, PostgREST, Rundeck, Temporal and Tyk. An upgrade keeps the password that your database has.
+- **ProxySQL** generates the password of its monitor account. Create that account on your backends with it.
 - **Temporal and Harbor:** a database or cache password is no longer in a ConfigMap, where more people can read it than in a Secret.
