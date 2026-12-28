@@ -190,6 +190,7 @@ export default {
     "secrets-health-stack": "اعرف متى تتوقف مزامنة أحد الأسرار قبل أن يتعطل التطبيق بكلمة مرور قديمة: أسرار لا تتزامن، ومخزن يتعذر استخدامه، وأسرار مختومة لا تُفتح، ومتحكم متوقف. لا تقرأ الحزمة أي Secret. تأتي ومعها Prometheus وAlertmanager ولوحة Grafana.",
     "design-stack": "Penpot بتسجيل دخول موحّد: صمّم وأنشئ نماذج أولية في المتصفح، وادخل بحسابات Keycloak المرفق. لا يدخل من ليس له حساب. مع PostgreSQL وValkey.",
     "password-stack": "Vaultwarden بتسجيل دخول موحّد: مدير كلمات مرور لتطبيقات Bitwarden، وتدخل بحسابات Keycloak المرفق. لا خزنة لمن ليس له حساب، ومن توقف حسابه تنتهي جلسته. مع PostgreSQL.",
+    "wiki-stack": "ويكي لفريقك بتسجيل دخول موحّد: BookStack للكتب والصفحات، وتدخل بحسابات Keycloak المرفق. المجموعات في Keycloak تحدد من يقرأ ومن يكتب ومن يدير. مع MariaDB وPostgreSQL.",
     "photo-stack": "Immich بتسجيل دخول موحّد: صورك ومقاطعك مع نسخ احتياطي من هاتفك، وتدخل بحسابات Keycloak المرفق. لا يستطيع أحد أخذ حساب المدير قبلك. مع PostgreSQL وValkey.",
     "document-stack": "Paperless-ngx بتسجيل دخول موحّد: يقرأ مستنداتك الممسوحة ضوئيًا ويرتبها ويجدها، وتدخل بحسابات Keycloak المرفق. تحدّد مجموعة في Keycloak من هو المدير. مع PostgreSQL وValkey.",
     "helpdesk-stack": "مكتب دعم بتسجيل دخول موحّد: Zammad للتذاكر وKeycloak للحسابات، متصلان بعد تثبيت واحد. حساب المدير موجود قبل أن تُفتح الصفحة. مع PostgreSQL وValkey.",
