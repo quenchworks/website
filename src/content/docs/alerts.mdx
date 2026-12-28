@@ -28,7 +28,7 @@ Kubernetes restarts broken Pods and says nothing. Each of these stacks watches o
 | messages wait and nobody reads them | [queue-health-stack](/charts/queue-health-stack) |
 | a service fails more often than you promised | [slo-stack](/charts/slo-stack) |
 
-No idea where to start? Take `workload-stack`, `volume-stack` and `backup-health-stack`. They need no settings, and what they find is what hurts most.
+**No idea where to start? Take [cluster-health-stack](/charts/cluster-health-stack).** It has the alerts of six of these stacks in one chart: workload, cronjob, scaling-health, volume, node-health and api-health. It needs no settings and less than a fifth of the memory of all six. Add `backup-health-stack` if you make backups.
 
 The database, queue and monitoring-health stacks need a list of your servers, and `slo-stack` a list of your objectives. The others find everything by themselves. For metrics, logs and traces of all kinds, look at [observability-stack](/charts/observability-stack) and [lgtm-stack](/charts/lgtm-stack).
 

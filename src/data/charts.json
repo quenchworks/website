@@ -1569,7 +1569,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.5.2026122500",
+    "chartVersion": "1.5.2026122801",
     "appVersion": "3.5.400",
     "description": "Application security in one install: DefectDojo as the place findings land and get tracked, Dependency-Track analysing SBOMs, and ZAP as a scanner driven over its API. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "04772690-3e1a-49e0-a194-04758363e76c",
@@ -1597,7 +1597,7 @@
       },
       {
         "name": "dependency-track",
-        "image": "ghcr.io/quenchworks/images/dependency-track@sha256:d106ddd672aad5d5f5c03cdd3121f332a0e54d7b5dc8e9daa0b47d36f491df01"
+        "image": "ghcr.io/quenchworks/images/dependency-track@sha256:e05fb9142b4773ac168bc97c0fb6bf1beae695bb8c883d59f5c18ee4001a0460"
       },
       {
         "name": "dependency-track-frontend",
@@ -4486,11 +4486,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026122400",
+    "chartVersion": "1.4.2026122800",
     "appVersion": "26.12.1",
     "description": "BookStack: a wiki and documentation platform (shelves, books, chapters, pages) with WYSIWYG and Markdown editors and a REST API, on MariaDB. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/bookstack",
-    "imageDigest": "sha256:2f511a3fa416a9273a8c241d067d22bb303bbb9b80432c05659b3e1f066478af",
+    "imageDigest": "sha256:d89b2ab68a12031409fa2ee61ff988a9759ebeed143045f005cdc728f10d7d30",
     "repositoryID": "1a124566-7fba-4e6c-bb5e-29c04ac96fc6",
     "port": 8080,
     "upstream": "https://www.bookstackapp.com",
@@ -4499,7 +4499,7 @@
     "images": [
       {
         "name": "bookstack",
-        "image": "ghcr.io/quenchworks/images/bookstack@sha256:2f511a3fa416a9273a8c241d067d22bb303bbb9b80432c05659b3e1f066478af"
+        "image": "ghcr.io/quenchworks/images/bookstack@sha256:d89b2ab68a12031409fa2ee61ff988a9759ebeed143045f005cdc728f10d7d30"
       }
     ],
     "valuesKeys": [
@@ -7225,6 +7225,99 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "cluster-health-stack",
+    "name": "Cluster Health Stack",
+    "category": "Stacks",
+    "summary": "The most useful alerts for a Kubernetes cluster in one chart: apps that crash or do not start, CronJobs that fail or do not run, autoscalers and quotas at their limit, volumes and disks that fill up, nodes in trouble and a Kubernetes API that fails, with seven dashboards and one place to set who is told.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122800",
+    "appVersion": "1.0.0",
+    "description": "The most useful alerts for a Kubernetes cluster in one chart: apps that crash or do not start, CronJobs that fail or do not run, autoscalers and quotas at their limit, volumes and disks that fill up, nodes in trouble and a Kubernetes API that fails, with seven dashboards and one place to set who is told. It has the alerts of six of our stacks on one Prometheus, Alertmanager and Grafana. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
+    "repositoryID": "e44a58bd-767e-490b-846e-cfbda4a761a5",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/cluster-health-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "node-problem-detector",
+      "node-exporter",
+      "kube-state-metrics",
+      "prometheus",
+      "alertmanager",
+      "grafana"
+    ],
+    "images": [
+      {
+        "name": "node-problem-detector",
+        "image": "ghcr.io/quenchworks/images/node-problem-detector@sha256:faf54689faa267f3c4567322153766ec23293471e54d91ed8e67b7a82ca5e11e"
+      },
+      {
+        "name": "node-exporter",
+        "image": "ghcr.io/quenchworks/images/node-exporter@sha256:658c1ae609cff1a128f072b86379ccfb8ba009cf444cc7e7701be0a828727f67"
+      },
+      {
+        "name": "kube-state-metrics",
+        "image": "ghcr.io/quenchworks/images/kube-state-metrics@sha256:f0d83fc352bc87e4d014cedde820c195b4f521a8e57c83767bc10710302c1449"
+      },
+      {
+        "name": "prometheus",
+        "image": "ghcr.io/quenchworks/images/prometheus@sha256:04210e5e10f5c12f166cbea29f4c387c0ef0131bd37b9e0967e85a637736aa77"
+      },
+      {
+        "name": "alertmanager",
+        "image": "ghcr.io/quenchworks/images/alertmanager@sha256:2bc4ad228ec41902e2bd3d24e41b74fb84b952a61dec1ccadb736d357132980e"
+      },
+      {
+        "name": "grafana",
+        "image": "ghcr.io/quenchworks/images/grafana@sha256:5384813f1f6f98f9adff8a3728aa36226ad7f17774900f125a6997a1923e2230"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/kubernetes/node-problem-detector",
+      "https://github.com/prometheus/node_exporter",
+      "https://github.com/kubernetes/kube-state-metrics",
+      "https://github.com/prometheus/prometheus",
+      "https://github.com/prometheus/alertmanager",
+      "https://github.com/grafana/grafana"
+    ],
+    "valuesKeys": [
+      "alerts",
+      "alerts.workloads",
+      "alerts.cronjobs",
+      "alerts.scaling",
+      "alerts.volumes",
+      "alerts.nodes",
+      "alerts.api",
+      "ruleGroups",
+      "node-problem-detector",
+      "node-problem-detector.enabled",
+      "node-exporter",
+      "node-exporter.hostNetwork",
+      "node-exporter.hostPID",
+      "kube-state-metrics",
+      "kube-state-metrics.fullnameOverride",
+      "kube-state-metrics.extraArgs",
+      "kube-state-metrics.rbac",
+      "prometheus",
+      "prometheus.fullnameOverride",
+      "prometheus.config",
+      "prometheus.extraVolumes",
+      "prometheus.extraVolumeMounts",
+      "prometheus.persistence",
+      "alertmanager",
+      "alertmanager.fullnameOverride",
+      "alertmanager.alertmanagerConfig",
+      "grafana",
+      "grafana.enabled",
+      "grafana.datasources",
+      "grafana.persistence",
+      "grafana.extraVolumes",
+      "grafana.extraVolumeMounts"
+    ]
+  },
+  {
     "slug": "cluster-autoscaler",
     "name": "cluster-autoscaler",
     "category": "Coordination & mesh",
@@ -9541,11 +9634,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.9.2026122400",
-    "appVersion": "1.8.47",
+    "chartVersion": "1.10.2026122800",
+    "appVersion": "1.8.48",
     "description": "Cube, the semantic layer server: REST, GraphQL and a Postgres-protocol SQL API over your database, driven by a data model. Hardened by QuenchWorks: built from source (native addon with cargo auditable), nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/cube",
-    "imageDigest": "sha256:1166ae894610bd7365bda12680fbe46207d604bd63977ac87bbdeb270750e448",
+    "imageDigest": "sha256:1f80ee09496cb6a53017cd27d97f55d0a8b099d15ccc49ff89306f61dc70c3e2",
     "repositoryID": "510f0b84-9ec4-4327-9831-cb45934b81ce",
     "port": 4000,
     "upstream": "https://cube.dev",
@@ -9554,7 +9647,7 @@
     "images": [
       {
         "name": "cube",
-        "image": "ghcr.io/quenchworks/images/cube@sha256:1166ae894610bd7365bda12680fbe46207d604bd63977ac87bbdeb270750e448"
+        "image": "ghcr.io/quenchworks/images/cube@sha256:1f80ee09496cb6a53017cd27d97f55d0a8b099d15ccc49ff89306f61dc70c3e2"
       }
     ],
     "valuesKeys": [
@@ -10155,7 +10248,7 @@
     "tier": "standard",
     "license": "Apache-2.0 AND GPL-2.0 AND SSPL-1.0",
     "licenseClean": "caution",
-    "chartVersion": "1.7.2026122400",
+    "chartVersion": "1.7.2026122800",
     "appVersion": "1.10.0",
     "description": "Hardened DataHub metadata platform (GMS, React frontend and the SystemUpdate setup job) on CVE-gated nonroot images, with bundled MySQL, Kafka and Elasticsearch.",
     "imageRepository": "ghcr.io/quenchworks/images/datahub",
@@ -10167,11 +10260,11 @@
     "images": [
       {
         "name": "datahub-gms",
-        "image": "ghcr.io/quenchworks/images/datahub-gms@sha256:6315654ccc87147469d861e45f6c6529d0a6cf224a8bd13f20b321697b1bd61f"
+        "image": "ghcr.io/quenchworks/images/datahub-gms@sha256:83785808e7024b926b6989422848813175cec6ccb9312695a44611fa59201df3"
       },
       {
         "name": "datahub-frontend",
-        "image": "ghcr.io/quenchworks/images/datahub-frontend@sha256:5287663cec3dce50bbfde1818bba79f15acf4b2dee61c93805cbdd2d312f913c"
+        "image": "ghcr.io/quenchworks/images/datahub-frontend@sha256:ee646c508e1b9a6c4f81f7241f3c6c8d85b5feea4592c5ea990fa96177f23d4d"
       },
       {
         "name": "datahub-upgrade",
@@ -10665,11 +10758,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026122400",
+    "chartVersion": "1.4.2026122800",
     "appVersion": "5.2.3",
     "description": "OWASP Dependency-Track, the SBOM analysis platform: the API server, the web UI behind one address, and a bundled PostgreSQL. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/dependency-track",
-    "imageDigest": "sha256:d106ddd672aad5d5f5c03cdd3121f332a0e54d7b5dc8e9daa0b47d36f491df01",
+    "imageDigest": "sha256:e05fb9142b4773ac168bc97c0fb6bf1beae695bb8c883d59f5c18ee4001a0460",
     "repositoryID": "2a821fe5-0aac-4e50-8710-3672ae861a70",
     "port": 8080,
     "upstream": "https://dependencytrack.org",
@@ -10678,7 +10771,7 @@
     "images": [
       {
         "name": "dependency-track",
-        "image": "ghcr.io/quenchworks/images/dependency-track@sha256:d106ddd672aad5d5f5c03cdd3121f332a0e54d7b5dc8e9daa0b47d36f491df01"
+        "image": "ghcr.io/quenchworks/images/dependency-track@sha256:e05fb9142b4773ac168bc97c0fb6bf1beae695bb8c883d59f5c18ee4001a0460"
       },
       {
         "name": "dependency-track-frontend",
@@ -13194,11 +13287,11 @@
     "tier": "standard",
     "license": "BUSL-1.1",
     "licenseClean": "caution",
-    "chartVersion": "1.0.2026122400",
-    "appVersion": "6.3.3",
+    "chartVersion": "1.1.2026122800",
+    "appVersion": "6.3.4",
     "description": "EMQX, the massively scalable distributed MQTT broker for IoT, IIoT, and connected vehicles (MQTT 5.0 over TCP, TLS, and websockets, with a web dashboard). Hardened by QuenchWorks as a minimal, nonroot, read-only-rootfs, CVE-gated image, cosign-signed and pinned by digest. Runs as a StatefulSet with a persistent data volume. Licensed BSL 1.1 (single node free; clustering requires a commercial license).",
     "imageRepository": "ghcr.io/quenchworks/images/emqx",
-    "imageDigest": "sha256:1803e8ddc04cc245fbf6b4a50c39af62a228ea0d67f6da4669bf0b2e2dc7f22a",
+    "imageDigest": "sha256:8496e95487962e4b827cfb813f5ebafe1581e111ffcc5d89065490536fd91659",
     "repositoryID": "64f5a76a-7426-440d-9859-26d34d4d7473",
     "upstream": "https://www.emqx.io",
     "chartRef": "oci://ghcr.io/quenchworks/charts/emqx",
@@ -13206,7 +13299,7 @@
     "images": [
       {
         "name": "emqx",
-        "image": "ghcr.io/quenchworks/images/emqx@sha256:1803e8ddc04cc245fbf6b4a50c39af62a228ea0d67f6da4669bf0b2e2dc7f22a"
+        "image": "ghcr.io/quenchworks/images/emqx@sha256:8496e95487962e4b827cfb813f5ebafe1581e111ffcc5d89065490536fd91659"
       }
     ],
     "valuesKeys": [
@@ -13582,11 +13675,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026121400",
-    "appVersion": "2.19.1",
+    "chartVersion": "1.1.2026122800",
+    "appVersion": "2.19.2",
     "description": "Ergo: a modern IRC server with integrated NickServ and ChanServ, bouncer features, history and IRCv3, with a generated operator password and native TLS. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/ergo",
-    "imageDigest": "sha256:0604f0e30b626861081c096b1208a6e89a72fe81bb23b4fe619c69a5f2535f0d",
+    "imageDigest": "sha256:6007286a88f007c4a0128f9eddccce93c3abdf3d255bc24894e0361b266f98f6",
     "repositoryID": "b9749445-60de-4f96-8030-f7e83bed5e9d",
     "port": 6667,
     "upstream": "https://github.com/ergochat/ergo",
@@ -13595,7 +13688,7 @@
     "images": [
       {
         "name": "ergo",
-        "image": "ghcr.io/quenchworks/images/ergo@sha256:0604f0e30b626861081c096b1208a6e89a72fe81bb23b4fe619c69a5f2535f0d"
+        "image": "ghcr.io/quenchworks/images/ergo@sha256:6007286a88f007c4a0128f9eddccce93c3abdf3d255bc24894e0361b266f98f6"
       }
     ],
     "valuesKeys": [
@@ -15842,7 +15935,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122200",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "2.10.2",
     "description": "Flux, the CNCF GitOps toolkit: source, kustomize, helm and notification controllers with their CRDs, reconciling a cluster from Git, OCI and Helm repositories. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/flux",
@@ -15853,7 +15946,7 @@
     "images": [
       {
         "name": "flux-source-controller",
-        "image": "ghcr.io/quenchworks/images/flux-source-controller@sha256:f3a4459c4eca91dd883853bef06afabe03a205fd54b0d7f16d55993337700d5b"
+        "image": "ghcr.io/quenchworks/images/flux-source-controller@sha256:13adc0b6d43dccfd0f2c3f14cd9d44d3a7181830f80740cf9babec121c81b6c7"
       },
       {
         "name": "flux-kustomize-controller",
@@ -15861,7 +15954,7 @@
       },
       {
         "name": "flux-helm-controller",
-        "image": "ghcr.io/quenchworks/images/flux-helm-controller@sha256:52b6b268cf72d85bf13d190cb243edfc4d3017c9e54683f728a47b5d680cdfe6"
+        "image": "ghcr.io/quenchworks/images/flux-helm-controller@sha256:b9cdfbb159ec122c881dca03b716c36606a0d734c71af1f423ef4c3f0145678a"
       },
       {
         "name": "flux-notification-controller",
@@ -19376,7 +19469,7 @@
     "tier": "standard",
     "license": "SSPL-1.0",
     "licenseClean": "caution",
-    "chartVersion": "1.3.2026122400",
+    "chartVersion": "1.3.2026122801",
     "appVersion": "7.2.3",
     "description": "Hardened Graylog log management server on a CVE-gated nonroot image, with bundled MongoDB (config/metadata) and OpenSearch (log storage) backends. NOTE the SSPL-1.0 license (source-available, not OSI-approved).",
     "imageRepository": "ghcr.io/quenchworks/images/graylog",
@@ -19397,7 +19490,7 @@
       },
       {
         "name": "opensearch",
-        "image": "ghcr.io/quenchworks/images/opensearch@sha256:d02b515788e9ae67ec0293aaa979644accb7bc8e006e8c0f7de255c3dead751f"
+        "image": "ghcr.io/quenchworks/images/opensearch@sha256:885bd045156b58bf8bbfb4d668c16f2a1de3f34891c3dbbeaa5de9ea31555a24"
       }
     ],
     "valuesKeys": [
@@ -19607,11 +19700,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122200",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "4.8.1",
     "description": "Grocy: groceries and household management (stock and expiry, shopping lists, recipes, chores) with the first user generated at install, SQLite on a volume and native TLS. Hardened by QuenchWorks: nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/grocy",
-    "imageDigest": "sha256:1e20f342cd1d16043b3038c3b92a568cf3ccd43993d4dc610d86e3a3da2a86dd",
+    "imageDigest": "sha256:cda03c8a66695f5d3ea9f92fa9aae737a1ac844de508ef1453334f1d9dd223fb",
     "repositoryID": "71818f5a-1c90-4302-ae54-6b3745c7e55f",
     "port": 8080,
     "upstream": "https://github.com/grocy/grocy",
@@ -19620,7 +19713,7 @@
     "images": [
       {
         "name": "grocy",
-        "image": "ghcr.io/quenchworks/images/grocy@sha256:1e20f342cd1d16043b3038c3b92a568cf3ccd43993d4dc610d86e3a3da2a86dd"
+        "image": "ghcr.io/quenchworks/images/grocy@sha256:cda03c8a66695f5d3ea9f92fa9aae737a1ac844de508ef1453334f1d9dd223fb"
       }
     ],
     "valuesKeys": [
@@ -26460,11 +26553,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "0.26.0",
     "description": "Kroxylicious, a Kafka protocol proxy that sits between Kafka clients and brokers and runs filters (record encryption, schema validation, multi-tenancy). Hardened by QuenchWorks as a minimal, shell-free, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/kroxylicious",
-    "imageDigest": "sha256:9525c8b2ad600d90f92eaad6ff79875c0e604448eebc21170a543b0e7fac8ca7",
+    "imageDigest": "sha256:57f949a286a615e3a13a52327683f3c4a6626ca3a979b62d58f591045035caab",
     "repositoryID": "d17242fb-462f-40d7-900d-251cb9240653",
     "upstream": "https://kroxylicious.io",
     "chartRef": "oci://ghcr.io/quenchworks/charts/kroxylicious",
@@ -26472,7 +26565,7 @@
     "images": [
       {
         "name": "kroxylicious",
-        "image": "ghcr.io/quenchworks/images/kroxylicious@sha256:9525c8b2ad600d90f92eaad6ff79875c0e604448eebc21170a543b0e7fac8ca7"
+        "image": "ghcr.io/quenchworks/images/kroxylicious@sha256:57f949a286a615e3a13a52327683f3c4a6626ca3a979b62d58f591045035caab"
       },
       {
         "name": "busybox",
@@ -27310,11 +27403,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "3.0.1",
     "description": "Kuma service mesh control plane (kuma-cp). Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest. This chart runs a single standalone control plane with the in-memory store (no external DB, no CRDs) for demos and small universal-mode setups.",
     "imageRepository": "ghcr.io/quenchworks/images/kuma",
-    "imageDigest": "sha256:d9fad7780ce46172dbbbbf5020f331cc168429aa60009947fb8030df08c8d632",
+    "imageDigest": "sha256:9a721d0f5000b65e6ff88db77d528125b2a6807484c81f6ec9adf5776ee95ece",
     "repositoryID": "dcdb4012-6d7d-4688-a196-c6b78ae637a6",
     "upstream": "https://kuma.io",
     "chartRef": "oci://ghcr.io/quenchworks/charts/kuma",
@@ -27322,7 +27415,7 @@
     "images": [
       {
         "name": "kuma",
-        "image": "ghcr.io/quenchworks/images/kuma@sha256:d9fad7780ce46172dbbbbf5020f331cc168429aa60009947fb8030df08c8d632"
+        "image": "ghcr.io/quenchworks/images/kuma@sha256:9a721d0f5000b65e6ff88db77d528125b2a6807484c81f6ec9adf5776ee95ece"
       }
     ],
     "valuesKeys": [
@@ -27890,7 +27983,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.8.2026122500",
+    "chartVersion": "1.8.2026122801",
     "appVersion": "1.0.0",
     "description": "Hardened open lakehouse: Trino queries Apache Iceberg tables cataloged by Nessie and stored in SeaweedFS over S3, wired together with generated S3 keys and a bucket created at install. All QuenchWorks images are nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "1ee7f195-4485-4dc4-bfe7-991a1c23e4b9",
@@ -27906,7 +27999,7 @@
     "images": [
       {
         "name": "trino",
-        "image": "ghcr.io/quenchworks/images/trino@sha256:88298b1285b213e2ba9692652e04d4ab6aa7b52b9523dda86b3945fc72ed6a6f"
+        "image": "ghcr.io/quenchworks/images/trino@sha256:8293d6674f76ee3cada4ba931b03495792900093545a0d3d51efee1bbbf984af"
       },
       {
         "name": "nessie",
@@ -29489,7 +29582,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122300",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "1.13.1",
     "description": "Longhorn 1.13, replicated block storage for Kubernetes with snapshots, backups and ReadWriteMany volumes. Hardened by QuenchWorks: all 13 images built from source on Wolfi, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/longhorn-manager",
@@ -29525,7 +29618,7 @@
       },
       {
         "name": "support-bundle-kit",
-        "image": "ghcr.io/quenchworks/images/support-bundle-kit@sha256:cc7c2007b48e9fe1b350b69e44b81a41e73af348822b59028d73ac1f5a13eb82"
+        "image": "ghcr.io/quenchworks/images/support-bundle-kit@sha256:0709d43e6290ca2679267c01656dd43fece7a3a663f5323f81b3848f95998783"
       },
       {
         "name": "csi-attacher",
@@ -34459,7 +34552,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122301",
+    "chartVersion": "1.0.2026122800",
     "appVersion": "5.7.0",
     "description": "NeuVector container security: a controller, an enforcer on every node, a scanner and the web console, for runtime protection, network segmentation, admission control and vulnerability scanning. Hardened by QuenchWorks, images built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/neuvector",
@@ -34482,7 +34575,7 @@
       },
       {
         "name": "neuvector-scanner",
-        "image": "ghcr.io/quenchworks/images/neuvector-scanner@sha256:b86be320c33d42c6329d28dd912f390a022955f6d37ebe2cccc78fac016e9e67"
+        "image": "ghcr.io/quenchworks/images/neuvector-scanner@sha256:c7c8c2f1e22252b4aaea875fb80b8b95188183c7356682812901114954b9bea0"
       }
     ],
     "valuesKeys": [
@@ -34587,11 +34680,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.3.2026122400",
+    "chartVersion": "1.4.2026122800",
     "appVersion": "35.0.4",
     "description": "Hardened Nextcloud (self-hosted content collaboration / file-sync platform) on a CVE-gated nonroot php-fpm + nginx image, with a bundled MariaDB backend.",
     "imageRepository": "ghcr.io/quenchworks/images/nextcloud",
-    "imageDigest": "sha256:e80f5015fac8183adfb68244344e03a04ef05ca5690daa2ea149a67ed8cbd2e6",
+    "imageDigest": "sha256:a8dbd6b2d3e408dc956b28e6258baf84ed76430b739628dc447a8d14fe2cfe1e",
     "repositoryID": "33b3c589-42d5-4619-9f11-be2aa944d2a0",
     "port": 8080,
     "upstream": "https://nextcloud.com",
@@ -34600,7 +34693,7 @@
     "images": [
       {
         "name": "nextcloud",
-        "image": "ghcr.io/quenchworks/images/nextcloud@sha256:e80f5015fac8183adfb68244344e03a04ef05ca5690daa2ea149a67ed8cbd2e6"
+        "image": "ghcr.io/quenchworks/images/nextcloud@sha256:a8dbd6b2d3e408dc956b28e6258baf84ed76430b739628dc447a8d14fe2cfe1e"
       },
       {
         "name": "mariadb",
@@ -36036,11 +36129,11 @@
     "tier": "standard",
     "license": "LGPL-3.0",
     "licenseClean": "clean",
-    "chartVersion": "1.17.2026122800",
-    "appVersion": "19.0.20261227",
+    "chartVersion": "1.18.2026122800",
+    "appVersion": "19.0.20261228",
     "description": "Odoo Community Edition, the Python ERP and business apps suite (CRM, sales, inventory, accounting, website), with the bundled PostgreSQL, the filestore on a PVC, the base module installed on first start and a generated admin password. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/odoo",
-    "imageDigest": "sha256:3a69d4281cf2f4754ed69d02d1422d0733c590b6a58e74271c85908ff09958bd",
+    "imageDigest": "sha256:9a03bf9a7d5c8b152c074c6b99d8bb6b6738ed95adcca2648ba087713f48db7f",
     "repositoryID": "990522b0-2649-4f53-9c07-2914b719546e",
     "port": 8069,
     "upstream": "https://www.odoo.com",
@@ -36049,7 +36142,7 @@
     "images": [
       {
         "name": "odoo",
-        "image": "ghcr.io/quenchworks/images/odoo@sha256:3a69d4281cf2f4754ed69d02d1422d0733c590b6a58e74271c85908ff09958bd"
+        "image": "ghcr.io/quenchworks/images/odoo@sha256:9a03bf9a7d5c8b152c074c6b99d8bb6b6738ed95adcca2648ba087713f48db7f"
       },
       {
         "name": "postgresql",
@@ -37193,11 +37286,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122400",
+    "chartVersion": "1.0.2026122800",
     "appVersion": "3.10.1",
     "description": "Search and analytics suite with a Kibana-style dashboards UI. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/opensearch",
-    "imageDigest": "sha256:d02b515788e9ae67ec0293aaa979644accb7bc8e006e8c0f7de255c3dead751f",
+    "imageDigest": "sha256:885bd045156b58bf8bbfb4d668c16f2a1de3f34891c3dbbeaa5de9ea31555a24",
     "repositoryID": "19bdd691-33a2-4882-8662-4871a10038fe",
     "upstream": "https://github.com/opensearch-project/OpenSearch",
     "chartRef": "oci://ghcr.io/quenchworks/charts/opensearch",
@@ -37205,7 +37298,7 @@
     "images": [
       {
         "name": "opensearch",
-        "image": "ghcr.io/quenchworks/images/opensearch@sha256:d02b515788e9ae67ec0293aaa979644accb7bc8e006e8c0f7de255c3dead751f"
+        "image": "ghcr.io/quenchworks/images/opensearch@sha256:885bd045156b58bf8bbfb4d668c16f2a1de3f34891c3dbbeaa5de9ea31555a24"
       },
       {
         "name": "nginx",
@@ -45705,7 +45798,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122402",
+    "chartVersion": "1.2.2026122801",
     "appVersion": "3.8.0",
     "description": "Hardened search with a UI in one install: OpenSearch (search and analytics engine, HA cluster or one node) + OpenSearch Dashboards (Discover, dashboards, visualizations, Dev Tools) wired to it. Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "92338b64-c108-44d5-b0a3-74b8467f341f",
@@ -45720,7 +45813,7 @@
     "images": [
       {
         "name": "opensearch",
-        "image": "ghcr.io/quenchworks/images/opensearch@sha256:d02b515788e9ae67ec0293aaa979644accb7bc8e006e8c0f7de255c3dead751f"
+        "image": "ghcr.io/quenchworks/images/opensearch@sha256:885bd045156b58bf8bbfb4d668c16f2a1de3f34891c3dbbeaa5de9ea31555a24"
       },
       {
         "name": "opensearch-dashboards",
@@ -47030,7 +47123,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122401",
+    "chartVersion": "1.1.2026122801",
     "appVersion": "11.1.0",
     "description": "Hardened Apache SkyWalking OAP (Observability Analysis Platform) backend, APM metrics/traces/logs collector, on a CVE-gated nonroot image, with an optional bundled OpenSearch storage backend.",
     "imageRepository": "ghcr.io/quenchworks/images/skywalking",
@@ -47046,7 +47139,7 @@
       },
       {
         "name": "opensearch",
-        "image": "ghcr.io/quenchworks/images/opensearch@sha256:d02b515788e9ae67ec0293aaa979644accb7bc8e006e8c0f7de255c3dead751f"
+        "image": "ghcr.io/quenchworks/images/opensearch@sha256:885bd045156b58bf8bbfb4d668c16f2a1de3f34891c3dbbeaa5de9ea31555a24"
       }
     ],
     "valuesKeys": [
@@ -51878,11 +51971,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122300",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "484",
     "description": "Trino, the distributed SQL query engine for federated analytics, as a coordinator plus workers. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/trino",
-    "imageDigest": "sha256:88298b1285b213e2ba9692652e04d4ab6aa7b52b9523dda86b3945fc72ed6a6f",
+    "imageDigest": "sha256:8293d6674f76ee3cada4ba931b03495792900093545a0d3d51efee1bbbf984af",
     "repositoryID": "edaa77e1-dd88-40ff-b082-f6e7de4010ca",
     "port": 8080,
     "upstream": "https://github.com/trinodb/trino",
@@ -51891,7 +51984,7 @@
     "images": [
       {
         "name": "trino",
-        "image": "ghcr.io/quenchworks/images/trino@sha256:88298b1285b213e2ba9692652e04d4ab6aa7b52b9523dda86b3945fc72ed6a6f"
+        "image": "ghcr.io/quenchworks/images/trino@sha256:8293d6674f76ee3cada4ba931b03495792900093545a0d3d51efee1bbbf984af"
       }
     ],
     "valuesKeys": [
@@ -54034,11 +54127,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122000",
-    "appVersion": "7.2.0",
+    "chartVersion": "1.1.2026122800",
+    "appVersion": "7.2.1",
     "description": "Verdaccio: a private npm registry and caching proxy for npmjs, with users from an htpasswd Secret and self-registration off. Hardened by QuenchWorks: nonroot, read-only root, no shell, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/verdaccio",
-    "imageDigest": "sha256:cad9d4524cdc5263b3c2b59c8d9481ed35f1ac3e40efe2c3fcdcd1ccf8f78bfe",
+    "imageDigest": "sha256:6ce2dd7d2c81c1e2e15f8db0e449f83bf241ea9c3df7402ba6a8f740247b5524",
     "repositoryID": "8af5b556-15ec-4fe2-92ad-2288d826e0c0",
     "port": 4873,
     "upstream": "https://www.npmjs.com/package/verdaccio",
@@ -54047,7 +54140,7 @@
     "images": [
       {
         "name": "verdaccio",
-        "image": "ghcr.io/quenchworks/images/verdaccio@sha256:cad9d4524cdc5263b3c2b59c8d9481ed35f1ac3e40efe2c3fcdcd1ccf8f78bfe"
+        "image": "ghcr.io/quenchworks/images/verdaccio@sha256:6ce2dd7d2c81c1e2e15f8db0e449f83bf241ea9c3df7402ba6a8f740247b5524"
       }
     ],
     "valuesKeys": [
@@ -55287,7 +55380,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.7.2026122400",
+    "chartVersion": "1.8.2026122800",
     "appVersion": "0.83.1",
     "description": "A self-hosted VPN and bastion: NetBird (WireGuard mesh with single sign-on, access policies and routing peers) on a highly available PostgreSQL (a 3-member Patroni cluster that fails over on its own), plus the Warpgate bastion for SSH, HTTPS and database access with session recording. All component images are QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "5bbeed46-2f2c-4b6f-8fa9-36674b8d66f8",
@@ -55306,15 +55399,15 @@
       },
       {
         "name": "netbird-management",
-        "image": "ghcr.io/quenchworks/images/netbird-management@sha256:38e39ae2f36a853f3895c9d54c723c4192a6ad4c1352c3dc5b78c10ef7a6c578"
+        "image": "ghcr.io/quenchworks/images/netbird-management@sha256:b5f8dce8cca43287fc9187140da3853edf6cd7a67674e24c669d535aeb4f05ce"
       },
       {
         "name": "netbird-signal",
-        "image": "ghcr.io/quenchworks/images/netbird-signal@sha256:e8161649c439a866b087b1555bef8f2aedf590357468191c94018073711bc0c4"
+        "image": "ghcr.io/quenchworks/images/netbird-signal@sha256:e79549619e89c0ccd0de3a6c8b2780abb77bf9257dd28b0316312aea8f4327a3"
       },
       {
         "name": "netbird-relay",
-        "image": "ghcr.io/quenchworks/images/netbird-relay@sha256:84af2bdfcdda93fa0e7ff7713f96f4c1d2ce9a44dae7d20ef442b1266613a5a6"
+        "image": "ghcr.io/quenchworks/images/netbird-relay@sha256:af70e7d1977f47a55900db3c67f5413a2434a7cf3370654f662822e3fa9b46cf"
       },
       {
         "name": "netbird-dashboard",
@@ -55322,7 +55415,7 @@
       },
       {
         "name": "netbird",
-        "image": "ghcr.io/quenchworks/images/netbird@sha256:445512d55c7d27a07dc97a7207cd72fce4455196ac128adc351962ffde73d9d3"
+        "image": "ghcr.io/quenchworks/images/netbird@sha256:1aa30c189a3ea81ae1da2914470190a985083ad04933e21b31f5789e5324235a"
       },
       {
         "name": "postgresql",
@@ -56171,11 +56264,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "42.0.1",
     "description": "WildFly, the Jakarta EE application server, for running WAR and EAR applications. Hardened by QuenchWorks as a nonroot, read-only-rootfs, CVE-gated image on Wolfi (openjdk-21-jre), cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/wildfly",
-    "imageDigest": "sha256:6e6ac872f940ecedadaf3f87225b8000f9d79aa8e4a1410a5a4977a9b0444d12",
+    "imageDigest": "sha256:e1310b3a77df7a9bd0455963746e38451f5831a9eefeb4ed93ab5f0806ed694f",
     "repositoryID": "0e63ca41-37bb-4183-9e90-7dfed210db6e",
     "port": 8080,
     "upstream": "https://www.wildfly.org",
@@ -56188,7 +56281,7 @@
       },
       {
         "name": "wildfly",
-        "image": "ghcr.io/quenchworks/images/wildfly@sha256:6e6ac872f940ecedadaf3f87225b8000f9d79aa8e4a1410a5a4977a9b0444d12"
+        "image": "ghcr.io/quenchworks/images/wildfly@sha256:e1310b3a77df7a9bd0455963746e38451f5831a9eefeb4ed93ab5f0806ed694f"
       }
     ],
     "valuesKeys": [
@@ -57549,11 +57642,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.1.2026122800",
+    "chartVersion": "1.1.2026122801",
     "appVersion": "7.3.1",
     "description": "Zammad helpdesk and ticketing system (email, chat, phone and social channels in one queue, with a knowledge base) on the QuenchWorks image: built from source, CVE-gated, cosign-signed and pinned by digest. Runs upstream's process split (init, rails server, websocket server, scheduler, nginx) with bundled PostgreSQL and Valkey.",
     "imageRepository": "ghcr.io/quenchworks/images/zammad",
-    "imageDigest": "sha256:a746cfdb181a970b208e97d5978aa56cfb234d31489a1c542007568c49797a5a",
+    "imageDigest": "sha256:fe4a18f12d26307ecc2c93a3cc40914d15d8e4a1b472cbd6d18ef7f6ea5719ad",
     "repositoryID": "08ede823-12ab-4801-bb71-1d8a913e2b3f",
     "port": 8080,
     "upstream": "https://zammad.org",
@@ -57562,7 +57655,7 @@
     "images": [
       {
         "name": "zammad",
-        "image": "ghcr.io/quenchworks/images/zammad@sha256:a746cfdb181a970b208e97d5978aa56cfb234d31489a1c542007568c49797a5a"
+        "image": "ghcr.io/quenchworks/images/zammad@sha256:fe4a18f12d26307ecc2c93a3cc40914d15d8e4a1b472cbd6d18ef7f6ea5719ad"
       },
       {
         "name": "postgresql",
