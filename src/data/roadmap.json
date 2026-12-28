@@ -680,11 +680,11 @@
     "note": "Team chat organized by topic threads (Python/Django with a pnpm-built web app; PostgreSQL, RabbitMQ, memcached and Redis). Added 2026-12-17 at 13.5: upstream installs with Puppet and runs nginx, uWSGI, Tornado and the queue workers under supervisor, so an image means splitting those into per-process containers."
   },
   {
-    "name": "Penpot",
+    "name": "Penpot exporter",
     "category": "Apps & productivity",
     "license": "MPL-2.0",
     "licenseClean": "clean",
     "priority": "planned",
-    "note": "Open-source design and prototyping tool, an alternative to Figma (Clojure backend, ClojureScript frontend, a Rust render-wasm module, PostgreSQL and Valkey). Added 2026-12-17 at 2.20.0: three images (backend, frontend, exporter); the exporter renders with a headless Chromium, so it waits with the other Chromium-bound apps. The backend image is built. Paused 2026-12-20 while the catalog adds no new images; the frontend is next when that lifts, and the exporter (PDF and image export) waits for Chromium."
+    "note": "The service that renders Penpot designs to PNG, SVG and PDF. Penpot itself shipped 2026-12-28 without it: the exporter needs a full Chromium, and the Chromium we can build from has open CVEs, so it waits with the other Chromium-bound apps."
   }
 ]

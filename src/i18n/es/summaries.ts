@@ -2,6 +2,8 @@
 // Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
 export default {
   "images": {
+    "penpot-backend": "El backend de Penpot, la herramienta de diseño y prototipado de código abierto: API, websocket y almacenamiento de archivos, sobre PostgreSQL y Valkey.",
+    "penpot-frontend": "La aplicación web de Penpot, la herramienta de diseño y prototipado de código abierto, con su motor de dibujo en WebAssembly, servida por nginx.",
     "fider": "Portal de sugerencias y votación de funciones: publicaciones, votos, comentarios, etiquetas y cambios de estado. El chart incluye PostgreSQL.",
     "kavita": "Servidor de lectura para cómics, manga y ebooks: bibliotecas, lector web, progreso de lectura y OPDS para apps de lectura. El chart crea la cuenta de administrador al instalar.",
     "jellyfin": "Servidor multimedia autoalojado para películas, música, libros y televisión en directo, con apps para web, móvil y TV. El chart crea la cuenta de administrador al instalar.",
@@ -103,6 +105,7 @@ export default {
     "zookeeper": "Servicio de coordinación centralizado para sistemas distribuidos, que proporciona configuración, nomenclatura, elección de líder y primitivas de sincronización."
   },
   "charts": {
+    "penpot": "Penpot: diseña y crea prototipos en el navegador con tu equipo, una alternativa a Figma de código abierto. Con PostgreSQL, Valkey y un volumen para lo que subas.",
     "fider": "Portal de sugerencias y votación de funciones: publicaciones, votos, comentarios, etiquetas y cambios de estado. El chart incluye PostgreSQL.",
     "kavita": "Servidor de lectura para cómics, manga y ebooks: bibliotecas, lector web, progreso de lectura y OPDS para apps de lectura. El chart crea la cuenta de administrador al instalar.",
     "jellyfin": "Servidor multimedia autoalojado para películas, música, libros y televisión en directo, con apps para web, móvil y TV. El chart crea la cuenta de administrador al instalar.",
