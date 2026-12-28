@@ -31163,7 +31163,7 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.2.2026122800",
+    "chartVersion": "1.3.2026122800",
     "appVersion": "3.33.0",
     "description": "Mealie: a recipe manager and meal planner with recipe import from URLs, shopping lists and a REST API, on SQLite or PostgreSQL. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/mealie",
@@ -44123,6 +44123,73 @@
     ]
   },
   {
+    "slug": "recipe-stack",
+    "name": "Recipe Stack",
+    "category": "Stacks",
+    "summary": "Recipes for a household or a team with single sign-on, connected after one install: Mealie for recipes, meal plans and shopping lists, and people sign in with the accounts of a Keycloak that comes along.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122800",
+    "appVersion": "1.0.0",
+    "description": "Recipes for a household or a team with single sign-on, connected after one install: Mealie for recipes, meal plans and shopping lists, and people sign in with the accounts of a Keycloak that comes along. A group in Keycloak decides who is an admin. QuenchWorks images: built from source, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "6649a101-c525-4096-bd62-79599c4715e8",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/recipe-stack",
+    "stack": true,
+    "ahCategory": "skip-prediction",
+    "components": [
+      "mealie",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "mealie",
+        "image": "ghcr.io/quenchworks/images/mealie@sha256:6388c5b5a2454398cd27b902b2839b3063f691e830c0133611da7f0b6914a9da"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:239e438a232c7b529b4860789bc236ec445f4f8180d6fc9ba66e2c71734f6b65"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/mealie-recipes/mealie",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.recipes",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "mealie",
+      "mealie.settings",
+      "mealie.extraEnvVarsSecret",
+      "mealie.extraVolumes",
+      "mealie.extraVolumeMounts",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
+  },
+  {
     "slug": "recyclarr",
     "name": "recyclarr",
     "category": "Media & streaming",
@@ -47655,11 +47722,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.6.2026122800",
-    "appVersion": "0.30.12",
+    "chartVersion": "1.7.2026122800",
+    "appVersion": "0.30.13",
     "description": "Skipper HTTP router and Kubernetes ingress controller: routes Ingress resources and eskip routes through a filter chain (header and path rewrites, rate limits, auth). Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/skipper",
-    "imageDigest": "sha256:03322579c4827aa53ea7e3b3e17600f91676f43aeeaf8ddc91176d1d765c9158",
+    "imageDigest": "sha256:f782f04adcbcf2926d2df5c0e8f0b9ff8b6266dc20b568feff9536009262b1a8",
     "repositoryID": "365656f3-33e8-40e3-afdf-65e59fc0a9a9",
     "port": 80,
     "upstream": "https://opensource.zalando.com/skipper/",
@@ -47668,7 +47735,7 @@
     "images": [
       {
         "name": "skipper",
-        "image": "ghcr.io/quenchworks/images/skipper@sha256:03322579c4827aa53ea7e3b3e17600f91676f43aeeaf8ddc91176d1d765c9158"
+        "image": "ghcr.io/quenchworks/images/skipper@sha256:f782f04adcbcf2926d2df5c0e8f0b9ff8b6266dc20b568feff9536009262b1a8"
       }
     ],
     "valuesKeys": [
@@ -53036,11 +53103,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.6.2026122800",
-    "appVersion": "2.1.11",
+    "chartVersion": "1.7.2026122800",
+    "appVersion": "2.1.12",
     "description": "tududi: tasks, projects, areas and notes with recurring tasks and a Telegram bot, on the bundled PostgreSQL. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/tududi",
-    "imageDigest": "sha256:ac235fed5a031e8c554368cb33db5170c28c803e9a1a1af3d5a5a1240f05e7e1",
+    "imageDigest": "sha256:9cd46d90049785dadc5fb5039e4be0295af79a2bd40fc263f735a452fe17bca8",
     "repositoryID": "076a585c-fe31-46cc-9a86-3822a5dc3d7d",
     "port": 3002,
     "upstream": "https://github.com/chrisvel/tududi",
@@ -53049,7 +53116,7 @@
     "images": [
       {
         "name": "tududi",
-        "image": "ghcr.io/quenchworks/images/tududi@sha256:ac235fed5a031e8c554368cb33db5170c28c803e9a1a1af3d5a5a1240f05e7e1"
+        "image": "ghcr.io/quenchworks/images/tududi@sha256:9cd46d90049785dadc5fb5039e4be0295af79a2bd40fc263f735a452fe17bca8"
       },
       {
         "name": "postgresql",
