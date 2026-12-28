@@ -20,6 +20,8 @@ Kubernetes restarts broken Pods and says nothing. Each of these stacks watches o
 | the DNS of the cluster fails or is slow | [dns-health-stack](/charts/dns-health-stack) |
 | an app cannot grow, or a budget blocks node drains | [scaling-health-stack](/charts/scaling-health-stack) |
 | a broken webhook blocks deploys, or the Kubernetes API fails | [api-health-stack](/charts/api-health-stack) |
+| Prometheus or Alertmanager itself has stopped | [monitoring-health-stack](/charts/monitoring-health-stack) |
+| a secret stops syncing, or a sealed secret cannot be opened | [secrets-health-stack](/charts/secrets-health-stack) |
 | a TLS certificate is about to expire | [certificate-stack](/charts/certificate-stack) |
 | a CronJob failed or did not start | [cronjob-stack](/charts/cronjob-stack) |
 | a database is down or runs out of connections | [database-health-stack](/charts/database-health-stack) |
@@ -28,7 +30,7 @@ Kubernetes restarts broken Pods and says nothing. Each of these stacks watches o
 
 No idea where to start? Take `workload-stack`, `volume-stack` and `backup-health-stack`. They need no settings, and what they find is what hurts most.
 
-The database and queue stacks need a list of your servers, and `slo-stack` a list of your objectives. The others find everything by themselves. For metrics, logs and traces of all kinds, look at [observability-stack](/charts/observability-stack) and [lgtm-stack](/charts/lgtm-stack).
+The database, queue and monitoring-health stacks need a list of your servers, and `slo-stack` a list of your objectives. The others find everything by themselves. For metrics, logs and traces of all kinds, look at [observability-stack](/charts/observability-stack) and [lgtm-stack](/charts/lgtm-stack).
 
 ## Install one
 
