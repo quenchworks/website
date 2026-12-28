@@ -4479,6 +4479,78 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "bookmark-stack",
+    "name": "Bookmark Stack",
+    "category": "Stacks",
+    "summary": "Bookmarks for a household or a team with single sign-on, connected after one install: Karakeep for links, notes and saved pages with full-text search, and people sign in with the accounts of a Keycloak that comes along.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122800",
+    "appVersion": "1.0.0",
+    "description": "Bookmarks for a household or a team with single sign-on, connected after one install: Karakeep for links, notes and saved pages with full-text search, and people sign in with the accounts of a Keycloak that comes along. QuenchWorks images: built from source, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "aab2f286-394a-491c-8995-d848e678ce1d",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/bookmark-stack",
+    "stack": true,
+    "ahCategory": "skip-prediction",
+    "components": [
+      "karakeep",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "karakeep",
+        "image": "ghcr.io/quenchworks/images/karakeep@sha256:c98b18224fc3cfc18a545f6c87c1575c3219c7532978125ef01489a7093acda4"
+      },
+      {
+        "name": "meilisearch",
+        "image": "ghcr.io/quenchworks/images/meilisearch@sha256:e51dfaa7c6f6fa679b24a6d00bdf7873d9d799d482ab8cd99c0e87aebe6c02bb"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:239e438a232c7b529b4860789bc236ec445f4f8180d6fc9ba66e2c71734f6b65"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/karakeep-app/karakeep",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.bookmarks",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "karakeep",
+      "karakeep.url",
+      "karakeep.settings",
+      "karakeep.extraEnvVarsSecret",
+      "karakeep.extraVolumes",
+      "karakeep.extraVolumeMounts",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
+  },
+  {
     "slug": "bookstack",
     "name": "bookstack",
     "category": "Apps & productivity",
@@ -24812,7 +24884,7 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.2.2026122800",
     "appVersion": "0.36.0",
     "description": "Karakeep: bookmark-everything app for links, notes and images, with full-text search, optional AI tagging and page archiving, on SQLite with the bundled Meilisearch. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/karakeep",
