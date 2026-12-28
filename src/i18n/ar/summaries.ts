@@ -188,6 +188,7 @@ export default {
     "api-health-stack": "اعرف متى تتعطل واجهة Kubernetes البرمجية: webhook معطل يوقف كل عمليات النشر، وامتداد متوقف، وأخطاء أو بطء، واستدعاء واجهات ستُزال قريبًا. تأتي الحزمة ومعها Prometheus وAlertmanager ولوحة Grafana.",
     "monitoring-health-stack": "اعرف متى تتوقف المراقبة نفسها: خادم Prometheus أو Alertmanager متوقف، وقواعد تفشل، وتنبيهات لا تصل إلى أحد، وقرص ممتلئ، مع إشارة منتظمة إلى عنوان خارج العنقود. تأتي الحزمة ومعها Prometheus وAlertmanager ولوحة Grafana.",
     "secrets-health-stack": "اعرف متى تتوقف مزامنة أحد الأسرار قبل أن يتعطل التطبيق بكلمة مرور قديمة: أسرار لا تتزامن، ومخزن يتعذر استخدامه، وأسرار مختومة لا تُفتح، ومتحكم متوقف. لا تقرأ الحزمة أي Secret. تأتي ومعها Prometheus وAlertmanager ولوحة Grafana.",
+    "design-stack": "Penpot بتسجيل دخول موحّد: صمّم وأنشئ نماذج أولية في المتصفح، وادخل بحسابات Keycloak المرفق. لا يدخل من ليس له حساب. مع PostgreSQL وValkey.",
     "helpdesk-stack": "مكتب دعم بتسجيل دخول موحّد: Zammad للتذاكر وKeycloak للحسابات، متصلان بعد تثبيت واحد. حساب المدير موجود قبل أن تُفتح الصفحة. مع PostgreSQL وValkey.",
     "cluster-health-stack": "أهم التنبيهات لعنقود Kubernetes في حزمة واحدة: تطبيقات تتعطل، وCronJobs تفشل، وتوسع بلغ حده، ووحدات تخزين تمتلئ، وعقد في مشكلة، وواجهة Kubernetes البرمجية. تأتي ومعها Prometheus وAlertmanager واحد وسبع لوحات Grafana.",
     "kubeflow-pipelines": "أنشئ خطوط تعلّم الآلة وشغّلها على شكل حاويات، مع واجهة ويب وتشغيل مجدول وتخزين مؤقت وسجل لكل مخرج. لا تحصل الخطوات إلا على الصلاحيات التي تستخدمها، ويأتي معها Argo Workflows وMySQL وSeaweedFS.",

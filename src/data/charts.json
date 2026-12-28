@@ -7232,7 +7232,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122800",
+    "chartVersion": "1.0.2026122801",
     "appVersion": "1.0.0",
     "description": "The most useful alerts for a Kubernetes cluster in one chart: apps that crash or do not start, CronJobs that fail or do not run, autoscalers and quotas at their limit, volumes and disks that fill up, nodes in trouble and a Kubernetes API that fails, with seven dashboards and one place to set who is told. It has the alerts of six of our stacks on one Prometheus, Alertmanager and Grafana. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "e44a58bd-767e-490b-846e-cfbda4a761a5",
@@ -11006,6 +11006,82 @@
     ],
     "runsAs": 1001,
     "readOnlyRoot": true
+  },
+  {
+    "slug": "design-stack",
+    "name": "Design Stack",
+    "category": "Stacks",
+    "summary": "Penpot with single sign-on, connected after one install: design and prototype in the browser, and sign in with the accounts of a Keycloak that comes along.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122800",
+    "appVersion": "1.0.0",
+    "description": "Penpot with single sign-on, connected after one install: design and prototype in the browser, and sign in with the accounts of a Keycloak that comes along. Nobody without an account there gets in. QuenchWorks images: built from source, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "3bbe379c-0fb3-4de6-acd6-3b723160220e",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/design-stack",
+    "stack": true,
+    "ahCategory": "skip-prediction",
+    "components": [
+      "penpot",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "penpot-backend",
+        "image": "ghcr.io/quenchworks/images/penpot-backend@sha256:a390324e3177ff0253ec472a0719aee789eb2a9ba19005f7f928168109725dd8"
+      },
+      {
+        "name": "penpot-frontend",
+        "image": "ghcr.io/quenchworks/images/penpot-frontend@sha256:800b5ebb54664ea057c871fe4378740d5dbfd02ed56c5e0a43408215a019e739"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:239e438a232c7b529b4860789bc236ec445f4f8180d6fc9ba66e2c71734f6b65"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      },
+      {
+        "name": "valkey",
+        "image": "ghcr.io/quenchworks/images/valkey@sha256:f02795f25a4a4968b4d01a4673000d3478ebb5321f278152f41a385c8e2b3f9c"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/penpot/penpot",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.design",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "penpot",
+      "penpot.publicURL",
+      "penpot.registration",
+      "penpot.flags",
+      "penpot.extraEnvVarsCM",
+      "penpot.extraEnvVarsSecret",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
   },
   {
     "slug": "dev-platform-stack",
@@ -35288,7 +35364,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122700",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "1.0.0",
     "description": "Know when a node is in trouble: alerts for a node that is not ready, a full disk, too little memory, a read-only file system, kernel errors and a wrong clock, with a dashboard of every node. node-problem-detector, node-exporter, kube-state-metrics, Prometheus, Alertmanager and Grafana, connected on install. All QuenchWorks images are CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "f222e5f1-6598-48bc-8a40-40924f04f4c2",
@@ -38755,7 +38831,7 @@
     "tier": "standard",
     "license": "BSD-3-Clause AND MPL-2.0 AND PostgreSQL",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122800",
+    "chartVersion": "1.1.2026122800",
     "appVersion": "2.20.0",
     "description": "Penpot: design and prototype in the browser, open source, for whole teams. The backend and the web app in one Pod with a volume for uploads, on the bundled PostgreSQL and Valkey. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/penpot-backend",
