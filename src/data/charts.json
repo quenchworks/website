@@ -17364,6 +17364,75 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "git-stack",
+    "name": "Git Stack",
+    "category": "Stacks",
+    "summary": "Git hosting with single sign-on, connected after one install: code, reviews, issues and packages in Gitea, and your team signs in with the accounts of a Keycloak that comes along.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122800",
+    "appVersion": "1.0.0",
+    "description": "Git hosting with single sign-on, connected after one install: code, reviews, issues and packages in Gitea, and your team signs in with the accounts of a Keycloak that comes along. Groups in Keycloak decide who is an admin, and can fill the teams. QuenchWorks images: built from source, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "b24a1349-1d55-4b4a-bbc6-5ec77fd71a9d",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/git-stack",
+    "stack": true,
+    "ahCategory": "skip-prediction",
+    "components": [
+      "gitea",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "gitea",
+        "image": "ghcr.io/quenchworks/images/gitea@sha256:080f72a4912ab3cb65bae6bd152f8c00b87c71016bab53c60df5fc23f3400200"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:239e438a232c7b529b4860789bc236ec445f4f8180d6fc9ba66e2c71734f6b65"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/go-gitea/gitea",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.git",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "gitea",
+      "gitea.server",
+      "gitea.oauth",
+      "gitea.config",
+      "gitea.extraVolumes",
+      "gitea.extraVolumeMounts",
+      "gitea.extraEnvVars",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
+  },
+  {
     "slug": "gitea",
     "name": "Gitea",
     "category": "Git",
@@ -17371,7 +17440,7 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.5.2026122800",
+    "chartVersion": "1.6.2026122800",
     "appVersion": "29.0.0",
     "description": "Lightweight self-hosted Git service with repositories, issues, pull requests, and built-in CI/CD (Actions). Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/gitea",
@@ -17405,6 +17474,19 @@
       "auth.existingSecret",
       "auth.existingSecretUserKey",
       "auth.existingSecretPasswordKey",
+      "oauth",
+      "oauth.enabled",
+      "oauth.name",
+      "oauth.autoDiscoverUrl",
+      "oauth.clientId",
+      "oauth.existingSecret",
+      "oauth.existingSecretKey",
+      "oauth.scopes",
+      "oauth.groupClaim",
+      "oauth.adminGroup",
+      "oauth.restrictedGroup",
+      "oauth.groupTeamMap",
+      "oauth.groupTeamMapRemoval",
       "server",
       "server.rootUrl",
       "server.domain",
