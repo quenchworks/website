@@ -1,8 +1,8 @@
 {
   "image": "ghcr.io/quenchworks/images/neuvector-scanner",
-  "version": "4.363",
-  "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.363",
-  "digest": "sha256:c7c8c2f1e22252b4aaea875fb80b8b95188183c7356682812901114954b9bea0",
+  "version": "4.365",
+  "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.365",
+  "digest": "sha256:c27b3b691db2604c81320a348926563052d3ecbaea19170481594d8355f3abda",
   "critical": 0,
   "high": 0,
   "medium": 1,
@@ -51,9 +51,60 @@
   ],
   "versions": [
     {
+      "version": "4.365",
+      "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.365",
+      "digest": "sha256:c27b3b691db2604c81320a348926563052d3ecbaea19170481594d8355f3abda",
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "unknown": 1,
+      "total": 2,
+      "fixable": 0,
+      "grade": "C",
+      "score": 94,
+      "cves": [
+        {
+          "id": "CVE-2026-85747",
+          "severity": "MEDIUM",
+          "pkg": "github.com/docker/distribution",
+          "installed": "v2.8.3+incompatible",
+          "fixed": null,
+          "title": "github.com/distribution/distribution: distribution: Arbitrary container manifest substitution via missing digest verification",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-85747",
+          "desc": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.2, registry/client.(*manifests).Get() reads a manifest returned for a digest-pinned request and passes it to distribution.UnmarshalManifest without hashing the body against the requested digest, allowing a malicious or intercepted registry response to substitute attacker-chosen manifest content even when Docker-Content-Digest claims the requested value. The bundled pull-through proxy in registry/proxy/proxymanifeststore.go can cache and re-serve the substituted manifest. This issue is fixed in version 3.1.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
+            "score": 6.8
+          },
+          "modified": "2026-10-18",
+          "targets": [
+            "usr/local/bin/scanner",
+            "usr/local/bin/scannerTask"
+          ]
+        },
+        {
+          "id": "GO-2026-5932",
+          "severity": "UNKNOWN",
+          "pkg": "golang.org/x/crypto/openpgp",
+          "installed": "v0.1.0-deprecated",
+          "fixed": null,
+          "title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+          "url": "https://go.dev/issue/44226",
+          "desc": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "usr/local/bin/sigstore-interface"
+          ]
+        }
+      ]
+    },
+    {
       "version": "4.363",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.363",
-      "digest": "sha256:c7c8c2f1e22252b4aaea875fb80b8b95188183c7356682812901114954b9bea0",
+      "digest": "sha256:3a4d86b651e997a5ad6e948689cdb99943178fc1133b692d9647d641d687a268",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -104,7 +155,7 @@
     {
       "version": "4.360",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.360",
-      "digest": "sha256:bb862c162ca9ad962ba80cff48db1b8a59eb00f6179825e46e7d4fac98943f66",
+      "digest": "sha256:a5247f85422fb89107d5816957d97461723943fdb148cc8c948bba807ec65b9e",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -155,7 +206,7 @@
     {
       "version": "4.358",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.358",
-      "digest": "sha256:b797fd86f2042d691527e8cb37029d03aafd741609af8c4ac624a0c51d9b749e",
+      "digest": "sha256:e15120f0281018f938cc00d20ca7155697fffbc99992cf39da247eb99ffed3ee",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -206,7 +257,7 @@
     {
       "version": "4.355",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.355",
-      "digest": "sha256:79f3b5c8ff60d6427354f9645b37ddd2dfc1120e7ae83c133c63588832b7a4bb",
+      "digest": "sha256:66bc968417e5922ec8f832d75fc6a11ca1b7a5302ab2296fc06fea701a3ccc9e",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -257,7 +308,7 @@
     {
       "version": "4.353",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.353",
-      "digest": "sha256:ebea0a96a9a25f2d92a0b424983010d9dc5c85e887447446b2fe591e89fadc58",
+      "digest": "sha256:6faf5e3bb35615d81241ed0a3f1bcff01528045c6ba81100afd7116d9185f1c4",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -308,7 +359,7 @@
     {
       "version": "4.352",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.352",
-      "digest": "sha256:b145a122e6fc21e1eb4cb74435bd6a0c74d4764b3e39fe120b70bb086c50a421",
+      "digest": "sha256:385105135fceeb94281bba5f1f1d00773286ac27d72cd73697bd5ee7ee6a5c1f",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -359,7 +410,7 @@
     {
       "version": "4.349",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.349",
-      "digest": "sha256:9e53669d03d8abc5272983acedb7785a476065d55f905d06c0ba0a05b9232269",
+      "digest": "sha256:ffbdfb42bc3c4c3aee68792b236916af97e37b76b546f6477a39005e9d3fbf54",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -410,58 +461,7 @@
     {
       "version": "4.348",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.348",
-      "digest": "sha256:20fe3201d3771a9607dca892be26c37672a48145298090725ed75b1f639b0f33",
-      "critical": 0,
-      "high": 0,
-      "medium": 1,
-      "low": 0,
-      "unknown": 1,
-      "total": 2,
-      "fixable": 0,
-      "grade": "C",
-      "score": 94,
-      "cves": [
-        {
-          "id": "CVE-2026-85747",
-          "severity": "MEDIUM",
-          "pkg": "github.com/docker/distribution",
-          "installed": "v2.8.3+incompatible",
-          "fixed": null,
-          "title": "github.com/distribution/distribution: distribution: Arbitrary container manifest substitution via missing digest verification",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-85747",
-          "desc": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.2, registry/client.(*manifests).Get() reads a manifest returned for a digest-pinned request and passes it to distribution.UnmarshalManifest without hashing the body against the requested digest, allowing a malicious or intercepted registry response to substitute attacker-chosen manifest content even when Docker-Content-Digest claims the requested value. The bundled pull-through proxy in registry/proxy/proxymanifeststore.go can cache and re-serve the substituted manifest. This issue is fixed in version 3.1.2.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
-            "score": 6.8
-          },
-          "modified": "2026-10-18",
-          "targets": [
-            "usr/local/bin/scanner",
-            "usr/local/bin/scannerTask"
-          ]
-        },
-        {
-          "id": "GO-2026-5932",
-          "severity": "UNKNOWN",
-          "pkg": "golang.org/x/crypto/openpgp",
-          "installed": "v0.1.0-deprecated",
-          "fixed": null,
-          "title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
-          "url": "https://go.dev/issue/44226",
-          "desc": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
-          "cvss": null,
-          "modified": null,
-          "targets": [
-            "usr/local/bin/sigstore-interface"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "4.346",
-      "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.346",
-      "digest": "sha256:eb65187b542b7c28052ffcda295bc9b06cf711f06a168c42ffce0fb1db57fcdf",
+      "digest": "sha256:d462a159c09a0b546ef870461963da66eb11eda1a9a5f5ca01f8b0c44e09166b",
       "critical": 0,
       "high": 0,
       "medium": 1,
