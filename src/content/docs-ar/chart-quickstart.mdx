@@ -90,7 +90,13 @@ helm rollback my-redis
 helm uninstall my-redis
 ```
 
-يترك Helm كائنات PersistentVolumeClaims خلفه عن قصد لتبقى بياناتك بعد إعادة التثبيت. احذفها يدويًا إن أردت استرجاع التخزين.
+تبقى بياناتك: لا تُحذف كائنات PersistentVolumeClaims ولا كائنات Secret التي تحوي كلمات المرور والمفاتيح المولَّدة، فيكمل التثبيت الجديد بالاسم نفسه على البيانات القديمة. قد تحذفها إصدارات المخططات الأقدم، لذلك رقِّ المخطط قبل إلغاء تثبيته.
+
+لحذف البيانات نهائيًا:
+
+```bash
+kubectl delete pvc,secret -l app.kubernetes.io/instance=my-redis
+```
 
 ## الخطوات التالية
 

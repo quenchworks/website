@@ -90,7 +90,13 @@ helm rollback my-redis
 helm uninstall my-redis
 ```
 
-Helm deja atrás los PersistentVolumeClaims a propósito para que tus datos sobrevivan a una reinstalación. Elimínalos a mano si quieres recuperar el almacenamiento.
+Tus datos se conservan: los PersistentVolumeClaims y los Secrets con contraseñas y claves generadas siguen ahí, así una instalación nueva con el mismo nombre continúa con los datos anteriores. Las versiones anteriores de los charts pueden borrarlos, así que actualiza antes de desinstalar.
+
+Para borrar los datos definitivamente:
+
+```bash
+kubectl delete pvc,secret -l app.kubernetes.io/instance=my-redis
+```
 
 ## Próximos pasos
 
