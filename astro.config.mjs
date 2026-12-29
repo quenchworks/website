@@ -46,6 +46,9 @@ export default defineConfig({
       const slug = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
       return ["", "/ar", "/es"].flatMap((l) => (was === "Base image" ? ["images"] : ["images", "charts"]).map((k) => [`${l}/${k}/category/${slug(was)}`, `${l}/${k}/category/${slug(now)}`]));
     })),
+    // Calico 3.33 runs these from calico/calico; their images stopped at 3.32 (2026-12-29)
+    ...Object.fromEntries(["cni", "csi", "key-cert-provisioner", "kube-controllers", "node-driver-registrar", "pod2daemon-flexvol", "typha"].flatMap((n) =>
+      ["", "/ar", "/es"].map((l) => [`${l}/images/calico-${n}`, `${l}/images/calico-calico`]))),
     // "Datastore" was only the fallback category of charts with no image row (2026-12-22).
     "/charts/category/datastore": "/charts",
     "/ar/charts/category/datastore": "/ar/charts",

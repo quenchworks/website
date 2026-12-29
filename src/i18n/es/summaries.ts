@@ -2,6 +2,9 @@
 // Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
 export default {
   "images": {
+    "calico-calico": "El binario único de Calico desde la 3.33: Typha, kube-controllers, el servidor de la API, los componentes CSI y CNI y calicoctl en una sola imagen que ejecuta el operador de Tigera. Compilado desde el código fuente, uid 10001.",
+    "calico-node": "El agente de nodo de Calico (Felix, BIRD, confd) para sus redes y políticas de red. Todo compilado desde el código fuente: el binario de Go, los programas BPF, BIRD y la versión de nftables que fija Calico.",
+    "calico-third-party-cni-plugins": "Los plugins CNI de referencia que Calico copia en cada nodo (host-local, portmap, loopback, tuning, flannel) con su instalador, todos compilados desde el código fuente.",
     "linkace": "Un archivo de marcadores que alojas tú, con etiquetas, listas y comprobación de enlaces. Compilado desde el código fuente en Wolfi; funciona con SQLite, PostgreSQL y MySQL, sin root.",
     "rauthy": "Un proveedor pequeño de OpenID Connect y OAuth en Rust, con passkeys, interfaz de administración y su propia base de datos integrada, así que no necesita una externa. Compilado desde el código fuente con su interfaz web; se ejecuta con el uid 1001 en el puerto 8080.",
     "dagu": "Un motor de flujos de trabajo con interfaz web en un solo binario y sin base de datos: ficheros YAML con pasos, horarios, reintentos y un historial de cada ejecución. Compilado desde el código fuente en Wolfi, con shell, git, curl, jq y ssh para tus pasos; se ejecuta con el uid 1001 en el puerto 8080.",

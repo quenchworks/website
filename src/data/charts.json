@@ -3415,7 +3415,7 @@
     "tier": "standard",
     "license": "GPL-2.0+",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.1.2026122900",
     "appVersion": "1.35.2",
     "description": "Hardened Backdrop CMS (PHP-FPM + nginx) on a CVE-gated nonroot image, installed by its CLI installer into a bundled MySQL.",
     "imageRepository": "ghcr.io/quenchworks/images/backdrop",
@@ -3432,7 +3432,7 @@
       },
       {
         "name": "mysql",
-        "image": "ghcr.io/quenchworks/images/mysql@sha256:c232c4832a1e2363772a4fc7a7a9213f23ac1e201612ca7dd038fa1514eecc69"
+        "image": "ghcr.io/quenchworks/images/mysql@sha256:612dfea7500b8dc0c5a9d87ac220abb281436bcb8438c5ae3934c2b8e5d97f90"
       }
     ],
     "valuesKeys": [
@@ -4635,7 +4635,7 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.6.2026122800",
+    "chartVersion": "1.6.2026122900",
     "appVersion": "26.12.1",
     "description": "BookStack: a wiki and documentation platform (shelves, books, chapters, pages) with WYSIWYG and Markdown editors and a REST API, on MariaDB. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/bookstack",
@@ -5388,11 +5388,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122200",
-    "appVersion": "3.32.0",
+    "chartVersion": "1.2.2026122900",
+    "appVersion": "3.33.1",
     "description": "Project Calico networking and network policy, installed by the Tigera operator. Hardened by QuenchWorks: the operator and every Calico image built from source on Wolfi, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/tigera-operator",
-    "imageDigest": "sha256:ead625b6d6a727675efa67426c2e934d2639b08c2d698d3f2aae16030454b484",
+    "imageDigest": "sha256:66e16d5f4a81a076041b05e74a7ca4ba88fe6193c56cdbc1face537514a47d74",
     "repositoryID": "234a167b-87ae-4bd2-a449-6504884369dd",
     "upstream": "https://quench-works.com",
     "chartRef": "oci://ghcr.io/quenchworks/charts/calico",
@@ -5401,39 +5401,19 @@
     "images": [
       {
         "name": "tigera-operator",
-        "image": "ghcr.io/quenchworks/images/tigera-operator@sha256:ead625b6d6a727675efa67426c2e934d2639b08c2d698d3f2aae16030454b484"
+        "image": "ghcr.io/quenchworks/images/tigera-operator@sha256:66e16d5f4a81a076041b05e74a7ca4ba88fe6193c56cdbc1face537514a47d74"
+      },
+      {
+        "name": "calico-calico",
+        "image": "ghcr.io/quenchworks/images/calico-calico@sha256:8991262f9d1c12b55e4b5fec5a86745fa5d583f64bd4be1dd146021a02de9ccf"
       },
       {
         "name": "calico-node",
-        "image": "ghcr.io/quenchworks/images/calico-node@sha256:d0c91bdbbf6a9c04f2e3ead7df496c8e343550389b8f8b02caf1574da4981fa2"
+        "image": "ghcr.io/quenchworks/images/calico-node@sha256:1218aed7770900a3a546c586c9d6fe6756df1f43896333dae0af171c5695752b"
       },
       {
-        "name": "calico-cni",
-        "image": "ghcr.io/quenchworks/images/calico-cni@sha256:f0f478070acf55ded166b943a10d6bb042b3590c1ded6900a839e307f9c45e2f"
-      },
-      {
-        "name": "calico-kube-controllers",
-        "image": "ghcr.io/quenchworks/images/calico-kube-controllers@sha256:c7d8821a07dc1aa2d21c5b193d755c440ca80fc39a15f382384720e318c7c067"
-      },
-      {
-        "name": "calico-typha",
-        "image": "ghcr.io/quenchworks/images/calico-typha@sha256:8c9457b0f0bacef4eed254ea187087df0d693de6166ca0724cd90130972404e2"
-      },
-      {
-        "name": "calico-key-cert-provisioner",
-        "image": "ghcr.io/quenchworks/images/calico-key-cert-provisioner@sha256:ee7bb051e2e3855162a6a18342b7c13892ab453cf78cdf4bc99d35ff0e8742f8"
-      },
-      {
-        "name": "calico-csi",
-        "image": "ghcr.io/quenchworks/images/calico-csi@sha256:c3483b063e512b5842cf8a58e73da29e91da8562ee5cffb7d787d48690bdcc76"
-      },
-      {
-        "name": "calico-pod2daemon-flexvol",
-        "image": "ghcr.io/quenchworks/images/calico-pod2daemon-flexvol@sha256:742f8b1c4454fc00297b5c9e19ce4462a32e2f39500fbf69506fdc9298748fd0"
-      },
-      {
-        "name": "calico-node-driver-registrar",
-        "image": "ghcr.io/quenchworks/images/calico-node-driver-registrar@sha256:a7596b5dc18b6b750ec23499c40efab6f2add570ca4a54d2ec110329e212c566"
+        "name": "calico-third-party-cni-plugins",
+        "image": "ghcr.io/quenchworks/images/calico-third-party-cni-plugins@sha256:dff20b539ef98df4479e96a435495545041ccf4abc8b18f6f50a22509a893743"
       },
       {
         "name": "kubectl",
@@ -5451,14 +5431,9 @@
       "resources.requests",
       "resources.limits",
       "calicoImages",
+      "calicoImages.calico/calico",
       "calicoImages.calico/node",
-      "calicoImages.calico/cni",
-      "calicoImages.calico/kube-controllers",
-      "calicoImages.calico/typha",
-      "calicoImages.calico/key-cert-provisioner",
-      "calicoImages.calico/csi",
-      "calicoImages.calico/pod2daemon-flexvol",
-      "calicoImages.calico/node-driver-registrar",
+      "calicoImages.calico/third-party-cni-plugins",
       "installation",
       "installation.enabled",
       "installation.podCIDR",
@@ -10571,7 +10546,7 @@
     "tier": "standard",
     "license": "Apache-2.0 AND GPL-2.0 AND SSPL-1.0",
     "licenseClean": "caution",
-    "chartVersion": "1.7.2026122900",
+    "chartVersion": "1.7.2026122901",
     "appVersion": "1.10.0",
     "description": "Hardened DataHub metadata platform (GMS, React frontend and the SystemUpdate setup job) on CVE-gated nonroot images, with bundled MySQL, Kafka and Elasticsearch.",
     "imageRepository": "ghcr.io/quenchworks/images/datahub",
@@ -10599,7 +10574,7 @@
       },
       {
         "name": "mysql",
-        "image": "ghcr.io/quenchworks/images/mysql@sha256:c232c4832a1e2363772a4fc7a7a9213f23ac1e201612ca7dd038fa1514eecc69"
+        "image": "ghcr.io/quenchworks/images/mysql@sha256:612dfea7500b8dc0c5a9d87ac220abb281436bcb8438c5ae3934c2b8e5d97f90"
       },
       {
         "name": "kafka",
@@ -13008,7 +12983,7 @@
     "tier": "standard",
     "license": "GPL-2.0+",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026122400",
+    "chartVersion": "1.3.2026122900",
     "appVersion": "11.5.1",
     "description": "Hardened Drupal CMS (PHP-FPM + nginx) on a CVE-gated nonroot image, with a bundled MySQL backend.",
     "imageRepository": "ghcr.io/quenchworks/images/drupal",
@@ -13025,7 +13000,7 @@
       },
       {
         "name": "mysql",
-        "image": "ghcr.io/quenchworks/images/mysql@sha256:c232c4832a1e2363772a4fc7a7a9213f23ac1e201612ca7dd038fa1514eecc69"
+        "image": "ghcr.io/quenchworks/images/mysql@sha256:612dfea7500b8dc0c5a9d87ac220abb281436bcb8438c5ae3934c2b8e5d97f90"
       }
     ],
     "valuesKeys": [
@@ -15896,7 +15871,7 @@
     "tier": "standard",
     "license": "AGPL-3.0+ AND BSD-3-Clause AND GPL-2.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.5.2026122801",
+    "chartVersion": "1.5.2026122900",
     "appVersion": "0.10.2",
     "description": "Fleetbase: open-source logistics and supply-chain platform (orders, fleets, drivers, routing, storefronts). Hardened by QuenchWorks: API, console and socket server built from source, nonroot, CVE-gated, cosign-signed and pinned by digest. Bundles MySQL and Valkey, or uses external ones.",
     "imageRepository": "ghcr.io/quenchworks/images/fleetbase-api",
@@ -15921,7 +15896,7 @@
       },
       {
         "name": "mysql",
-        "image": "ghcr.io/quenchworks/images/mysql@sha256:c232c4832a1e2363772a4fc7a7a9213f23ac1e201612ca7dd038fa1514eecc69"
+        "image": "ghcr.io/quenchworks/images/mysql@sha256:612dfea7500b8dc0c5a9d87ac220abb281436bcb8438c5ae3934c2b8e5d97f90"
       },
       {
         "name": "valkey",
@@ -16842,7 +16817,7 @@
     "tier": "standard",
     "license": "AGPL-3.0+",
     "licenseClean": "agpl",
-    "chartVersion": "1.2.2026122400",
+    "chartVersion": "1.2.2026122901",
     "appVersion": "2026.05",
     "description": "Hardened Friendica federated social network (PHP-FPM + nginx + worker daemon) on a CVE-gated nonroot image, installed by its CLI installer into a bundled MariaDB.",
     "imageRepository": "ghcr.io/quenchworks/images/friendica",
@@ -16859,7 +16834,7 @@
       },
       {
         "name": "mariadb",
-        "image": "ghcr.io/quenchworks/images/mariadb@sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7"
+        "image": "ghcr.io/quenchworks/images/mariadb@sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271"
       }
     ],
     "valuesKeys": [
@@ -17503,7 +17478,7 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.8.2026122800",
+    "chartVersion": "1.8.2026122901",
     "appVersion": "6.85.2",
     "description": "Hardened Ghost publishing platform (Node.js CMS + membership/newsletter engine) on a CVE-gated nonroot image, with a bundled MariaDB backend.",
     "imageRepository": "ghcr.io/quenchworks/images/ghost",
@@ -17520,7 +17495,7 @@
       },
       {
         "name": "mariadb",
-        "image": "ghcr.io/quenchworks/images/mariadb@sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7"
+        "image": "ghcr.io/quenchworks/images/mariadb@sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271"
       }
     ],
     "valuesKeys": [
@@ -22065,7 +22040,7 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026122800",
+    "chartVersion": "1.4.2026122900",
     "appVersion": "6.6",
     "description": "HortusFox: a self-hosted plant care manager (plants, locations, care tasks, calendar, inventory, photos), with the admin generated at install and a bundled MariaDB. Hardened by QuenchWorks: nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/hortusfox",
@@ -24329,7 +24304,7 @@
     "tier": "standard",
     "license": "GPL-2.0+",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122400",
+    "chartVersion": "1.2.2026122901",
     "appVersion": "6.2.2",
     "description": "Hardened Joomla CMS (PHP-FPM + nginx) on a CVE-gated nonroot image, installed by its CLI installer into a bundled MariaDB.",
     "imageRepository": "ghcr.io/quenchworks/images/joomla",
@@ -24346,7 +24321,7 @@
       },
       {
         "name": "mariadb",
-        "image": "ghcr.io/quenchworks/images/mariadb@sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7"
+        "image": "ghcr.io/quenchworks/images/mariadb@sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271"
       }
     ],
     "valuesKeys": [
@@ -26385,7 +26360,7 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.4.2026122700",
+    "chartVersion": "1.4.2026122900",
     "appVersion": "2.78.0",
     "description": "Kimai: open-source time tracking for freelancers and teams, with timesheets, projects, invoices, reports and a REST API, the admin and APP_SECRET generated at install and a bundled MariaDB. Hardened by QuenchWorks: nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/kimai",
@@ -27807,7 +27782,7 @@
     "tier": "standard",
     "license": "Apache-2.0 AND GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122900",
+    "chartVersion": "1.0.2026122901",
     "appVersion": "2.18.3",
     "description": "Build and run machine learning pipelines as containers, with a web UI, recurring runs, caching and a record of every artifact. Kubeflow Pipelines v2 hardened by QuenchWorks: nonroot, CVE-gated images, cosign-signed and pinned by digest, with steps that get only the permissions they use. Bundles Argo Workflows, MySQL and SeaweedFS.",
     "imageRepository": "ghcr.io/quenchworks/images/kubeflow-pipelines",
@@ -27855,7 +27830,7 @@
       },
       {
         "name": "mysql",
-        "image": "ghcr.io/quenchworks/images/mysql@sha256:c232c4832a1e2363772a4fc7a7a9213f23ac1e201612ca7dd038fa1514eecc69"
+        "image": "ghcr.io/quenchworks/images/mysql@sha256:612dfea7500b8dc0c5a9d87ac220abb281436bcb8438c5ae3934c2b8e5d97f90"
       },
       {
         "name": "seaweedfs",
@@ -31199,11 +31174,11 @@
     "tier": "critical",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.1.2026122900",
     "appVersion": "12.3.4",
     "description": "Community-developed relational database and drop-in MySQL successor, GPL-licensed and fully open. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/mariadb",
-    "imageDigest": "sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7",
+    "imageDigest": "sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271",
     "repositoryID": "2c24b359-787b-44bc-9261-d43eb1f03ffe",
     "port": 3306,
     "upstream": "https://github.com/MariaDB/server",
@@ -31212,7 +31187,7 @@
     "images": [
       {
         "name": "mariadb",
-        "image": "ghcr.io/quenchworks/images/mariadb@sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7"
+        "image": "ghcr.io/quenchworks/images/mariadb@sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271"
       },
       {
         "name": "mysqld-exporter",
@@ -31308,7 +31283,7 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122201",
+    "chartVersion": "1.1.2026122900",
     "appVersion": "26.10.2",
     "description": "MariaDB Operator: run MariaDB and Galera clusters on Kubernetes from CRDs (MariaDB, Database, User, Grant, Backup, Restore). The CRDs ship with the chart; the operator's MariaDB pods default to the QuenchWorks mariadb image. Hardened by QuenchWorks, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/mariadb-operator",
@@ -31328,7 +31303,7 @@
       },
       {
         "name": "mariadb",
-        "image": "ghcr.io/quenchworks/images/mariadb@sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7"
+        "image": "ghcr.io/quenchworks/images/mariadb@sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271"
       },
       {
         "name": "mysqld-exporter",
@@ -34184,11 +34159,11 @@
     "tier": "critical",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.1.2026122900",
     "appVersion": "9.7.4",
     "description": "Widely used open-source relational database for general-purpose OLTP workloads, with broad framework and tooling support. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/mysql",
-    "imageDigest": "sha256:c232c4832a1e2363772a4fc7a7a9213f23ac1e201612ca7dd038fa1514eecc69",
+    "imageDigest": "sha256:612dfea7500b8dc0c5a9d87ac220abb281436bcb8438c5ae3934c2b8e5d97f90",
     "repositoryID": "76f428fc-ee39-4158-b2ee-12f0922309fa",
     "port": 3306,
     "upstream": "https://github.com/mysql/mysql-server",
@@ -34197,7 +34172,7 @@
     "images": [
       {
         "name": "mysql",
-        "image": "ghcr.io/quenchworks/images/mysql@sha256:c232c4832a1e2363772a4fc7a7a9213f23ac1e201612ca7dd038fa1514eecc69"
+        "image": "ghcr.io/quenchworks/images/mysql@sha256:612dfea7500b8dc0c5a9d87ac220abb281436bcb8438c5ae3934c2b8e5d97f90"
       },
       {
         "name": "mysqld-exporter",
@@ -34293,7 +34268,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026122200",
+    "chartVersion": "1.3.2026122901",
     "appVersion": "26.10.1",
     "description": "Operator-managed HA MySQL-compatible database in one install: MariaDB Operator + a 3-node Galera cluster (synchronous multi-primary replication, automatic recovery of failed nodes). Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "502d54e3-8eed-4c0b-b134-08dd9bbd124b",
@@ -34312,7 +34287,7 @@
       },
       {
         "name": "mariadb",
-        "image": "ghcr.io/quenchworks/images/mariadb@sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7"
+        "image": "ghcr.io/quenchworks/images/mariadb@sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271"
       },
       {
         "name": "mysqld-exporter",
@@ -35624,11 +35599,11 @@
     "tier": "standard",
     "license": "GPL-3.0+",
     "licenseClean": "agpl",
-    "chartVersion": "1.2.2026122800",
-    "appVersion": "2.13.1",
+    "chartVersion": "1.3.2026122900",
+    "appVersion": "2.13.2",
     "description": "Netdata agent as a DaemonSet: per-second CPU, memory, disk, network, cgroup and process metrics for every node, read from the host's /proc and /sys, served over the Netdata REST API and a Prometheus endpoint. Headless build without the Cloud UI. Hardened by QuenchWorks: built from source on Wolfi, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/netdata",
-    "imageDigest": "sha256:6c6eac28d019e5df989563d0b28e4886505e267cf8fa4c0bb95f481660aba904",
+    "imageDigest": "sha256:e47571965b399da5e4479ed35f0dd706975cd454f4d606984f4a81e62d07ed62",
     "repositoryID": "1fff9abc-ca0f-4899-9c5c-8cb7cf39f4e3",
     "port": 19999,
     "upstream": "https://github.com/netdata/netdata",
@@ -35637,7 +35612,7 @@
     "images": [
       {
         "name": "netdata",
-        "image": "ghcr.io/quenchworks/images/netdata@sha256:6c6eac28d019e5df989563d0b28e4886505e267cf8fa4c0bb95f481660aba904"
+        "image": "ghcr.io/quenchworks/images/netdata@sha256:e47571965b399da5e4479ed35f0dd706975cd454f4d606984f4a81e62d07ed62"
       }
     ],
     "valuesKeys": [
@@ -35818,7 +35793,7 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.4.2026122800",
+    "chartVersion": "1.4.2026122901",
     "appVersion": "35.0.4",
     "description": "Hardened Nextcloud (self-hosted content collaboration / file-sync platform) on a CVE-gated nonroot php-fpm + nginx image, with a bundled MariaDB backend.",
     "imageRepository": "ghcr.io/quenchworks/images/nextcloud",
@@ -35835,7 +35810,7 @@
       },
       {
         "name": "mariadb",
-        "image": "ghcr.io/quenchworks/images/mariadb@sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7"
+        "image": "ghcr.io/quenchworks/images/mariadb@sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271"
       }
     ],
     "valuesKeys": [
@@ -39710,7 +39685,7 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.1.2026122800",
+    "chartVersion": "1.1.2026122900",
     "appVersion": "5.19.0",
     "description": "Passbolt CE: the open source password manager for teams, end-to-end encrypted with OpenPGP, for the browser extension and mobile apps, on MariaDB. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/passbolt",
@@ -40836,7 +40811,7 @@
     "tier": "standard",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.1.2026122901",
     "appVersion": "5.2.3",
     "description": "Hardened phpMyAdmin (PHP-FPM + nginx) on a CVE-gated nonroot image, a web UI for the MySQL/MariaDB servers you already run, with an optional bundled MariaDB.",
     "imageRepository": "ghcr.io/quenchworks/images/phpmyadmin",
@@ -40853,7 +40828,7 @@
       },
       {
         "name": "mariadb",
-        "image": "ghcr.io/quenchworks/images/mariadb@sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7"
+        "image": "ghcr.io/quenchworks/images/mariadb@sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271"
       }
     ],
     "valuesKeys": [
@@ -49317,7 +49292,7 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.3.2026122500",
+    "chartVersion": "1.3.2026122900",
     "appVersion": "8.8.7",
     "description": "Snipe-IT: IT asset management for hardware, licenses, accessories and consumables, with audits and a REST API, the admin and APP_KEY generated at install and a bundled MariaDB. Hardened by QuenchWorks: nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/snipe-it",
@@ -58087,7 +58062,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122901",
+    "chartVersion": "1.1.2026122903",
     "appVersion": "1.0.0",
     "description": "A wiki with single sign-on, connected after one install: your team writes in BookStack, in books, chapters and pages, and signs in with the accounts of a Keycloak that comes along. Groups in Keycloak decide who is an admin, who may write and who only reads. QuenchWorks images: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "repositoryID": "cfba4272-3a03-4d51-ad9b-5d0027bc53e3",
@@ -58111,7 +58086,7 @@
       },
       {
         "name": "mariadb",
-        "image": "ghcr.io/quenchworks/images/mariadb@sha256:9dfdcac2df999478f6f5d6f3d03e5452fd80b4b26e6db8aafbfb75109a17dfe7"
+        "image": "ghcr.io/quenchworks/images/mariadb@sha256:950c54ccd87fad90cc03bf3cd62ec9b8eac374e9c1d6fd205cc7397d9b8c5271"
       },
       {
         "name": "postgresql",
@@ -58561,7 +58536,7 @@
     "tier": "standard",
     "license": "GPL-2.0+",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122400",
+    "chartVersion": "1.2.2026122900",
     "appVersion": "7.2",
     "description": "Hardened WordPress CMS (PHP-FPM + nginx) on a CVE-gated nonroot image, with a bundled MySQL backend.",
     "imageRepository": "ghcr.io/quenchworks/images/wordpress",
@@ -58578,7 +58553,7 @@
       },
       {
         "name": "mysql",
-        "image": "ghcr.io/quenchworks/images/mysql@sha256:c232c4832a1e2363772a4fc7a7a9213f23ac1e201612ca7dd038fa1514eecc69"
+        "image": "ghcr.io/quenchworks/images/mysql@sha256:612dfea7500b8dc0c5a9d87ac220abb281436bcb8438c5ae3934c2b8e5d97f90"
       }
     ],
     "valuesKeys": [
@@ -59455,7 +59430,7 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.1.2026122900",
     "appVersion": "1.10.6",
     "description": "YOURLS, the self-hosted URL shortener with click statistics, an admin UI and an API, with a bundled MariaDB. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/yourls",

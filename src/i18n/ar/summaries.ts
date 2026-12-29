@@ -2,6 +2,9 @@
 // Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
 export default {
   "images": {
+    "calico-calico": "برنامج Calico الموحّد منذ 3.33: Typha وkube-controllers وخادم الواجهة ومكوّنات CSI وCNI وأداة calicoctl في صورة واحدة يشغّلها مشغّل Tigera. مبني من المصدر، ويعمل بالمعرّف 10001.",
+    "calico-node": "وكيل العُقد في Calico ‏(Felix وBIRD وconfd) لشبكات Calico وسياساتها. كل ما فيه مبني من المصدر: برنامج Go وبرامج BPF وBIRD وإصدار nftables الذي يحدده Calico.",
+    "calico-third-party-cni-plugins": "إضافات CNI المرجعية التي ينسخها Calico إلى كل عقدة (host-local وportmap وloopback وtuning وflannel) مع مثبّتها، وكلها مبنية من المصدر.",
     "linkace": "أرشيف إشارات مرجعية تستضيفه بنفسك، بوسوم وقوائم وفحص للروابط. مبني من المصدر على Wolfi، ويعمل مع SQLite وPostgreSQL وMySQL بمستخدم غير جذري.",
     "rauthy": "مزوّد OpenID Connect وOAuth صغير بلغة Rust، مع مفاتيح مرور وواجهة إدارة وقاعدة بيانات مدمجة، فلا يحتاج إلى قاعدة خارجية. مبني من المصدر مع واجهة الويب، ويعمل بالمعرّف 1001 على المنفذ 8080.",
     "dagu": "محرك سير عمل بواجهة ويب في ملف تنفيذي واحد وبلا قاعدة بيانات: ملفات YAML فيها خطوات وجداول وإعادة محاولة وسجل لكل تشغيل. مبني من المصدر على Wolfi ومعه shell وgit وcurl وjq وssh لخطواتك، ويعمل بالمعرّف 1001 على المنفذ 8080.",
