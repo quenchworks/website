@@ -14146,6 +14146,76 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "error-tracking-stack",
+    "name": "Error Tracking Stack",
+    "category": "Stacks",
+    "summary": "The errors of your apps in one place with single sign-on, connected after one install: GlitchTip, which takes the SDKs of Sentry, and a Keycloak that comes along for the accounts.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122900",
+    "appVersion": "1.0.0",
+    "description": "The errors of your apps in one place with single sign-on, connected after one install: GlitchTip, which takes the SDKs of Sentry, and a Keycloak that comes along for the accounts. QuenchWorks images: built from source or from the official release, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "c2d4fed4-b565-4090-8b32-d87ba39d463c",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/error-tracking-stack",
+    "stack": true,
+    "ahCategory": "monitoring-logging",
+    "components": [
+      "glitchtip",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "glitchtip",
+        "image": "ghcr.io/quenchworks/images/glitchtip@sha256:bcfba423351b4b7d2ec2a148a94a3a5255927bb2a26c642b19686abfdb63f0e6"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:268627e2c717758b3c8122c5a54beb82ffad8972b507ba7da1b3e93e28aaf71a"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      },
+      {
+        "name": "valkey",
+        "image": "ghcr.io/quenchworks/images/valkey@sha256:f02795f25a4a4968b4d01a4673000d3478ebb5321f278152f41a385c8e2b3f9c"
+      }
+    ],
+    "upstreams": [
+      "https://gitlab.com/glitchtip/glitchtip-backend",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.errors",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "glitchtip",
+      "glitchtip.url",
+      "glitchtip.settings",
+      "glitchtip.openid",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
+  },
+  {
     "slug": "etcd",
     "name": "etcd",
     "category": "Coordination & mesh",
@@ -18366,7 +18436,7 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.5.2026122400",
+    "chartVersion": "1.6.2026122900",
     "appVersion": "7.0.3",
     "description": "GlitchTip: error tracking that accepts the Sentry SDKs (errors, performance, uptime checks, logs), on the bundled PostgreSQL and Valkey. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/glitchtip",
@@ -18402,6 +18472,16 @@
       "url",
       "secret",
       "secret.existingSecret",
+      "openid",
+      "openid.enabled",
+      "openid.id",
+      "openid.name",
+      "openid.serverUrl",
+      "openid.clientId",
+      "openid.existingSecret",
+      "openid.existingSecretKey",
+      "openid.organization",
+      "openid.owner",
       "persistence",
       "persistence.enabled",
       "persistence.size",

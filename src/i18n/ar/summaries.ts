@@ -200,6 +200,7 @@ export default {
     "tracking-stack": "تتبع GPS بتسجيل دخول موحّد: مركبات وهواتف وأجهزة تتبع على خريطة مباشرة في Traccar، وتدخل بحسابات Keycloak المرفق.",
     "ansible-stack": "شغّل Ansible وOpenTofu والسكربتات من المتصفح في Semaphore بتسجيل دخول موحّد، وتدخل بحسابات Keycloak المرفق.",
     "netbox-stack": "سجّل شبكاتك وعناوينك وخزائن الخوادم والأجهزة في NetBox بتسجيل دخول موحّد، وتدخل بحسابات Keycloak المرفق.",
+    "error-tracking-stack": "أخطاء تطبيقاتك في مكان واحد عبر GlitchTip الذي يقبل حِزم Sentry البرمجية، وتدخل بحسابات Keycloak المرفق.",
     "remote-desktop-stack": "سطح مكتب وطرفيات عن بُعد داخل المتصفح عبر Guacamole بتسجيل دخول موحّد، وتدخل بحسابات Keycloak المرفق.",
     "sheets-stack": "جداول بتسجيل دخول موحّد: جداول وعلاقات وصيغ Python ونماذج في Grist، وتدخل بحسابات Keycloak المرفق.",
     "wiki-stack": "ويكي لفريقك بتسجيل دخول موحّد: BookStack للكتب والصفحات، وتدخل بحسابات Keycloak المرفق. المجموعات في Keycloak تحدد من يقرأ ومن يكتب ومن يدير. مع MariaDB وPostgreSQL.",

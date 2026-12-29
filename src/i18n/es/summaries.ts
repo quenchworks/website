@@ -137,6 +137,7 @@ export default {
     "tracking-stack": "Seguimiento GPS con inicio de sesión único: vehículos, teléfonos y localizadores en un mapa en vivo con Traccar, y entras con las cuentas de un Keycloak incluido.",
     "ansible-stack": "Ansible, OpenTofu y scripts desde el navegador con Semaphore e inicio de sesión único: entras con las cuentas de un Keycloak incluido.",
     "netbox-stack": "Tus redes, direcciones, racks y equipos en NetBox con inicio de sesión único: entras con las cuentas de un Keycloak incluido.",
+    "error-tracking-stack": "Los errores de tus aplicaciones en un solo lugar con GlitchTip, compatible con los SDK de Sentry: entras con las cuentas de un Keycloak incluido.",
     "remote-desktop-stack": "Escritorios remotos y terminales en el navegador con Guacamole e inicio de sesión único: entras con las cuentas de un Keycloak incluido.",
     "sheets-stack": "Hojas de cálculo con inicio de sesión único: tablas, relaciones, fórmulas en Python y formularios en Grist, y entras con las cuentas de un Keycloak incluido.",
     "wiki-stack": "Un wiki con inicio de sesión único: BookStack para libros y páginas, y entras con las cuentas de un Keycloak incluido. Los grupos de Keycloak deciden quién lee, quién escribe y quién administra. Con MariaDB y PostgreSQL.",
