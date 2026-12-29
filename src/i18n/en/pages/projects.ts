@@ -28,6 +28,12 @@ const copy = {
       summary: 'Finds the Kubernetes pods the kubelet evicts for ephemeral storage, or is about to, names the check that tripped, reports them per workload, and raises the limit where you opt in.',
     },
     {
+      slug: 'unprobe',
+      name: 'unprobe',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'Finds the Kubernetes containers that their own liveness probe keeps restarting, says why the probe failed, reports it per workload, and gives the probe more time where you opt in.',
+    },
+    {
       slug: 'qwdiff',
       name: 'qwdiff',
       meta: 'MIT · Go · Linux + macOS + Windows',

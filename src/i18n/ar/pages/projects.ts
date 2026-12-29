@@ -30,6 +30,12 @@ const copy: Copy = {
       summary: 'يعثر على حاويات Kubernetes التي يطردها kubelet بسبب التخزين المؤقت، أو يوشك على طردها، ويسمّي الفحص الذي أطلق الطرد، ويبلّغ عنها حسب عبء العمل، ويرفع الحد حيث تسمح.',
     },
     {
+      slug: 'unprobe',
+      name: 'unprobe',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'يعثر على حاويات Kubernetes التي يعيد فحص liveness الخاص بها تشغيلها، ويقول لماذا أخفق الفحص، ويبلّغ عنها حسب عبء العمل، ويمنح الفحص وقتًا أطول حيث تسمح.',
+    },
+    {
       slug: 'qwdiff',
       name: 'qwdiff',
       meta: 'MIT · Go · Linux + macOS + Windows',

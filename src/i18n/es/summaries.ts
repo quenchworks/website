@@ -2,6 +2,8 @@
 // Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
 export default {
   "images": {
+    "unprobe": "Herramienta nuestra que encuentra los contenedores que su sonda de liveness reinicia, nombra la causa y da más tiempo a la sonda donde lo permites.",
+    "sim": "Editor visual de flujos de trabajo para agentes de IA. Necesita PostgreSQL con pgvector y Redis o Valkey.",
     "calico-calico": "El binario único de Calico desde la 3.33: Typha, kube-controllers, el servidor de la API, los componentes CSI y CNI y calicoctl en una sola imagen que ejecuta el operador de Tigera. Compilado desde el código fuente, uid 10001.",
     "calico-node": "El agente de nodo de Calico (Felix, BIRD, confd) para sus redes y políticas de red. Todo compilado desde el código fuente: el binario de Go, los programas BPF, BIRD y la versión de nftables que fija Calico.",
     "calico-third-party-cni-plugins": "Los plugins CNI de referencia que Calico copia en cada nodo (host-local, portmap, loopback, tuning, flannel) con su instalador, todos compilados desde el código fuente.",
@@ -111,6 +113,8 @@ export default {
     "zookeeper": "Servicio de coordinación centralizado para sistemas distribuidos, que proporciona configuración, nomenclatura, elección de líder y primitivas de sincronización."
   },
   "charts": {
+    "unprobe": "unprobe: encuentra los contenedores que su sonda de liveness reinicia, escribe un informe por carga de trabajo y da más tiempo a la sonda donde lo permites.",
+    "sim": "Sim: crea flujos de trabajo para agentes de IA de forma visual en el navegador. Incluye PostgreSQL, Valkey y un volumen para los archivos subidos.",
     "linkace": "Un archivo de marcadores que alojas tú, con etiquetas, listas y comprobación de enlaces. El primer administrador se crea al instalar, antes de que nadie pueda abrir la página de configuración.",
     "rauthy": "Inicio de sesión único en un solo Pod y sin base de datos externa. El primer administrador se crea en el primer arranque y su contraseña queda en un Secret, así que no hay página de configuración abierta.",
     "dagu": "Un motor de flujos de trabajo con interfaz web y sin base de datos. El primer administrador se crea al instalar, antes de que nadie pueda abrir la página de configuración, y puedes escribir los flujos en tus values.",

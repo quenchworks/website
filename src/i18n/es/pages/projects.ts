@@ -30,6 +30,12 @@ const copy: Copy = {
       summary: 'Encuentra los pods de Kubernetes que el kubelet desaloja por almacenamiento efímero, o está a punto de desalojar, nombra la comprobación que saltó, los reporta por carga y sube el límite donde tú lo autorizas.',
     },
     {
+      slug: 'unprobe',
+      name: 'unprobe',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'Encuentra los contenedores de Kubernetes que su propia sonda de liveness reinicia, dice por qué falló la sonda, lo reporta por carga y le da más tiempo donde tú lo autorizas.',
+    },
+    {
       slug: 'qwdiff',
       name: 'qwdiff',
       meta: 'MIT · Go · Linux + macOS + Windows',
