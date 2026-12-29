@@ -1,5 +1,5 @@
 # Build stage: Poetry installs into /app/.venv.
-FROM ghcr.io/quenchworks/images/poetry:2.5.3 AS build
+FROM ghcr.io/quenchworks/images/poetry:2.5.4 AS build
 WORKDIR /app
 ENV POETRY_VIRTUALENVS_IN_PROJECT=true \
     POETRY_NO_INTERACTION=1

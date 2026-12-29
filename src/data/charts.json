@@ -52230,7 +52230,7 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.4.2026122900",
+    "chartVersion": "1.5.2026122900",
     "appVersion": "6.18.1",
     "description": "Traccar: a GPS tracking server for 200+ device protocols with live maps, geofences, reports and notifications, on the bundled PostgreSQL. Hardened by QuenchWorks: CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/traccar",
@@ -52463,6 +52463,79 @@
       "ingress.servicePort",
       "ingress.hosts",
       "ingress.tls"
+    ]
+  },
+  {
+    "slug": "tracking-stack",
+    "name": "Tracking Stack",
+    "category": "Stacks",
+    "summary": "GPS tracking with single sign-on, connected after one install: Traccar for vehicles, phones and other trackers on a live map, and people sign in with the accounts of a Keycloak that comes along.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122900",
+    "appVersion": "1.0.0",
+    "description": "GPS tracking with single sign-on, connected after one install: Traccar for vehicles, phones and other trackers on a live map, and people sign in with the accounts of a Keycloak that comes along. QuenchWorks images: built from source or from the official release, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "1d4477b2-11d3-480d-95bb-02c4ba6cd042",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/tracking-stack",
+    "stack": true,
+    "ahCategory": "skip-prediction",
+    "components": [
+      "traccar",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "traccar",
+        "image": "ghcr.io/quenchworks/images/traccar@sha256:55ece0877e9e790f131d1b4f3e948b55fcaccbb2cf6dd49263c43767a2a239f1"
+      },
+      {
+        "name": "busybox",
+        "image": "ghcr.io/quenchworks/images/busybox@sha256:2353d488624b6ffd6d1e9730a3b0ce23cd1bc61d5e8a07e7fa26c41badd4c004"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:239e438a232c7b529b4860789bc236ec445f4f8180d6fc9ba66e2c71734f6b65"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/traccar/traccar",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.tracking",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "ingress.trackerPath",
+      "traccar",
+      "traccar.admin",
+      "traccar.allowRegistration",
+      "traccar.env",
+      "traccar.extraEnvVarsSecret",
+      "traccar.devicePorts",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
     ]
   },
   {
