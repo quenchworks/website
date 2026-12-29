@@ -2,6 +2,8 @@
 // Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
 export default {
   "images": {
+    "linkace": "Un archivo de marcadores que alojas tú, con etiquetas, listas y comprobación de enlaces. Compilado desde el código fuente en Wolfi; funciona con SQLite, PostgreSQL y MySQL, sin root.",
+    "dagu": "Un motor de flujos de trabajo con interfaz web en un solo binario y sin base de datos: ficheros YAML con pasos, horarios, reintentos y un historial de cada ejecución. Compilado desde el código fuente en Wolfi, con shell, git, curl, jq y ssh para tus pasos; se ejecuta con el uid 1001 en el puerto 8080.",
     "penpot-backend": "El backend de Penpot, la herramienta de diseño y prototipado de código abierto: API, websocket y almacenamiento de archivos, sobre PostgreSQL y Valkey.",
     "penpot-frontend": "La aplicación web de Penpot, la herramienta de diseño y prototipado de código abierto, con su motor de dibujo en WebAssembly, servida por nginx.",
     "fider": "Portal de sugerencias y votación de funciones: publicaciones, votos, comentarios, etiquetas y cambios de estado. El chart incluye PostgreSQL.",
@@ -105,6 +107,8 @@ export default {
     "zookeeper": "Servicio de coordinación centralizado para sistemas distribuidos, que proporciona configuración, nomenclatura, elección de líder y primitivas de sincronización."
   },
   "charts": {
+    "linkace": "Un archivo de marcadores que alojas tú, con etiquetas, listas y comprobación de enlaces. El primer administrador se crea al instalar, antes de que nadie pueda abrir la página de configuración.",
+    "dagu": "Un motor de flujos de trabajo con interfaz web y sin base de datos. El primer administrador se crea al instalar, antes de que nadie pueda abrir la página de configuración, y puedes escribir los flujos en tus values.",
     "penpot": "Penpot: diseña y crea prototipos en el navegador con tu equipo, una alternativa a Figma de código abierto. Con PostgreSQL, Valkey y un volumen para lo que subas.",
     "fider": "Portal de sugerencias y votación de funciones: publicaciones, votos, comentarios, etiquetas y cambios de estado. El chart incluye PostgreSQL.",
     "kavita": "Servidor de lectura para cómics, manga y ebooks: bibliotecas, lector web, progreso de lectura y OPDS para apps de lectura. El chart crea la cuenta de administrador al instalar.",
