@@ -895,6 +895,74 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "ansible-stack",
+    "name": "Ansible Stack",
+    "category": "Stacks",
+    "summary": "Ansible, OpenTofu and scripts from the browser with single sign-on, connected after one install: Semaphore UI runs them from your Git repositories, and people sign in with the accounts of a Keycloak that comes along.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122900",
+    "appVersion": "1.0.0",
+    "description": "Ansible, OpenTofu and scripts from the browser with single sign-on, connected after one install: Semaphore UI runs them from your Git repositories, and people sign in with the accounts of a Keycloak that comes along. QuenchWorks images: built from source or from the official release, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "cbc1f0b5-751f-4a03-9538-0df7eda9b2d2",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/ansible-stack",
+    "stack": true,
+    "ahCategory": "integration-delivery",
+    "components": [
+      "semaphore",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "semaphore",
+        "image": "ghcr.io/quenchworks/images/semaphore@sha256:f8586b45d4c7de5173ddfe73e5edbe938be66abc251850567406bc5f62a2f887"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:239e438a232c7b529b4860789bc236ec445f4f8180d6fc9ba66e2c71734f6b65"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/semaphoreui/semaphore",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.ansible",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "semaphore",
+      "semaphore.admin",
+      "semaphore.externalAdmin",
+      "semaphore.settings",
+      "semaphore.extraVolumes",
+      "semaphore.extraVolumeMounts",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
+  },
+  {
     "slug": "apache-pinot",
     "name": "apache-pinot",
     "category": "Databases & engines",
@@ -17303,11 +17371,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.8.2026122800",
+    "chartVersion": "1.8.2026122900",
     "appVersion": "3.110.1",
     "description": "Ghostfolio: wealth management and portfolio tracker for stocks, ETFs and crypto, on the bundled PostgreSQL and Valkey. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/ghostfolio",
-    "imageDigest": "sha256:3b7ceb49062155e98ace03702373504296de872315202dbabf22e25db6106ee3",
+    "imageDigest": "sha256:ecf2baf4348bcb21c6df77b11ebf763b06e41072b74916d7f8a0e92715641ec3",
     "repositoryID": "53e946df-9195-4adb-847d-1b9e8ef14686",
     "port": 3333,
     "upstream": "https://github.com/ghostfolio/ghostfolio",
@@ -17316,7 +17384,7 @@
     "images": [
       {
         "name": "ghostfolio",
-        "image": "ghcr.io/quenchworks/images/ghostfolio@sha256:3b7ceb49062155e98ace03702373504296de872315202dbabf22e25db6106ee3"
+        "image": "ghcr.io/quenchworks/images/ghostfolio@sha256:ecf2baf4348bcb21c6df77b11ebf763b06e41072b74916d7f8a0e92715641ec3"
       },
       {
         "name": "postgresql",
@@ -23246,11 +23314,11 @@
     "tier": "standard",
     "license": "GPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.0.2026122400",
+    "chartVersion": "1.0.2026122900",
     "appVersion": "2024.10.22",
     "description": "IT-Tools: developer utilities in one web app (encoders, converters, generators, network and crypto helpers), served as a static SPA. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/it-tools",
-    "imageDigest": "sha256:8ea2b7c369254c214c17a81f59ffd9b6b4b123a5b313ca698a455214f5fcd343",
+    "imageDigest": "sha256:b8a4e179af595d9d7309e6547a3922e47c0887980a3ca7d80978cd6f086c5899",
     "repositoryID": "f3d57605-db2a-4031-9639-fd6b858d742e",
     "port": 80,
     "upstream": "https://it-tools.tech",
@@ -23259,7 +23327,7 @@
     "images": [
       {
         "name": "it-tools",
-        "image": "ghcr.io/quenchworks/images/it-tools@sha256:8ea2b7c369254c214c17a81f59ffd9b6b4b123a5b313ca698a455214f5fcd343"
+        "image": "ghcr.io/quenchworks/images/it-tools@sha256:b8a4e179af595d9d7309e6547a3922e47c0887980a3ca7d80978cd6f086c5899"
       }
     ],
     "valuesKeys": [
@@ -23341,11 +23409,11 @@
     "tier": "standard",
     "license": "GPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.0.2026122400",
+    "chartVersion": "1.0.2026122900",
     "appVersion": "2026.11.22",
     "description": "IT-Tools, sharevb fork: the actively maintained IT-Tools with many more developer utilities, served as a static SPA. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/it-tools-sharevb",
-    "imageDigest": "sha256:56c08b0a3abe286fec42d7fe6c198cda72e03565adf3b2bbf1c442cd8d5b5ad6",
+    "imageDigest": "sha256:eb8261e8df0b09914efce01787192ad50fba12844243024f00a58346fd85e04a",
     "repositoryID": "c24431a4-ea6d-4a56-8f16-8d24c3216dbd",
     "port": 80,
     "upstream": "https://sharevb-it-tools.vercel.app",
@@ -23354,7 +23422,7 @@
     "images": [
       {
         "name": "it-tools-sharevb",
-        "image": "ghcr.io/quenchworks/images/it-tools-sharevb@sha256:56c08b0a3abe286fec42d7fe6c198cda72e03565adf3b2bbf1c442cd8d5b5ad6"
+        "image": "ghcr.io/quenchworks/images/it-tools-sharevb@sha256:eb8261e8df0b09914efce01787192ad50fba12844243024f00a58346fd85e04a"
       }
     ],
     "valuesKeys": [
@@ -27473,7 +27541,7 @@
     "tier": "standard",
     "license": "Apache-2.0 AND GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122501",
+    "chartVersion": "1.0.2026122900",
     "appVersion": "2.18.3",
     "description": "Build and run machine learning pipelines as containers, with a web UI, recurring runs, caching and a record of every artifact. Kubeflow Pipelines v2 hardened by QuenchWorks: nonroot, CVE-gated images, cosign-signed and pinned by digest, with steps that get only the permissions they use. Bundles Argo Workflows, MySQL and SeaweedFS.",
     "imageRepository": "ghcr.io/quenchworks/images/kubeflow-pipelines",
@@ -27497,7 +27565,7 @@
       },
       {
         "name": "kfp-frontend",
-        "image": "ghcr.io/quenchworks/images/kfp-frontend@sha256:444eb084939ae999519a23b9ca2563054b188b1c97d57dff5cb6214c3e151c19"
+        "image": "ghcr.io/quenchworks/images/kfp-frontend@sha256:d9a7cb023f64cdd96e03f254e8bf08f59999dffa0fc959f4124622ddd78de317"
       },
       {
         "name": "kfp-driver",
@@ -37950,11 +38018,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122400",
+    "chartVersion": "1.0.2026122900",
     "appVersion": "3.10.0",
     "description": "OpenSearch Dashboards, the web UI for OpenSearch search, dashboards and visualizations. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/opensearch-dashboards",
-    "imageDigest": "sha256:07a17c8650fbb0a9fdc78968e8eabc30b947b5cacd082b6c1c975579bad735bd",
+    "imageDigest": "sha256:96c71d3bfb87ce16d6b1bfea6ea28a7c2496315a8bc8d7547a3264facffe8328",
     "repositoryID": "ed006249-1faa-4465-8c13-6a11ab0c1bbe",
     "port": 5601,
     "upstream": "https://github.com/opensearch-project/OpenSearch-Dashboards",
@@ -37963,7 +38031,7 @@
     "images": [
       {
         "name": "opensearch-dashboards",
-        "image": "ghcr.io/quenchworks/images/opensearch-dashboards@sha256:07a17c8650fbb0a9fdc78968e8eabc30b947b5cacd082b6c1c975579bad735bd"
+        "image": "ghcr.io/quenchworks/images/opensearch-dashboards@sha256:96c71d3bfb87ce16d6b1bfea6ea28a7c2496315a8bc8d7547a3264facffe8328"
       }
     ],
     "valuesKeys": [
@@ -46696,7 +46764,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122801",
+    "chartVersion": "1.2.2026122901",
     "appVersion": "3.8.0",
     "description": "Hardened search with a UI in one install: OpenSearch (search and analytics engine, HA cluster or one node) + OpenSearch Dashboards (Discover, dashboards, visualizations, Dev Tools) wired to it. Every image is QuenchWorks-hardened, nonroot, CVE-gated, pinned by digest and cosign-signed.",
     "repositoryID": "92338b64-c108-44d5-b0a3-74b8467f341f",
@@ -46715,7 +46783,7 @@
       },
       {
         "name": "opensearch-dashboards",
-        "image": "ghcr.io/quenchworks/images/opensearch-dashboards@sha256:07a17c8650fbb0a9fdc78968e8eabc30b947b5cacd082b6c1c975579bad735bd"
+        "image": "ghcr.io/quenchworks/images/opensearch-dashboards@sha256:96c71d3bfb87ce16d6b1bfea6ea28a7c2496315a8bc8d7547a3264facffe8328"
       }
     ],
     "upstreams": [
@@ -47204,11 +47272,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.2.2026122300",
+    "chartVersion": "1.3.2026122900",
     "appVersion": "2.20.26",
-    "description": "Semaphore UI: a web UI and API for running Ansible, Terraform/OpenTofu and shell tasks, with the admin and encryption keys generated at install. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
+    "description": "Semaphore UI: a web UI and API for running Ansible, OpenTofu and shell tasks, with the admin and encryption keys generated at install. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/semaphore",
-    "imageDigest": "sha256:0e266aa1769ed6579b7a6849f008aa3de106ccc32afdef542128327401cbd8da",
+    "imageDigest": "sha256:f8586b45d4c7de5173ddfe73e5edbe938be66abc251850567406bc5f62a2f887",
     "repositoryID": "8b3c35a2-c4ca-4499-9003-bb35377a1ee4",
     "port": 3000,
     "upstream": "https://github.com/semaphoreui/semaphore",
@@ -47217,7 +47285,7 @@
     "images": [
       {
         "name": "semaphore",
-        "image": "ghcr.io/quenchworks/images/semaphore@sha256:0e266aa1769ed6579b7a6849f008aa3de106ccc32afdef542128327401cbd8da"
+        "image": "ghcr.io/quenchworks/images/semaphore@sha256:f8586b45d4c7de5173ddfe73e5edbe938be66abc251850567406bc5f62a2f887"
       }
     ],
     "valuesKeys": [
@@ -47235,6 +47303,10 @@
       "admin.email",
       "admin.password",
       "admin.existingSecret",
+      "externalAdmin",
+      "externalAdmin.email",
+      "externalAdmin.username",
+      "externalAdmin.name",
       "settings",
       "persistence",
       "persistence.enabled",
@@ -51357,11 +51429,11 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122300",
+    "chartVersion": "1.0.2026122900",
     "appVersion": "4.5.2",
     "description": "The Lounge: a self-hosted web IRC client that stays connected, with history, push notifications and file uploads, an admin account generated at install and native TLS. Hardened by QuenchWorks: CVE-gated, nonroot, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/thelounge",
-    "imageDigest": "sha256:69f1abe9491bdb85c62265105044578dd1bf1b70647f2555eb5263823e593f13",
+    "imageDigest": "sha256:e4728c4798272a79ed2eef6ec5aadc42656c971c15e41f7ddc4c4208b718651e",
     "repositoryID": "4eba6ca9-ce1d-4003-970e-18b799fd7bd0",
     "port": 9000,
     "upstream": "https://github.com/thelounge/thelounge",
@@ -51370,7 +51442,7 @@
     "images": [
       {
         "name": "thelounge",
-        "image": "ghcr.io/quenchworks/images/thelounge@sha256:69f1abe9491bdb85c62265105044578dd1bf1b70647f2555eb5263823e593f13"
+        "image": "ghcr.io/quenchworks/images/thelounge@sha256:e4728c4798272a79ed2eef6ec5aadc42656c971c15e41f7ddc4c4208b718651e"
       }
     ],
     "valuesKeys": [

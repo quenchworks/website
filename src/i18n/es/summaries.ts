@@ -135,6 +135,7 @@ export default {
     "budget-stack": "Presupuesto del hogar con inicio de sesión único: sobres, cuentas e informes en Actual Budget, y entras con las cuentas de un Keycloak incluido.",
     "share-stack": "Archivos compartidos con inicio de sesión único: archivos, capturas y enlaces cortos en Zipline, y entras con las cuentas de un Keycloak incluido.",
     "tracking-stack": "Seguimiento GPS con inicio de sesión único: vehículos, teléfonos y localizadores en un mapa en vivo con Traccar, y entras con las cuentas de un Keycloak incluido.",
+    "ansible-stack": "Ansible, OpenTofu y scripts desde el navegador con Semaphore e inicio de sesión único: entras con las cuentas de un Keycloak incluido.",
     "sheets-stack": "Hojas de cálculo con inicio de sesión único: tablas, relaciones, fórmulas en Python y formularios en Grist, y entras con las cuentas de un Keycloak incluido.",
     "wiki-stack": "Un wiki con inicio de sesión único: BookStack para libros y páginas, y entras con las cuentas de un Keycloak incluido. Los grupos de Keycloak deciden quién lee, quién escribe y quién administra. Con MariaDB y PostgreSQL.",
     "photo-stack": "Immich con inicio de sesión único: tus fotos y vídeos, con copia de seguridad del móvil, y entras con las cuentas de un Keycloak incluido. Nadie puede quedarse con la cuenta de administrador antes que tú. Con PostgreSQL y Valkey.",
