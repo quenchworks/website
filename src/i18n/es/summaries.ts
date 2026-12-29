@@ -2,6 +2,7 @@
 // Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
 export default {
   "images": {
+    "libredesk": "Centro de soporte con buzones de correo compartidos, chat en vivo para tu web, automatizaciones y centro de ayuda. Necesita PostgreSQL y Redis.",
     "dkron": "Cron distribuido: los servidores eligen un líder que inicia los trabajos a su hora, así la programación sobrevive a la pérdida de una máquina, y los agentes los ejecutan. No tiene inicio de sesión propio.",
     "undrain": "Herramienta nuestra que encuentra los pods que impedirían vaciar un nodo, nombra la causa y evita que los pods rotos lo retengan donde lo permites.",
     "unprobe": "Herramienta nuestra que encuentra los contenedores que su sonda de liveness reinicia, nombra la causa y da más tiempo a la sonda donde lo permites.",
@@ -115,6 +116,7 @@ export default {
     "zookeeper": "Servicio de coordinación centralizado para sistemas distribuidos, que proporciona configuración, nomenclatura, elección de líder y primitivas de sincronización."
   },
   "charts": {
+    "libredesk": "Centro de soporte con PostgreSQL y Valkey. Genera una sola vez la contraseña del administrador y la clave de cifrado, y las conserva.",
     "dkron": "Cron distribuido con tres servidores y agentes opcionales. Cerrado por defecto, porque Dkron no tiene inicio de sesión y su API ejecuta comandos.",
     "undrain": "undrain: encuentra lo que impide vaciar nodos, escribe un informe por PodDisruptionBudget y deja retirar los pods rotos donde lo permites.",
     "unprobe": "unprobe: encuentra los contenedores que su sonda de liveness reinicia, escribe un informe por carga de trabajo y da más tiempo a la sonda donde lo permites.",
