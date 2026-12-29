@@ -138,6 +138,7 @@ export default {
     "ansible-stack": "Ansible, OpenTofu y scripts desde el navegador con Semaphore e inicio de sesión único: entras con las cuentas de un Keycloak incluido.",
     "netbox-stack": "Tus redes, direcciones, racks y equipos en NetBox con inicio de sesión único: entras con las cuentas de un Keycloak incluido.",
     "error-tracking-stack": "Los errores de tus aplicaciones en un solo lugar con GlitchTip, compatible con los SDK de Sentry: entras con las cuentas de un Keycloak incluido.",
+    "garage-stack": "Un registro del mantenimiento, el combustible y los costes de tus vehículos con LubeLogger e inicio de sesión único: entras con las cuentas de un Keycloak incluido y cada persona ve solo sus vehículos.",
     "library-stack": "Tus libros, cómics y manga en el navegador con Kavita e inicio de sesión único: entras con las cuentas de un Keycloak incluido, y sus roles deciden quién ve cada biblioteca.",
     "remote-desktop-stack": "Escritorios remotos y terminales en el navegador con Guacamole e inicio de sesión único: entras con las cuentas de un Keycloak incluido.",
     "sheets-stack": "Hojas de cálculo con inicio de sesión único: tablas, relaciones, fórmulas en Python y formularios en Grist, y entras con las cuentas de un Keycloak incluido.",
