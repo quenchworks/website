@@ -20264,11 +20264,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
+    "chartVersion": "1.2.2026122900",
     "appVersion": "1.6.0",
     "description": "Apache Guacamole, clientless remote desktop in the browser for RDP, VNC, SSH and telnet: the web app, the guacd proxy daemon and PostgreSQL in one install. Hardened by QuenchWorks as minimal, nonroot, CVE-gated images, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/guacamole",
-    "imageDigest": "sha256:42c2601411a453e63a8e634c2ec79f226cdabe224f77b27fb4c8a2dcf0b4d66f",
+    "imageDigest": "sha256:c9eb8c340196b0e7518717a8996c65e4d62a2ebb4feba8ade5ab0bd32ac58851",
     "repositoryID": "286e55d0-bc56-4b29-b7e4-bc5f1e2f1fd1",
     "port": 8080,
     "upstream": "https://github.com/apache/guacamole-client",
@@ -20277,7 +20277,7 @@
     "images": [
       {
         "name": "guacamole",
-        "image": "ghcr.io/quenchworks/images/guacamole@sha256:42c2601411a453e63a8e634c2ec79f226cdabe224f77b27fb4c8a2dcf0b4d66f"
+        "image": "ghcr.io/quenchworks/images/guacamole@sha256:c9eb8c340196b0e7518717a8996c65e4d62a2ebb4feba8ade5ab0bd32ac58851"
       },
       {
         "name": "guacd",
@@ -20304,6 +20304,7 @@
       "resources.requests",
       "resources.limits",
       "admin",
+      "admin.username",
       "admin.password",
       "service",
       "service.type",
@@ -45319,6 +45320,75 @@
     ],
     "runsAs": 1001,
     "readOnlyRoot": true
+  },
+  {
+    "slug": "remote-desktop-stack",
+    "name": "Remote Desktop Stack",
+    "category": "Stacks",
+    "summary": "Remote desktops and terminals in the browser with single sign-on, connected after one install: Guacamole for RDP, VNC, SSH and telnet, and a Keycloak that comes along for the accounts.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122900",
+    "appVersion": "1.0.0",
+    "description": "Remote desktops and terminals in the browser with single sign-on, connected after one install: Guacamole for RDP, VNC, SSH and telnet, and a Keycloak that comes along for the accounts. QuenchWorks images: built from source or from the official release, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "4e340acc-65d6-4c84-8d67-dde95a3c042e",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/remote-desktop-stack",
+    "stack": true,
+    "ahCategory": "integration-delivery",
+    "components": [
+      "guacamole",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "guacamole",
+        "image": "ghcr.io/quenchworks/images/guacamole@sha256:c9eb8c340196b0e7518717a8996c65e4d62a2ebb4feba8ade5ab0bd32ac58851"
+      },
+      {
+        "name": "guacd",
+        "image": "ghcr.io/quenchworks/images/guacd@sha256:09d55f40ee5a23de5b46af6149e602496b92b07cf4f49a50c313c589fe794ad9"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:268627e2c717758b3c8122c5a54beb82ffad8972b507ba7da1b3e93e28aaf71a"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/apache/guacamole-client",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.desktop",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "guacamole",
+      "guacamole.admin",
+      "guacamole.extraEnvVars",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
   },
   {
     "slug": "reposilite",
