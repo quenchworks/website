@@ -23585,11 +23585,11 @@
     "tier": "standard",
     "license": "GPL-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.12.2026122800",
-    "appVersion": "0.25.307",
+    "chartVersion": "1.13.2026122900",
+    "appVersion": "0.25.350",
     "description": "Jackett: Torznab and TorrentPotato API proxy for Sonarr, Radarr, Lidarr and download clients. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/jackett",
-    "imageDigest": "sha256:e09b8ea8e09436ebc894b92f92db628cc100372590c36f03f2a037065a5454d3",
+    "imageDigest": "sha256:adf8fbb3701f8ca386ea7cd79ef7cf6495fbf367b122c0ce7ea3b28883ebb206",
     "repositoryID": "61244e4d-f384-4abd-a709-e6a6e015a523",
     "port": 9117,
     "upstream": "https://github.com/Jackett/Jackett",
@@ -23598,7 +23598,7 @@
     "images": [
       {
         "name": "jackett",
-        "image": "ghcr.io/quenchworks/images/jackett@sha256:e09b8ea8e09436ebc894b92f92db628cc100372590c36f03f2a037065a5454d3"
+        "image": "ghcr.io/quenchworks/images/jackett@sha256:adf8fbb3701f8ca386ea7cd79ef7cf6495fbf367b122c0ce7ea3b28883ebb206"
       }
     ],
     "valuesKeys": [
@@ -25434,7 +25434,7 @@
     "tier": "standard",
     "license": "GPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.1.2026122900",
+    "chartVersion": "1.2.2026122900",
     "appVersion": "0.9.2",
     "description": "Kavita: a reading server for comics, manga and ebooks with a web reader, progress sync and OPDS for reader apps, with the administrator created at install and your library on a volume. Hardened by QuenchWorks: built from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/kavita",
@@ -25467,6 +25467,14 @@
       "admin.password",
       "admin.existingSecret",
       "admin.email",
+      "openid",
+      "openid.enabled",
+      "openid.name",
+      "openid.serverUrl",
+      "openid.clientId",
+      "openid.existingSecret",
+      "openid.existingSecretKey",
+      "openid.rolesClaim",
       "media",
       "media.existingClaim",
       "media.readOnly",
@@ -29099,6 +29107,80 @@
     ]
   },
   {
+    "slug": "library-stack",
+    "name": "Library Stack",
+    "category": "Stacks",
+    "summary": "Your books, comics and manga in the browser with single sign-on, connected after one install: Kavita, a reading server, and a Keycloak that comes along for the accounts.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122900",
+    "appVersion": "1.0.0",
+    "description": "Your books, comics and manga in the browser with single sign-on, connected after one install: Kavita, a reading server, and a Keycloak that comes along for the accounts. QuenchWorks images: built from source or from the official release, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "3c4aa0a1-d5ad-4947-8736-12834ccc19b6",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/library-stack",
+    "stack": true,
+    "ahCategory": "skip-prediction",
+    "components": [
+      "kavita",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "kavita",
+        "image": "ghcr.io/quenchworks/images/kavita@sha256:dfabbdc4e67158c2e74e231c17482e90968ce8c3cb093da0f32c4e7c6665435a"
+      },
+      {
+        "name": "busybox",
+        "image": "ghcr.io/quenchworks/images/busybox@sha256:2353d488624b6ffd6d1e9730a3b0ce23cd1bc61d5e8a07e7fa26c41badd4c004"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:268627e2c717758b3c8122c5a54beb82ffad8972b507ba7da1b3e93e28aaf71a"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/Kareadita/Kavita",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.library",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "kavita",
+      "kavita.media",
+      "kavita.admin",
+      "kavita.settings",
+      "kavita.openid",
+      "kavita.extraEnvVars",
+      "kavita.extraVolumes",
+      "kavita.extraVolumeMounts",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
+  },
+  {
     "slug": "librespeed",
     "name": "librespeed",
     "category": "Networking",
@@ -32650,11 +32732,11 @@
     "tier": "standard",
     "license": "AGPL-3.0",
     "licenseClean": "agpl",
-    "chartVersion": "1.0.2026122400",
-    "appVersion": "3.2.7",
+    "chartVersion": "1.1.2026122900",
+    "appVersion": "3.2.8",
     "description": "Horizontally scalable, highly available, long-term storage for Prometheus metrics from Grafana. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/mimir",
-    "imageDigest": "sha256:285d67f7f589493d24e834dc12bca356648733fc6885f146b92f87e5be719478",
+    "imageDigest": "sha256:3f47aa4c0c502e5ae45a3a3675702ca9cba57e1f0a0db7517a2022f8a3001f8d",
     "repositoryID": "5b29112e-7258-42d6-b604-c5ce31ee0401",
     "port": 8080,
     "upstream": "https://grafana.com/oss/mimir",
@@ -32663,7 +32745,7 @@
     "images": [
       {
         "name": "mimir",
-        "image": "ghcr.io/quenchworks/images/mimir@sha256:285d67f7f589493d24e834dc12bca356648733fc6885f146b92f87e5be719478"
+        "image": "ghcr.io/quenchworks/images/mimir@sha256:3f47aa4c0c502e5ae45a3a3675702ca9cba57e1f0a0db7517a2022f8a3001f8d"
       }
     ],
     "valuesKeys": [
