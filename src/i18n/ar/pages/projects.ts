@@ -36,6 +36,12 @@ const copy: Copy = {
       summary: 'يعثر على حاويات Kubernetes التي يعيد فحص liveness الخاص بها تشغيلها، ويقول لماذا أخفق الفحص، ويبلّغ عنها حسب عبء العمل، ويمنح الفحص وقتًا أطول حيث تسمح.',
     },
     {
+      slug: 'undrain',
+      name: 'undrain',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'يجد ما يمنع إخلاء عقدة في Kubernetes، ويقول السبب لكل pod، ويبلّغ عنه حسب PodDisruptionBudget، ويمنع الـ pods المعطلة من حجز العقدة حيث تسمح.',
+    },
+    {
       slug: 'qwdiff',
       name: 'qwdiff',
       meta: 'MIT · Go · Linux + macOS + Windows',

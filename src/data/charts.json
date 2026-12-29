@@ -5778,11 +5778,11 @@
     "tier": "standard",
     "license": "Apache-2.0",
     "licenseClean": "clean",
-    "chartVersion": "1.1.2026122400",
-    "appVersion": "6.10.6",
+    "chartVersion": "1.2.2026122900",
+    "appVersion": "6.11.0",
     "description": "Centrifugo, the scalable real-time messaging server (WebSocket, SSE, HTTP-streaming, GRPC) with JWT auth, an admin UI, and a server HTTP API. Hardened by QuenchWorks as a minimal, nonroot, CVE-gated image, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/centrifugo",
-    "imageDigest": "sha256:0bed636172c6ffd2e052fa1ad4e70c4b7ba1ec5df0750cf2c01538d48b00be4a",
+    "imageDigest": "sha256:a6b51bfedd04eea5ceafd86c3a2d7d3ec9bf96c9b600f045372ea4ce21a9a54a",
     "repositoryID": "5d46994a-a414-4969-8080-eae14a7aa36a",
     "port": 8000,
     "upstream": "https://centrifugal.dev",
@@ -5791,7 +5791,7 @@
     "images": [
       {
         "name": "centrifugo",
-        "image": "ghcr.io/quenchworks/images/centrifugo@sha256:0bed636172c6ffd2e052fa1ad4e70c4b7ba1ec5df0750cf2c01538d48b00be4a"
+        "image": "ghcr.io/quenchworks/images/centrifugo@sha256:a6b51bfedd04eea5ceafd86c3a2d7d3ec9bf96c9b600f045372ea4ce21a9a54a"
       }
     ],
     "valuesKeys": [
@@ -54982,6 +54982,58 @@
       "serviceAccount.annotations",
       "podSecurityContext",
       "containerSecurityContext"
+    ],
+    "runsAs": 1001,
+    "readOnlyRoot": true
+  },
+  {
+    "slug": "undrain",
+    "name": "undrain",
+    "category": "Observability",
+    "summary": "QuenchWorks' own node drain operator. It finds the pods that would hold up a node drain, names the cause (a disruption budget that never allows it, pods that are not ready, or two budgets over one pod), keeps a DrainReport per budget with no node agent and no right to evict, and stops broken pods from holding a node where a budget opts in.",
+    "tier": "standard",
+    "license": "MIT",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122900",
+    "appVersion": "1.0.2026122900",
+    "description": "undrain: finds what would block a Kubernetes node drain. One operator Deployment, no node agent and no right to evict: it reads pods and PodDisruptionBudgets, tells a budget that never allows an eviction from one that waits for broken pods, writes a DrainReport per budget, records Events, and lets drains take broken pods where a budget opts in (with a proposed patch for the rest, and restore). Built by QuenchWorks: from source, nonroot, CVE-gated, cosign-signed and pinned by digest.",
+    "imageRepository": "ghcr.io/quenchworks/images/undrain",
+    "imageDigest": "sha256:b7f3b21c19f32eca2eb7087862cf931ca809af1e9fee4f0c0916752d128f01dd",
+    "repositoryID": "dcacb064-ee17-4144-968f-ac429b07bc78",
+    "upstream": "https://github.com/quenchworks/undrain",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/undrain",
+    "ahCategory": "monitoring-logging",
+    "operator": true,
+    "crds": [
+      "DrainReport"
+    ],
+    "images": [
+      {
+        "name": "undrain",
+        "image": "ghcr.io/quenchworks/images/undrain@sha256:b7f3b21c19f32eca2eb7087862cf931ca809af1e9fee4f0c0916752d128f01dd"
+      }
+    ],
+    "valuesKeys": [
+      "image",
+      "image.repository",
+      "image.tag",
+      "image.digest",
+      "image.pullPolicy",
+      "imagePullSecrets",
+      "podSecurityContext",
+      "containerSecurityContext",
+      "commonLabels",
+      "logLevel",
+      "operator",
+      "operator.interval",
+      "operator.after",
+      "operator.remediate",
+      "operator.resources",
+      "operator.nodeSelector",
+      "operator.tolerations",
+      "operator.affinity",
+      "operator.podAnnotations",
+      "operator.extraArgs"
     ],
     "runsAs": 1001,
     "readOnlyRoot": true

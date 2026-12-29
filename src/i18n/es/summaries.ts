@@ -2,6 +2,7 @@
 // Keyed by slug (images, charts, chartsDescription) or by name (roadmap); English stays in the data files.
 export default {
   "images": {
+    "undrain": "Herramienta nuestra que encuentra los pods que impedirían vaciar un nodo, nombra la causa y evita que los pods rotos lo retengan donde lo permites.",
     "unprobe": "Herramienta nuestra que encuentra los contenedores que su sonda de liveness reinicia, nombra la causa y da más tiempo a la sonda donde lo permites.",
     "sim": "Editor visual de flujos de trabajo para agentes de IA. Necesita PostgreSQL con pgvector y Redis o Valkey.",
     "calico-calico": "El binario único de Calico desde la 3.33: Typha, kube-controllers, el servidor de la API, los componentes CSI y CNI y calicoctl en una sola imagen que ejecuta el operador de Tigera. Compilado desde el código fuente, uid 10001.",
@@ -113,6 +114,7 @@ export default {
     "zookeeper": "Servicio de coordinación centralizado para sistemas distribuidos, que proporciona configuración, nomenclatura, elección de líder y primitivas de sincronización."
   },
   "charts": {
+    "undrain": "undrain: encuentra lo que impide vaciar nodos, escribe un informe por PodDisruptionBudget y deja retirar los pods rotos donde lo permites.",
     "unprobe": "unprobe: encuentra los contenedores que su sonda de liveness reinicia, escribe un informe por carga de trabajo y da más tiempo a la sonda donde lo permites.",
     "sim": "Sim: crea flujos de trabajo para agentes de IA de forma visual en el navegador. Incluye PostgreSQL, Valkey y un volumen para los archivos subidos.",
     "linkace": "Un archivo de marcadores que alojas tú, con etiquetas, listas y comprobación de enlaces. El primer administrador se crea al instalar, antes de que nadie pueda abrir la página de configuración.",

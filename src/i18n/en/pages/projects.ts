@@ -34,6 +34,12 @@ const copy = {
       summary: 'Finds the Kubernetes containers that their own liveness probe keeps restarting, says why the probe failed, reports it per workload, and gives the probe more time where you opt in.',
     },
     {
+      slug: 'undrain',
+      name: 'undrain',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'Finds what would block a Kubernetes node drain, says why for every pod, reports it per PodDisruptionBudget, and stops broken pods from holding a node where you opt in.',
+    },
+    {
       slug: 'qwdiff',
       name: 'qwdiff',
       meta: 'MIT · Go · Linux + macOS + Windows',

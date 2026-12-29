@@ -36,6 +36,12 @@ const copy: Copy = {
       summary: 'Encuentra los contenedores de Kubernetes que su propia sonda de liveness reinicia, dice por qué falló la sonda, lo reporta por carga y le da más tiempo donde tú lo autorizas.',
     },
     {
+      slug: 'undrain',
+      name: 'undrain',
+      meta: 'MIT · Go · amd64 + arm64',
+      summary: 'Encuentra lo que impediría vaciar un nodo de Kubernetes, dice por qué en cada pod, lo reporta por PodDisruptionBudget y evita que los pods rotos retengan un nodo donde tú lo autorizas.',
+    },
+    {
       slug: 'qwdiff',
       name: 'qwdiff',
       meta: 'MIT · Go · Linux + macOS + Windows',
