@@ -133,6 +133,7 @@ export default {
     "bookmark-stack": "Marcadores con inicio de sesión único: enlaces, notas y páginas guardadas con búsqueda de texto completo en Karakeep, y entras con las cuentas de un Keycloak incluido.",
     "inventory-stack": "Inventario con inicio de sesión único: objetos, lugares, garantías y recibos en Homebox, y entras con las cuentas de un Keycloak incluido.",
     "budget-stack": "Presupuesto del hogar con inicio de sesión único: sobres, cuentas e informes en Actual Budget, y entras con las cuentas de un Keycloak incluido.",
+    "share-stack": "Archivos compartidos con inicio de sesión único: archivos, capturas y enlaces cortos en Zipline, y entras con las cuentas de un Keycloak incluido.",
     "sheets-stack": "Hojas de cálculo con inicio de sesión único: tablas, relaciones, fórmulas en Python y formularios en Grist, y entras con las cuentas de un Keycloak incluido.",
     "wiki-stack": "Un wiki con inicio de sesión único: BookStack para libros y páginas, y entras con las cuentas de un Keycloak incluido. Los grupos de Keycloak deciden quién lee, quién escribe y quién administra. Con MariaDB y PostgreSQL.",
     "photo-stack": "Immich con inicio de sesión único: tus fotos y vídeos, con copia de seguridad del móvil, y entras con las cuentas de un Keycloak incluido. Nadie puede quedarse con la cuenta de administrador antes que tú. Con PostgreSQL y Valkey.",

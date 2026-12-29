@@ -4677,7 +4677,7 @@
     "tier": "standard",
     "license": "Unknown",
     "licenseClean": "clean",
-    "chartVersion": "1.0.2026122900",
+    "chartVersion": "1.0.2026122901",
     "appVersion": "1.0.0",
     "description": "A shared household budget with single sign-on, connected after one install: Actual Budget for envelopes, accounts and reports, and people sign in with the accounts of a Keycloak that comes along. QuenchWorks images: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "repositoryID": "8d010ece-2ef6-4176-a198-29407639b5c0",
@@ -4705,7 +4705,7 @@
       }
     ],
     "upstreams": [
-      "https://github.com/actuallabs/actual-core",
+      "https://github.com/actualbudget/actual",
       "https://github.com/keycloak/keycloak"
     ],
     "valuesKeys": [
@@ -47489,6 +47489,73 @@
     "readOnlyRoot": true
   },
   {
+    "slug": "share-stack",
+    "name": "Share Stack",
+    "category": "Stacks",
+    "summary": "File sharing with single sign-on, connected after one install: Zipline for files, screenshots and short links, and people sign in with the accounts of a Keycloak that comes along.",
+    "tier": "standard",
+    "license": "Unknown",
+    "licenseClean": "clean",
+    "chartVersion": "1.0.2026122900",
+    "appVersion": "1.0.0",
+    "description": "File sharing with single sign-on, connected after one install: Zipline for files, screenshots and short links, and people sign in with the accounts of a Keycloak that comes along. QuenchWorks images: built from source, CVE-gated, cosign-signed and pinned by digest.",
+    "repositoryID": "2ac8239c-3717-4fbe-8003-87d2307c19bc",
+    "upstream": "https://quench-works.com",
+    "chartRef": "oci://ghcr.io/quenchworks/charts/share-stack",
+    "stack": true,
+    "ahCategory": "skip-prediction",
+    "components": [
+      "zipline",
+      "keycloak",
+      "postgresql"
+    ],
+    "images": [
+      {
+        "name": "zipline",
+        "image": "ghcr.io/quenchworks/images/zipline@sha256:50018d6b3862acde063c11e2022a3a72a7eaa3fa0aeb3ee2e8c988d019481431"
+      },
+      {
+        "name": "keycloak",
+        "image": "ghcr.io/quenchworks/images/keycloak@sha256:239e438a232c7b529b4860789bc236ec445f4f8180d6fc9ba66e2c71734f6b65"
+      },
+      {
+        "name": "postgresql",
+        "image": "ghcr.io/quenchworks/images/postgresql@sha256:6ed4f8df91a2ed3b1e3bc83792da2b9d36881020118300b840e5a410734c0c8d"
+      }
+    ],
+    "upstreams": [
+      "https://github.com/diced/zipline",
+      "https://github.com/keycloak/keycloak"
+    ],
+    "valuesKeys": [
+      "global",
+      "global.share",
+      "ingress",
+      "ingress.enabled",
+      "ingress.className",
+      "ingress.annotations",
+      "ingress.tlsSecretName",
+      "zipline",
+      "zipline.settings",
+      "zipline.extraEnvVarsSecret",
+      "zipline.extraVolumes",
+      "zipline.extraVolumeMounts",
+      "keycloak",
+      "keycloak.args",
+      "keycloak.extraEnvVarsCM",
+      "keycloak.production",
+      "keycloak.extraVolumes",
+      "keycloak.extraVolumeMounts",
+      "keycloak.postgresql",
+      "keycloak.externalDatabase",
+      "keycloak.db",
+      "keycloakdb",
+      "keycloakdb.fullnameOverride",
+      "keycloakdb.auth",
+      "keycloakdb.primary"
+    ]
+  },
+  {
     "slug": "sheets-stack",
     "name": "Sheets Stack",
     "category": "Stacks",
@@ -59105,7 +59172,7 @@
     "tier": "standard",
     "license": "MIT",
     "licenseClean": "clean",
-    "chartVersion": "1.3.2026122400",
+    "chartVersion": "1.4.2026122900",
     "appVersion": "4.8.5",
     "description": "Zipline: file and image sharing with ShareX/Flameshot uploads, URL shortening, folders and invites, on the bundled PostgreSQL, with the super-admin created at install. Hardened by QuenchWorks: built from source, CVE-gated, cosign-signed and pinned by digest.",
     "imageRepository": "ghcr.io/quenchworks/images/zipline",
