@@ -1,8 +1,8 @@
 {
   "image": "ghcr.io/quenchworks/images/neuvector-scanner",
-  "version": "4.365",
-  "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.365",
-  "digest": "sha256:c27b3b691db2604c81320a348926563052d3ecbaea19170481594d8355f3abda",
+  "version": "4.367",
+  "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.367",
+  "digest": "sha256:db1a91074897e43afd1eaa9eede2dd88887e9b72ae2b3014adb7ba8976e0e7c7",
   "critical": 0,
   "high": 0,
   "medium": 1,
@@ -51,9 +51,60 @@
   ],
   "versions": [
     {
+      "version": "4.367",
+      "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.367",
+      "digest": "sha256:db1a91074897e43afd1eaa9eede2dd88887e9b72ae2b3014adb7ba8976e0e7c7",
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "unknown": 1,
+      "total": 2,
+      "fixable": 0,
+      "grade": "C",
+      "score": 94,
+      "cves": [
+        {
+          "id": "CVE-2026-85747",
+          "severity": "MEDIUM",
+          "pkg": "github.com/docker/distribution",
+          "installed": "v2.8.3+incompatible",
+          "fixed": null,
+          "title": "github.com/distribution/distribution: distribution: Arbitrary container manifest substitution via missing digest verification",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-85747",
+          "desc": "Distribution is a toolkit to pack, ship, store, and deliver container content. Prior to 3.1.2, registry/client.(*manifests).Get() reads a manifest returned for a digest-pinned request and passes it to distribution.UnmarshalManifest without hashing the body against the requested digest, allowing a malicious or intercepted registry response to substitute attacker-chosen manifest content even when Docker-Content-Digest claims the requested value. The bundled pull-through proxy in registry/proxy/proxymanifeststore.go can cache and re-serve the substituted manifest. This issue is fixed in version 3.1.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:H/A:N",
+            "score": 6.8
+          },
+          "modified": "2026-10-18",
+          "targets": [
+            "usr/local/bin/scanner",
+            "usr/local/bin/scannerTask"
+          ]
+        },
+        {
+          "id": "GO-2026-5932",
+          "severity": "UNKNOWN",
+          "pkg": "golang.org/x/crypto/openpgp",
+          "installed": "v0.1.0-deprecated",
+          "fixed": null,
+          "title": "The golang.org/x/crypto/openpgp package is unmaintained, unsafe by design, and has known security issues",
+          "url": "https://go.dev/issue/44226",
+          "desc": "The golang.org/x/crypto/openpgp package is unsafe by design, has numerous known security issues, is not maintained, and should not be used.\n\nIf you are required to interoperate with OpenPGP systems and need a maintained package, consider github.com/ProtonMail/go-crypto/openpgp which is a maintained fork that aims to be a drop-in replacement for this package.",
+          "cvss": null,
+          "modified": null,
+          "targets": [
+            "usr/local/bin/sigstore-interface"
+          ]
+        }
+      ]
+    },
+    {
       "version": "4.365",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.365",
-      "digest": "sha256:c27b3b691db2604c81320a348926563052d3ecbaea19170481594d8355f3abda",
+      "digest": "sha256:c48da8133a2bf62179a9f93de11dd675c16618141b20b801f416f17495fa654a",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -104,7 +155,7 @@
     {
       "version": "4.363",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.363",
-      "digest": "sha256:3a4d86b651e997a5ad6e948689cdb99943178fc1133b692d9647d641d687a268",
+      "digest": "sha256:e0ed21478c8cdd84c34e6d48f749d202427daff225b3465efd71e65036025e28",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -155,7 +206,7 @@
     {
       "version": "4.360",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.360",
-      "digest": "sha256:a5247f85422fb89107d5816957d97461723943fdb148cc8c948bba807ec65b9e",
+      "digest": "sha256:b78f8a7d0c7c7d19c9d64f801960c9f9c8dc9f19187929b7c8ef6aabd42300fd",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -206,7 +257,7 @@
     {
       "version": "4.358",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.358",
-      "digest": "sha256:e15120f0281018f938cc00d20ca7155697fffbc99992cf39da247eb99ffed3ee",
+      "digest": "sha256:1d04193edf3961ae4a6c17c49cad259a0acc8e6163b41758e1936b036f7f5907",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -257,7 +308,7 @@
     {
       "version": "4.355",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.355",
-      "digest": "sha256:66bc968417e5922ec8f832d75fc6a11ca1b7a5302ab2296fc06fea701a3ccc9e",
+      "digest": "sha256:0e70f7794f4b285fc67c21bbd41a6bac71dfdf06d4c683a0542a2582546c6414",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -308,7 +359,7 @@
     {
       "version": "4.353",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.353",
-      "digest": "sha256:6faf5e3bb35615d81241ed0a3f1bcff01528045c6ba81100afd7116d9185f1c4",
+      "digest": "sha256:05637adeb2fd2a6756d0578387700f6e3cda6f03534639297e8e753a5850fecc",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -359,7 +410,7 @@
     {
       "version": "4.352",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.352",
-      "digest": "sha256:385105135fceeb94281bba5f1f1d00773286ac27d72cd73697bd5ee7ee6a5c1f",
+      "digest": "sha256:625ed84be50e144758b06f4d2d77b15a60fb66557113ab7e551933c961feda30",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -410,7 +461,7 @@
     {
       "version": "4.349",
       "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.349",
-      "digest": "sha256:ffbdfb42bc3c4c3aee68792b236916af97e37b76b546f6477a39005e9d3fbf54",
+      "digest": "sha256:5eee5097f0e67bd5eb83df61dd37d73f50bc55d43e9285bf31f8dd10553f8aa9",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -459,9 +510,9 @@
       ]
     },
     {
-      "version": "4.348",
-      "tag": "ghcr.io/quenchworks/images/neuvector-scanner:4.348",
-      "digest": "sha256:d462a159c09a0b546ef870461963da66eb11eda1a9a5f5ca01f8b0c44e09166b",
+      "version": "chart:neuvector",
+      "tag": "ghcr.io/quenchworks/images/neuvector-scanner:chart:neuvector",
+      "digest": "sha256:c27b3b691db2604c81320a348926563052d3ecbaea19170481594d8355f3abda",
       "critical": 0,
       "high": 0,
       "medium": 1,
