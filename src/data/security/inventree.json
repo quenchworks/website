@@ -1,0 +1,111 @@
+{
+  "image": "ghcr.io/quenchworks/images/inventree",
+  "version": "1.8.0",
+  "tag": "ghcr.io/quenchworks/images/inventree:1.8.0",
+  "digest": "sha256:83da5c548c0dcdecb8e26502e279a4f56ab93b940cd7951f7934e5e2336713d6",
+  "critical": 0,
+  "high": 0,
+  "medium": 2,
+  "low": 0,
+  "unknown": 0,
+  "total": 2,
+  "fixable": 0,
+  "grade": "C",
+  "score": 92,
+  "cves": [
+    {
+      "id": "CVE-2026-137940",
+      "severity": "MEDIUM",
+      "pkg": "pillow",
+      "installed": "13.0.0",
+      "fixed": null,
+      "title": "pillow: pillow: Denial of Service via integer overflow in ImageMath division",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-137940",
+      "desc": "Pillow before 13.1.0 contains an integer overflow in the ImageMath integer divide and modulo operators (DIV_I and MOD_I in src/_imagingmath.c), which guard only against a zero divisor, so dividing INT32_MIN by -1 raises a hardware divide exception. Attackers can supply a crafted TIFF that decodes to a mode I image containing INT32_MIN, crashing applications that run an ImageMath divide or modulo with a -1 operand on it.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H",
+        "score": 4.7
+      },
+      "modified": "2026-12-01",
+      "targets": [
+        "Python"
+      ]
+    },
+    {
+      "id": "GHSA-g75f-g53v-794x",
+      "severity": "MEDIUM",
+      "pkg": "bleach",
+      "installed": "6.4.0",
+      "fixed": null,
+      "title": "Bleach linkify(parse_email=True) CPU exhaustion via unbounded email regex scanning",
+      "url": "https://github.com/advisories/GHSA-g75f-g53v-794x",
+      "desc": "## Summary\nBleach 6.3.0 exposes a documented email-linkification path through `bleach.linkify(..., parse_email=True)`. The implementation scans attacker-controlled text with `EMAIL_RE.finditer()` over the full character token and has no length, timeout, or linear prefilter before applying the dot-atom email regex. A non-email payload around 30 KB causes multi-second CPU consumption per request/call, creating a direct availability risk for applications that enable email linkification on user-submitted text.\n\n## Affected Product\n- Package: `bleach`\n- Ecosystem: pip\n- Affected versions: verified in `6.3.0`; exact first affected version not established\n- Patched versions: none known at finalization time\n- Tested version: `6.3.0`\n- Audit commit/tag: `v6.3.0` / `5546d5dbce60d08ccb99d981778d74044d646d4e`\n- PyPI sdist SHA256: `6f3b91b1c0a02bb9a78b5a454c92506aa0fdf197e1d5e114d2e00c6f64306d22`\n\n## Vulnerability Details\n- CWE: CWE-1333: Inefficient Regular Expression Complexity; related availabil…",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+        "score": 4.3
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Python"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "version": "1.8.0",
+      "tag": "ghcr.io/quenchworks/images/inventree:1.8.0",
+      "digest": "sha256:83da5c548c0dcdecb8e26502e279a4f56ab93b940cd7951f7934e5e2336713d6",
+      "critical": 0,
+      "high": 0,
+      "medium": 2,
+      "low": 0,
+      "unknown": 0,
+      "total": 2,
+      "fixable": 0,
+      "grade": "C",
+      "score": 92,
+      "cves": [
+        {
+          "id": "CVE-2026-137940",
+          "severity": "MEDIUM",
+          "pkg": "pillow",
+          "installed": "13.0.0",
+          "fixed": null,
+          "title": "pillow: pillow: Denial of Service via integer overflow in ImageMath division",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-137940",
+          "desc": "Pillow before 13.1.0 contains an integer overflow in the ImageMath integer divide and modulo operators (DIV_I and MOD_I in src/_imagingmath.c), which guard only against a zero divisor, so dividing INT32_MIN by -1 raises a hardware divide exception. Attackers can supply a crafted TIFF that decodes to a mode I image containing INT32_MIN, crashing applications that run an ImageMath divide or modulo with a -1 operand on it.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "score": 4.7
+          },
+          "modified": "2026-12-01",
+          "targets": [
+            "Python"
+          ]
+        },
+        {
+          "id": "GHSA-g75f-g53v-794x",
+          "severity": "MEDIUM",
+          "pkg": "bleach",
+          "installed": "6.4.0",
+          "fixed": null,
+          "title": "Bleach linkify(parse_email=True) CPU exhaustion via unbounded email regex scanning",
+          "url": "https://github.com/advisories/GHSA-g75f-g53v-794x",
+          "desc": "## Summary\nBleach 6.3.0 exposes a documented email-linkification path through `bleach.linkify(..., parse_email=True)`. The implementation scans attacker-controlled text with `EMAIL_RE.finditer()` over the full character token and has no length, timeout, or linear prefilter before applying the dot-atom email regex. A non-email payload around 30 KB causes multi-second CPU consumption per request/call, creating a direct availability risk for applications that enable email linkification on user-submitted text.\n\n## Affected Product\n- Package: `bleach`\n- Ecosystem: pip\n- Affected versions: verified in `6.3.0`; exact first affected version not established\n- Patched versions: none known at finalization time\n- Tested version: `6.3.0`\n- Audit commit/tag: `v6.3.0` / `5546d5dbce60d08ccb99d981778d74044d646d4e`\n- PyPI sdist SHA256: `6f3b91b1c0a02bb9a78b5a454c92506aa0fdf197e1d5e114d2e00c6f64306d22`\n\n## Vulnerability Details\n- CWE: CWE-1333: Inefficient Regular Expression Complexity; related availabil…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+            "score": 4.3
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Python"
+          ]
+        }
+      ]
+    }
+  ]
+}
