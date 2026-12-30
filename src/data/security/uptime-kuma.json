@@ -5,13 +5,13 @@
   "digest": "sha256:e0531f28f1cf4bfdbc77dc8fd09c4b3a8c7540fe03b4213eab43d07cc547c4b1",
   "critical": 0,
   "high": 0,
-  "medium": 7,
-  "low": 4,
+  "medium": 8,
+  "low": 5,
   "unknown": 0,
-  "total": 11,
-  "fixable": 11,
+  "total": 13,
+  "fixable": 13,
   "grade": "C",
-  "score": 13,
+  "score": 0,
   "cves": [
     {
       "id": "CVE-2026-161993",
@@ -119,6 +119,25 @@
       ]
     },
     {
+      "id": "CVE-2026-162207",
+      "severity": "MEDIUM",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.25",
+      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
       "id": "CVE-2026-101915",
       "severity": "LOW",
       "pkg": "@grpc/grpc-js",
@@ -131,6 +150,25 @@
         "source": "ghsa",
         "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
         "score": 3.7
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-161970",
+      "severity": "LOW",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.2.1",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-161970",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.2.1, PackBase.#finish() in src/pack.ts decodes the private-use colon through winchars.decode() after stripAbsolutePath() validates a source path when configured with platform: 'win32'. A top-level filename beginning with a drive letter and U+F03A therefore passes validation and is later emitted as a drive-relative or absolute Windows path by create(), createSync(), replace(), update(), or Pack without the expected warning. This issue is fixed in version 8.2.1.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "score": 2.5
       },
       "modified": "2026-12-29",
       "targets": [
@@ -190,13 +228,13 @@
       "digest": "sha256:e0531f28f1cf4bfdbc77dc8fd09c4b3a8c7540fe03b4213eab43d07cc547c4b1",
       "critical": 0,
       "high": 0,
-      "medium": 7,
-      "low": 4,
+      "medium": 8,
+      "low": 5,
       "unknown": 0,
-      "total": 11,
-      "fixable": 11,
+      "total": 13,
+      "fixable": 13,
       "grade": "C",
-      "score": 13,
+      "score": 0,
       "cves": [
         {
           "id": "CVE-2026-161993",
@@ -304,6 +342,25 @@
           ]
         },
         {
+          "id": "CVE-2026-162207",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.25",
+          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
           "id": "CVE-2026-101915",
           "severity": "LOW",
           "pkg": "@grpc/grpc-js",
@@ -316,6 +373,25 @@
             "source": "ghsa",
             "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
             "score": 3.7
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-161970",
+          "severity": "LOW",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.2.1",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-161970",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.2.1, PackBase.#finish() in src/pack.ts decodes the private-use colon through winchars.decode() after stripAbsolutePath() validates a source path when configured with platform: 'win32'. A top-level filename beginning with a drive letter and U+F03A therefore passes validation and is later emitted as a drive-relative or absolute Windows path by create(), createSync(), replace(), update(), or Pack without the expected warning. This issue is fixed in version 8.2.1.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "score": 2.5
           },
           "modified": "2026-12-29",
           "targets": [

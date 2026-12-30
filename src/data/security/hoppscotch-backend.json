@@ -5,14 +5,34 @@
   "digest": "sha256:9fc066ce4b04682914d8e9a37c6deec2e3ecda619d70c53c31b786537fa1173e",
   "critical": 0,
   "high": 0,
-  "medium": 0,
+  "medium": 1,
   "low": 0,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 1,
+  "fixable": 1,
+  "grade": "C",
+  "score": 91,
+  "cves": [
+    {
+      "id": "CVE-2026-162207",
+      "severity": "MEDIUM",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.25",
+      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "2026.11.1",
@@ -20,14 +40,34 @@
       "digest": "sha256:9fc066ce4b04682914d8e9a37c6deec2e3ecda619d70c53c31b786537fa1173e",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 1,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 1,
+      "fixable": 1,
+      "grade": "C",
+      "score": 91,
+      "cves": [
+        {
+          "id": "CVE-2026-162207",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.25",
+          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
     }
   ]
 }

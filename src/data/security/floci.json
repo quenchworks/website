@@ -2,7 +2,7 @@
   "image": "ghcr.io/quenchworks/images/floci",
   "version": "2.7.0",
   "tag": "ghcr.io/quenchworks/images/floci:2.7.0",
-  "digest": "sha256:9cee4775dfb2864983a193e65cd06ab1f80412587b7bd6d2180fdf9d5900b86a",
+  "digest": "sha256:f77b9d714ae26223fd12d56afd5870a0e02d4cfdf7543c914d540a885e8685d1",
   "critical": 0,
   "high": 0,
   "medium": 0,
@@ -17,7 +17,7 @@
     {
       "version": "2.7.0",
       "tag": "ghcr.io/quenchworks/images/floci:2.7.0",
-      "digest": "sha256:9cee4775dfb2864983a193e65cd06ab1f80412587b7bd6d2180fdf9d5900b86a",
+      "digest": "sha256:f77b9d714ae26223fd12d56afd5870a0e02d4cfdf7543c914d540a885e8685d1",
       "critical": 0,
       "high": 0,
       "medium": 0,
@@ -32,64 +32,32 @@
     {
       "version": "2.6.0",
       "tag": "ghcr.io/quenchworks/images/floci:2.6.0",
-      "digest": "sha256:48961b1556c86811da26f2b0ccda2fe924fd2e02722f2ee1a73d444d6c19b45b",
-      "critical": 1,
+      "digest": "sha256:2bf442cba23705d28a02309d5e872d6ccb1fa7a90b0efa58b73d5f0f90bfc044",
+      "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "F",
-      "score": 70,
-      "cves": [
-        {
-          "id": "GHSA-x524-jrqf-vwq6",
-          "severity": "CRITICAL",
-          "pkg": "com.aayushatharva.brotli4j:brotli4j",
-          "installed": "1.23.0",
-          "fixed": "1.24.0",
-          "title": "Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)",
-          "url": "https://github.com/advisories/GHSA-x524-jrqf-vwq6",
-          "desc": "### Impact\n\nBrotli4j bundles its own native build of the Brotli C library. Every release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0. All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted compressed stream can corrupt memory in the process that decodes it. Upstream rates this as critical and states it can lead to remote code execution.\n\nAny code path that decompresses untrusted data is exposed: Decoder, DirectDecompress, BrotliInputStream, BrotliDecoderChannel and DecoderJNI. Typical entry points are HTTP servers and clients that handle Content-Encoding: br through Netty or Apache HttpClient, and anything that parses untrusted files containing Brotli streams. The encoder is not affected.\n\nPatching the operating system's libbrotli does not help, because Brotli4j loads the copy bundled in the native-* jars. Java's memory safety does not help either, because the decoder runs in native code through JNI.\n\n### Patches\n\nFixed in…",
-          "cvss": null,
-          "modified": "2026-12-29",
-          "targets": [
-            "Java"
-          ]
-        }
-      ]
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     },
     {
       "version": "2.5.0",
       "tag": "ghcr.io/quenchworks/images/floci:2.5.0",
-      "digest": "sha256:cceb93e16a4cbc0872f046959526bf95b9ec589fba46545e70b7cfa3a176ea09",
-      "critical": 1,
+      "digest": "sha256:8c9aa741c852163fa2fa53f794b9aa7103fd9d99e82c9826e6c6ea037a8e2869",
+      "critical": 0,
       "high": 0,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "F",
-      "score": 70,
-      "cves": [
-        {
-          "id": "GHSA-x524-jrqf-vwq6",
-          "severity": "CRITICAL",
-          "pkg": "com.aayushatharva.brotli4j:brotli4j",
-          "installed": "1.23.0",
-          "fixed": "1.24.0",
-          "title": "Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)",
-          "url": "https://github.com/advisories/GHSA-x524-jrqf-vwq6",
-          "desc": "### Impact\n\nBrotli4j bundles its own native build of the Brotli C library. Every release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0. All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted compressed stream can corrupt memory in the process that decodes it. Upstream rates this as critical and states it can lead to remote code execution.\n\nAny code path that decompresses untrusted data is exposed: Decoder, DirectDecompress, BrotliInputStream, BrotliDecoderChannel and DecoderJNI. Typical entry points are HTTP servers and clients that handle Content-Encoding: br through Netty or Apache HttpClient, and anything that parses untrusted files containing Brotli streams. The encoder is not affected.\n\nPatching the operating system's libbrotli does not help, because Brotli4j loads the copy bundled in the native-* jars. Java's memory safety does not help either, because the decoder runs in native code through JNI.\n\n### Patches\n\nFixed in…",
-          "cvss": null,
-          "modified": "2026-12-29",
-          "targets": [
-            "Java"
-          ]
-        }
-      ]
+      "total": 0,
+      "fixable": 0,
+      "grade": "A+",
+      "score": 100,
+      "cves": []
     }
   ]
 }
