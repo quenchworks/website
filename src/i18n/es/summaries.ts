@@ -4,6 +4,7 @@ export default {
   "images": {
     "invoiceshelf": "Facturas, presupuestos, pagos y gastos para autónomos y pequeñas empresas, con PDF, facturas recurrentes y un portal para clientes. Usa SQLite, PostgreSQL, MySQL o MariaDB.",
     "openlist": "Explorador de archivos y servidor WebDAV que reúne discos locales, S3 y muchos servicios en la nube en un solo árbol, con enlaces compartidos, vistas previas y cuentas.",
+    "olivetin": "Página web con botones que ejecutan los comandos que definiste, para quien no debe tener una terminal. Todos inician sesión.",
     "inventree": "Gestión de piezas y existencias para talleres y makers: proveedores, listas de materiales, fabricación y códigos de barras. Servidor web y worker en una sola imagen.",
     "weblate": "Traducción web unida a Git. Los traductores trabajan en el navegador y Weblate guarda los archivos en el repositorio y los envía.",
     "coturn": "Servidor TURN y STUN que retransmite voz y vídeo cuando dos participantes no pueden conectarse directamente. Exige inicio de sesión y rechaza las direcciones privadas si no las permites.",
@@ -129,6 +130,7 @@ export default {
   "charts": {
     "invoiceshelf": "Facturas, presupuestos y gastos para pequeñas empresas. Crea el administrador y la empresa antes de recibir la primera petición, y las páginas de instalación nunca se abren.",
     "openlist": "Explorador de archivos y servidor WebDAV para discos locales, S3 y la nube. Crea el administrador antes de recibir la primera petición, sin página de instalación abierta.",
+    "olivetin": "OliveTin con inicio de sesión obligatorio, contraseña generada, historial persistente y permisos opcionales para kubectl.",
     "inventree": "InvenTree con PostgreSQL, Valkey y worker. Archivos solo para usuarios con sesión y contraseña de administrador generada.",
     "weblate": "Weblate con PostgreSQL, Valkey, worker y planificador. Registro cerrado y contraseña de administrador generada.",
     "coturn": "Servidor TURN y STUN para Matrix, Jitsi, Nextcloud Talk y LiveKit, con secreto compartido generado y sin acceso a direcciones privadas.",
