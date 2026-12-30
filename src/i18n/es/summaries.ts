@@ -4,6 +4,7 @@ export default {
   "images": {
     "invoiceshelf": "Facturas, presupuestos, pagos y gastos para autónomos y pequeñas empresas, con PDF, facturas recurrentes y un portal para clientes. Usa SQLite, PostgreSQL, MySQL o MariaDB.",
     "openlist": "Explorador de archivos y servidor WebDAV que reúne discos locales, S3 y muchos servicios en la nube en un solo árbol, con enlaces compartidos, vistas previas y cuentas.",
+    "go2rtc": "Convierte los flujos de las cámaras entre RTSP, WebRTC, HomeKit, RTMP, MP4 y más, para navegadores y grabadores, con ffmpeg para los formatos que un reproductor no lee. No arranca sin contraseña.",
     "answer": "Plataforma de preguntas y respuestas para equipos y comunidades, con votos, etiquetas y búsqueda. Usa PostgreSQL, MySQL o SQLite.",
     "libredesk": "Centro de soporte con buzones de correo compartidos, chat en vivo para tu web, automatizaciones y centro de ayuda. Necesita PostgreSQL y Redis.",
     "dkron": "Cron distribuido: los servidores eligen un líder que inicia los trabajos a su hora, así la programación sobrevive a la pérdida de una máquina, y los agentes los ejecutan. No tiene inicio de sesión propio.",
@@ -121,6 +122,7 @@ export default {
   "charts": {
     "invoiceshelf": "Facturas, presupuestos y gastos para pequeñas empresas. Crea el administrador y la empresa antes de recibir la primera petición, y las páginas de instalación nunca se abren.",
     "openlist": "Explorador de archivos y servidor WebDAV para discos locales, S3 y la nube. Crea el administrador antes de recibir la primera petición, sin página de instalación abierta.",
+    "go2rtc": "Convierte los flujos de las cámaras entre RTSP, WebRTC y otros formatos, para navegadores y grabadores. Contraseña en la web y en RTSP desde el primer arranque, y ffmpeg es el único programa que puede ejecutar.",
     "answer": "Sitio de preguntas y respuestas con PostgreSQL. Genera la contraseña del administrador y nunca abre el instalador web.",
     "libredesk": "Centro de soporte con PostgreSQL y Valkey. Genera una sola vez la contraseña del administrador y la clave de cifrado, y las conserva.",
     "dkron": "Cron distribuido con tres servidores y agentes opcionales. Cerrado por defecto, porque Dkron no tiene inicio de sesión y su API ejecuta comandos.",
