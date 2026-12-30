@@ -5,14 +5,222 @@
   "digest": "sha256:0f5fa7c6518761cb903a5ddcbb7eb770af113d9eef13ddf61f49d94fa344278a",
   "critical": 0,
   "high": 0,
-  "medium": 0,
+  "medium": 3,
   "low": 1,
   "unknown": 0,
-  "total": 1,
-  "fixable": 0,
-  "grade": "B",
-  "score": 99,
+  "total": 4,
+  "fixable": 3,
+  "grade": "C",
+  "score": 72,
   "cves": [
+    {
+      "id": "CVE-2026-162186",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162186",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162186",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162186",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162188",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162188",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162188",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162188",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162188",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162195",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162195",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162195",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
+    {
+      "id": "CVE-2026-162195",
+      "severity": "MEDIUM",
+      "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "installed": "v1.47.0",
+      "fixed": "1.48.0",
+      "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+      "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "usr/bin/buildctl",
+        "usr/bin/buildkitd"
+      ]
+    },
     {
       "id": "GHSA-g98v-hv3f-hcfr",
       "severity": "LOW",
@@ -36,14 +244,222 @@
       "digest": "sha256:0f5fa7c6518761cb903a5ddcbb7eb770af113d9eef13ddf61f49d94fa344278a",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 3,
       "low": 1,
       "unknown": 0,
-      "total": 1,
-      "fixable": 0,
-      "grade": "B",
-      "score": 99,
+      "total": 4,
+      "fixable": 3,
+      "grade": "C",
+      "score": 72,
       "cves": [
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
         {
           "id": "GHSA-g98v-hv3f-hcfr",
           "severity": "LOW",
@@ -67,14 +483,222 @@
       "digest": "sha256:4e068f9e37094facde0f4969617f97e60d183c0d79a26bae127627f186a52aa1",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 3,
       "low": 1,
       "unknown": 0,
-      "total": 1,
-      "fixable": 0,
-      "grade": "B",
-      "score": 99,
+      "total": 4,
+      "fixable": 3,
+      "grade": "C",
+      "score": 72,
       "cves": [
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "installed": "v1.46.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "installed": "v1.46.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "installed": "v1.46.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "installed": "v1.46.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "installed": "v1.46.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "installed": "v1.46.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
         {
           "id": "GHSA-g98v-hv3f-hcfr",
           "severity": "LOW",
@@ -98,14 +722,222 @@
       "digest": "sha256:9a21245c5fc203be4d7c69b165a0f892a296d6921799bb9c2cfc7979328b4be3",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 3,
       "low": 1,
       "unknown": 0,
-      "total": 1,
-      "fixable": 0,
-      "grade": "B",
-      "score": 99,
+      "total": 4,
+      "fixable": 3,
+      "grade": "C",
+      "score": 72,
       "cves": [
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "installed": "v1.45.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "installed": "v1.45.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162186",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162186",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed duration to a collector-supplied throttle delay while enforcing RetryConfig.MaxElapsedTime. A retryable HTTP response with an oversized parseable Retry-After value, a sufficiently distant HTTP date, or an equivalent gRPC RetryInfo.RetryDelay value can saturate the duration to math.MaxInt64, make the addition wrap negative, and bypass the retry-budget rejection. In a synchronous trace exporter configured with sdk/trace.WithSyncer and without a caller or exporter deadline, the resulting timer can block span.End(), later callers waiting on the processor mutex, and provider shutdown. The attacker must control a retryable response from the configured collector or an intermediary; arbitrary telemetry input alone does not reach the flaw, and default batch or exporter deadlines limit several configura…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "installed": "v1.45.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "installed": "v1.45.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162188",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162188",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosur…",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+          "installed": "v1.45.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+          "installed": "v1.45.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
+        {
+          "id": "CVE-2026-162195",
+          "severity": "MEDIUM",
+          "pkg": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+          "installed": "v1.47.0",
+          "fixed": "1.48.0",
+          "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162195",
+          "desc": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From 0.34.0 until 1.48.0, malformed OTEL_EXPORTER_OTLP_HEADERS or signal-specific OTEL_EXPORTER_OTLP_LOGS_HEADERS, OTEL_EXPORTER_OTLP_METRICS_HEADERS, and OTEL_EXPORTER_OTLP_TRACES_HEADERS settings can expose credential values through exporter configuration errors. The otlploggrpc and otlploghttp exporters can include the entire raw header setting, while the metric and trace exporters can include the malformed fragment, and the default OpenTelemetry error handler writes the error to stderr. Exploitation requires a malformed credential-bearing setting and an actor who can read application output but cannot otherwise read configuration or secrets; OTLP traffic and telemetry input have not been shown to reach this parser. This issue is fixed in log exporter version 0.24.0 and stable exporter version 1.48.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "usr/bin/buildctl",
+            "usr/bin/buildkitd"
+          ]
+        },
         {
           "id": "GHSA-g98v-hv3f-hcfr",
           "severity": "LOW",

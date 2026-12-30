@@ -5,14 +5,184 @@
   "digest": "sha256:87e8cae54faa6af96e961bf696c7fa18e615223ece41c709b10eb5f99650840a",
   "critical": 0,
   "high": 0,
-  "medium": 0,
-  "low": 0,
+  "medium": 8,
+  "low": 3,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 11,
+  "fixable": 11,
+  "grade": "C",
+  "score": 10,
+  "cves": [
+    {
+      "id": "CVE-2026-161993",
+      "severity": "MEDIUM",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.0.0",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 4.4.1 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-161993",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. From 4.4.18 until 5.0.0, from 5.0.10 until 6.0.0, and from 6.1.9 until 8.0.0, extraction with preservePaths unset of an archive entry whose path contains many repeated c: roots causes stripAbsolutePath() to call win32.parse() on the whole remaining path for every short root removed. The resulting quadratic work can consume seconds of synchronous CPU for a comparatively small path and block the extracting process. This issue is fixed in version 8.0.0.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162093",
+      "severity": "MEDIUM",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.1.4",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162093",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 until 8.1.4, Header.encode() calls splitPrefix() for attacker-controlled archive paths, and splitPrefix() repeatedly normalizes and measures a growing path while moving one component per iteration. Repacking an untrusted archive through delete(), deleteSync(), create(), or createSync() with an @archive operand can therefore block the process with quadratic CPU work from a comparatively small deeply nested path. This issue is fixed in version 8.1.4.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162097",
+      "severity": "MEDIUM",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.0.5",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162097",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.5, src/header.ts joins the ustar prefix field to an entry name only when the magic and version bytes exactly match ustar followed by version 00. Headers using two NUL version bytes are accepted by GNU tar and Python tarfile with their prefix intact, while node-tar silently emits only the short name, allowing a scanner and extractor to disagree about a path or traversal. This issue is fixed in version 8.0.5.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162099",
+      "severity": "MEDIUM",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.0.5",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162099",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.5, GNU L and K entries followed by a PAX header for the same field are handled in src/parser.ts by ex.path ??= longPath, with the PAX linkpath or path value winning. Python tarfile instead uses the GNU-long value, so a node-tar or GNU-based scanner can approve a benign path or symbolic-link target while a Python extractor processes a different path or traversing target. This issue is fixed in version 8.0.5.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162100",
+      "severity": "MEDIUM",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.0.5",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162100",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.5, src/header.ts accepts a ustar header with regular-file typeflag 0, a trailing slash, and a nonzero native size field, then reclassifies it as a directory and sets its size to zero. src/parser.ts then treats the declared body blocks as subsequent headers, allowing node-tar or npm to extract files that GNU tar and Python tarfile treat as carrier content and do not list separately. This issue is fixed in version 8.0.5.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162101",
+      "severity": "MEDIUM",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.0.4",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162102",
+      "severity": "MEDIUM",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.0.3",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162102",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.3, checks in src/parser.ts that refuse a header for linkpath forbidden or linkpath required return before setting the body-skip length and before clearing pending PAX fields or GNU long-name fields. The parser can consequently read the refused entry body as new headers and apply its metadata to a later entry, causing node-tar to extract files or content under paths that GNU tar, bsdtar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.0.3.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162117",
+      "severity": "MEDIUM",
+      "pkg": "ua-parser-js",
+      "installed": "2.0.10",
+      "fixed": "0.7.42, 1.0.42, 2.0.11",
+      "title": "UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162117",
+      "desc": "UAParser.js is a JavaScript library to detect browsers, operating systems, CPUs, and devices from user-agent data. From 0.1.0 until 0.7.42, 1.0.42, and 2.0.11 in ua-parser-js, and from 2.0.0 until 2.0.11 in the @ua-parser-js/pro-personal, @ua-parser-js/pro-business, and @ua-parser-js/pro-enterprise packages, the regular expressions used for Naver InApp browser and Archos device detection can exhibit polynomial backtracking on crafted User-Agent strings. Server-side parsing can keep a worker busy for an extended period and reduce service availability. Browser-side use only allows an attacker to slow the attacker's own page, and no confidentiality or integrity impact is established. This issue is fixed in versions 0.7.42, 1.0.42, and 2.0.11.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "score": 5.3
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162021",
+      "severity": "LOW",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.1.6",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162021",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.6, decNumber in src/header.ts reads the eight-byte checksum field as twelve bytes, so eight octal digits with no terminator can consume a numeric type byte and fail validation. After the failure, the parser treats the declared entry body as additional headers, exposing entries that bsdtar, GNU tar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.1.6.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162094",
+      "severity": "LOW",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.1.3",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162094",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.3, parseKVLine in src/pax.ts does not reject leading whitespace before a PAX record key, so a key such as space-path is ignored by node-tar while GNU tar applies it. In a pipeline that reviews an archive with node-tar and extracts it with GNU tar, the two tools can use different entry names without an error. This issue is fixed in version 8.1.3.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162095",
+      "severity": "LOW",
+      "pkg": "tar",
+      "installed": "7.5.24",
+      "fixed": "8.1.1",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162095",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.1, the parser in src/parser.ts ignores the isextended marker and continuation blocks of an old-GNU sparse entry with typeflag S. It consequently begins reading stored data one or more 512-byte blocks too early and can expose a valid tar header embedded in that data as an additional entry that GNU tar and Python tarfile do not show. This issue is fixed in version 8.1.1.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "3.5.2",
@@ -20,14 +190,184 @@
       "digest": "sha256:87e8cae54faa6af96e961bf696c7fa18e615223ece41c709b10eb5f99650840a",
       "critical": 0,
       "high": 0,
-      "medium": 0,
-      "low": 0,
+      "medium": 8,
+      "low": 3,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 11,
+      "fixable": 11,
+      "grade": "C",
+      "score": 10,
+      "cves": [
+        {
+          "id": "CVE-2026-161993",
+          "severity": "MEDIUM",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.0.0",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 4.4.1 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-161993",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. From 4.4.18 until 5.0.0, from 5.0.10 until 6.0.0, and from 6.1.9 until 8.0.0, extraction with preservePaths unset of an archive entry whose path contains many repeated c: roots causes stripAbsolutePath() to call win32.parse() on the whole remaining path for every short root removed. The resulting quadratic work can consume seconds of synchronous CPU for a comparatively small path and block the extracting process. This issue is fixed in version 8.0.0.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162093",
+          "severity": "MEDIUM",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.1.4",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162093",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 until 8.1.4, Header.encode() calls splitPrefix() for attacker-controlled archive paths, and splitPrefix() repeatedly normalizes and measures a growing path while moving one component per iteration. Repacking an untrusted archive through delete(), deleteSync(), create(), or createSync() with an @archive operand can therefore block the process with quadratic CPU work from a comparatively small deeply nested path. This issue is fixed in version 8.1.4.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162097",
+          "severity": "MEDIUM",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.0.5",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162097",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.5, src/header.ts joins the ustar prefix field to an entry name only when the magic and version bytes exactly match ustar followed by version 00. Headers using two NUL version bytes are accepted by GNU tar and Python tarfile with their prefix intact, while node-tar silently emits only the short name, allowing a scanner and extractor to disagree about a path or traversal. This issue is fixed in version 8.0.5.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162099",
+          "severity": "MEDIUM",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.0.5",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162099",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.5, GNU L and K entries followed by a PAX header for the same field are handled in src/parser.ts by ex.path ??= longPath, with the PAX linkpath or path value winning. Python tarfile instead uses the GNU-long value, so a node-tar or GNU-based scanner can approve a benign path or symbolic-link target while a Python extractor processes a different path or traversing target. This issue is fixed in version 8.0.5.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162100",
+          "severity": "MEDIUM",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.0.5",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162100",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.5, src/header.ts accepts a ustar header with regular-file typeflag 0, a trailing slash, and a nonzero native size field, then reclassifies it as a directory and sets its size to zero. src/parser.ts then treats the declared body blocks as subsequent headers, allowing node-tar or npm to extract files that GNU tar and Python tarfile treat as carrier content and do not list separately. This issue is fixed in version 8.0.5.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162101",
+          "severity": "MEDIUM",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.0.4",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162102",
+          "severity": "MEDIUM",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.0.3",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162102",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.3, checks in src/parser.ts that refuse a header for linkpath forbidden or linkpath required return before setting the body-skip length and before clearing pending PAX fields or GNU long-name fields. The parser can consequently read the refused entry body as new headers and apply its metadata to a later entry, causing node-tar to extract files or content under paths that GNU tar, bsdtar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.0.3.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162117",
+          "severity": "MEDIUM",
+          "pkg": "ua-parser-js",
+          "installed": "2.0.10",
+          "fixed": "0.7.42, 1.0.42, 2.0.11",
+          "title": "UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162117",
+          "desc": "UAParser.js is a JavaScript library to detect browsers, operating systems, CPUs, and devices from user-agent data. From 0.1.0 until 0.7.42, 1.0.42, and 2.0.11 in ua-parser-js, and from 2.0.0 until 2.0.11 in the @ua-parser-js/pro-personal, @ua-parser-js/pro-business, and @ua-parser-js/pro-enterprise packages, the regular expressions used for Naver InApp browser and Archos device detection can exhibit polynomial backtracking on crafted User-Agent strings. Server-side parsing can keep a worker busy for an extended period and reduce service availability. Browser-side use only allows an attacker to slow the attacker's own page, and no confidentiality or integrity impact is established. This issue is fixed in versions 0.7.42, 1.0.42, and 2.0.11.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "score": 5.3
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162021",
+          "severity": "LOW",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.1.6",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162021",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.6, decNumber in src/header.ts reads the eight-byte checksum field as twelve bytes, so eight octal digits with no terminator can consume a numeric type byte and fail validation. After the failure, the parser treats the declared entry body as additional headers, exposing entries that bsdtar, GNU tar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.1.6.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162094",
+          "severity": "LOW",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.1.3",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162094",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.3, parseKVLine in src/pax.ts does not reject leading whitespace before a PAX record key, so a key such as space-path is ignored by node-tar while GNU tar applies it. In a pipeline that reviews an archive with node-tar and extracts it with GNU tar, the two tools can use different entry names without an error. This issue is fixed in version 8.1.3.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162095",
+          "severity": "LOW",
+          "pkg": "tar",
+          "installed": "7.5.24",
+          "fixed": "8.1.1",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162095",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.1, the parser in src/parser.ts ignores the isextended marker and continuation blocks of an old-GNU sparse entry with typeflag S. It consequently begins reading stored data one or more 512-byte blocks too early and can expose a valid tar header embedded in that data as an additional entry that GNU tar and Python tarfile do not show. This issue is fixed in version 8.1.1.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
     }
   ]
 }

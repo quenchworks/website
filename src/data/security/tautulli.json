@@ -5,14 +5,34 @@
   "digest": "sha256:91708d3a6816038fbc111b92743f290e1fc22518dc25946aa2d5ce669ffb67f2",
   "critical": 0,
   "high": 0,
-  "medium": 0,
+  "medium": 1,
   "low": 0,
   "unknown": 0,
-  "total": 0,
+  "total": 1,
   "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "grade": "C",
+  "score": 96,
+  "cves": [
+    {
+      "id": "GHSA-g75f-g53v-794x",
+      "severity": "MEDIUM",
+      "pkg": "bleach",
+      "installed": "6.4.0",
+      "fixed": null,
+      "title": "Bleach linkify(parse_email=True) CPU exhaustion via unbounded email regex scanning",
+      "url": "https://github.com/advisories/GHSA-g75f-g53v-794x",
+      "desc": "## Summary\nBleach 6.3.0 exposes a documented email-linkification path through `bleach.linkify(..., parse_email=True)`. The implementation scans attacker-controlled text with `EMAIL_RE.finditer()` over the full character token and has no length, timeout, or linear prefilter before applying the dot-atom email regex. A non-email payload around 30 KB causes multi-second CPU consumption per request/call, creating a direct availability risk for applications that enable email linkification on user-submitted text.\n\n## Affected Product\n- Package: `bleach`\n- Ecosystem: pip\n- Affected versions: verified in `6.3.0`; exact first affected version not established\n- Patched versions: none known at finalization time\n- Tested version: `6.3.0`\n- Audit commit/tag: `v6.3.0` / `5546d5dbce60d08ccb99d981778d74044d646d4e`\n- PyPI sdist SHA256: `6f3b91b1c0a02bb9a78b5a454c92506aa0fdf197e1d5e114d2e00c6f64306d22`\n\n## Vulnerability Details\n- CWE: CWE-1333: Inefficient Regular Expression Complexity; related availabil…",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+        "score": 4.3
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Python"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "2.19.2",
@@ -20,14 +40,34 @@
       "digest": "sha256:91708d3a6816038fbc111b92743f290e1fc22518dc25946aa2d5ce669ffb67f2",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 1,
       "low": 0,
       "unknown": 0,
-      "total": 0,
+      "total": 1,
       "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "grade": "C",
+      "score": 96,
+      "cves": [
+        {
+          "id": "GHSA-g75f-g53v-794x",
+          "severity": "MEDIUM",
+          "pkg": "bleach",
+          "installed": "6.4.0",
+          "fixed": null,
+          "title": "Bleach linkify(parse_email=True) CPU exhaustion via unbounded email regex scanning",
+          "url": "https://github.com/advisories/GHSA-g75f-g53v-794x",
+          "desc": "## Summary\nBleach 6.3.0 exposes a documented email-linkification path through `bleach.linkify(..., parse_email=True)`. The implementation scans attacker-controlled text with `EMAIL_RE.finditer()` over the full character token and has no length, timeout, or linear prefilter before applying the dot-atom email regex. A non-email payload around 30 KB causes multi-second CPU consumption per request/call, creating a direct availability risk for applications that enable email linkification on user-submitted text.\n\n## Affected Product\n- Package: `bleach`\n- Ecosystem: pip\n- Affected versions: verified in `6.3.0`; exact first affected version not established\n- Patched versions: none known at finalization time\n- Tested version: `6.3.0`\n- Audit commit/tag: `v6.3.0` / `5546d5dbce60d08ccb99d981778d74044d646d4e`\n- PyPI sdist SHA256: `6f3b91b1c0a02bb9a78b5a454c92506aa0fdf197e1d5e114d2e00c6f64306d22`\n\n## Vulnerability Details\n- CWE: CWE-1333: Inefficient Regular Expression Complexity; related availabil…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+            "score": 4.3
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Python"
+          ]
+        }
+      ]
     }
   ]
 }

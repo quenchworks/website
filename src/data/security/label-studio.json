@@ -3,16 +3,35 @@
   "version": "1.23.2",
   "tag": "ghcr.io/quenchworks/images/label-studio:1.23.2",
   "digest": "sha256:e4033977cc20eda14f6da67ddc18910f5d54c37444bad0e07ad20c5e151fc8e1",
-  "critical": 0,
+  "critical": 1,
   "high": 0,
-  "medium": 1,
+  "medium": 2,
   "low": 0,
   "unknown": 0,
-  "total": 1,
-  "fixable": 0,
-  "grade": "C",
-  "score": 96,
+  "total": 3,
+  "fixable": 1,
+  "grade": "F",
+  "score": 62,
   "cves": [
+    {
+      "id": "CVE-2026-111497",
+      "severity": "CRITICAL",
+      "pkg": "pyarrow",
+      "installed": "24.0.0",
+      "fixed": "26.0.1",
+      "title": "brotli: Out-of-Bounds Write in Google Brotli Decoder",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-111497",
+      "desc": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\n\n\n\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.",
+      "cvss": {
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 9.8
+      },
+      "modified": "2026-12-09",
+      "targets": [
+        "Python"
+      ]
+    },
     {
       "id": "CVE-2026-137940",
       "severity": "MEDIUM",
@@ -31,6 +50,25 @@
       "targets": [
         "Python"
       ]
+    },
+    {
+      "id": "GHSA-g75f-g53v-794x",
+      "severity": "MEDIUM",
+      "pkg": "bleach",
+      "installed": "6.4.0",
+      "fixed": null,
+      "title": "Bleach linkify(parse_email=True) CPU exhaustion via unbounded email regex scanning",
+      "url": "https://github.com/advisories/GHSA-g75f-g53v-794x",
+      "desc": "## Summary\nBleach 6.3.0 exposes a documented email-linkification path through `bleach.linkify(..., parse_email=True)`. The implementation scans attacker-controlled text with `EMAIL_RE.finditer()` over the full character token and has no length, timeout, or linear prefilter before applying the dot-atom email regex. A non-email payload around 30 KB causes multi-second CPU consumption per request/call, creating a direct availability risk for applications that enable email linkification on user-submitted text.\n\n## Affected Product\n- Package: `bleach`\n- Ecosystem: pip\n- Affected versions: verified in `6.3.0`; exact first affected version not established\n- Patched versions: none known at finalization time\n- Tested version: `6.3.0`\n- Audit commit/tag: `v6.3.0` / `5546d5dbce60d08ccb99d981778d74044d646d4e`\n- PyPI sdist SHA256: `6f3b91b1c0a02bb9a78b5a454c92506aa0fdf197e1d5e114d2e00c6f64306d22`\n\n## Vulnerability Details\n- CWE: CWE-1333: Inefficient Regular Expression Complexity; related availabil…",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+        "score": 4.3
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Python"
+      ]
     }
   ],
   "versions": [
@@ -38,16 +76,35 @@
       "version": "1.23.2",
       "tag": "ghcr.io/quenchworks/images/label-studio:1.23.2",
       "digest": "sha256:e4033977cc20eda14f6da67ddc18910f5d54c37444bad0e07ad20c5e151fc8e1",
-      "critical": 0,
+      "critical": 1,
       "high": 0,
-      "medium": 1,
+      "medium": 2,
       "low": 0,
       "unknown": 0,
-      "total": 1,
-      "fixable": 0,
-      "grade": "C",
-      "score": 96,
+      "total": 3,
+      "fixable": 1,
+      "grade": "F",
+      "score": 62,
       "cves": [
+        {
+          "id": "CVE-2026-111497",
+          "severity": "CRITICAL",
+          "pkg": "pyarrow",
+          "installed": "24.0.0",
+          "fixed": "26.0.1",
+          "title": "brotli: Out-of-Bounds Write in Google Brotli Decoder",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-111497",
+          "desc": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\n\n\n\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.",
+          "cvss": {
+            "source": "nvd",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "score": 9.8
+          },
+          "modified": "2026-12-09",
+          "targets": [
+            "Python"
+          ]
+        },
         {
           "id": "CVE-2026-137940",
           "severity": "MEDIUM",
@@ -63,6 +120,25 @@
             "score": 4.7
           },
           "modified": "2026-12-01",
+          "targets": [
+            "Python"
+          ]
+        },
+        {
+          "id": "GHSA-g75f-g53v-794x",
+          "severity": "MEDIUM",
+          "pkg": "bleach",
+          "installed": "6.4.0",
+          "fixed": null,
+          "title": "Bleach linkify(parse_email=True) CPU exhaustion via unbounded email regex scanning",
+          "url": "https://github.com/advisories/GHSA-g75f-g53v-794x",
+          "desc": "## Summary\nBleach 6.3.0 exposes a documented email-linkification path through `bleach.linkify(..., parse_email=True)`. The implementation scans attacker-controlled text with `EMAIL_RE.finditer()` over the full character token and has no length, timeout, or linear prefilter before applying the dot-atom email regex. A non-email payload around 30 KB causes multi-second CPU consumption per request/call, creating a direct availability risk for applications that enable email linkification on user-submitted text.\n\n## Affected Product\n- Package: `bleach`\n- Ecosystem: pip\n- Affected versions: verified in `6.3.0`; exact first affected version not established\n- Patched versions: none known at finalization time\n- Tested version: `6.3.0`\n- Audit commit/tag: `v6.3.0` / `5546d5dbce60d08ccb99d981778d74044d646d4e`\n- PyPI sdist SHA256: `6f3b91b1c0a02bb9a78b5a454c92506aa0fdf197e1d5e114d2e00c6f64306d22`\n\n## Vulnerability Details\n- CWE: CWE-1333: Inefficient Regular Expression Complexity; related availabil…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+            "score": 4.3
+          },
+          "modified": "2026-12-29",
           "targets": [
             "Python"
           ]
