@@ -28,60 +28,6 @@
       "grade": "A+",
       "score": 100,
       "cves": []
-    },
-    {
-      "version": "chart:seerr",
-      "tag": "ghcr.io/quenchworks/images/seerr:chart:seerr",
-      "digest": "sha256:1220df9fb5a41b9b2a635db66c19c4390f8c3df32f0b18ab6018c65adbe2c84e",
-      "critical": 0,
-      "high": 0,
-      "medium": 2,
-      "low": 0,
-      "unknown": 0,
-      "total": 2,
-      "fixable": 2,
-      "grade": "C",
-      "score": 82,
-      "cves": [
-        {
-          "id": "CVE-2026-162117",
-          "severity": "MEDIUM",
-          "pkg": "ua-parser-js",
-          "installed": "2.0.10",
-          "fixed": "0.7.42, 1.0.42, 2.0.11",
-          "title": "UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-162117",
-          "desc": "UAParser.js is a JavaScript library to detect browsers, operating systems, CPUs, and devices from user-agent data. From 0.1.0 until 0.7.42, 1.0.42, and 2.0.11 in ua-parser-js, and from 2.0.0 until 2.0.11 in the @ua-parser-js/pro-personal, @ua-parser-js/pro-business, and @ua-parser-js/pro-enterprise packages, the regular expressions used for Naver InApp browser and Archos device detection can exhibit polynomial backtracking on crafted User-Agent strings. Server-side parsing can keep a worker busy for an extended period and reduce service availability. Browser-side use only allows an attacker to slow the attacker's own page, and no confidentiality or integrity impact is established. This issue is fixed in versions 0.7.42, 1.0.42, and 2.0.11.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "score": 5.3
-          },
-          "modified": "2026-12-29",
-          "targets": [
-            "Node.js"
-          ]
-        },
-        {
-          "id": "CVE-2026-162207",
-          "severity": "MEDIUM",
-          "pkg": "minimatch",
-          "installed": "11.0.10",
-          "fixed": "11.0.25",
-          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
-          "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
-          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
-          "cvss": {
-            "source": "ghsa",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "score": 5.9
-          },
-          "modified": "2026-12-29",
-          "targets": [
-            "Node.js"
-          ]
-        }
-      ]
     }
   ]
 }
