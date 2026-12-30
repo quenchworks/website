@@ -25,11 +25,14 @@
 // Scans run concurrently (CONCURRENCY workers) so ~400 image-versions finish in minutes,
 // not hours. Run `trivy image --download-db-only` once before this to avoid a DB race.
 //
+// Trivy does not list every advisory of a Composer package, so packagist.mjs adds what Packagist knows.
+//
 // Usage:
 //   node scripts/scan-images.mjs              # all images (the nightly job)
 //   node scripts/scan-images.mjs neo4j redis  # a subset, merged into existing
 import assert from 'node:assert/strict';
 import { readShards, writeShards, writeMerged } from './merge-security.mjs';
+import { addPackagist, affected, cmp, key } from './packagist.mjs';
 import { execFile } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { promisify } from 'node:util';
@@ -145,6 +148,13 @@ function vexArgs(slug) {
   const f = `${VEX_DIR}/${slug}.openvex.json`;
   return existsSync(f) ? ['--vex', f] : [];
 }
+/** The ids that the app's VEX file rules out, for the findings Trivy does not filter itself. */
+function vexedIds(slug) {
+  const [, f] = vexArgs(slug);
+  if (!f) return new Set();
+  return new Set(JSON.parse(readFileSync(f, 'utf8')).statements.filter((x) => ['not_affected', 'fixed'].includes(x.status))
+    .flatMap((x) => [x.vulnerability.name, ...(x.vulnerability.aliases ?? [])]));
+}
 
 async function scanOnce(ref, slug) {
   // --cache-backend memory: keep the per-scan analysis cache in memory so parallel
@@ -159,11 +169,11 @@ async function scanOnce(ref, slug) {
     'trivy',
     ['image', '--quiet', '--format', 'json', '--scanners', 'vuln',
      '--detection-priority', 'comprehensive',
-     '--skip-db-update', '--cache-backend', 'memory',
+     '--skip-db-update', '--cache-backend', 'memory', '--list-all-pkgs',
      '--severity', 'CRITICAL,HIGH,MEDIUM,LOW,UNKNOWN', ...vexArgs(slug), ref],
-    { maxBuffer: 128 * 1024 * 1024, timeout: 300_000 },
+    { maxBuffer: 512 * 1024 * 1024, timeout: 300_000 },
   );
-  return parseReport(JSON.parse(stdout));
+  return parseReport(await addPackagist(JSON.parse(stdout), vexedIds(slug)));
 }
 
 function summarize(version, image, c, digest) {
@@ -206,6 +216,9 @@ if (only[0] === '--selftest') {
   assert.equal(got.cves[2].cvss, null, 'no CVSS => null');
   assert.equal(got.cves[1].targets.length, TARGETS_CAP, 'targets capped');
   assert.equal(got.cves[1].targetsMore, 2, 'and the remainder counted');
+  assert.ok(affected(key('4.0.4'), '>=3.0.0,<=3.0.59|>=4.0.0,<=4.0.4'), 'the second range counts');
+  assert.ok(!affected(key('v4.4.14'), '>=4.3.2,<4.4.14') && affected(key('v4.4.13'), '>=4.3.2,<4.4.14'), 'the fixed version is out');
+  assert.ok(affected(key('2.0.0-beta1'), '<2.0.0') && key('dev-main') === null && cmp(key('2.13.10'), key('2.13.9')) > 0);
   console.error('selftest OK');
   process.exit(0);
 }

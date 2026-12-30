@@ -13,6 +13,12 @@ A CVE is a published flaw in one piece of software, with an ID such as `CVE-2026
 
 On the [security page](/security), open a CVE to read what it is, how it is attacked, and which images carry it.
 
+## Where the findings come from
+
+[Trivy](https://trivy.dev) scans every image each night and compares its packages with the public lists of flaws. For PHP packages we also ask [Packagist](https://packagist.org), the PHP package registry. A PHP project can publish a flaw on its own page, and Trivy does not list it until GitHub has reviewed it. Such a finding often has no CVE number yet, and shows its `GHSA-` ID instead.
+
+A scan knows only what somebody has published. An A+ means that these lists have nothing open for the image. It does not mean that the image has no flaws.
+
 ## Severity and CVSS
 
 Severity is a word: critical, high, medium, low, or unknown when nobody has rated it yet. CVSS is a score from 0 to 10 with the reasons behind it: whether the attack works over the network, whether it needs an account, and what an attacker gets. Two sources can rate the same CVE differently. The page says so when they do.

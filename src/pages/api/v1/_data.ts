@@ -23,7 +23,7 @@ export const PER_PAGE = 24;
 // endpoints under /api/v1/security/. security.json carries no scan timestamp, so
 // none of these invent a `scannedAt`.
 export const SECURITY = security as Record<string, Record<string, any>>;
-export const SECURITY_SOURCE = 'QuenchWorks nightly Trivy scan (each published image digest)';
+export const SECURITY_SOURCE = 'QuenchWorks nightly scan of each published image digest: Trivy, plus Packagist for PHP packages';
 
 /** One scanned version: counts + grade/score + the deduped per-CVE detail. */
 export const securityVersion = (v: Record<string, any>) => ({

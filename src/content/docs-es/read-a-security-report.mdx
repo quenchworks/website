@@ -13,6 +13,12 @@ Un CVE es un fallo publicado en un programa concreto, con un ID como `CVE-2026-1
 
 En la [página de seguridad](/es/security), abre un CVE para leer qué es, cómo se ataca y qué imágenes lo llevan.
 
+## De dónde salen los hallazgos
+
+[Trivy](https://trivy.dev) analiza cada imagen todas las noches y compara sus paquetes con las listas públicas de fallos. Para los paquetes PHP consultamos además [Packagist](https://packagist.org), el registro de paquetes de PHP. Un proyecto PHP puede publicar un fallo en su propia página, y Trivy no lo incluye hasta que GitHub lo revisa. Ese hallazgo a menudo no tiene todavía número CVE y muestra su ID `GHSA-`.
+
+Un análisis solo conoce lo que alguien ha publicado. Una A+ significa que esas listas no tienen nada abierto para la imagen. No significa que la imagen no tenga fallos.
+
 ## Gravedad y CVSS
 
 La gravedad es una palabra: crítica, alta, media, baja, o desconocida si nadie la ha valorado aún. CVSS es una puntuación de 0 a 10 con sus motivos: si el ataque funciona por la red, si requiere una cuenta y qué obtiene el atacante. Dos fuentes pueden valorar el mismo CVE de forma distinta. La página lo indica cuando ocurre.
