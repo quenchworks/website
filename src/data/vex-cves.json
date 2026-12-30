@@ -240,6 +240,17 @@
    "score": 8.1
   }
  },
+ "CVE-2022-23614": {
+  "title": "Code injection in Twig",
+  "desc": "Twig is an open source template language for PHP. When in a sandbox mode, the arrow parameter of the sort filter must be a closure to avoid attackers being able to run arbitrary PHP functions. In affected versions this constraint was not properly enforced and could lead to code injection of arbitrary PHP code. Patched versions now disallow calling non Closure in the sort filter as is the case for some other filters. Users are advised to upgrade.",
+  "url": "https://osv.dev/vulnerability/CVE-2022-23614",
+  "modified": "2026-12-08",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "score": 8.8
+  }
+ },
  "CVE-2022-23635": {
   "title": "Unauthenticated control plane denial of service attack in Istio",
   "desc": "Istio is an open platform to connect, manage, and secure microservices. In affected versions the Istio control plane, istiod, is vulnerable to a request processing error, allowing a malicious attacker that sends a specially crafted message which results in the control plane crashing. This endpoint is served over TLS port 15012, but does not require any authentication from the attacker. For simple installations, Istiod is typically only reachable from within the cluster, limiting the blast radius. However, for some deployments, especially multicluster topologies, this port is exposed over the public internet. There are no effective workarounds, beyond upgrading. Limiting network access to Istiod to the minimal set of clients can help lessen the scope of the vulnerability to some extent.",
@@ -271,6 +282,17 @@
    "source": "osv.dev",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:L",
    "score": 5.4
+  }
+ },
+ "CVE-2022-39261": {
+  "title": "Twig may load a template outside a configured directory when using the filesystem loader",
+  "desc": "Twig is a template language for PHP. Versions 1.x prior to 1.44.7, 2.x prior to 2.15.3, and 3.x prior to 3.4.3 encounter an issue when the filesystem loader loads templates for which the name is a user input. It is possible to use the source or include statement to read arbitrary files from outside the templates' directory when using a namespace like @somewhere/../some.file. In such a case, validation is bypassed. Versions 1.44.7, 2.15.3, and 3.4.3 contain a fix for validation of such template names. There are no known workarounds aside from upgrading.",
+  "url": "https://osv.dev/vulnerability/CVE-2022-39261",
+  "modified": "2026-12-08",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "score": 7.5
   }
  },
  "CVE-2023-36308": {
@@ -351,6 +373,39 @@
    "source": "osv.dev",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
    "score": 5.3
+  }
+ },
+ "CVE-2024-45411": {
+  "title": "Twig has a possible sandbox bypass",
+  "desc": "Twig is a template language for PHP. Under some circumstances, the sandbox security checks are not run which allows user-contributed templates to bypass the sandbox restrictions. This vulnerability is fixed in 1.44.8, 2.16.1, and 3.14.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2024-45411",
+  "modified": "2026-12-08",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "score": 8.5
+  }
+ },
+ "CVE-2024-51754": {
+  "title": "Unguarded calls to __toString() when nesting an object into an array in Twig",
+  "desc": "Twig is a template language for PHP. In a sandbox, an attacker can call __toString() on an object even if the __toString() method is not allowed by the security policy when the object is part of an array or an argument list (arguments to a function or a filter for instance). This issue has been patched in versions 3.11.2 and 3.14.1. All users are advised to upgrade. There are no known workarounds for this issue.",
+  "url": "https://osv.dev/vulnerability/CVE-2024-51754",
+  "modified": "2026-12-08",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:N/A:N",
+   "score": 2.2
+  }
+ },
+ "CVE-2024-51755": {
+  "title": "Unguarded calls to __isset() and to array-accesses when the sandbox is enabled in Twig",
+  "desc": "Twig is a template language for PHP. In a sandbox, an attacker can access attributes of Array-like objects as they were not checked by the security policy. They are now checked via the property policy and the __isset() method is now called after the security check. This is a BC break. This issue has been patched in versions 3.11.2 and 3.14.1. All users are advised to upgrade. There are no known workarounds for this issue.",
+  "url": "https://osv.dev/vulnerability/CVE-2024-51755",
+  "modified": "2026-12-08",
+  "cvss": {
+   "source": "osv.dev",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:N/A:N",
+   "score": 2.2
   }
  },
  "CVE-2024-9042": {
@@ -831,6 +886,41 @@
    "score": 8.5
   }
  },
+ "CVE-2026-133764": {
+  "title": "Sandbox __toString() policy bypass via the input of custom tests",
+  "desc": "The sandbox checks that a template may call toString() on an object before converting it to a string. It didn't check the input of tests. The PHP callable of a test may convert this input to a string, for example when its parameter is typed as string. PHP then calls toString() on an object without the sandbox checking it first:\n\n{{ obj is upperish }}\n\nApplications are affected when they register such a test and allow it in the sandbox. No built-in test is affected.\n\nThe sandbox now checks the input of tests like the input of filters. The built-in tests that never convert their input to a string still skip the check.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-133764",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-133767": {
+  "title": "Sandbox allow-list and __toString() bypass via a dynamic embed parent expression",
+  "desc": "When the parent of an embed tag was an expression other than a string or a variable, the sandbox didn't see that expression. The functions, filters and tests of the expression weren't checked against the policy, and neither were its conversions to strings. A sandboxed template allowed to use embed could therefore call any function, filter or test, and any __toString() method:\n\n{% embed 'leak_' ~ app_secret() %}{% endembed %}\n\nMethod calls and property reads were not affected, since they're checked at runtime.\n\nThe sandbox now checks the parent expression of embed like any other expression of the template.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-133767",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-133768": {
+  "title": "Sandbox property allow-list bypass via the join filter on non-iterable objects",
+  "desc": "The join filter converted a value that isn't iterable with (array) $value. For an object, that gives every property, including the private and protected ones. A sandboxed template allowed to use join could therefore print properties that the policy denies, and that templates can't read otherwise:\n\n{{ user|join(',') }}\n\nA value that isn't iterable is now joined as a single item. A Stringable object prints its checked string, and other objects throw, as with the first and last filters.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-133768",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-133770": {
+  "title": "Sandboxed templates can rewrite application-owned Markup objects through their constructor",
+  "desc": "The sandbox allows every method of Twig\\Markup objects, including their public constructor. A sandboxed template can therefore call __construct() on any Markup object that it reaches, and replace its content:\n\n{% do banner.__construct('<script>alert(1)</script>', 'UTF-8') %}\n\nA template gains nothing by rewriting its own output. The impact is on the Markup objects that come from the application and are also rendered elsewhere, like a global in a long-running worker. Their new content then ends up in trusted pages that aren't sandboxed.\n\nThe sandbox no longer allows calling the constructor of Markup objects.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-133770",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-133771": {
+  "title": "Missing autoescaping for a variable named like a macro import alias of another scope",
+  "desc": "The escaper considered x.attr, x['key'] and x.method() safe whenever {% import ... as x %} appeared anywhere in the template. Macro calls haven't needed this rule since Twig 3.0. It only matched ordinary variables that have the name of an alias imported in another block or macro, and printed them without escaping:\n\n{% block header %}{% import _self as item %}{{ item.hello() }}{% endblock %} {% block content %}{% for item in items %}{{ item.body }}{% endfor %}{% endblock %}\n\nHere, item.body is printed raw. This leads to XSS when the value comes from an attacker. The same happens with an import in a macro and an argument of the same name in another macro. It also happens with a template-level import placed after the block that uses the name.\n\nThe rule is removed. Macro calls through an alias are still considered safe.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-133771",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
  "CVE-2026-137058": {
   "title": "cron-parser before 5.10.1 Unbounded Memory Allocation via CronExpressionParser.parse()",
   "desc": "Cron-parser before 5.10.1 contains an unbounded memory allocation vulnerability in CronExpressionParser.parse() that allows unauthenticated attackers to exhaust memory by supplying oversized cron fields. Attackers can submit a roughly 1.6 MB expression of repeated wildcard tokens that expand into huge arrays, exhausting the V8 heap and crashing the Node.js process.",
@@ -1102,28 +1192,6 @@
   "url": "https://osv.dev/vulnerability/CVE-2026-162021",
   "modified": "2026-12-29",
   "cvss": null
- },
- "CVE-2026-162048": {
-  "title": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
-  "desc": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.5, codecStream in src/server/codecs.ts can receive a zlib data event in its 'data' handler after an input error has closed the output controller and destroyed the zlib stream. The handler calls enqueue() without checking the done state, causing ERR_INVALID_STATE to escape the extract() promise and terminate a service processing a truncated gzip archive. This issue is fixed in version 8.1.5.",
-  "url": "https://osv.dev/vulnerability/CVE-2026-162048",
-  "modified": "2026-12-29",
-  "cvss": {
-   "source": "osv.dev",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-   "score": 7.5
-  }
- },
- "CVE-2026-162092": {
-  "title": "node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory",
-  "desc": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.4, ReadEntry.arrayBuffer() and ReadEntry.bytes() in src/read-entry.ts can return the backing ArrayBuffer of a Buffer-backed input chunk instead of a copy of the entry body because concat() in src/concat.ts uses Buffer.prototype.slice() for a single part. Applications that expose or store the returned value can disclose unrelated data from the Node.js Buffer pool or a decompressor output buffer, including other users' content, tokens, or keys. This issue is fixed in version 8.1.4.",
-  "url": "https://osv.dev/vulnerability/CVE-2026-162092",
-  "modified": "2026-12-29",
-  "cvss": {
-   "source": "osv.dev",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
-   "score": 7.1
-  }
  },
  "CVE-2026-162093": {
   "title": "node-tar: Quadratic splitPrefix() on header re-encode (delete / create @archive) enables O(N^2) CPU-amplification DoS from untrusted archive bytes",
@@ -1476,6 +1544,48 @@
   "modified": "2026-12-08",
   "cvss": null
  },
+ "CVE-2026-46627": {
+  "title": "Twig: Sandbox resource exhaustion via unbounded for / range()",
+  "desc": "Twig is a template language for PHP. Prior to 3.26.0, the Twig sandbox does not prevent a template from consuming CPU, memory, or wall-clock time, even under the strictest allow-list, allowing untrusted templates to cause resource exhaustion. This issue is addressed in version 3.26.0 by documenting that the sandbox does not protect against resource exhaustion.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-46627",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-46628": {
+  "title": "Twig: The spaceless filter implicitly marks its output as safe",
+  "desc": "Twig is a template language for PHP. Prior to 3.26.0, the deprecated spaceless filter is registered as safe for HTML, causing Twig autoescaping to emit attacker-controlled markup unescaped when spaceless is applied to untrusted input. This issue is fixed in version 3.26.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-46628",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-46633": {
+  "title": "Twig: PHP code injection via {% use %} template name",
+  "desc": "Twig is a template language for PHP. Starting in 1.15.1 and prior to 3.26.0, Compiler::string() does not escape single quotes when a template name from a {% use %} tag is placed inside a PHP single-quoted string literal, allowing a crafted template name to terminate the string and inject arbitrary PHP expressions into the compiled cache file. This issue is fixed in version 3.26.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-46633",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-46635": {
+  "title": "Twig: Sandbox property allowlist bypass via the column filter (array_column on objects)",
+  "desc": "Twig is a template language for PHP. Prior to 3.26.0, the column filter passes object arrays to PHP array_column(), which reads public and magic properties without reaching CoreExtension::getAttribute() or SandboxExtension::checkPropertyAllowed(), allowing an untrusted template author with column in allowedFilters to read properties that are not in the sandbox allowlist. This issue is fixed in version 3.26.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-46635",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-46636": {
+  "title": "Twig: Sandbox filter, tag and function allow-list bypass when sandbox state changes between renders for a cached Template",
+  "desc": "Twig is a template language for PHP. From version 1.0.0 to before version 3.27.0, SecurityPolicy::checkMethodAllowed() unconditionally whitelists all method calls on instances of Twig\\Markup. Twig\\Markup is not final, so subclasses inherit the bypass. An application that passes an object of a Markup-derived class into a sandboxed template (typically to mark a chunk of HTML as safe) inadvertently exposes every public method of that subclass to template authors, regardless of the configured allowedMethods list. This issue has been patched in version 3.27.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-46636",
+  "modified": "2026-12-15",
+  "cvss": null
+ },
+ "CVE-2026-46638": {
+  "title": "Twig: {% sandbox %}{% include %} skips checkSecurity() on cached templates (incomplete fix for CVE-2024-45411)",
+  "desc": "Twig is a template language for PHP. Prior to 3.26.0, {% sandbox %}{% include %} can include a template that was previously loaded outside the sandbox without re-invoking checkSecurity(), allowing the cached template to use tags, filters, and functions that should have been denied by SecurityPolicy::checkSecurity(). This issue is fixed in version 3.26.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-46638",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
  "CVE-2026-47065": {
   "title": "Apache MINA: Critical Deserialization Allow-list Bypass via resolveProxyClass - ZDRES-232",
   "desc": "ZDRES-232: resolveProxyClass Not Overridden - acceptMatchers Filter Bypass via java.lang.reflect.Proxy\n\nAssessment: Fully addressed.\n\nWhen the serialised stream contains a TC_PROXYCLASSDESC (the marker for a java.lang.reflect.Proxy ), JDK’s ObjectInputStream.readProxyDesc() is dispatched. JDK then calls the default ObjectInputStream.resolveProxyClass(interfaces) implementation, which performs Class.forName(intf, false, latestUserDefinedLoader()) for EACH interface name and constructs the proxy class â€” bypassing the accepted classes list .\n\nZDRES-233: Class.forName(name, initialize=true, classLoader) in readClassDescriptor Triggers Static Initialiser of Allow-Listed Classes\n\nAssessment: Fully addressed.\n\nFor ANY class on the allow-list, deserialising a stream that names it triggers the class’s (static initialiser) BEFORE any instance is constructed.",
@@ -1486,6 +1596,20 @@
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "score": 9.8
   }
+ },
+ "CVE-2026-47730": {
+  "title": "Twig: XSS in profiler HtmlDumper via unescaped template and profile names",
+  "desc": "Twig is a template language for PHP. From 3.0.0 until 3.26.0, Twig\\Profiler\\Dumper\\HtmlDumper writes Profile::getTemplate() and Profile::getName() into HTML output without escaping, allowing attacker-controlled template or profile names to inject arbitrary HTML when a browser renders the profiler dump. This issue is fixed in version 3.26.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-47730",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-47732": {
+  "title": "Twig Sandbox: multiple __toString() policy bypasses via unguarded string coercion points",
+  "desc": "Twig is a template language for PHP. Prior to 3.26.0, several Twig language constructs trigger PHP string coercion on a Stringable operand without consulting SecurityPolicy::checkMethodAllowed(), allowing a sandboxed template author to invoke __toString() on objects reachable in the render context through conditional expressions, comparison operators, tests, template-loading tags, dynamic attribute names, spread arguments, the do tag, and the .. range operator. This issue is fixed in version 3.26.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-47732",
+  "modified": "2026-12-08",
+  "cvss": null
  },
  "CVE-2026-47857": {
   "title": "Reactor Core windowTimeout fair-backpressure stream hang due to 20-bit index wrap-around",
@@ -1574,6 +1698,34 @@
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
    "score": 5.3
   }
+ },
+ "CVE-2026-48805": {
+  "title": "Twig: Sandbox state regression in deprecated internal wrappers in src/Resources/core.php",
+  "desc": "Twig is a template language for PHP. Prior to 3.27.0, deprecated internal wrappers in src/Resources/core.php do not forward the current sandbox state to CoreExtension::checkArrow(), arraySome(), and arrayEvery(), allowing legacy calls such as twig_array_some(), twig_array_every(), and twig_check_arrow_in_sandbox() to bypass sandbox callable restrictions. This issue is fixed in version 3.27.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-48805",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-48806": {
+  "title": "Twig: Sandbox __toString() policy bypass via dynamic mapping keys",
+  "desc": "Twig is a template language for PHP. Prior to 3.27.0, ArrayExpression does not guard dynamic mapping keys that are coerced to strings, allowing PHP to invoke __toString() on a Stringable object used as a mapping key without calling SandboxExtension::ensureToStringAllowed(). This issue is fixed in version 3.27.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-48806",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-48807": {
+  "title": "Twig: Sandbox __toString() policy bypass via Traversable in join and replace filters",
+  "desc": "Twig is a template language for PHP. Prior to 3.27.0, the sandbox __toString() checks do not fully cover Traversable values passed to join and replace filters or operands evaluated by the in and not in operators, allowing contained Stringable objects to be coerced to strings without consulting the sandbox policy. This issue is fixed in version 3.27.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-48807",
+  "modified": "2026-12-08",
+  "cvss": null
+ },
+ "CVE-2026-48808": {
+  "title": "Twig: Sandbox property allowlist bypass via the column filter under SourcePolicyInterface",
+  "desc": "Twig is a template language for PHP. Prior to 3.27.0, the column filter passes the active sandbox state as a boolean but does not forward the current Source to SandboxExtension::checkPropertyAllowed(), so SourcePolicyInterface decisions are lost and a template author can read public or magic properties not allowed by the sandbox policy. This issue is fixed in version 3.27.0.",
+  "url": "https://osv.dev/vulnerability/CVE-2026-48808",
+  "modified": "2026-12-08",
+  "cvss": null
  },
  "CVE-2026-53727": {
   "title": "css_parser: SSRF and Local File Disclosure in CssParser::Parser#read_remote_file",
