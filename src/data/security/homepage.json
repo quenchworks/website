@@ -4,15 +4,53 @@
   "tag": "ghcr.io/quenchworks/images/homepage:2.11.0",
   "digest": "sha256:05cc402c7be45f32d0e94557281915941c11ba427d15aac8c3728a81c5cb9401",
   "critical": 0,
-  "high": 0,
+  "high": 2,
   "medium": 0,
   "low": 1,
   "unknown": 0,
-  "total": 1,
-  "fixable": 1,
-  "grade": "B",
-  "score": 94,
+  "total": 3,
+  "fixable": 3,
+  "grade": "D",
+  "score": 64,
   "cves": [
+    {
+      "id": "CVE-2026-162252",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+      "title": "ws is an open source WebSocket client and server for Node.js. From 5.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162252",
+      "desc": "ws is an open source WebSocket client and server for Node.js. From 5.0.0 until 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send properly timed WebSocket frames that trigger an uncaught TypeError. The advisory demonstrates one trigger sequence using a compressed frame followed by invalid UTF-8 and additional bytes. The resulting exception can crash the peer's process and cause a denial of service. In vulnerable releases outside 8.17.0 through 8.23.1, disabling permessage-deflate prevents the issue, but affected releases from 8.17.0 through 8.23.1 can remain reachable with the extension disabled. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162253",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+      "title": "ws is an open source WebSocket client and server for Node.js. Prior to ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162253",
+      "desc": "ws is an open source WebSocket client and server for Node.js. Prior to 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send an incomplete fragmented WebSocket message that causes each small non-final fragment to retain a much larger backing buffer. Only the fragment bytes count toward maxPayload, so many large buffers can remain alive until the message completes or memory is exhausted, denying service to the process. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
     {
       "id": "CVE-2026-101915",
       "severity": "LOW",
@@ -39,15 +77,53 @@
       "tag": "ghcr.io/quenchworks/images/homepage:2.11.0",
       "digest": "sha256:05cc402c7be45f32d0e94557281915941c11ba427d15aac8c3728a81c5cb9401",
       "critical": 0,
-      "high": 0,
+      "high": 2,
       "medium": 0,
       "low": 1,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "B",
-      "score": 94,
+      "total": 3,
+      "fixable": 3,
+      "grade": "D",
+      "score": 64,
       "cves": [
+        {
+          "id": "CVE-2026-162252",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 5.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162252",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 5.0.0 until 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send properly timed WebSocket frames that trigger an uncaught TypeError. The advisory demonstrates one trigger sequence using a compressed frame followed by invalid UTF-8 and additional bytes. The resulting exception can crash the peer's process and cause a denial of service. In vulnerable releases outside 8.17.0 through 8.23.1, disabling permessage-deflate prevents the issue, but affected releases from 8.17.0 through 8.23.1 can remain reachable with the extension disabled. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162253",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. Prior to ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162253",
+          "desc": "ws is an open source WebSocket client and server for Node.js. Prior to 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send an incomplete fragmented WebSocket message that causes each small non-final fragment to retain a much larger backing buffer. Only the fragment bytes count toward maxPayload, so many large buffers can remain alive until the message completes or memory is exhausted, denying service to the process. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-101915",
           "severity": "LOW",
@@ -74,15 +150,53 @@
       "tag": "ghcr.io/quenchworks/images/homepage:2.10.0",
       "digest": "sha256:db1fc378ee91543d4c00c3e95924a576c4b2dcd7f71de83bc8235e3439b79c76",
       "critical": 0,
-      "high": 0,
+      "high": 2,
       "medium": 0,
       "low": 1,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "B",
-      "score": 94,
+      "total": 3,
+      "fixable": 3,
+      "grade": "D",
+      "score": 64,
       "cves": [
+        {
+          "id": "CVE-2026-162252",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 5.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162252",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 5.0.0 until 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send properly timed WebSocket frames that trigger an uncaught TypeError. The advisory demonstrates one trigger sequence using a compressed frame followed by invalid UTF-8 and additional bytes. The resulting exception can crash the peer's process and cause a denial of service. In vulnerable releases outside 8.17.0 through 8.23.1, disabling permessage-deflate prevents the issue, but affected releases from 8.17.0 through 8.23.1 can remain reachable with the extension disabled. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162253",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. Prior to ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162253",
+          "desc": "ws is an open source WebSocket client and server for Node.js. Prior to 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send an incomplete fragmented WebSocket message that causes each small non-final fragment to retain a much larger backing buffer. Only the fragment bytes count toward maxPayload, so many large buffers can remain alive until the message completes or memory is exhausted, denying service to the process. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-101915",
           "severity": "LOW",
@@ -109,15 +223,53 @@
       "tag": "ghcr.io/quenchworks/images/homepage:2.9.1",
       "digest": "sha256:525483e1565c23e7e1fafbcf150bbef8bfcb9fe54202043fd80c574270b0324e",
       "critical": 0,
-      "high": 0,
+      "high": 2,
       "medium": 0,
       "low": 1,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "B",
-      "score": 94,
+      "total": 3,
+      "fixable": 3,
+      "grade": "D",
+      "score": 64,
       "cves": [
+        {
+          "id": "CVE-2026-162252",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 5.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162252",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 5.0.0 until 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send properly timed WebSocket frames that trigger an uncaught TypeError. The advisory demonstrates one trigger sequence using a compressed frame followed by invalid UTF-8 and additional bytes. The resulting exception can crash the peer's process and cause a denial of service. In vulnerable releases outside 8.17.0 through 8.23.1, disabling permessage-deflate prevents the issue, but affected releases from 8.17.0 through 8.23.1 can remain reachable with the extension disabled. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162253",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. Prior to ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162253",
+          "desc": "ws is an open source WebSocket client and server for Node.js. Prior to 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send an incomplete fragmented WebSocket message that causes each small non-final fragment to retain a much larger backing buffer. Only the fragment bytes count toward maxPayload, so many large buffers can remain alive until the message completes or memory is exhausted, denying service to the process. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-101915",
           "severity": "LOW",
@@ -144,15 +296,53 @@
       "tag": "ghcr.io/quenchworks/images/homepage:2.8.0",
       "digest": "sha256:a115cdd429e62fc399486a7ab21d80a68b74f229914d13570071dcd1f1b65a62",
       "critical": 0,
-      "high": 0,
+      "high": 2,
       "medium": 0,
       "low": 1,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "B",
-      "score": 94,
+      "total": 3,
+      "fixable": 3,
+      "grade": "D",
+      "score": 64,
       "cves": [
+        {
+          "id": "CVE-2026-162252",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 5.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162252",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 5.0.0 until 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send properly timed WebSocket frames that trigger an uncaught TypeError. The advisory demonstrates one trigger sequence using a compressed frame followed by invalid UTF-8 and additional bytes. The resulting exception can crash the peer's process and cause a denial of service. In vulnerable releases outside 8.17.0 through 8.23.1, disabling permessage-deflate prevents the issue, but affected releases from 8.17.0 through 8.23.1 can remain reachable with the extension disabled. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162253",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. Prior to ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162253",
+          "desc": "ws is an open source WebSocket client and server for Node.js. Prior to 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send an incomplete fragmented WebSocket message that causes each small non-final fragment to retain a much larger backing buffer. Only the fragment bytes count toward maxPayload, so many large buffers can remain alive until the message completes or memory is exhausted, denying service to the process. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-101915",
           "severity": "LOW",

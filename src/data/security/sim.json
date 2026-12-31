@@ -4,22 +4,41 @@
   "tag": "ghcr.io/quenchworks/images/sim:0.9.92",
   "digest": "sha256:64683ceb30d11b596e175e4acc0cb5a456edee1b83b79888c4846e56f2c8718b",
   "critical": 0,
-  "high": 0,
+  "high": 1,
   "medium": 1,
   "low": 0,
   "unknown": 0,
-  "total": 1,
-  "fixable": 1,
-  "grade": "C",
-  "score": 91,
+  "total": 2,
+  "fixable": 2,
+  "grade": "D",
+  "score": 76,
   "cves": [
+    {
+      "id": "CVE-2026-162278",
+      "severity": "HIGH",
+      "pkg": "js-yaml",
+      "installed": "4.3.2",
+      "fixed": "3.15.3, 4.3.3",
+      "title": "js-yaml is a JavaScript YAML parser and dumper. From 3.0.0 until 3.15. ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162278",
+      "desc": "js-yaml is a JavaScript YAML parser and dumper. From 3.0.0 until 3.15.3 and 4.3.3, storeMappingPair() applies String(keyNode) to complex sequence mapping keys without bounding the number or total length of flat array elements. A crafted YAML document can use repeated alias references to a large scalar in multiple sequence keys, causing quadratic string-join work and retaining very large property names while bypassing the existing nested-array and duplicate-key checks. Services that parse attacker-controlled YAML with safeLoad() in version 3 or load() in version 4 can trigger V8 heap exhaustion and terminate the process with an uncatchable fatal error. This issue is fixed in versions 3.15.3 and 4.3.3.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
     {
       "id": "CVE-2026-162207",
       "severity": "MEDIUM",
       "pkg": "minimatch",
       "installed": "11.0.21",
       "fixed": "11.0.25",
-      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
       "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
       "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
       "cvss": {
@@ -27,7 +46,7 @@
         "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "score": 5.9
       },
-      "modified": "2026-12-29",
+      "modified": "2026-12-30",
       "targets": [
         "Node.js"
       ]
@@ -39,22 +58,41 @@
       "tag": "ghcr.io/quenchworks/images/sim:0.9.92",
       "digest": "sha256:64683ceb30d11b596e175e4acc0cb5a456edee1b83b79888c4846e56f2c8718b",
       "critical": 0,
-      "high": 0,
+      "high": 1,
       "medium": 1,
       "low": 0,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
-      "grade": "C",
-      "score": 91,
+      "total": 2,
+      "fixable": 2,
+      "grade": "D",
+      "score": 76,
       "cves": [
+        {
+          "id": "CVE-2026-162278",
+          "severity": "HIGH",
+          "pkg": "js-yaml",
+          "installed": "4.3.2",
+          "fixed": "3.15.3, 4.3.3",
+          "title": "js-yaml is a JavaScript YAML parser and dumper. From 3.0.0 until 3.15. ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162278",
+          "desc": "js-yaml is a JavaScript YAML parser and dumper. From 3.0.0 until 3.15.3 and 4.3.3, storeMappingPair() applies String(keyNode) to complex sequence mapping keys without bounding the number or total length of flat array elements. A crafted YAML document can use repeated alias references to a large scalar in multiple sequence keys, causing quadratic string-join work and retaining very large property names while bypassing the existing nested-array and duplicate-key checks. Services that parse attacker-controlled YAML with safeLoad() in version 3 or load() in version 4 can trigger V8 heap exhaustion and terminate the process with an uncatchable fatal error. This issue is fixed in versions 3.15.3 and 4.3.3.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-162207",
           "severity": "MEDIUM",
           "pkg": "minimatch",
           "installed": "11.0.21",
           "fixed": "11.0.25",
-          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
           "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
           "cvss": {
@@ -62,7 +100,7 @@
             "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
             "score": 5.9
           },
-          "modified": "2026-12-29",
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]

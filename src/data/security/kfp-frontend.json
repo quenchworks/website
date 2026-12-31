@@ -4,30 +4,146 @@
   "tag": "ghcr.io/quenchworks/images/kfp-frontend:2.18.3",
   "digest": "sha256:d9a7cb023f64cdd96e03f254e8bf08f59999dffa0fc959f4124622ddd78de317",
   "critical": 0,
-  "high": 0,
+  "high": 3,
   "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 3,
+  "fixable": 3,
+  "grade": "D",
+  "score": 55,
+  "cves": [
+    {
+      "id": "CVE-2026-162252",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+      "title": "ws is an open source WebSocket client and server for Node.js. From 5.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162252",
+      "desc": "ws is an open source WebSocket client and server for Node.js. From 5.0.0 until 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send properly timed WebSocket frames that trigger an uncaught TypeError. The advisory demonstrates one trigger sequence using a compressed frame followed by invalid UTF-8 and additional bytes. The resulting exception can crash the peer's process and cause a denial of service. In vulnerable releases outside 8.17.0 through 8.23.1, disabling permessage-deflate prevents the issue, but affected releases from 8.17.0 through 8.23.1 can remain reachable with the extension disabled. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162253",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+      "title": "ws is an open source WebSocket client and server for Node.js. Prior to ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162253",
+      "desc": "ws is an open source WebSocket client and server for Node.js. Prior to 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send an incomplete fragmented WebSocket message that causes each small non-final fragment to retain a much larger backing buffer. Only the fragment bytes count toward maxPayload, so many large buffers can remain alive until the message completes or memory is exhausted, denying service to the process. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162278",
+      "severity": "HIGH",
+      "pkg": "js-yaml",
+      "installed": "4.3.2",
+      "fixed": "3.15.3, 4.3.3",
+      "title": "js-yaml is a JavaScript YAML parser and dumper. From 3.0.0 until 3.15. ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162278",
+      "desc": "js-yaml is a JavaScript YAML parser and dumper. From 3.0.0 until 3.15.3 and 4.3.3, storeMappingPair() applies String(keyNode) to complex sequence mapping keys without bounding the number or total length of flat array elements. A crafted YAML document can use repeated alias references to a large scalar in multiple sequence keys, causing quadratic string-join work and retaining very large property names while bypassing the existing nested-array and duplicate-key checks. Services that parse attacker-controlled YAML with safeLoad() in version 3 or load() in version 4 can trigger V8 heap exhaustion and terminate the process with an uncatchable fatal error. This issue is fixed in versions 3.15.3 and 4.3.3.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "2.18.3",
       "tag": "ghcr.io/quenchworks/images/kfp-frontend:2.18.3",
       "digest": "sha256:d9a7cb023f64cdd96e03f254e8bf08f59999dffa0fc959f4124622ddd78de317",
       "critical": 0,
-      "high": 0,
+      "high": 3,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 3,
+      "fixable": 3,
+      "grade": "D",
+      "score": 55,
+      "cves": [
+        {
+          "id": "CVE-2026-162252",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 5.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162252",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 5.0.0 until 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send properly timed WebSocket frames that trigger an uncaught TypeError. The advisory demonstrates one trigger sequence using a compressed frame followed by invalid UTF-8 and additional bytes. The resulting exception can crash the peer's process and cause a denial of service. In vulnerable releases outside 8.17.0 through 8.23.1, disabling permessage-deflate prevents the issue, but affected releases from 8.17.0 through 8.23.1 can remain reachable with the extension disabled. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162253",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. Prior to ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162253",
+          "desc": "ws is an open source WebSocket client and server for Node.js. Prior to 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send an incomplete fragmented WebSocket message that causes each small non-final fragment to retain a much larger backing buffer. Only the fragment bytes count toward maxPayload, so many large buffers can remain alive until the message completes or memory is exhausted, denying service to the process. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162278",
+          "severity": "HIGH",
+          "pkg": "js-yaml",
+          "installed": "4.3.2",
+          "fixed": "3.15.3, 4.3.3",
+          "title": "js-yaml is a JavaScript YAML parser and dumper. From 3.0.0 until 3.15. ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162278",
+          "desc": "js-yaml is a JavaScript YAML parser and dumper. From 3.0.0 until 3.15.3 and 4.3.3, storeMappingPair() applies String(keyNode) to complex sequence mapping keys without bounding the number or total length of flat array elements. A crafted YAML document can use repeated alias references to a large scalar in multiple sequence keys, causing quadratic string-join work and retaining very large property names while bypassing the existing nested-array and duplicate-key checks. Services that parse attacker-controlled YAML with safeLoad() in version 3 or load() in version 4 can trigger V8 heap exhaustion and terminate the process with an uncatchable fatal error. This issue is fixed in versions 3.15.3 and 4.3.3.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
     }
   ]
 }

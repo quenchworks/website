@@ -5,14 +5,83 @@
   "digest": "sha256:918e8b40e75383d470d6cbee371def8b18cceb6442d7ba60271e1fec7973ae90",
   "critical": 0,
   "high": 0,
-  "medium": 0,
+  "medium": 3,
   "low": 0,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 3,
+  "fixable": 3,
+  "grade": "C",
+  "score": 73,
+  "cves": [
+    {
+      "id": "CVE-2026-162270",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "15.0.5",
+      "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+      "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 5.3
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162270",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.9",
+      "fixed": "15.0.5",
+      "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+      "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 5.3
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162274",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "14.0.9, 15.0.3",
+      "title": "Glob matches files using patterns the shell uses. From 14.0.0 until 14 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162274",
+      "desc": "Glob matches files using patterns the shell uses. From 14.0.0 until 14.0.9 and 15.0.3, the Ignore class in src/ignore.ts creates slashRoot by converting every backslash in a resolved root path to a forward slash before constructing absolute ignore matchers. POSIX literal backslashes are valid filename characters, so a root containing one is rewritten to a different path while the filesystem walk continues using the real path retained by Path#fullpath(). When an application uses the root option with absolute ignore patterns and the root contains a literal backslash on POSIX, excluded .env files, credentials, lockfiles, or private build output can be returned to packaging, archive, upload, or deletion consumers. This issue is fixed in versions 14.0.9 and 15.0.3.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162277",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "14.0.8, 15.0.1",
+      "title": "Glob matches files using patterns the shell uses. From 14.0.6 until 14 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162277",
+      "desc": "Glob matches files using patterns the shell uses. From 14.0.6 until 14.0.8 and 15.0.1, the fix for CVE-2026-144291 is incomplete when windowsPathsNoEscape or allowWindowsEscape: false is set. In that mode, src/ignore.ts escapes literal braces in the root or cwd path as the character classes [{] and [}]. However, the default bundled entry points, dist/esm/index.min.js and dist/commonjs/index.min.js, include minimatch 11.0.5, whose braceExpand() does not recognize these classes. A root path containing a comma brace set, such as a{7,8}, is therefore still brace-expanded when the ignore pattern is re-parsed, and the absolute ignore pattern no longer matches. Files that the caller explicitly excluded are then returned. The unbundled glob/raw entry point is affected only when the installed minimatch is older than 11.0.8. This issue is fixed in versions 14.0.8 and 15.0.1.",
+      "cvss": null,
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "45.60.1",
@@ -20,14 +89,83 @@
       "digest": "sha256:918e8b40e75383d470d6cbee371def8b18cceb6442d7ba60271e1fec7973ae90",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 3,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 3,
+      "fixable": 3,
+      "grade": "C",
+      "score": 73,
+      "cves": [
+        {
+          "id": "CVE-2026-162270",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "15.0.5",
+          "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+          "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 5.3
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162270",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.9",
+          "fixed": "15.0.5",
+          "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+          "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 5.3
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162274",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "14.0.9, 15.0.3",
+          "title": "Glob matches files using patterns the shell uses. From 14.0.0 until 14 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162274",
+          "desc": "Glob matches files using patterns the shell uses. From 14.0.0 until 14.0.9 and 15.0.3, the Ignore class in src/ignore.ts creates slashRoot by converting every backslash in a resolved root path to a forward slash before constructing absolute ignore matchers. POSIX literal backslashes are valid filename characters, so a root containing one is rewritten to a different path while the filesystem walk continues using the real path retained by Path#fullpath(). When an application uses the root option with absolute ignore patterns and the root contains a literal backslash on POSIX, excluded .env files, credentials, lockfiles, or private build output can be returned to packaging, archive, upload, or deletion consumers. This issue is fixed in versions 14.0.9 and 15.0.3.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162277",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "14.0.8, 15.0.1",
+          "title": "Glob matches files using patterns the shell uses. From 14.0.6 until 14 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162277",
+          "desc": "Glob matches files using patterns the shell uses. From 14.0.6 until 14.0.8 and 15.0.1, the fix for CVE-2026-144291 is incomplete when windowsPathsNoEscape or allowWindowsEscape: false is set. In that mode, src/ignore.ts escapes literal braces in the root or cwd path as the character classes [{] and [}]. However, the default bundled entry points, dist/esm/index.min.js and dist/commonjs/index.min.js, include minimatch 11.0.5, whose braceExpand() does not recognize these classes. A root path containing a comma brace set, such as a{7,8}, is therefore still brace-expanded when the ignore pattern is re-parsed, and the absolute ignore pattern no longer matches. Files that the caller explicitly excluded are then returned. The unbundled glob/raw entry point is affected only when the installed minimatch is older than 11.0.8. This issue is fixed in versions 14.0.8 and 15.0.1.",
+          "cvss": null,
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
     },
     {
       "version": "45.60.0",
@@ -35,14 +173,83 @@
       "digest": "sha256:cc3d8f83c985962e7589392396113b286c8b365613c033295effc8c103362ad9",
       "critical": 0,
       "high": 0,
-      "medium": 0,
+      "medium": 3,
       "low": 0,
       "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
+      "total": 3,
+      "fixable": 3,
+      "grade": "C",
+      "score": 73,
+      "cves": [
+        {
+          "id": "CVE-2026-162270",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "15.0.5",
+          "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+          "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 5.3
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162270",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.9",
+          "fixed": "15.0.5",
+          "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+          "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 5.3
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162274",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "14.0.9, 15.0.3",
+          "title": "Glob matches files using patterns the shell uses. From 14.0.0 until 14 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162274",
+          "desc": "Glob matches files using patterns the shell uses. From 14.0.0 until 14.0.9 and 15.0.3, the Ignore class in src/ignore.ts creates slashRoot by converting every backslash in a resolved root path to a forward slash before constructing absolute ignore matchers. POSIX literal backslashes are valid filename characters, so a root containing one is rewritten to a different path while the filesystem walk continues using the real path retained by Path#fullpath(). When an application uses the root option with absolute ignore patterns and the root contains a literal backslash on POSIX, excluded .env files, credentials, lockfiles, or private build output can be returned to packaging, archive, upload, or deletion consumers. This issue is fixed in versions 14.0.9 and 15.0.3.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162277",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "14.0.8, 15.0.1",
+          "title": "Glob matches files using patterns the shell uses. From 14.0.6 until 14 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162277",
+          "desc": "Glob matches files using patterns the shell uses. From 14.0.6 until 14.0.8 and 15.0.1, the fix for CVE-2026-144291 is incomplete when windowsPathsNoEscape or allowWindowsEscape: false is set. In that mode, src/ignore.ts escapes literal braces in the root or cwd path as the character classes [{] and [}]. However, the default bundled entry points, dist/esm/index.min.js and dist/commonjs/index.min.js, include minimatch 11.0.5, whose braceExpand() does not recognize these classes. A root path containing a comma brace set, such as a{7,8}, is therefore still brace-expanded when the ignore pattern is re-parsed, and the absolute ignore pattern no longer matches. Files that the caller explicitly excluded are then returned. The unbundled glob/raw entry point is affected only when the installed minimatch is older than 11.0.8. This issue is fixed in versions 14.0.8 and 15.0.1.",
+          "cvss": null,
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -6,12 +6,12 @@
   "critical": 0,
   "high": 0,
   "medium": 1,
-  "low": 0,
+  "low": 2,
   "unknown": 0,
-  "total": 1,
-  "fixable": 1,
+  "total": 3,
+  "fixable": 3,
   "grade": "C",
-  "score": 91,
+  "score": 79,
   "cves": [
     {
       "id": "CVE-2026-162207",
@@ -19,13 +19,51 @@
       "pkg": "minimatch",
       "installed": "11.0.10",
       "fixed": "11.0.25",
-      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
       "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
       "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
       "cvss": {
         "source": "ghsa",
         "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "score": 5.9
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162211",
+      "severity": "LOW",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.12",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162211",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.3 until 11.0.12, optionsKey() uses JSON.stringify() for some non-default options, causing null, NaN, Infinity, and negative Infinity to receive the same process-global cache key even though maxGlobstarRecursion and braceExpandMax interpret those values differently. An attacker must reach a call that builds options from attacker-influenced JSON and supplies Infinity or negative Infinity for maxGlobstarRecursion or braceExpandMax, caching a matcher for a trusted pattern with different limit behavior. A later trusted call using the same pattern must supply null or NaN for the same option; it can then receive the poisoned matcher and make an incorrect security-limit match decision. This issue is fixed in version 11.0.12.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.7
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162249",
+      "severity": "LOW",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.11",
+      "title": "minimatch: minimatch: Unexpected pattern matching behavior via prototype manipulation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162249",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.6 until 11.0.11, minimatch.defaults() uses Object.assign() to merge attacker-controlled JSON containing an own __proto__ key into an options object whose prototype supplies inherited matcher options. optionsKey() can select a JSON key for the process-global matcher cache that omits those inherited values while copyOptions() passes them to the compiled matcher, allowing a later independent call using the same pattern and own option values to receive a matcher with different behavior, such as case-insensitive matching when case-sensitive matching was requested. This issue is fixed in version 11.0.11.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.7
       },
       "modified": "2026-12-29",
       "targets": [
@@ -41,12 +79,12 @@
       "critical": 0,
       "high": 0,
       "medium": 1,
-      "low": 0,
+      "low": 2,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
+      "total": 3,
+      "fixable": 3,
       "grade": "C",
-      "score": 91,
+      "score": 79,
       "cves": [
         {
           "id": "CVE-2026-162207",
@@ -54,13 +92,51 @@
           "pkg": "minimatch",
           "installed": "11.0.10",
           "fixed": "11.0.25",
-          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
           "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
           "cvss": {
             "source": "ghsa",
             "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
             "score": 5.9
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162211",
+          "severity": "LOW",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.12",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162211",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.3 until 11.0.12, optionsKey() uses JSON.stringify() for some non-default options, causing null, NaN, Infinity, and negative Infinity to receive the same process-global cache key even though maxGlobstarRecursion and braceExpandMax interpret those values differently. An attacker must reach a call that builds options from attacker-influenced JSON and supplies Infinity or negative Infinity for maxGlobstarRecursion or braceExpandMax, caching a matcher for a trusted pattern with different limit behavior. A later trusted call using the same pattern must supply null or NaN for the same option; it can then receive the poisoned matcher and make an incorrect security-limit match decision. This issue is fixed in version 11.0.12.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 3.7
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162249",
+          "severity": "LOW",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.11",
+          "title": "minimatch: minimatch: Unexpected pattern matching behavior via prototype manipulation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162249",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.6 until 11.0.11, minimatch.defaults() uses Object.assign() to merge attacker-controlled JSON containing an own __proto__ key into an options object whose prototype supplies inherited matcher options. optionsKey() can select a JSON key for the process-global matcher cache that omits those inherited values while copyOptions() passes them to the compiled matcher, allowing a later independent call using the same pattern and own option values to receive a matcher with different behavior, such as case-insensitive matching when case-sensitive matching was requested. This issue is fixed in version 11.0.11.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 3.7
           },
           "modified": "2026-12-29",
           "targets": [

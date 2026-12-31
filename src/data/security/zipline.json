@@ -5,13 +5,13 @@
   "digest": "sha256:50018d6b3862acde063c11e2022a3a72a7eaa3fa0aeb3ee2e8c988d019481431",
   "critical": 0,
   "high": 0,
-  "medium": 1,
-  "low": 0,
+  "medium": 4,
+  "low": 2,
   "unknown": 0,
-  "total": 1,
-  "fixable": 1,
+  "total": 6,
+  "fixable": 6,
   "grade": "C",
-  "score": 91,
+  "score": 52,
   "cves": [
     {
       "id": "CVE-2026-162207",
@@ -19,13 +19,100 @@
       "pkg": "minimatch",
       "installed": "11.0.10",
       "fixed": "11.0.25",
-      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
       "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
       "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
       "cvss": {
         "source": "ghsa",
         "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "score": 5.9
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162270",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "15.0.5",
+      "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+      "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 5.3
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162274",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "14.0.9, 15.0.3",
+      "title": "Glob matches files using patterns the shell uses. From 14.0.0 until 14 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162274",
+      "desc": "Glob matches files using patterns the shell uses. From 14.0.0 until 14.0.9 and 15.0.3, the Ignore class in src/ignore.ts creates slashRoot by converting every backslash in a resolved root path to a forward slash before constructing absolute ignore matchers. POSIX literal backslashes are valid filename characters, so a root containing one is rewritten to a different path while the filesystem walk continues using the real path retained by Path#fullpath(). When an application uses the root option with absolute ignore patterns and the root contains a literal backslash on POSIX, excluded .env files, credentials, lockfiles, or private build output can be returned to packaging, archive, upload, or deletion consumers. This issue is fixed in versions 14.0.9 and 15.0.3.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162277",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "14.0.8, 15.0.1",
+      "title": "Glob matches files using patterns the shell uses. From 14.0.6 until 14 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162277",
+      "desc": "Glob matches files using patterns the shell uses. From 14.0.6 until 14.0.8 and 15.0.1, the fix for CVE-2026-144291 is incomplete when windowsPathsNoEscape or allowWindowsEscape: false is set. In that mode, src/ignore.ts escapes literal braces in the root or cwd path as the character classes [{] and [}]. However, the default bundled entry points, dist/esm/index.min.js and dist/commonjs/index.min.js, include minimatch 11.0.5, whose braceExpand() does not recognize these classes. A root path containing a comma brace set, such as a{7,8}, is therefore still brace-expanded when the ignore pattern is re-parsed, and the absolute ignore pattern no longer matches. Files that the caller explicitly excluded are then returned. The unbundled glob/raw entry point is affected only when the installed minimatch is older than 11.0.8. This issue is fixed in versions 14.0.8 and 15.0.1.",
+      "cvss": null,
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162211",
+      "severity": "LOW",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.12",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162211",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.3 until 11.0.12, optionsKey() uses JSON.stringify() for some non-default options, causing null, NaN, Infinity, and negative Infinity to receive the same process-global cache key even though maxGlobstarRecursion and braceExpandMax interpret those values differently. An attacker must reach a call that builds options from attacker-influenced JSON and supplies Infinity or negative Infinity for maxGlobstarRecursion or braceExpandMax, caching a matcher for a trusted pattern with different limit behavior. A later trusted call using the same pattern must supply null or NaN for the same option; it can then receive the poisoned matcher and make an incorrect security-limit match decision. This issue is fixed in version 11.0.12.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.7
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162249",
+      "severity": "LOW",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.11",
+      "title": "minimatch: minimatch: Unexpected pattern matching behavior via prototype manipulation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162249",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.6 until 11.0.11, minimatch.defaults() uses Object.assign() to merge attacker-controlled JSON containing an own __proto__ key into an options object whose prototype supplies inherited matcher options. optionsKey() can select a JSON key for the process-global matcher cache that omits those inherited values while copyOptions() passes them to the compiled matcher, allowing a later independent call using the same pattern and own option values to receive a matcher with different behavior, such as case-insensitive matching when case-sensitive matching was requested. This issue is fixed in version 11.0.11.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.7
       },
       "modified": "2026-12-29",
       "targets": [
@@ -40,13 +127,13 @@
       "digest": "sha256:50018d6b3862acde063c11e2022a3a72a7eaa3fa0aeb3ee2e8c988d019481431",
       "critical": 0,
       "high": 0,
-      "medium": 1,
-      "low": 0,
+      "medium": 4,
+      "low": 2,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
+      "total": 6,
+      "fixable": 6,
       "grade": "C",
-      "score": 91,
+      "score": 52,
       "cves": [
         {
           "id": "CVE-2026-162207",
@@ -54,13 +141,100 @@
           "pkg": "minimatch",
           "installed": "11.0.10",
           "fixed": "11.0.25",
-          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
           "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
           "cvss": {
             "source": "ghsa",
             "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
             "score": 5.9
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162270",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "15.0.5",
+          "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+          "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 5.3
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162274",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "14.0.9, 15.0.3",
+          "title": "Glob matches files using patterns the shell uses. From 14.0.0 until 14 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162274",
+          "desc": "Glob matches files using patterns the shell uses. From 14.0.0 until 14.0.9 and 15.0.3, the Ignore class in src/ignore.ts creates slashRoot by converting every backslash in a resolved root path to a forward slash before constructing absolute ignore matchers. POSIX literal backslashes are valid filename characters, so a root containing one is rewritten to a different path while the filesystem walk continues using the real path retained by Path#fullpath(). When an application uses the root option with absolute ignore patterns and the root contains a literal backslash on POSIX, excluded .env files, credentials, lockfiles, or private build output can be returned to packaging, archive, upload, or deletion consumers. This issue is fixed in versions 14.0.9 and 15.0.3.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162277",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "14.0.8, 15.0.1",
+          "title": "Glob matches files using patterns the shell uses. From 14.0.6 until 14 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162277",
+          "desc": "Glob matches files using patterns the shell uses. From 14.0.6 until 14.0.8 and 15.0.1, the fix for CVE-2026-144291 is incomplete when windowsPathsNoEscape or allowWindowsEscape: false is set. In that mode, src/ignore.ts escapes literal braces in the root or cwd path as the character classes [{] and [}]. However, the default bundled entry points, dist/esm/index.min.js and dist/commonjs/index.min.js, include minimatch 11.0.5, whose braceExpand() does not recognize these classes. A root path containing a comma brace set, such as a{7,8}, is therefore still brace-expanded when the ignore pattern is re-parsed, and the absolute ignore pattern no longer matches. Files that the caller explicitly excluded are then returned. The unbundled glob/raw entry point is affected only when the installed minimatch is older than 11.0.8. This issue is fixed in versions 14.0.8 and 15.0.1.",
+          "cvss": null,
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162211",
+          "severity": "LOW",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.12",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162211",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.3 until 11.0.12, optionsKey() uses JSON.stringify() for some non-default options, causing null, NaN, Infinity, and negative Infinity to receive the same process-global cache key even though maxGlobstarRecursion and braceExpandMax interpret those values differently. An attacker must reach a call that builds options from attacker-influenced JSON and supplies Infinity or negative Infinity for maxGlobstarRecursion or braceExpandMax, caching a matcher for a trusted pattern with different limit behavior. A later trusted call using the same pattern must supply null or NaN for the same option; it can then receive the poisoned matcher and make an incorrect security-limit match decision. This issue is fixed in version 11.0.12.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 3.7
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162249",
+          "severity": "LOW",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.11",
+          "title": "minimatch: minimatch: Unexpected pattern matching behavior via prototype manipulation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162249",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.6 until 11.0.11, minimatch.defaults() uses Object.assign() to merge attacker-controlled JSON containing an own __proto__ key into an options object whose prototype supplies inherited matcher options. optionsKey() can select a JSON key for the process-global matcher cache that omits those inherited values while copyOptions() passes them to the compiled matcher, allowing a later independent call using the same pattern and own option values to receive a matcher with different behavior, such as case-insensitive matching when case-sensitive matching was requested. This issue is fixed in version 11.0.11.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 3.7
           },
           "modified": "2026-12-29",
           "targets": [

@@ -4,15 +4,53 @@
   "tag": "ghcr.io/quenchworks/images/uptime-kuma:2.5.13",
   "digest": "sha256:ea91aba58b5712f49c628c1ed72f9c5eb45a6a7778fab06833df71e78c24f4cc",
   "critical": 0,
-  "high": 0,
-  "medium": 8,
-  "low": 5,
+  "high": 2,
+  "medium": 11,
+  "low": 7,
   "unknown": 0,
-  "total": 13,
-  "fixable": 13,
-  "grade": "C",
+  "total": 20,
+  "fixable": 20,
+  "grade": "D",
   "score": 0,
   "cves": [
+    {
+      "id": "CVE-2026-162252",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+      "title": "ws is an open source WebSocket client and server for Node.js. From 5.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162252",
+      "desc": "ws is an open source WebSocket client and server for Node.js. From 5.0.0 until 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send properly timed WebSocket frames that trigger an uncaught TypeError. The advisory demonstrates one trigger sequence using a compressed frame followed by invalid UTF-8 and additional bytes. The resulting exception can crash the peer's process and cause a denial of service. In vulnerable releases outside 8.17.0 through 8.23.1, disabling permessage-deflate prevents the issue, but affected releases from 8.17.0 through 8.23.1 can remain reachable with the extension disabled. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162253",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+      "title": "ws is an open source WebSocket client and server for Node.js. Prior to ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162253",
+      "desc": "ws is an open source WebSocket client and server for Node.js. Prior to 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send an incomplete fragmented WebSocket message that causes each small non-final fragment to retain a much larger backing buffer. Only the fragment bytes count toward maxPayload, so many large buffers can remain alive until the message completes or memory is exhausted, denying service to the process. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
     {
       "id": "CVE-2026-161993",
       "severity": "MEDIUM",
@@ -38,7 +76,7 @@
       "url": "https://avd.aquasec.com/nvd/cve-2026-162093",
       "desc": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 until 8.1.4, Header.encode() calls splitPrefix() for attacker-controlled archive paths, and splitPrefix() repeatedly normalizes and measures a growing path while moving one component per iteration. Repacking an untrusted archive through delete(), deleteSync(), create(), or createSync() with an @archive operand can therefore block the process with quadratic CPU work from a comparatively small deeply nested path. This issue is fixed in version 8.1.4.",
       "cvss": null,
-      "modified": "2026-12-29",
+      "modified": "2026-12-30",
       "targets": [
         "Node.js"
       ]
@@ -53,7 +91,7 @@
       "url": "https://avd.aquasec.com/nvd/cve-2026-162097",
       "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.5, src/header.ts joins the ustar prefix field to an entry name only when the magic and version bytes exactly match ustar followed by version 00. Headers using two NUL version bytes are accepted by GNU tar and Python tarfile with their prefix intact, while node-tar silently emits only the short name, allowing a scanner and extractor to disagree about a path or traversal. This issue is fixed in version 8.0.5.",
       "cvss": null,
-      "modified": "2026-12-29",
+      "modified": "2026-12-30",
       "targets": [
         "Node.js"
       ]
@@ -98,7 +136,7 @@
       "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
       "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
       "cvss": null,
-      "modified": "2026-12-29",
+      "modified": "2026-12-30",
       "targets": [
         "Node.js"
       ]
@@ -109,10 +147,14 @@
       "pkg": "tar",
       "installed": "7.5.24",
       "fixed": "8.0.3",
-      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "title": "tar: node-tar: Unintended file extraction via malformed archive header parsing",
       "url": "https://avd.aquasec.com/nvd/cve-2026-162102",
       "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.3, checks in src/parser.ts that refuse a header for linkpath forbidden or linkpath required return before setting the body-skip length and before clearing pending PAX fields or GNU long-name fields. The parser can consequently read the refused entry body as new headers and apply its metadata to a later entry, causing node-tar to extract files or content under paths that GNU tar, bsdtar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.0.3.",
-      "cvss": null,
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+        "score": 5.5
+      },
       "modified": "2026-12-29",
       "targets": [
         "Node.js"
@@ -124,7 +166,7 @@
       "pkg": "minimatch",
       "installed": "11.0.10",
       "fixed": "11.0.25",
-      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
       "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
       "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
       "cvss": {
@@ -132,7 +174,56 @@
         "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
         "score": 5.9
       },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162270",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "15.0.5",
+      "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+      "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 5.3
+      },
       "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162274",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "14.0.9, 15.0.3",
+      "title": "Glob matches files using patterns the shell uses. From 14.0.0 until 14 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162274",
+      "desc": "Glob matches files using patterns the shell uses. From 14.0.0 until 14.0.9 and 15.0.3, the Ignore class in src/ignore.ts creates slashRoot by converting every backslash in a resolved root path to a forward slash before constructing absolute ignore matchers. POSIX literal backslashes are valid filename characters, so a root containing one is rewritten to a different path while the filesystem walk continues using the real path retained by Path#fullpath(). When an application uses the root option with absolute ignore patterns and the root contains a literal backslash on POSIX, excluded .env files, credentials, lockfiles, or private build output can be returned to packaging, archive, upload, or deletion consumers. This issue is fixed in versions 14.0.9 and 15.0.3.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162277",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "14.0.8, 15.0.1",
+      "title": "Glob matches files using patterns the shell uses. From 14.0.6 until 14 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162277",
+      "desc": "Glob matches files using patterns the shell uses. From 14.0.6 until 14.0.8 and 15.0.1, the fix for CVE-2026-144291 is incomplete when windowsPathsNoEscape or allowWindowsEscape: false is set. In that mode, src/ignore.ts escapes literal braces in the root or cwd path as the character classes [{] and [}]. However, the default bundled entry points, dist/esm/index.min.js and dist/commonjs/index.min.js, include minimatch 11.0.5, whose braceExpand() does not recognize these classes. A root path containing a comma brace set, such as a{7,8}, is therefore still brace-expanded when the ignore pattern is re-parsed, and the absolute ignore pattern no longer matches. Files that the caller explicitly excluded are then returned. The unbundled glob/raw entry point is affected only when the installed minimatch is older than 11.0.8. This issue is fixed in versions 14.0.8 and 15.0.1.",
+      "cvss": null,
+      "modified": "2026-12-30",
       "targets": [
         "Node.js"
       ]
@@ -170,7 +261,7 @@
         "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
         "score": 2.5
       },
-      "modified": "2026-12-29",
+      "modified": "2026-12-30",
       "targets": [
         "Node.js"
       ]
@@ -185,7 +276,7 @@
       "url": "https://avd.aquasec.com/nvd/cve-2026-162021",
       "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.6, decNumber in src/header.ts reads the eight-byte checksum field as twelve bytes, so eight octal digits with no terminator can consume a numeric type byte and fail validation. After the failure, the parser treats the declared entry body as additional headers, exposing entries that bsdtar, GNU tar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.1.6.",
       "cvss": null,
-      "modified": "2026-12-29",
+      "modified": "2026-12-30",
       "targets": [
         "Node.js"
       ]
@@ -219,6 +310,44 @@
       "targets": [
         "Node.js"
       ]
+    },
+    {
+      "id": "CVE-2026-162211",
+      "severity": "LOW",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.12",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162211",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.3 until 11.0.12, optionsKey() uses JSON.stringify() for some non-default options, causing null, NaN, Infinity, and negative Infinity to receive the same process-global cache key even though maxGlobstarRecursion and braceExpandMax interpret those values differently. An attacker must reach a call that builds options from attacker-influenced JSON and supplies Infinity or negative Infinity for maxGlobstarRecursion or braceExpandMax, caching a matcher for a trusted pattern with different limit behavior. A later trusted call using the same pattern must supply null or NaN for the same option; it can then receive the poisoned matcher and make an incorrect security-limit match decision. This issue is fixed in version 11.0.12.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.7
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162249",
+      "severity": "LOW",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.11",
+      "title": "minimatch: minimatch: Unexpected pattern matching behavior via prototype manipulation",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162249",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.6 until 11.0.11, minimatch.defaults() uses Object.assign() to merge attacker-controlled JSON containing an own __proto__ key into an options object whose prototype supplies inherited matcher options. optionsKey() can select a JSON key for the process-global matcher cache that omits those inherited values while copyOptions() passes them to the compiled matcher, allowing a later independent call using the same pattern and own option values to receive a matcher with different behavior, such as case-insensitive matching when case-sensitive matching was requested. This issue is fixed in version 11.0.11.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.7
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
     }
   ],
   "versions": [
@@ -227,15 +356,53 @@
       "tag": "ghcr.io/quenchworks/images/uptime-kuma:2.5.13",
       "digest": "sha256:ea91aba58b5712f49c628c1ed72f9c5eb45a6a7778fab06833df71e78c24f4cc",
       "critical": 0,
-      "high": 0,
-      "medium": 8,
-      "low": 5,
+      "high": 2,
+      "medium": 11,
+      "low": 7,
       "unknown": 0,
-      "total": 13,
-      "fixable": 13,
-      "grade": "C",
+      "total": 20,
+      "fixable": 20,
+      "grade": "D",
       "score": 0,
       "cves": [
+        {
+          "id": "CVE-2026-162252",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 5.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162252",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 5.0.0 until 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send properly timed WebSocket frames that trigger an uncaught TypeError. The advisory demonstrates one trigger sequence using a compressed frame followed by invalid UTF-8 and additional bytes. The resulting exception can crash the peer's process and cause a denial of service. In vulnerable releases outside 8.17.0 through 8.23.1, disabling permessage-deflate prevents the issue, but affected releases from 8.17.0 through 8.23.1 can remain reachable with the extension disabled. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162253",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+          "title": "ws is an open source WebSocket client and server for Node.js. Prior to ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162253",
+          "desc": "ws is an open source WebSocket client and server for Node.js. Prior to 5.2.9, 6.2.8, 7.5.15, and 8.23.2, a remote peer can send an incomplete fragmented WebSocket message that causes each small non-final fragment to retain a much larger backing buffer. Only the fragment bytes count toward maxPayload, so many large buffers can remain alive until the message completes or memory is exhausted, denying service to the process. This issue is fixed in versions 5.2.9, 6.2.8, 7.5.15, and 8.23.2.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-161993",
           "severity": "MEDIUM",
@@ -261,7 +428,7 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-162093",
           "desc": "node-tar is a tar archive manipulation library for Node.js. From 7.0.0 until 8.1.4, Header.encode() calls splitPrefix() for attacker-controlled archive paths, and splitPrefix() repeatedly normalizes and measures a growing path while moving one component per iteration. Repacking an untrusted archive through delete(), deleteSync(), create(), or createSync() with an @archive operand can therefore block the process with quadratic CPU work from a comparatively small deeply nested path. This issue is fixed in version 8.1.4.",
           "cvss": null,
-          "modified": "2026-12-29",
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]
@@ -276,7 +443,7 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-162097",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.5, src/header.ts joins the ustar prefix field to an entry name only when the magic and version bytes exactly match ustar followed by version 00. Headers using two NUL version bytes are accepted by GNU tar and Python tarfile with their prefix intact, while node-tar silently emits only the short name, allowing a scanner and extractor to disagree about a path or traversal. This issue is fixed in version 8.0.5.",
           "cvss": null,
-          "modified": "2026-12-29",
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]
@@ -321,7 +488,7 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
           "cvss": null,
-          "modified": "2026-12-29",
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]
@@ -332,10 +499,14 @@
           "pkg": "tar",
           "installed": "7.5.24",
           "fixed": "8.0.3",
-          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "title": "tar: node-tar: Unintended file extraction via malformed archive header parsing",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162102",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.3, checks in src/parser.ts that refuse a header for linkpath forbidden or linkpath required return before setting the body-skip length and before clearing pending PAX fields or GNU long-name fields. The parser can consequently read the refused entry body as new headers and apply its metadata to a later entry, causing node-tar to extract files or content under paths that GNU tar, bsdtar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.0.3.",
-          "cvss": null,
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+            "score": 5.5
+          },
           "modified": "2026-12-29",
           "targets": [
             "Node.js"
@@ -347,7 +518,7 @@
           "pkg": "minimatch",
           "installed": "11.0.10",
           "fixed": "11.0.25",
-          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
           "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
           "cvss": {
@@ -355,7 +526,56 @@
             "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
             "score": 5.9
           },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162270",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "15.0.5",
+          "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+          "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 5.3
+          },
           "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162274",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "14.0.9, 15.0.3",
+          "title": "Glob matches files using patterns the shell uses. From 14.0.0 until 14 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162274",
+          "desc": "Glob matches files using patterns the shell uses. From 14.0.0 until 14.0.9 and 15.0.3, the Ignore class in src/ignore.ts creates slashRoot by converting every backslash in a resolved root path to a forward slash before constructing absolute ignore matchers. POSIX literal backslashes are valid filename characters, so a root containing one is rewritten to a different path while the filesystem walk continues using the real path retained by Path#fullpath(). When an application uses the root option with absolute ignore patterns and the root contains a literal backslash on POSIX, excluded .env files, credentials, lockfiles, or private build output can be returned to packaging, archive, upload, or deletion consumers. This issue is fixed in versions 14.0.9 and 15.0.3.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162277",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "14.0.8, 15.0.1",
+          "title": "Glob matches files using patterns the shell uses. From 14.0.6 until 14 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162277",
+          "desc": "Glob matches files using patterns the shell uses. From 14.0.6 until 14.0.8 and 15.0.1, the fix for CVE-2026-144291 is incomplete when windowsPathsNoEscape or allowWindowsEscape: false is set. In that mode, src/ignore.ts escapes literal braces in the root or cwd path as the character classes [{] and [}]. However, the default bundled entry points, dist/esm/index.min.js and dist/commonjs/index.min.js, include minimatch 11.0.5, whose braceExpand() does not recognize these classes. A root path containing a comma brace set, such as a{7,8}, is therefore still brace-expanded when the ignore pattern is re-parsed, and the absolute ignore pattern no longer matches. Files that the caller explicitly excluded are then returned. The unbundled glob/raw entry point is affected only when the installed minimatch is older than 11.0.8. This issue is fixed in versions 14.0.8 and 15.0.1.",
+          "cvss": null,
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]
@@ -393,7 +613,7 @@
             "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
             "score": 2.5
           },
-          "modified": "2026-12-29",
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]
@@ -408,7 +628,7 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-162021",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.6, decNumber in src/header.ts reads the eight-byte checksum field as twelve bytes, so eight octal digits with no terminator can consume a numeric type byte and fail validation. After the failure, the parser treats the declared entry body as additional headers, exposing entries that bsdtar, GNU tar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.1.6.",
           "cvss": null,
-          "modified": "2026-12-29",
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]
@@ -438,6 +658,44 @@
           "url": "https://avd.aquasec.com/nvd/cve-2026-162095",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.1, the parser in src/parser.ts ignores the isextended marker and continuation blocks of an old-GNU sparse entry with typeflag S. It consequently begins reading stored data one or more 512-byte blocks too early and can expose a valid tar header embedded in that data as an additional entry that GNU tar and Python tarfile do not show. This issue is fixed in version 8.1.1.",
           "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162211",
+          "severity": "LOW",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.12",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162211",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.3 until 11.0.12, optionsKey() uses JSON.stringify() for some non-default options, causing null, NaN, Infinity, and negative Infinity to receive the same process-global cache key even though maxGlobstarRecursion and braceExpandMax interpret those values differently. An attacker must reach a call that builds options from attacker-influenced JSON and supplies Infinity or negative Infinity for maxGlobstarRecursion or braceExpandMax, caching a matcher for a trusted pattern with different limit behavior. A later trusted call using the same pattern must supply null or NaN for the same option; it can then receive the poisoned matcher and make an incorrect security-limit match decision. This issue is fixed in version 11.0.12.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 3.7
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162249",
+          "severity": "LOW",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.11",
+          "title": "minimatch: minimatch: Unexpected pattern matching behavior via prototype manipulation",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162249",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.6 until 11.0.11, minimatch.defaults() uses Object.assign() to merge attacker-controlled JSON containing an own __proto__ key into an options object whose prototype supplies inherited matcher options. optionsKey() can select a JSON key for the process-global matcher cache that omits those inherited values while copyOptions() passes them to the compiled matcher, allowing a later independent call using the same pattern and own option values to receive a matcher with different behavior, such as case-insensitive matching when case-sensitive matching was requested. This issue is fixed in version 11.0.11.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 3.7
+          },
           "modified": "2026-12-29",
           "targets": [
             "Node.js"

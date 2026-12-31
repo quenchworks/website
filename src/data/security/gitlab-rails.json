@@ -3,16 +3,46 @@
   "version": "19.7.0",
   "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
   "digest": "sha256:d835c18b114c32b81602086c0d8baba1f0b275a06e6745339951eb8cbe9bcc56",
-  "critical": 0,
-  "high": 13,
+  "critical": 2,
+  "high": 14,
   "medium": 17,
   "low": 3,
   "unknown": 4,
-  "total": 37,
-  "fixable": 30,
-  "grade": "D",
+  "total": 40,
+  "fixable": 33,
+  "grade": "F",
   "score": 0,
   "cves": [
+    {
+      "id": "CVE-2026-162279",
+      "severity": "CRITICAL",
+      "pkg": "debug",
+      "installed": "1.11.0",
+      "fixed": "1.11.2",
+      "title": "debug: Remote debugger cookie is not checked for some kinds of clients",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162279",
+      "desc": "debug provides debugging functionality for Ruby. Prior to 1.11.2, debug does not enforce a configured connection cookie for DAP and CDP clients because those protocols cannot carry the cookie. When the remote debugger is explicitly opened over reachable TCP and the operator relies on --cookie, RUBY_DEBUG_COOKIE, or the cookie: option of DEBUGGER__.open for access control, a DAP or CDP client can connect without the cookie, obtain a full debugger session, and execute arbitrary Ruby code in the debuggee process. The default UNIX domain socket, TCP bound only to unreachable localhost, and debugger sessions opened without a cookie are not affected by this bypass. This issue is fixed in version 1.11.2.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "Ruby"
+      ]
+    },
+    {
+      "id": "CVE-2026-162280",
+      "severity": "CRITICAL",
+      "pkg": "debug",
+      "installed": "1.11.0",
+      "fixed": "1.11.2",
+      "title": "debug: Remote rdbg cookie can be bypassed by sending the unauthenticated '-' sentinel",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162280",
+      "desc": "debug provides debugging functionality for Ruby. From 1.6.0 until 1.11.2, debug improperly accepts an rdbg greeting that sends cookie: - or omits the cookie option instead of requiring the configured connection cookie. When the remote debugger is explicitly opened over reachable TCP and the operator relies on --cookie, RUBY_DEBUG_COOKIE, or the cookie: option of DEBUGGER__.open for access control, an unauthenticated client can obtain a full debugger session and execute arbitrary Ruby code in the debuggee process. The default UNIX domain socket, TCP bound only to unreachable localhost, and debugger sessions opened without a cookie are not affected by this bypass. This issue is fixed in version 1.11.2.",
+      "cvss": null,
+      "modified": "2026-12-30",
+      "targets": [
+        "Ruby"
+      ]
+    },
     {
       "id": "CVE-2026-33941",
       "severity": "HIGH",
@@ -30,6 +60,25 @@
       "modified": "2026-10-26",
       "targets": [
         "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-49158",
+      "severity": "HIGH",
+      "pkg": "thrift",
+      "installed": "0.22.0",
+      "fixed": "0.24.0",
+      "title": "thrift: Apache Thrift Ruby bindings: Denial of Service via improper handling of highly compressed data",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-49158",
+      "desc": "Improper Handling of Highly Compressed Data (Data Amplification) vulnerability in Apache Thrift Ruby bindings.\n\nThis issue affects Apache Thrift: before 0.24.0.\n\nUsers are recommended to upgrade to version 0.24.0, which fixes the issue.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-10-24",
+      "targets": [
+        "Ruby"
       ]
     },
     {
@@ -805,16 +854,46 @@
       "version": "19.7.0",
       "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.7.0",
       "digest": "sha256:d835c18b114c32b81602086c0d8baba1f0b275a06e6745339951eb8cbe9bcc56",
-      "critical": 0,
-      "high": 13,
+      "critical": 2,
+      "high": 14,
       "medium": 17,
       "low": 3,
       "unknown": 4,
-      "total": 37,
-      "fixable": 30,
-      "grade": "D",
+      "total": 40,
+      "fixable": 33,
+      "grade": "F",
       "score": 0,
       "cves": [
+        {
+          "id": "CVE-2026-162279",
+          "severity": "CRITICAL",
+          "pkg": "debug",
+          "installed": "1.11.0",
+          "fixed": "1.11.2",
+          "title": "debug: Remote debugger cookie is not checked for some kinds of clients",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162279",
+          "desc": "debug provides debugging functionality for Ruby. Prior to 1.11.2, debug does not enforce a configured connection cookie for DAP and CDP clients because those protocols cannot carry the cookie. When the remote debugger is explicitly opened over reachable TCP and the operator relies on --cookie, RUBY_DEBUG_COOKIE, or the cookie: option of DEBUGGER__.open for access control, a DAP or CDP client can connect without the cookie, obtain a full debugger session, and execute arbitrary Ruby code in the debuggee process. The default UNIX domain socket, TCP bound only to unreachable localhost, and debugger sessions opened without a cookie are not affected by this bypass. This issue is fixed in version 1.11.2.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "CVE-2026-162280",
+          "severity": "CRITICAL",
+          "pkg": "debug",
+          "installed": "1.11.0",
+          "fixed": "1.11.2",
+          "title": "debug: Remote rdbg cookie can be bypassed by sending the unauthenticated '-' sentinel",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162280",
+          "desc": "debug provides debugging functionality for Ruby. From 1.6.0 until 1.11.2, debug improperly accepts an rdbg greeting that sends cookie: - or omits the cookie option instead of requiring the configured connection cookie. When the remote debugger is explicitly opened over reachable TCP and the operator relies on --cookie, RUBY_DEBUG_COOKIE, or the cookie: option of DEBUGGER__.open for access control, an unauthenticated client can obtain a full debugger session and execute arbitrary Ruby code in the debuggee process. The default UNIX domain socket, TCP bound only to unreachable localhost, and debugger sessions opened without a cookie are not affected by this bypass. This issue is fixed in version 1.11.2.",
+          "cvss": null,
+          "modified": "2026-12-30",
+          "targets": [
+            "Ruby"
+          ]
+        },
         {
           "id": "CVE-2026-33941",
           "severity": "HIGH",
@@ -832,6 +911,25 @@
           "modified": "2026-10-26",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-49158",
+          "severity": "HIGH",
+          "pkg": "thrift",
+          "installed": "0.22.0",
+          "fixed": "0.24.0",
+          "title": "thrift: Apache Thrift Ruby bindings: Denial of Service via improper handling of highly compressed data",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-49158",
+          "desc": "Improper Handling of Highly Compressed Data (Data Amplification) vulnerability in Apache Thrift Ruby bindings.\n\nThis issue affects Apache Thrift: before 0.24.0.\n\nUsers are recommended to upgrade to version 0.24.0, which fixes the issue.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-24",
+          "targets": [
+            "Ruby"
           ]
         },
         {
@@ -1607,16 +1705,46 @@
       "version": "19.6.4",
       "tag": "ghcr.io/quenchworks/images/gitlab-rails:19.6.4",
       "digest": "sha256:7c4d24bf749407d6fd43f64c9d6bdb7a448c833d201144e93ccdfb7c3dc612f0",
-      "critical": 0,
-      "high": 13,
+      "critical": 2,
+      "high": 14,
       "medium": 17,
       "low": 3,
       "unknown": 4,
-      "total": 37,
-      "fixable": 30,
-      "grade": "D",
+      "total": 40,
+      "fixable": 33,
+      "grade": "F",
       "score": 0,
       "cves": [
+        {
+          "id": "CVE-2026-162279",
+          "severity": "CRITICAL",
+          "pkg": "debug",
+          "installed": "1.11.0",
+          "fixed": "1.11.2",
+          "title": "debug: Remote debugger cookie is not checked for some kinds of clients",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162279",
+          "desc": "debug provides debugging functionality for Ruby. Prior to 1.11.2, debug does not enforce a configured connection cookie for DAP and CDP clients because those protocols cannot carry the cookie. When the remote debugger is explicitly opened over reachable TCP and the operator relies on --cookie, RUBY_DEBUG_COOKIE, or the cookie: option of DEBUGGER__.open for access control, a DAP or CDP client can connect without the cookie, obtain a full debugger session, and execute arbitrary Ruby code in the debuggee process. The default UNIX domain socket, TCP bound only to unreachable localhost, and debugger sessions opened without a cookie are not affected by this bypass. This issue is fixed in version 1.11.2.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "Ruby"
+          ]
+        },
+        {
+          "id": "CVE-2026-162280",
+          "severity": "CRITICAL",
+          "pkg": "debug",
+          "installed": "1.11.0",
+          "fixed": "1.11.2",
+          "title": "debug: Remote rdbg cookie can be bypassed by sending the unauthenticated '-' sentinel",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162280",
+          "desc": "debug provides debugging functionality for Ruby. From 1.6.0 until 1.11.2, debug improperly accepts an rdbg greeting that sends cookie: - or omits the cookie option instead of requiring the configured connection cookie. When the remote debugger is explicitly opened over reachable TCP and the operator relies on --cookie, RUBY_DEBUG_COOKIE, or the cookie: option of DEBUGGER__.open for access control, an unauthenticated client can obtain a full debugger session and execute arbitrary Ruby code in the debuggee process. The default UNIX domain socket, TCP bound only to unreachable localhost, and debugger sessions opened without a cookie are not affected by this bypass. This issue is fixed in version 1.11.2.",
+          "cvss": null,
+          "modified": "2026-12-30",
+          "targets": [
+            "Ruby"
+          ]
+        },
         {
           "id": "CVE-2026-33941",
           "severity": "HIGH",
@@ -1634,6 +1762,25 @@
           "modified": "2026-10-26",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-49158",
+          "severity": "HIGH",
+          "pkg": "thrift",
+          "installed": "0.22.0",
+          "fixed": "0.24.0",
+          "title": "thrift: Apache Thrift Ruby bindings: Denial of Service via improper handling of highly compressed data",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-49158",
+          "desc": "Improper Handling of Highly Compressed Data (Data Amplification) vulnerability in Apache Thrift Ruby bindings.\n\nThis issue affects Apache Thrift: before 0.24.0.\n\nUsers are recommended to upgrade to version 0.24.0, which fixes the issue.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-10-24",
+          "targets": [
+            "Ruby"
           ]
         },
         {

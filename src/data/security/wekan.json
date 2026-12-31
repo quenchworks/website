@@ -5,34 +5,39 @@
   "digest": "sha256:7016bcf65ae9f4baed690350dce59d561197800d143d7e4ce24f6505061f069f",
   "critical": 0,
   "high": 0,
-  "medium": 0,
+  "medium": 1,
   "low": 0,
   "unknown": 0,
-  "total": 0,
-  "fixable": 0,
-  "grade": "A+",
-  "score": 100,
-  "cves": [],
+  "total": 1,
+  "fixable": 1,
+  "grade": "C",
+  "score": 91,
+  "cves": [
+    {
+      "id": "CVE-2026-162270",
+      "severity": "MEDIUM",
+      "pkg": "glob",
+      "installed": "15.0.3",
+      "fixed": "15.0.5",
+      "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+      "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+        "score": 5.3
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "14.17",
       "tag": "ghcr.io/quenchworks/images/wekan:14.17",
       "digest": "sha256:7016bcf65ae9f4baed690350dce59d561197800d143d7e4ce24f6505061f069f",
-      "critical": 0,
-      "high": 0,
-      "medium": 0,
-      "low": 0,
-      "unknown": 0,
-      "total": 0,
-      "fixable": 0,
-      "grade": "A+",
-      "score": 100,
-      "cves": []
-    },
-    {
-      "version": "14.16",
-      "tag": "ghcr.io/quenchworks/images/wekan:14.16",
-      "digest": "sha256:ef521bcde12bf604f52f1b18c2cac84de794f20790353dafa3c24a8931145d32",
       "critical": 0,
       "high": 0,
       "medium": 1,
@@ -44,18 +49,72 @@
       "score": 91,
       "cves": [
         {
+          "id": "CVE-2026-162270",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "15.0.3",
+          "fixed": "15.0.5",
+          "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+          "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 5.3
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "14.16",
+      "tag": "ghcr.io/quenchworks/images/wekan:14.16",
+      "digest": "sha256:ef521bcde12bf604f52f1b18c2cac84de794f20790353dafa3c24a8931145d32",
+      "critical": 0,
+      "high": 0,
+      "medium": 2,
+      "low": 0,
+      "unknown": 0,
+      "total": 2,
+      "fixable": 2,
+      "grade": "C",
+      "score": 82,
+      "cves": [
+        {
           "id": "CVE-2026-162207",
           "severity": "MEDIUM",
           "pkg": "minimatch",
           "installed": "11.0.13",
           "fixed": "11.0.25",
-          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
           "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
           "cvss": {
             "source": "ghsa",
             "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
             "score": 5.9
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162270",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "15.0.3",
+          "fixed": "15.0.5",
+          "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+          "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 5.3
           },
           "modified": "2026-12-29",
           "targets": [
@@ -70,13 +129,13 @@
       "digest": "sha256:cd9d8bd65f811c54c141b762e720a347358ab8f0dcbec1b7abef16927c58d0c0",
       "critical": 0,
       "high": 0,
-      "medium": 1,
+      "medium": 2,
       "low": 0,
       "unknown": 0,
-      "total": 1,
-      "fixable": 1,
+      "total": 2,
+      "fixable": 2,
       "grade": "C",
-      "score": 91,
+      "score": 82,
       "cves": [
         {
           "id": "CVE-2026-162207",
@@ -84,13 +143,32 @@
           "pkg": "minimatch",
           "installed": "11.0.13",
           "fixed": "11.0.25",
-          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162207",
           "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.0 until 11.0.25, Minimatch.mergeRows() in src/index.ts can repeatedly recompute the complete prefix and suffix key matrix through Minimatch.#mergeKeys() after row merges while compiling a crafted untrusted glob pattern under default options optimizationLevel: 1 and noext: false. Patterns with many disjoint merge opportunities and unmergeable branches cause superlinear synchronous compilation work, which can block the Node.js event loop, and the top-level minimatch() cache behavior means repeated calls may pay the full cost when the compiled matcher is too large to cache. This issue is fixed in version 11.0.25.",
           "cvss": {
             "source": "ghsa",
             "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
             "score": 5.9
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162270",
+          "severity": "MEDIUM",
+          "pkg": "glob",
+          "installed": "15.0.3",
+          "fixed": "15.0.5",
+          "title": "glob: glob: Incorrect directory enumeration via unescaped special characters in directory names",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162270",
+          "desc": "Glob matches files using patterns the shell uses. From 10.4.0 until 15.0.5, GlobWalker.#matchEmit in src/walker.ts constructs an internal ignore pattern for includeChildMatches:false by appending a glob suffix to e.relativePosix() without escaping the matched directory name. A directory name containing character-class, brace, or extglob syntax can therefore change the ignore pattern, causing children of a matched directory to remain visible or unrelated sibling directories to be suppressed. Applications that enumerate attacker-influenced extracted archives, uploads, or other filesystem trees can receive incomplete or overinclusive scan results. This issue is fixed in version 15.0.5.",
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "score": 5.3
           },
           "modified": "2026-12-29",
           "targets": [
