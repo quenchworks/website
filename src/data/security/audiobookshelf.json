@@ -4,15 +4,53 @@
   "tag": "ghcr.io/quenchworks/images/audiobookshelf:2.39.0",
   "digest": "sha256:40f0f800047b74a12ad77392fd394b0ff8c3092e10665918fdbf6318605f91a8",
   "critical": 0,
-  "high": 2,
+  "high": 4,
   "medium": 7,
   "low": 4,
   "unknown": 0,
-  "total": 13,
-  "fixable": 13,
+  "total": 15,
+  "fixable": 15,
   "grade": "D",
   "score": 0,
   "cves": [
+    {
+      "id": "CVE-2026-162250",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+      "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162250",
+      "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, ws with permessage-deflate enabled allows a remote peer to send a compact compressed frame whose zlib inflation continues after maxPayload is exceeded. The continued inflation can perform gigabytes of work per frame, occupy shared decompression concurrency slots, starve other connections, and deny service to the process. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162251",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+      "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162251",
+      "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, a remote WebSocket peer can cause ws to process a large number of tiny buffered chunks with quadratic time complexity because the frame receiver repeatedly removes the first queue element with Array.prototype.shift(). TLS makes the attack practical because decrypted records are surfaced as separate chunks regardless of TCP coalescing, while exploitation over plain TCP is described as impractical. The resulting processing can block the receiving process's event loop for multiple seconds and deny service. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
     {
       "id": "CVE-2026-162252",
       "severity": "HIGH",
@@ -132,10 +170,14 @@
       "pkg": "tar",
       "installed": "7.5.24",
       "fixed": "8.0.4",
-      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "title": "tar: node-tar: Arbitrary file overwrite via improper PAX header handling",
       "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
       "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
-      "cvss": null,
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+        "score": 6.5
+      },
       "modified": "2026-12-30",
       "targets": [
         "Node.js"
@@ -231,15 +273,53 @@
       "tag": "ghcr.io/quenchworks/images/audiobookshelf:2.39.0",
       "digest": "sha256:40f0f800047b74a12ad77392fd394b0ff8c3092e10665918fdbf6318605f91a8",
       "critical": 0,
-      "high": 2,
+      "high": 4,
       "medium": 7,
       "low": 4,
       "unknown": 0,
-      "total": 13,
-      "fixable": 13,
+      "total": 15,
+      "fixable": 15,
       "grade": "D",
       "score": 0,
       "cves": [
+        {
+          "id": "CVE-2026-162250",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162250",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, ws with permessage-deflate enabled allows a remote peer to send a compact compressed frame whose zlib inflation continues after maxPayload is exceeded. The continued inflation can perform gigabytes of work per frame, occupy shared decompression concurrency slots, starve other connections, and deny service to the process. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162251",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162251",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, a remote WebSocket peer can cause ws to process a large number of tiny buffered chunks with quadratic time complexity because the frame receiver repeatedly removes the first queue element with Array.prototype.shift(). TLS makes the attack practical because decrypted records are surfaced as separate chunks regardless of TCP coalescing, while exploitation over plain TCP is described as impractical. The resulting processing can block the receiving process's event loop for multiple seconds and deny service. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-162252",
           "severity": "HIGH",
@@ -359,10 +439,14 @@
           "pkg": "tar",
           "installed": "7.5.24",
           "fixed": "8.0.4",
-          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "title": "tar: node-tar: Arbitrary file overwrite via improper PAX header handling",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
-          "cvss": null,
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+            "score": 6.5
+          },
           "modified": "2026-12-30",
           "targets": [
             "Node.js"
@@ -458,15 +542,53 @@
       "tag": "ghcr.io/quenchworks/images/audiobookshelf:2.38.0",
       "digest": "sha256:65153cbb2986c12ad282ccf406b120ac4d4717688a95e24e8e4ca9e64b30ee43",
       "critical": 0,
-      "high": 2,
+      "high": 4,
       "medium": 7,
       "low": 4,
       "unknown": 0,
-      "total": 13,
-      "fixable": 13,
+      "total": 15,
+      "fixable": 15,
       "grade": "D",
       "score": 0,
       "cves": [
+        {
+          "id": "CVE-2026-162250",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162250",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, ws with permessage-deflate enabled allows a remote peer to send a compact compressed frame whose zlib inflation continues after maxPayload is exceeded. The continued inflation can perform gigabytes of work per frame, occupy shared decompression concurrency slots, starve other connections, and deny service to the process. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162251",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162251",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, a remote WebSocket peer can cause ws to process a large number of tiny buffered chunks with quadratic time complexity because the frame receiver repeatedly removes the first queue element with Array.prototype.shift(). TLS makes the attack practical because decrypted records are surfaced as separate chunks regardless of TCP coalescing, while exploitation over plain TCP is described as impractical. The resulting processing can block the receiving process's event loop for multiple seconds and deny service. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-162252",
           "severity": "HIGH",
@@ -586,10 +708,14 @@
           "pkg": "tar",
           "installed": "7.5.24",
           "fixed": "8.0.4",
-          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "title": "tar: node-tar: Arbitrary file overwrite via improper PAX header handling",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
-          "cvss": null,
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+            "score": 6.5
+          },
           "modified": "2026-12-30",
           "targets": [
             "Node.js"

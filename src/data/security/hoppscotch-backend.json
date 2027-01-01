@@ -4,15 +4,53 @@
   "tag": "ghcr.io/quenchworks/images/hoppscotch-backend:2026.12.0",
   "digest": "sha256:0f8d677e91092f844505cf70cba15306447121a50f01215d231b74bda16330b6",
   "critical": 0,
-  "high": 3,
+  "high": 5,
   "medium": 3,
-  "low": 0,
+  "low": 1,
   "unknown": 0,
-  "total": 6,
-  "fixable": 6,
+  "total": 9,
+  "fixable": 9,
   "grade": "D",
-  "score": 28,
+  "score": 0,
   "cves": [
+    {
+      "id": "CVE-2026-162250",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+      "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162250",
+      "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, ws with permessage-deflate enabled allows a remote peer to send a compact compressed frame whose zlib inflation continues after maxPayload is exceeded. The continued inflation can perform gigabytes of work per frame, occupy shared decompression concurrency slots, starve other connections, and deny service to the process. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162251",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+      "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162251",
+      "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, a remote WebSocket peer can cause ws to process a large number of tiny buffered chunks with quadratic time complexity because the frame receiver repeatedly removes the first queue element with Array.prototype.shift(). TLS makes the attack practical because decrypted records are surfaced as separate chunks regardless of TCP coalescing, while exploitation over plain TCP is described as impractical. The resulting processing can block the receiving process's event loop for multiple seconds and deny service. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
     {
       "id": "CVE-2026-162252",
       "severity": "HIGH",
@@ -118,6 +156,25 @@
       "targets": [
         "Node.js"
       ]
+    },
+    {
+      "id": "CVE-2026-162268",
+      "severity": "LOW",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "15.0.14",
+      "title": "Glob matches files using patterns the shell uses. From 9.2.0 until 15. ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162268",
+      "desc": "Glob matches files using patterns the shell uses. From 9.2.0 until 15.0.14, GlobWalker.#step() in src/walker.ts checks IgnoreLike.childrenIgnored() only for directories reached through the ordinary wildcard walk, while Processor.processPatterns() in src/processor.ts can resolve literal path prefixes, root-anchored starts, globstar parent traversal, and processor subwalk targets without the same check. An application that evaluates untrusted or caller-supplied patterns with an IgnoreLike object that relies on childrenIgnored() can therefore return files from a subtree the application intended to exclude. Built-in string ignore patterns continue filtering returned names but can still read ignored directories unnecessarily. This issue is fixed in version 15.0.14.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "score": 3.7
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
     }
   ],
   "versions": [
@@ -126,15 +183,53 @@
       "tag": "ghcr.io/quenchworks/images/hoppscotch-backend:2026.12.0",
       "digest": "sha256:0f8d677e91092f844505cf70cba15306447121a50f01215d231b74bda16330b6",
       "critical": 0,
-      "high": 3,
+      "high": 5,
       "medium": 3,
-      "low": 0,
+      "low": 1,
       "unknown": 0,
-      "total": 6,
-      "fixable": 6,
+      "total": 9,
+      "fixable": 9,
       "grade": "D",
-      "score": 28,
+      "score": 0,
       "cves": [
+        {
+          "id": "CVE-2026-162250",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162250",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, ws with permessage-deflate enabled allows a remote peer to send a compact compressed frame whose zlib inflation continues after maxPayload is exceeded. The continued inflation can perform gigabytes of work per frame, occupy shared decompression concurrency slots, starve other connections, and deny service to the process. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162251",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162251",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, a remote WebSocket peer can cause ws to process a large number of tiny buffered chunks with quadratic time complexity because the frame receiver repeatedly removes the first queue element with Array.prototype.shift(). TLS makes the attack practical because decrypted records are surfaced as separate chunks regardless of TCP coalescing, while exploitation over plain TCP is described as impractical. The resulting processing can block the receiving process's event loop for multiple seconds and deny service. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-162252",
           "severity": "HIGH",
@@ -240,6 +335,25 @@
           "targets": [
             "Node.js"
           ]
+        },
+        {
+          "id": "CVE-2026-162268",
+          "severity": "LOW",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "15.0.14",
+          "title": "Glob matches files using patterns the shell uses. From 9.2.0 until 15. ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162268",
+          "desc": "Glob matches files using patterns the shell uses. From 9.2.0 until 15.0.14, GlobWalker.#step() in src/walker.ts checks IgnoreLike.childrenIgnored() only for directories reached through the ordinary wildcard walk, while Processor.processPatterns() in src/processor.ts can resolve literal path prefixes, root-anchored starts, globstar parent traversal, and processor subwalk targets without the same check. An application that evaluates untrusted or caller-supplied patterns with an IgnoreLike object that relies on childrenIgnored() can therefore return files from a subtree the application intended to exclude. Built-in string ignore patterns continue filtering returned names but can still read ignored directories unnecessarily. This issue is fixed in version 15.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "score": 3.7
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
         }
       ]
     },
@@ -248,15 +362,53 @@
       "tag": "ghcr.io/quenchworks/images/hoppscotch-backend:chart:hoppscotch",
       "digest": "sha256:9fc066ce4b04682914d8e9a37c6deec2e3ecda619d70c53c31b786537fa1173e",
       "critical": 0,
-      "high": 3,
-      "medium": 4,
-      "low": 2,
+      "high": 5,
+      "medium": 6,
+      "low": 3,
       "unknown": 0,
-      "total": 9,
-      "fixable": 9,
+      "total": 14,
+      "fixable": 14,
       "grade": "D",
-      "score": 7,
+      "score": 0,
       "cves": [
+        {
+          "id": "CVE-2026-162250",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162250",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, ws with permessage-deflate enabled allows a remote peer to send a compact compressed frame whose zlib inflation continues after maxPayload is exceeded. The continued inflation can perform gigabytes of work per frame, occupy shared decompression concurrency slots, starve other connections, and deny service to the process. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162251",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162251",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, a remote WebSocket peer can cause ws to process a large number of tiny buffered chunks with quadratic time complexity because the frame receiver repeatedly removes the first queue element with Array.prototype.shift(). TLS makes the attack practical because decrypted records are surfaced as separate chunks regardless of TCP coalescing, while exploitation over plain TCP is described as impractical. The resulting processing can block the receiving process's event loop for multiple seconds and deny service. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-162252",
           "severity": "HIGH",
@@ -329,6 +481,63 @@
             "score": 5.9
           },
           "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "@isaacs/nonrecursive-glob-match",
+          "installed": "1.1.0",
+          "fixed": "1.1.11",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.23",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162209",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.14",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162209",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.8 until 11.0.14, cacheWeight() in src/index.ts measures the pattern and globSet rows but omits the much larger globParts and matcher state that firstPhasePreProcess() can create for patterns compiled with optimizationLevel: 2. Distinct attacker-controlled patterns containing repeated globstar and parent-directory pairs can therefore expand into thousands of rows while retaining a small cache weight, allowing the module-global matcher cache and per-object globstar state to consume the Node.js heap and terminate the process. This issue is fixed in version 11.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
           "targets": [
             "Node.js"
           ]
@@ -416,6 +625,25 @@
             "score": 3.7
           },
           "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162268",
+          "severity": "LOW",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "15.0.14",
+          "title": "Glob matches files using patterns the shell uses. From 9.2.0 until 15. ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162268",
+          "desc": "Glob matches files using patterns the shell uses. From 9.2.0 until 15.0.14, GlobWalker.#step() in src/walker.ts checks IgnoreLike.childrenIgnored() only for directories reached through the ordinary wildcard walk, while Processor.processPatterns() in src/processor.ts can resolve literal path prefixes, root-anchored starts, globstar parent traversal, and processor subwalk targets without the same check. An application that evaluates untrusted or caller-supplied patterns with an IgnoreLike object that relies on childrenIgnored() can therefore return files from a subtree the application intended to exclude. Built-in string ignore patterns continue filtering returned names but can still read ignored directories unnecessarily. This issue is fixed in version 15.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "score": 3.7
+          },
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]

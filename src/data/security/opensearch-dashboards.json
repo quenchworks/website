@@ -4,15 +4,53 @@
   "tag": "ghcr.io/quenchworks/images/opensearch-dashboards:3.10.0",
   "digest": "sha256:96c71d3bfb87ce16d6b1bfea6ea28a7c2496315a8bc8d7547a3264facffe8328",
   "critical": 0,
-  "high": 3,
+  "high": 5,
   "medium": 0,
   "low": 0,
   "unknown": 0,
-  "total": 3,
-  "fixable": 3,
+  "total": 5,
+  "fixable": 5,
   "grade": "D",
-  "score": 55,
+  "score": 25,
   "cves": [
+    {
+      "id": "CVE-2026-162250",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+      "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162250",
+      "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, ws with permessage-deflate enabled allows a remote peer to send a compact compressed frame whose zlib inflation continues after maxPayload is exceeded. The continued inflation can perform gigabytes of work per frame, occupy shared decompression concurrency slots, starve other connections, and deny service to the process. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162251",
+      "severity": "HIGH",
+      "pkg": "ws",
+      "installed": "8.23.0",
+      "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+      "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162251",
+      "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, a remote WebSocket peer can cause ws to process a large number of tiny buffered chunks with quadratic time complexity because the frame receiver repeatedly removes the first queue element with Array.prototype.shift(). TLS makes the attack practical because decrypted records are surfaced as separate chunks regardless of TCP coalescing, while exploitation over plain TCP is described as impractical. The resulting processing can block the receiving process's event loop for multiple seconds and deny service. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
     {
       "id": "CVE-2026-162252",
       "severity": "HIGH",
@@ -77,15 +115,53 @@
       "tag": "ghcr.io/quenchworks/images/opensearch-dashboards:3.10.0",
       "digest": "sha256:96c71d3bfb87ce16d6b1bfea6ea28a7c2496315a8bc8d7547a3264facffe8328",
       "critical": 0,
-      "high": 3,
+      "high": 5,
       "medium": 0,
       "low": 0,
       "unknown": 0,
-      "total": 3,
-      "fixable": 3,
+      "total": 5,
+      "fixable": 5,
       "grade": "D",
-      "score": 55,
+      "score": 25,
       "cves": [
+        {
+          "id": "CVE-2026-162250",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162250",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, ws with permessage-deflate enabled allows a remote peer to send a compact compressed frame whose zlib inflation continues after maxPayload is exceeded. The continued inflation can perform gigabytes of work per frame, occupy shared decompression concurrency slots, starve other connections, and deny service to the process. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162251",
+          "severity": "HIGH",
+          "pkg": "ws",
+          "installed": "8.23.0",
+          "fixed": "5.2.10, 6.2.9, 7.5.16, 8.23.4",
+          "title": "ws is an open source WebSocket client and server for Node.js. From 2.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162251",
+          "desc": "ws is an open source WebSocket client and server for Node.js. From 2.0.0 until 5.2.10, 6.2.9, 7.5.16, and 8.23.4, a remote WebSocket peer can cause ws to process a large number of tiny buffered chunks with quadratic time complexity because the frame receiver repeatedly removes the first queue element with Array.prototype.shift(). TLS makes the attack practical because decrypted records are surfaced as separate chunks regardless of TCP coalescing, while exploitation over plain TCP is described as impractical. The resulting processing can block the receiving process's event loop for multiple seconds and deny service. This issue is fixed in versions 5.2.10, 6.2.9, 7.5.16, and 8.23.4.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
         {
           "id": "CVE-2026-162252",
           "severity": "HIGH",

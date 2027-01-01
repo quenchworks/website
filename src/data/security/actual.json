@@ -50,13 +50,13 @@
       "digest": "sha256:c281082eb5fadd7cb1f21b2a92bfebae6159123f20bda141f738977012369c19",
       "critical": 0,
       "high": 0,
-      "medium": 1,
+      "medium": 3,
       "low": 2,
       "unknown": 0,
-      "total": 3,
-      "fixable": 3,
+      "total": 5,
+      "fixable": 5,
       "grade": "C",
-      "score": 79,
+      "score": 61,
       "cves": [
         {
           "id": "CVE-2026-162207",
@@ -73,6 +73,63 @@
             "score": 5.9
           },
           "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "@isaacs/nonrecursive-glob-match",
+          "installed": "1.1.9",
+          "fixed": "1.1.11",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.23",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162209",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.14",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162209",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.8 until 11.0.14, cacheWeight() in src/index.ts measures the pattern and globSet rows but omits the much larger globParts and matcher state that firstPhasePreProcess() can create for patterns compiled with optimizationLevel: 2. Distinct attacker-controlled patterns containing repeated globstar and parent-directory pairs can therefore expand into thousands of rows while retaining a small cache weight, allowing the module-global matcher cache and per-object globstar state to consume the Node.js heap and terminate the process. This issue is fixed in version 11.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
           "targets": [
             "Node.js"
           ]

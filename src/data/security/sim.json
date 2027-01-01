@@ -5,13 +5,13 @@
   "digest": "sha256:64683ceb30d11b596e175e4acc0cb5a456edee1b83b79888c4846e56f2c8718b",
   "critical": 0,
   "high": 1,
-  "medium": 1,
+  "medium": 2,
   "low": 0,
   "unknown": 0,
-  "total": 2,
-  "fixable": 2,
+  "total": 3,
+  "fixable": 3,
   "grade": "D",
-  "score": 76,
+  "score": 67,
   "cves": [
     {
       "id": "CVE-2026-162278",
@@ -50,6 +50,25 @@
       "targets": [
         "Node.js"
       ]
+    },
+    {
+      "id": "CVE-2026-162208",
+      "severity": "MEDIUM",
+      "pkg": "minimatch",
+      "installed": "11.0.21",
+      "fixed": "11.0.23",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
     }
   ],
   "versions": [
@@ -59,13 +78,13 @@
       "digest": "sha256:64683ceb30d11b596e175e4acc0cb5a456edee1b83b79888c4846e56f2c8718b",
       "critical": 0,
       "high": 1,
-      "medium": 1,
+      "medium": 2,
       "low": 0,
       "unknown": 0,
-      "total": 2,
-      "fixable": 2,
+      "total": 3,
+      "fixable": 3,
       "grade": "D",
-      "score": 76,
+      "score": 67,
       "cves": [
         {
           "id": "CVE-2026-162278",
@@ -101,6 +120,25 @@
             "score": 5.9
           },
           "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.21",
+          "fixed": "11.0.23",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
           "targets": [
             "Node.js"
           ]

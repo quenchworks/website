@@ -5,11 +5,11 @@
   "digest": "sha256:cccce2c99e616e4fe10eb38b150e9fe32f02f92f2e253c374f17555e49840834",
   "critical": 0,
   "high": 1,
-  "medium": 12,
-  "low": 6,
+  "medium": 14,
+  "low": 7,
   "unknown": 0,
-  "total": 19,
-  "fixable": 18,
+  "total": 22,
+  "fixable": 21,
   "grade": "D",
   "score": 0,
   "cves": [
@@ -45,6 +45,21 @@
       "modified": "2026-12-29",
       "targets": [
         "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162009",
+      "severity": "MEDIUM",
+      "pkg": "node-gyp",
+      "installed": "13.2.0-r1",
+      "fixed": "13.2.0-r2",
+      "title": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162009",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.9, extract() and extractSync() in src/unpack.ts use #stripAbsolutePath to split symbolic-link targets on backslashes while the POSIX file system treats a segment such as .. as one filename. The containment checks therefore model a following parent traversal as safe even though the raw link resolves outside the extraction directory, allowing an attacker-supplied archive to plant a symbolic link to an arbitrary readable path. The link does not directly write outside the extraction directory, but a later reader of the extracted tree can disclose the target file. This issue is fixed in version 8.1.9.",
+      "cvss": null,
+      "modified": "2026-12-29",
+      "targets": [
+        "ghcr.io/quenchworks/images/node@sha256:cccce2c99e616e4fe10eb38b150e9fe32f02f92f2e253c374f17555e49840834 (wolfi 20230201)"
       ]
     },
     {
@@ -128,10 +143,14 @@
       "pkg": "tar",
       "installed": "7.5.24",
       "fixed": "8.0.4",
-      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "title": "tar: node-tar: Arbitrary file overwrite via improper PAX header handling",
       "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
       "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
-      "cvss": null,
+      "cvss": {
+        "source": "redhat",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+        "score": 6.5
+      },
       "modified": "2026-12-30",
       "targets": [
         "Node.js"
@@ -171,6 +190,63 @@
         "score": 5.9
       },
       "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162208",
+      "severity": "MEDIUM",
+      "pkg": "@isaacs/nonrecursive-glob-match",
+      "installed": "1.1.0",
+      "fixed": "1.1.11",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162208",
+      "severity": "MEDIUM",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.23",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "modified": "2026-12-29",
+      "targets": [
+        "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162209",
+      "severity": "MEDIUM",
+      "pkg": "minimatch",
+      "installed": "11.0.10",
+      "fixed": "11.0.14",
+      "title": "minimatch is a minimal matching utility for converting glob expression ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162209",
+      "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.8 until 11.0.14, cacheWeight() in src/index.ts measures the pattern and globSet rows but omits the much larger globParts and matcher state that firstPhasePreProcess() can create for patterns compiled with optimizationLevel: 2. Distinct attacker-controlled patterns containing repeated globstar and parent-directory pairs can therefore expand into thousands of rows while retaining a small cache weight, allowing the module-global matcher cache and per-object globstar state to consume the Node.js heap and terminate the process. This issue is fixed in version 11.0.14.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "modified": "2026-12-29",
       "targets": [
         "Node.js"
       ]
@@ -227,6 +303,25 @@
     {
       "id": "CVE-2026-161970",
       "severity": "LOW",
+      "pkg": "node-gyp",
+      "installed": "13.2.0-r1",
+      "fixed": "13.2.0-r2",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-161970",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.2.1, PackBase.#finish() in src/pack.ts decodes the private-use colon through winchars.decode() after stripAbsolutePath() validates a source path when configured with platform: 'win32'. A top-level filename beginning with a drive letter and U+F03A therefore passes validation and is later emitted as a drive-relative or absolute Windows path by create(), createSync(), replace(), update(), or Pack without the expected warning. This issue is fixed in version 8.2.1.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "score": 2.5
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "ghcr.io/quenchworks/images/node@sha256:cccce2c99e616e4fe10eb38b150e9fe32f02f92f2e253c374f17555e49840834 (wolfi 20230201)"
+      ]
+    },
+    {
+      "id": "CVE-2026-161970",
+      "severity": "LOW",
       "pkg": "tar",
       "installed": "7.5.24",
       "fixed": "8.2.1",
@@ -260,6 +355,21 @@
       "modified": "2026-12-30",
       "targets": [
         "Node.js"
+      ]
+    },
+    {
+      "id": "CVE-2026-162021",
+      "severity": "LOW",
+      "pkg": "node-gyp",
+      "installed": "13.2.0-r1",
+      "fixed": "13.2.0-r2",
+      "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162021",
+      "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.6, decNumber in src/header.ts reads the eight-byte checksum field as twelve bytes, so eight octal digits with no terminator can consume a numeric type byte and fail validation. After the failure, the parser treats the declared entry body as additional headers, exposing entries that bsdtar, GNU tar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.1.6.",
+      "cvss": null,
+      "modified": "2026-12-30",
+      "targets": [
+        "ghcr.io/quenchworks/images/node@sha256:cccce2c99e616e4fe10eb38b150e9fe32f02f92f2e253c374f17555e49840834 (wolfi 20230201)"
       ]
     },
     {
@@ -359,6 +469,25 @@
       "targets": [
         "Node.js"
       ]
+    },
+    {
+      "id": "CVE-2026-162268",
+      "severity": "LOW",
+      "pkg": "glob",
+      "installed": "14.0.6",
+      "fixed": "15.0.14",
+      "title": "Glob matches files using patterns the shell uses. From 9.2.0 until 15. ...",
+      "url": "https://avd.aquasec.com/nvd/cve-2026-162268",
+      "desc": "Glob matches files using patterns the shell uses. From 9.2.0 until 15.0.14, GlobWalker.#step() in src/walker.ts checks IgnoreLike.childrenIgnored() only for directories reached through the ordinary wildcard walk, while Processor.processPatterns() in src/processor.ts can resolve literal path prefixes, root-anchored starts, globstar parent traversal, and processor subwalk targets without the same check. An application that evaluates untrusted or caller-supplied patterns with an IgnoreLike object that relies on childrenIgnored() can therefore return files from a subtree the application intended to exclude. Built-in string ignore patterns continue filtering returned names but can still read ignored directories unnecessarily. This issue is fixed in version 15.0.14.",
+      "cvss": {
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "score": 3.7
+      },
+      "modified": "2026-12-30",
+      "targets": [
+        "Node.js"
+      ]
     }
   ],
   "versions": [
@@ -368,11 +497,11 @@
       "digest": "sha256:cccce2c99e616e4fe10eb38b150e9fe32f02f92f2e253c374f17555e49840834",
       "critical": 0,
       "high": 1,
-      "medium": 12,
-      "low": 6,
+      "medium": 14,
+      "low": 7,
       "unknown": 0,
-      "total": 19,
-      "fixable": 18,
+      "total": 22,
+      "fixable": 21,
       "grade": "D",
       "score": 0,
       "cves": [
@@ -408,6 +537,21 @@
           "modified": "2026-12-29",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162009",
+          "severity": "MEDIUM",
+          "pkg": "node-gyp",
+          "installed": "13.2.0-r1",
+          "fixed": "13.2.0-r2",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162009",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.9, extract() and extractSync() in src/unpack.ts use #stripAbsolutePath to split symbolic-link targets on backslashes while the POSIX file system treats a segment such as .. as one filename. The containment checks therefore model a following parent traversal as safe even though the raw link resolves outside the extraction directory, allowing an attacker-supplied archive to plant a symbolic link to an arbitrary readable path. The link does not directly write outside the extraction directory, but a later reader of the extracted tree can disclose the target file. This issue is fixed in version 8.1.9.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "ghcr.io/quenchworks/images/node@sha256:cccce2c99e616e4fe10eb38b150e9fe32f02f92f2e253c374f17555e49840834 (wolfi 20230201)"
           ]
         },
         {
@@ -491,10 +635,14 @@
           "pkg": "tar",
           "installed": "7.5.24",
           "fixed": "8.0.4",
-          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "title": "tar: node-tar: Arbitrary file overwrite via improper PAX header handling",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
-          "cvss": null,
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+            "score": 6.5
+          },
           "modified": "2026-12-30",
           "targets": [
             "Node.js"
@@ -534,6 +682,63 @@
             "score": 5.9
           },
           "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "@isaacs/nonrecursive-glob-match",
+          "installed": "1.1.0",
+          "fixed": "1.1.11",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.23",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162209",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.14",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162209",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.8 until 11.0.14, cacheWeight() in src/index.ts measures the pattern and globSet rows but omits the much larger globParts and matcher state that firstPhasePreProcess() can create for patterns compiled with optimizationLevel: 2. Distinct attacker-controlled patterns containing repeated globstar and parent-directory pairs can therefore expand into thousands of rows while retaining a small cache weight, allowing the module-global matcher cache and per-object globstar state to consume the Node.js heap and terminate the process. This issue is fixed in version 11.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
           "targets": [
             "Node.js"
           ]
@@ -590,6 +795,25 @@
         {
           "id": "CVE-2026-161970",
           "severity": "LOW",
+          "pkg": "node-gyp",
+          "installed": "13.2.0-r1",
+          "fixed": "13.2.0-r2",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-161970",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.2.1, PackBase.#finish() in src/pack.ts decodes the private-use colon through winchars.decode() after stripAbsolutePath() validates a source path when configured with platform: 'win32'. A top-level filename beginning with a drive letter and U+F03A therefore passes validation and is later emitted as a drive-relative or absolute Windows path by create(), createSync(), replace(), update(), or Pack without the expected warning. This issue is fixed in version 8.2.1.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "score": 2.5
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "ghcr.io/quenchworks/images/node@sha256:cccce2c99e616e4fe10eb38b150e9fe32f02f92f2e253c374f17555e49840834 (wolfi 20230201)"
+          ]
+        },
+        {
+          "id": "CVE-2026-161970",
+          "severity": "LOW",
           "pkg": "tar",
           "installed": "7.5.24",
           "fixed": "8.2.1",
@@ -623,6 +847,21 @@
           "modified": "2026-12-30",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162021",
+          "severity": "LOW",
+          "pkg": "node-gyp",
+          "installed": "13.2.0-r1",
+          "fixed": "13.2.0-r2",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162021",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.6, decNumber in src/header.ts reads the eight-byte checksum field as twelve bytes, so eight octal digits with no terminator can consume a numeric type byte and fail validation. After the failure, the parser treats the declared entry body as additional headers, exposing entries that bsdtar, GNU tar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.1.6.",
+          "cvss": null,
+          "modified": "2026-12-30",
+          "targets": [
+            "ghcr.io/quenchworks/images/node@sha256:cccce2c99e616e4fe10eb38b150e9fe32f02f92f2e253c374f17555e49840834 (wolfi 20230201)"
           ]
         },
         {
@@ -719,6 +958,25 @@
             "score": 3.7
           },
           "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162268",
+          "severity": "LOW",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "15.0.14",
+          "title": "Glob matches files using patterns the shell uses. From 9.2.0 until 15. ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162268",
+          "desc": "Glob matches files using patterns the shell uses. From 9.2.0 until 15.0.14, GlobWalker.#step() in src/walker.ts checks IgnoreLike.childrenIgnored() only for directories reached through the ordinary wildcard walk, while Processor.processPatterns() in src/processor.ts can resolve literal path prefixes, root-anchored starts, globstar parent traversal, and processor subwalk targets without the same check. An application that evaluates untrusted or caller-supplied patterns with an IgnoreLike object that relies on childrenIgnored() can therefore return files from a subtree the application intended to exclude. Built-in string ignore patterns continue filtering returned names but can still read ignored directories unnecessarily. This issue is fixed in version 15.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "score": 3.7
+          },
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]
@@ -731,11 +989,11 @@
       "digest": "sha256:4b1486749acb753e90c56f6699c7247d2be6a9251aee15b9993419bb5fbc5be5",
       "critical": 0,
       "high": 1,
-      "medium": 12,
-      "low": 6,
+      "medium": 14,
+      "low": 7,
       "unknown": 0,
-      "total": 19,
-      "fixable": 18,
+      "total": 22,
+      "fixable": 21,
       "grade": "D",
       "score": 0,
       "cves": [
@@ -771,6 +1029,21 @@
           "modified": "2026-12-29",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162009",
+          "severity": "MEDIUM",
+          "pkg": "node-gyp",
+          "installed": "13.2.0-r1",
+          "fixed": "13.2.0-r2",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162009",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.9, extract() and extractSync() in src/unpack.ts use #stripAbsolutePath to split symbolic-link targets on backslashes while the POSIX file system treats a segment such as .. as one filename. The containment checks therefore model a following parent traversal as safe even though the raw link resolves outside the extraction directory, allowing an attacker-supplied archive to plant a symbolic link to an arbitrary readable path. The link does not directly write outside the extraction directory, but a later reader of the extracted tree can disclose the target file. This issue is fixed in version 8.1.9.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "ghcr.io/quenchworks/images/node@sha256:4b1486749acb753e90c56f6699c7247d2be6a9251aee15b9993419bb5fbc5be5 (wolfi 20230201)"
           ]
         },
         {
@@ -854,10 +1127,14 @@
           "pkg": "tar",
           "installed": "7.5.24",
           "fixed": "8.0.4",
-          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "title": "tar: node-tar: Arbitrary file overwrite via improper PAX header handling",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
-          "cvss": null,
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+            "score": 6.5
+          },
           "modified": "2026-12-30",
           "targets": [
             "Node.js"
@@ -897,6 +1174,63 @@
             "score": 5.9
           },
           "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "@isaacs/nonrecursive-glob-match",
+          "installed": "1.1.0",
+          "fixed": "1.1.11",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.23",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162209",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.14",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162209",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.8 until 11.0.14, cacheWeight() in src/index.ts measures the pattern and globSet rows but omits the much larger globParts and matcher state that firstPhasePreProcess() can create for patterns compiled with optimizationLevel: 2. Distinct attacker-controlled patterns containing repeated globstar and parent-directory pairs can therefore expand into thousands of rows while retaining a small cache weight, allowing the module-global matcher cache and per-object globstar state to consume the Node.js heap and terminate the process. This issue is fixed in version 11.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
           "targets": [
             "Node.js"
           ]
@@ -953,6 +1287,25 @@
         {
           "id": "CVE-2026-161970",
           "severity": "LOW",
+          "pkg": "node-gyp",
+          "installed": "13.2.0-r1",
+          "fixed": "13.2.0-r2",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-161970",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.2.1, PackBase.#finish() in src/pack.ts decodes the private-use colon through winchars.decode() after stripAbsolutePath() validates a source path when configured with platform: 'win32'. A top-level filename beginning with a drive letter and U+F03A therefore passes validation and is later emitted as a drive-relative or absolute Windows path by create(), createSync(), replace(), update(), or Pack without the expected warning. This issue is fixed in version 8.2.1.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "score": 2.5
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "ghcr.io/quenchworks/images/node@sha256:4b1486749acb753e90c56f6699c7247d2be6a9251aee15b9993419bb5fbc5be5 (wolfi 20230201)"
+          ]
+        },
+        {
+          "id": "CVE-2026-161970",
+          "severity": "LOW",
           "pkg": "tar",
           "installed": "7.5.24",
           "fixed": "8.2.1",
@@ -986,6 +1339,21 @@
           "modified": "2026-12-30",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162021",
+          "severity": "LOW",
+          "pkg": "node-gyp",
+          "installed": "13.2.0-r1",
+          "fixed": "13.2.0-r2",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162021",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.6, decNumber in src/header.ts reads the eight-byte checksum field as twelve bytes, so eight octal digits with no terminator can consume a numeric type byte and fail validation. After the failure, the parser treats the declared entry body as additional headers, exposing entries that bsdtar, GNU tar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.1.6.",
+          "cvss": null,
+          "modified": "2026-12-30",
+          "targets": [
+            "ghcr.io/quenchworks/images/node@sha256:4b1486749acb753e90c56f6699c7247d2be6a9251aee15b9993419bb5fbc5be5 (wolfi 20230201)"
           ]
         },
         {
@@ -1082,6 +1450,25 @@
             "score": 3.7
           },
           "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162268",
+          "severity": "LOW",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "15.0.14",
+          "title": "Glob matches files using patterns the shell uses. From 9.2.0 until 15. ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162268",
+          "desc": "Glob matches files using patterns the shell uses. From 9.2.0 until 15.0.14, GlobWalker.#step() in src/walker.ts checks IgnoreLike.childrenIgnored() only for directories reached through the ordinary wildcard walk, while Processor.processPatterns() in src/processor.ts can resolve literal path prefixes, root-anchored starts, globstar parent traversal, and processor subwalk targets without the same check. An application that evaluates untrusted or caller-supplied patterns with an IgnoreLike object that relies on childrenIgnored() can therefore return files from a subtree the application intended to exclude. Built-in string ignore patterns continue filtering returned names but can still read ignored directories unnecessarily. This issue is fixed in version 15.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "score": 3.7
+          },
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]
@@ -1094,11 +1481,11 @@
       "digest": "sha256:d70f4e5231fa2bef91c58422c023444af2693da4a82975006fcb413aeea03822",
       "critical": 0,
       "high": 1,
-      "medium": 12,
-      "low": 6,
+      "medium": 14,
+      "low": 7,
       "unknown": 0,
-      "total": 19,
-      "fixable": 18,
+      "total": 22,
+      "fixable": 21,
       "grade": "D",
       "score": 0,
       "cves": [
@@ -1134,6 +1521,21 @@
           "modified": "2026-12-29",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162009",
+          "severity": "MEDIUM",
+          "pkg": "node-gyp",
+          "installed": "13.2.0-r1",
+          "fixed": "13.2.0-r2",
+          "title": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162009",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.9, extract() and extractSync() in src/unpack.ts use #stripAbsolutePath to split symbolic-link targets on backslashes while the POSIX file system treats a segment such as .. as one filename. The containment checks therefore model a following parent traversal as safe even though the raw link resolves outside the extraction directory, allowing an attacker-supplied archive to plant a symbolic link to an arbitrary readable path. The link does not directly write outside the extraction directory, but a later reader of the extracted tree can disclose the target file. This issue is fixed in version 8.1.9.",
+          "cvss": null,
+          "modified": "2026-12-29",
+          "targets": [
+            "ghcr.io/quenchworks/images/node@sha256:d70f4e5231fa2bef91c58422c023444af2693da4a82975006fcb413aeea03822 (wolfi 20230201)"
           ]
         },
         {
@@ -1217,10 +1619,14 @@
           "pkg": "tar",
           "installed": "7.5.24",
           "fixed": "8.0.4",
-          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "title": "tar: node-tar: Arbitrary file overwrite via improper PAX header handling",
           "url": "https://avd.aquasec.com/nvd/cve-2026-162101",
           "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.4, src/parser.ts silently skips a PAX extended header or GNU metadata entry larger than maxMetaEntrySize and then processes the next entry using only its ustar fields. When the skipped PAX header supplies a different size, bytes treated as file content by GNU tar and Python tarfile are parsed and extracted as additional entries by node-tar, allowing reviewed package files to be replaced by hidden content. This issue is fixed in version 8.0.4.",
-          "cvss": null,
+          "cvss": {
+            "source": "redhat",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+            "score": 6.5
+          },
           "modified": "2026-12-30",
           "targets": [
             "Node.js"
@@ -1260,6 +1666,63 @@
             "score": 5.9
           },
           "modified": "2026-12-30",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "@isaacs/nonrecursive-glob-match",
+          "installed": "1.1.0",
+          "fixed": "1.1.11",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162208",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.23",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162208",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From minimatch 11.0.0 until 11.0.23 and @isaacs/nonrecursive-glob-match 1.0.1 until 1.1.11, the Matcher.testUnchecked() path reaches Dfa.next(), which can store a previously unseen Unicode character transition after Dfa.#intern() has returned an existing destination state without enforcing the DFA resource budget. Applications that reuse affected fixed trusted patterns while matching attacker-controlled strings can therefore build a persistent transition map across calls without triggering eviction, causing bounded but persistent memory growth because each DFA has a finite character alphabet. The demonstrated workload terminated Node.js under a constrained 64 MiB heap, while actual availability impact depends on the application's memory budget, number of reused matchers, input restrictions, and process isolation. This issue is fixed in minimatch 11.0.23 and @isaacs/nonrecursive-glob-…",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162209",
+          "severity": "MEDIUM",
+          "pkg": "minimatch",
+          "installed": "11.0.10",
+          "fixed": "11.0.14",
+          "title": "minimatch is a minimal matching utility for converting glob expression ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162209",
+          "desc": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.8 until 11.0.14, cacheWeight() in src/index.ts measures the pattern and globSet rows but omits the much larger globParts and matcher state that firstPhasePreProcess() can create for patterns compiled with optimizationLevel: 2. Distinct attacker-controlled patterns containing repeated globstar and parent-directory pairs can therefore expand into thousands of rows while retaining a small cache weight, allowing the module-global matcher cache and per-object globstar state to consume the Node.js heap and terminate the process. This issue is fixed in version 11.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9
+          },
+          "modified": "2026-12-29",
           "targets": [
             "Node.js"
           ]
@@ -1316,6 +1779,25 @@
         {
           "id": "CVE-2026-161970",
           "severity": "LOW",
+          "pkg": "node-gyp",
+          "installed": "13.2.0-r1",
+          "fixed": "13.2.0-r2",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-161970",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.2.1, PackBase.#finish() in src/pack.ts decodes the private-use colon through winchars.decode() after stripAbsolutePath() validates a source path when configured with platform: 'win32'. A top-level filename beginning with a drive letter and U+F03A therefore passes validation and is later emitted as a drive-relative or absolute Windows path by create(), createSync(), replace(), update(), or Pack without the expected warning. This issue is fixed in version 8.2.1.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+            "score": 2.5
+          },
+          "modified": "2026-12-30",
+          "targets": [
+            "ghcr.io/quenchworks/images/node@sha256:d70f4e5231fa2bef91c58422c023444af2693da4a82975006fcb413aeea03822 (wolfi 20230201)"
+          ]
+        },
+        {
+          "id": "CVE-2026-161970",
+          "severity": "LOW",
           "pkg": "tar",
           "installed": "7.5.24",
           "fixed": "8.2.1",
@@ -1349,6 +1831,21 @@
           "modified": "2026-12-30",
           "targets": [
             "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162021",
+          "severity": "LOW",
+          "pkg": "node-gyp",
+          "installed": "13.2.0-r1",
+          "fixed": "13.2.0-r2",
+          "title": "node-tar is a tar archive manipulation library for Node.js. Prior to 8 ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162021",
+          "desc": "node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.6, decNumber in src/header.ts reads the eight-byte checksum field as twelve bytes, so eight octal digits with no terminator can consume a numeric type byte and fail validation. After the failure, the parser treats the declared entry body as additional headers, exposing entries that bsdtar, GNU tar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.1.6.",
+          "cvss": null,
+          "modified": "2026-12-30",
+          "targets": [
+            "ghcr.io/quenchworks/images/node@sha256:d70f4e5231fa2bef91c58422c023444af2693da4a82975006fcb413aeea03822 (wolfi 20230201)"
           ]
         },
         {
@@ -1445,6 +1942,25 @@
             "score": 3.7
           },
           "modified": "2026-12-29",
+          "targets": [
+            "Node.js"
+          ]
+        },
+        {
+          "id": "CVE-2026-162268",
+          "severity": "LOW",
+          "pkg": "glob",
+          "installed": "14.0.6",
+          "fixed": "15.0.14",
+          "title": "Glob matches files using patterns the shell uses. From 9.2.0 until 15. ...",
+          "url": "https://avd.aquasec.com/nvd/cve-2026-162268",
+          "desc": "Glob matches files using patterns the shell uses. From 9.2.0 until 15.0.14, GlobWalker.#step() in src/walker.ts checks IgnoreLike.childrenIgnored() only for directories reached through the ordinary wildcard walk, while Processor.processPatterns() in src/processor.ts can resolve literal path prefixes, root-anchored starts, globstar parent traversal, and processor subwalk targets without the same check. An application that evaluates untrusted or caller-supplied patterns with an IgnoreLike object that relies on childrenIgnored() can therefore return files from a subtree the application intended to exclude. Built-in string ignore patterns continue filtering returned names but can still read ignored directories unnecessarily. This issue is fixed in version 15.0.14.",
+          "cvss": {
+            "source": "ghsa",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "score": 3.7
+          },
+          "modified": "2026-12-30",
           "targets": [
             "Node.js"
           ]
